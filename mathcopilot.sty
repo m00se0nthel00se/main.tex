@@ -1,0 +1,151 @@
+\NeedsTeXFormat{LaTeX2e}
+% Lives at the repo ROOT as `mathcopilot.sty` (loaded via \usepackage{mathcopilot}). The
+% server installs/refreshes this file and owns the separate math_copilot/ folder (the Lean
+% project + the autoformalization_status.tex read below); it never edits the user's main.tex.
+\ProvidesPackage{mathcopilot}[2026/12/07 Asynchronous Autoformalization Pipeline]
+
+\newif\if@mathcopilot@hide
+\@mathcopilot@hidefalse
+\DeclareOption{hide}{\@mathcopilot@hidetrue}
+\ProcessOptions\relax
+
+\RequirePackage{xcolor}
+% amssymb supplies \checkmark for the proved marker. Required HERE: a paper that doesn't
+% load it otherwise hits "Undefined control sequence" exactly on its first green mark.
+\RequirePackage{amssymb}
+
+\@ifpackageloaded{hyperref}{}{%
+  \PackageError{mathcopilot}{%
+    Please load hyperref BEFORE mathcopilot.\MessageBreak
+    Example:\MessageBreak
+    \string\usepackage{hyperref}\MessageBreak
+    \string\usepackage{mathcopilot}%
+  }{%
+    MathCopilot requires hyperref for clickable statuses. It must be loaded after hyperref to avoid option clashes.
+  }%
+}
+
+\RequirePackage{marginnote}
+\RequirePackage{etoolbox}
+
+% Per-label status store. The server writes autoformalization_status.tex as a list of
+% \SetAgentStatus{label}{status}{link}{line} calls (see below).
+\newcommand{\SetAgentStatus}[4]{%
+    % #1 = label id
+    % #2 = status: proved / elaborates / unsettled / mistake / incomplete
+    %      (see \mathcopilot@render)
+    % #3 = link base into the blueprint (a GitHub blob URL WITHOUT the line fragment;
+    %      empty for Overleaf/local, which can't host a clickable file link)
+    % #4 = line of this node in math_copilot/problem_blueprint.lean (empty if unknown)
+    \csgdef{autof@status@#1}{#2}%
+    \csgdef{autof@link@#1}{#3}%
+    \csgdef{autof@line@#1}{#4}%
+}
+
+% Per-label note store. The server writes \SetAgentNote{label}{text} beside a status when
+% it has something to SAY at the label: at a suspected `mistake`, what MathCopilot believes
+% is wrong with the statement as written, and the author's two ways out (change the text,
+% or mark the label \autolabel[force]); at an `incomplete` proof, why it reads as
+% unfinished. The text arrives with every TeX special escaped by the server, and
+% abbreviated; it is typeset inline by \autolabel below.
+\newcommand{\SetAgentNote}[2]{\csgdef{autof@note@#1}{#2}}
+
+% Safely input the status file if it exists. Catcodes for _ and : are neutralised so
+% labels and URLs survive verbatim. The `#L<line>` fragment is assembled here in TeX
+% (via \#) rather than in the .tex file, so the generated file never contains a `#`.
+\begingroup
+\catcode`\_=12
+\catcode`\:=12
+\InputIfFileExists{math_copilot/autoformalization_status.tex}{}{}
+\endgroup
+
+% Render one status marker: a colored symbol that links into the blueprint when a URL is
+% available (GitHub → real #Lxx line jump), always followed by the line number as text so
+% Overleaf/local users (no clickable link) still know where to look.
+\newcommand{\mathcopilot@marker}[3]{%
+    % #1 = symbol, #2 = color, #3 = label id
+    \edef\mc@link{\csuse{autof@link@#3}}%
+    \edef\mc@line{\csuse{autof@line@#3}}%
+    ~\textcolor{#2}{%
+        \ifx\mc@link\empty
+            \textbf{#1}%
+        \else
+            \href{\mc@link\ifx\mc@line\empty\else\#L\mc@line\fi}{\textbf{#1}}%
+        \fi
+        \ifx\mc@line\empty\else\,{\scriptsize L\mc@line}\fi
+    }%
+}
+
+% The note that accompanies a `blocked` marker (and a `pending` one that is waiting on a
+% blocked statement upstream): red and small, printed by \autolabel itself, right after the
+% marker and nowhere else, since a margin is too narrow to read it (owner, 2026-11-21). In math mode (an
+% \autolabel inside a display) text cannot run inline, so it falls back to the margin.
+\newcommand{\mathcopilot@note}[1]{%
+    \ifcsdef{autof@note@#1}{%
+        \ifmmode
+            \marginnote{\footnotesize\color{red}\raggedright\csuse{autof@note@#1}}%
+        \else
+            % On lines of its own (\hfil\break: a line break in a paragraph, harmless
+            % in a box), so the statement after it reads as written.
+            \hfil\break{\footnotesize\textcolor{red}{\csuse{autof@note@#1}}}\hfil\break
+            \ignorespaces
+        \fi
+    }{}%
+}
+
+% Optional argument, e.g. \autolabel[background]{X}: options are read by the MathCopilot
+% pipeline (`background` = "this statement may be assumed rather than proved"; `force` =
+% "proceed even though MathCopilot flagged this statement as a suspected error");
+% rendering ignores them, so documents stay compilable whatever options they carry.
+\newcommand{\autolabel}[2][]{%
+    \label{#2}% First, place the standard label
+    \if@mathcopilot@hide\else
+        \ifcsdef{autof@status@#2}{%
+            \edef\currentstatus{\csuse{autof@status@#2}}%
+            \mathcopilot@render{\currentstatus}{#2}%
+        }{}%
+    \fi
+}
+
+% One marker per status (owner, 2026-12-07). Each means one thing about the claim as
+% MathCopilot's state of the project stands, whatever run wrote the file:
+%   proved      green check   the Lean statement is proved and the kernel checked the proof,
+%                             taking the statements it uses as given (a conditional proof)
+%   elaborates  blue diamond  the statement is formalized and checked, not proved yet
+%   unsettled   gray circle   MathCopilot is still working on the statement (or it waits on a
+%                             correction to a statement it depends on, said in a note)
+%   mistake     red [!!]      MathCopilot believes the statement is wrong as written in the
+%                             paper, and has frozen it (and everything resting on it) until
+%                             the author changes the text or writes \autolabel[force]{...};
+%                             the finding is printed beside it
+%   incomplete  orange [...]  the paper's proof reads as unfinished, so the statement is
+%                             formalized and not proved; why is printed beside it
+% success / failure / pending / blocked are the names a status file written before then
+% uses, kept so an older file still compiles.
+\newcommand{\mathcopilot@render}[2]{%
+    \ifboolexpr{test {\ifdefstring{#1}{proved}} or test {\ifdefstring{#1}{success}}}{%
+        \mathcopilot@marker{\checkmark}{green!70!black}{#2}%
+    }{%
+    \ifdefstring{#1}{elaborates}{%
+        \mathcopilot@marker{$\diamond$}{blue!70!black}{#2}%
+    }{%
+    \ifboolexpr{test {\ifdefstring{#1}{mistake}} or test {\ifdefstring{#1}{blocked}}}{%
+        \mathcopilot@marker{[!!]}{red}{#2}%
+        \mathcopilot@note{#2}%
+    }{%
+    \ifdefstring{#1}{incomplete}{%
+        \mathcopilot@marker{[\ldots]}{orange}{#2}%
+        \mathcopilot@note{#2}%
+    }{%
+    \ifdefstring{#1}{failure}{%
+        \mathcopilot@marker{[!]}{orange}{#2}%
+    }{%
+        % unsettled / pending / unknown → a small gray circle: "the pipeline knows about
+        % this claim and has nothing settled to say yet". Rendering NOTHING here made a
+        % normal in-progress run indistinguishable from the package being broken.
+        \mathcopilot@marker{$\circ$}{gray}{#2}%
+        \mathcopilot@note{#2}%
+    }}}}}%
+}
+
+\endinput
