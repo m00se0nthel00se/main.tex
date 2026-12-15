@@ -1,0 +1,2239 @@
+\documentclass[12pt]{amsart}
+
+\usepackage{mathrsfs}
+
+\setcounter{tocdepth}{1} % show parts and sections, omit subsections
+
+\usepackage{enumitem}
+
+\usepackage{amsmath}
+\usepackage{tikz-cd}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{verbatim}
+\usepackage{textcomp}\usepackage{amssymb}
+\usepackage{cite}
+\usepackage[all]{xy}
+\usepackage{graphicx}
+\usepackage{color}
+%\usepackage{showlabels}
+\usepackage{hyperref}
+\usepackage{mathcopilot}
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{backgrounds}
+% 
+\setlength{\oddsidemargin}{.25in} 
+\setlength{\evensidemargin}{.25in}
+\setlength{\textwidth}{6in}
+\hfuzz2pt
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}   
+
+\newtheorem{claim}[theorem]{Claim}
+\allowdisplaybreaks
+\newtheorem{notation}[theorem]{Notation}
+%\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+
+\usepackage{amsthm}
+
+%\theoremstyle{remark}
+\newtheorem*{conjecture}{Conjecture}
+
+\newtheorem*{hr}{Holomorphic Rigidity of Teichm\"uller space}
+
+\DeclareMathOperator*{\essinf}{ess\,inf}
+
+\newtheorem{keytechnicallemmaformodelspace}[theorem]{The Key Technical Lemma for Model Space}
+\newtheorem{keytechnicallemma}[theorem]{The Key Technical Lemma}
+
+\theoremstyle{plain}
+\newtheorem{introtheorem}{Theorem}
+\newtheorem{introcorollary}[introtheorem]{Corollary}
+\newtheorem*{hrtheorem}{Holomorphic rigidity of Teichm\"uller space}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\numberwithin{equation}{section}
+
+  
+
+% MATH -----------------------------------------------------------
+
+\newcommand{\ovT}{\overline{\TT}}
+\newcommand{\MCG}{\mathrm{MCG}}
+\newcommand{\WP}{\mathrm{WP}}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Min}{\mathrm{Min}}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\pure}{\Gamma'}
+\newcommand{\Diff}{\mathrm{Diff}}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\Ker}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ep}{\epsilon}
+\newcommand{\eps}{\kappa}
+\newcommand{\lam}{\lambda}
+\newcommand{\ra}{\rangle}
+\newcommand{\la}{\langle}
+\newcommand{\ttau}{{\tilde \tau}}
+\newcommand{\cV}{\frac{1}{2\pi}\Delta_j}
+\newcommand{\cVV}{\frac{1}{2\pi}\Delta_j+\frac{1}{2\pi}\Delta_i}
+
+\newcommand{\cX}{\overline X}
+
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathcal T}
+
+\newcommand{\BB}{\mathcal B}
+
+\newcommand{\domain}{M}
+\newcommand{\Is}{G}
+\newcommand{\ps}{\partial_s}
+
+\newcommand{\Hyp}{\mathbb  H}
+
+\newcommand{\Pn}{\mathsf P(n,\mathbb R)}
+\newcommand{\Sn}{\mathsf S(n,\R)}
+\newcommand{\Mn}{\mathsf M(n,\R)}
+\newcommand{\Gl}{\mathsf{GL}(n,\mathbb R)}
+\newcommand{\So}{\mathsf{SO}(n)}
+\newcommand{\On}{\mathsf{O}(n)}
+\newcommand{\An}{\mathsf{A}(n)}
+\newcommand{\Nn}{\mathsf{N}(n)}
+\newcommand{\Gsf}{{\mathsf G}_{\xi}}
+\newcommand{\Nsf}{{\mathsf N}_{\xi}}
+
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Y}{\MM'}
+\newcommand{\pt}{\frac{\partial}{\partial t}}
+%\newcommand{\ps}{\frac{\partial}{\partial s}}
+\newcommand{\pxa}{\frac{\partial}{\partial x^\alpha}}
+
+\newcommand{\DDD}{\widetilde{\bar \D^*}}
+\newcommand{\DDDD}
+{\bar \D^* \rightarrow \DDD \times_{\rho} X}
+
+\newcommand{\Ej}{\mathsf E_j}
+\newcommand{\Ei}{\mathsf E_i}
+
+\voffset -.5in
+\title{Holomorphic rigidity of Teichm\"uller space and maximality at infinity}
+
+\author[Daskalopoulos]{Georgios Daskalopoulos}
+\address{Department of Mathematics \\
+                 Brown University \\
+                 Providence, RI}%02912}
+\email{daskal@math.brown.edu}
+\author[Mese]{Chikako Mese}
+\address{Johns Hopkins University\\
+Department of Mathematics\\
+%3400 N. Charles Street\\
+Baltimore, MD}%  21218}
+\email{cmese@math.jhu.edu}
+
+\begin{document}
+
+\thanks{
+GD supported in part by NSF DMS-2105226, CM supported in part by NSF DMS-2604295.}
+
+\begin{abstract}
+Continuing our work in \cite{daskal-meseHR}, we study the holomorphic rigidity of Teichm\"uller space using equivariant pluriharmonic maps. Our main theorem states that a properly discontinuous action by biholomorphisms of the mapping class group of a closed oriented surface of genus $g\geq2$ on a contractible K\"ahler manifold of complex dimension at least $3g-3$ determines Teichm\"uller space, up to equivariant biholomorphism and complex conjugation, provided that the quotient by a torsion-free finite-index subgroup is quasiprojective and maximal at infinity. Maximality replaces the codimension-three compactification hypothesis of \cite{daskal-meseHR}.  It holds for quotients of Teichm\"uller space by torsion-free finite-index subgroups.  Maximality is also necessary for the conclusion, so the theorem characterizes Teichm\"uller space among such manifolds.
+
+The proof has two new ingredients. First, we show that every sufficiently large representation of the fundamental group of a smooth quasiprojective variety into the mapping class group admits a unique equivariant pluriharmonic map into Teichm\"uller space with logarithmic energy growth; such a map may have infinite total energy. Second, we use maximality to prove that the resulting holomorphic or conjugate-holomorphic homotopy equivalence is proper. Combined with topological and algebraic arguments, this implies that the map is biholomorphic or conjugate biholomorphic.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+
+Let $S$ be a closed oriented surface of genus $g\geq2$.  Its Teichm\"uller space $\TT:=\TT_g$ is a contractible complex manifold of dimension $3g-3$, and the mapping class group $\Gamma:=\Mod(S)$ acts on $\TT$ properly discontinuously by biholomorphisms, with quotient the moduli space $\MM:=\MM_g=\TT/\Gamma$ of Riemann surfaces of genus $g$.  By Royden's theorem \cite{royden}, the mapping class group is essentially the full biholomorphism group of $\TT$.  Motivated by Jost and Yau \cite[Theorems~1--2, p.~481]{jost-yau}, we ask a converse question. To what extent does the action of $\Gamma$ determine the complex structure of $\TT$?  More precisely, is $\TT$ characterized among contractible K\"ahler manifolds by the existence of a properly discontinuous action of $\Gamma$ whose quotient has the topology of moduli space?  We call this the \emph{holomorphic rigidity question} for Teichm\"uller space.
+
+Jost and Yau proposed to attack this question with harmonic maps, following Siu \cite{siu}.  For compact K\"ahler domains and targets with strongly negative curvature, Siu's Bochner formula makes harmonic maps pluriharmonic, and a pluriharmonic map of sufficiently high rank is holomorphic or conjugate holomorphic.  Applied to a harmonic homotopy equivalence, this gives rigidity up to complex conjugation.  For noncompact domains one must control the boundary terms in the Bochner formula; for finite-energy maps this requires suitable cutoff estimates, as in \cite[pp.~490--493, (14)--(20)]{jost-yau}.  For related rigidity arguments see \cite{siu2} and, for compact domains, \cite[\S5]{corlette}.  The Weil--Petersson metric on $\TT$ is K\"ahler with strongly negative curvature \cite{schumacher}, but it is incomplete, so the natural target is its metric completion $\overline{\TT}$, a singular CAT(0) space.  In a series of papers \cite{daskal-meseDM,daskal-meseC1,daskal-meseER,daskal-meseHR} (see also the survey \cite{icm}), we developed the regularity and existence theory of harmonic maps into $\overline{\TT}$.
+
+In \cite{daskal-meseHR} we used this theory to answer the holomorphic rigidity question under a compactification hypothesis.  There we assumed that $\Gamma$ acts as above on a contractible K\"ahler manifold $\widetilde M$, that $M=\widetilde M/\Gamma'$ is a smooth quasiprojective variety for some torsion-free finite-index subgroup $\Gamma'\subset\Gamma$, and that $M$ admits a compactification $\overline M$ with
+\begin{equation} \label{codim3}
+\operatorname{codim}(\overline M\backslash M)\ge3.
+\end{equation}
+This hypothesis was used to produce an equivariant map of finite energy, so that the finite-energy theory applies.  From the point of view of moduli spaces, however, \eqref{codim3} is unnatural.  The Deligne--Mumford compactification has divisorial boundary, and although compactifications obtained from the Torelli map may contract this boundary, they still have boundary strata of complex codimension at most two.  In particular, \cite{daskal-meseHR} cannot be applied to the model case $\widetilde M=\TT$ using any of these standard compactifications of the finite covers $\MM'=\TT/\Gamma'$.
+
+The purpose of this paper is to replace \eqref{codim3} by a condition at infinity that does hold in the model case.  Following Brunebarbe \cite{Brunebarbe}, we call a pair $(M,\rho)$, consisting of a smooth quasiprojective variety $M$ and a homomorphism $\rho$ of $\pi_1(M)$, \emph{maximal} if every holomorphic disk that meets the boundary of a compactification of $M$ only at its center has local monodromy with nontrivial image under $\rho$ (Definition~\ref{def:maximality}).  Our main result is the following.
+
+\begin{introtheorem}[Holomorphic rigidity]\autolabel{thm:HR}
+Let $S$ be a closed oriented surface of genus $g\geq2$.
+Assume the following:
+\begin{itemize}
+\item[(i)] The mapping class group $\Gamma$ acts properly discontinuously by biholomorphisms on a
+contractible K\"ahler manifold $\widetilde M$.
+\item[(ii)] For some torsion-free finite-index subgroup $\Gamma'\subset\Gamma$,
+the quotient $M=\widetilde M/\Gamma'$ is a smooth quasiprojective variety.
+We identify $\pi_1(M)$ with $\Gamma'$ using this covering.
+\item[(iii)] $\dim_{\mathbb C}M \geq 3g-3$.
+\item[(iv)] The pair $(M,\operatorname{id}_{\pi_1(M)})$ is maximal.
+\end{itemize}
+Then there is a $\Gamma$-equivariant biholomorphism or
+anti-biholomorphism from $\widetilde M$ to the Teichm\"uller space $\TT$ of $S$.
+\end{introtheorem}
+
+We comment on the hypotheses.
+\begin{enumerate}
+\item Assumption~(iv) holds in the model case: if $\MM'=\TT/\Gamma'$ and $\pi_1(\MM')$ is identified with $\Gamma'$ through the universal covering $\TT\to\MM'$, then $(\MM',\operatorname{id}_{\Gamma'})$ is maximal (Lemma~\ref{lem:moduli-maximal}).  This follows from the stable reduction theorem: the local monodromy of a degenerating family of curves is, up to a power, a nontrivial product of positive Dehn twists.
+\item Assumption~(iii) is used only in the proof of surjectivity (Lemma~\ref{fullrank}).  It follows from~(i): in Lemma~\ref{lem:dimensions} we show, using the computation of the obstructor dimension of $\Gamma$ in the unpublished thesis \cite{Despotovic}, that a properly discontinuous action of $\Gamma$ on a contractible manifold forces $\dim_{\mathbb C}M\geq3g-3$.  Because of this dependence, we keep~(iii) as a hypothesis.  We note that the argument of \cite[pp.~491, 495--496]{jost-yau} uses the equality $\dim_{\mathbb C}M=3g-3$ without stating it as a hypothesis; Lemma~\ref{lem:dimensions} supplies the missing inequality, modulo \cite{Despotovic}.
+\item Our proof requires the quasiprojectivity in~(ii).  It is natural for our methods: the definition of maximality, the notion of logarithmic energy growth, and the algebraic arguments of Section~\ref{sec:properness}, namely Borel hyperbolicity and the Euler characteristic rigidity theorem of \cite{AMP}, all use the algebraic structure of $M$.  We do not know whether Theorem~\ref{thm:HR} remains true without~(ii).
+\end{enumerate}
+
+Maximality is not only sufficient but also necessary: if $\widetilde M$ is equivariantly biholomorphic or anti-biholomorphic to $\TT$, then $(M,\operatorname{id}_{\pi_1(M)})$ is maximal (Proposition~\ref{prop:necessary}).  Thus Theorem~\ref{thm:HR} characterizes Teichm\"uller space.
+
+\begin{introcorollary}\autolabel{cor:characterization}
+Assume (i), (ii) and (iii) of Theorem~\ref{thm:HR}.  Then there is a $\Gamma$-equivariant biholomorphism or anti-biholomorphism from $\widetilde M$ to $\TT$ if and only if the pair $(M,\operatorname{id}_{\pi_1(M)})$ is maximal.
+\end{introcorollary}
+
+\subsection*{Ideas of the proof}
+Without \eqref{codim3}, there need not be an equivariant map of finite energy, so we work with harmonic maps of infinite energy.  Such maps were studied by Lohkamp \cite{lohkamp} and Wolf \cite{wolf}; Jost and Zuo \cite[Theorem~1.1]{jost-zuo} (see also \cite{zuo}) studied the existence of infinite energy pluriharmonic maps from quasiprojective varieties to symmetric spaces and buildings, and Mochizuki \cite{mochizuki-memoirs} (see also \cite[Theorem~1.1]{mochizuki-decay}) constructed pluriharmonic metrics on semisimple flat bundles, that is, pluriharmonic maps into $\mathrm{GL}(r,\mathbb C)/\mathrm U(r)$.  We require logarithmic energy growth at infinity (Definition~\ref{def:growth-general}), which is the growth of the model map that, on each small circle around a puncture, traces a geodesic segment whose length is the translation length of the local monodromy.  This growth condition is weak enough to permit existence and strong enough to control the boundary terms in the Bochner argument.  The analytic result we need is the following; sufficiently large homomorphisms are defined in Definition~\ref{def:large}.
+
+\begin{introtheorem} \autolabel{theorem:pluriharmonic}
+Let $M$ be a connected smooth quasiprojective variety with universal cover $\widetilde M$, and let $\rho:\pi_1(M) \to \Gamma$ be a sufficiently large homomorphism into the mapping class group.
+Then there exists a unique $\rho$-equivariant pluriharmonic map
+$
+\widetilde u:\widetilde M\to {\TT}
+$
+of logarithmic energy growth.
+\end{introtheorem}
+
+Theorem~\ref{theorem:pluriharmonic} requires no maximality assumption; its proof occupies Part~\ref{part:I} and is described below under ``Relation to other work.''  Under the hypotheses of Theorem~\ref{thm:HR}, it gives a pluriharmonic homotopy equivalence $u:M\to\MM'$, and the proof of Theorem~\ref{thm:HR} consists in showing that $u$ is a biholomorphism or an anti-biholomorphism.  There are four steps.
+
+\emph{Holomorphicity.}  The virtual duality of $\Gamma'$, due to Harer \cite{harer-vcd} and Ivanov \cite{ivanov-duality}, gives nonvanishing cohomology of $\MM'$ in degree $4g-5$ with coefficients in the regular representation.  Since $u$ is a homotopy equivalence, this forces $du$ to have real rank at least $4g-5\geq3$ somewhere, and Siu's strong-negativity argument shows that $u$ is holomorphic or conjugate holomorphic.
+
+\emph{Properness.}  This is where maximality enters.  If $u$ were not proper, a sequence of points of $M$ leaving every compact set would map into a compact subset of $\MM'$.  Near the boundary, small loops around the boundary divisor through these points have Poincar\'e length tending to zero in the punctured disks containing them.  Since holomorphic maps decrease Kobayashi distance and $\MM'$ is Kobayashi hyperbolic, their images are short loops in a compact subset of $\MM'$, hence null-homotopic.  Maximality says that these loops have nontrivial image in $\pi_1(\MM')$, which is a contradiction.
+
+\emph{Finiteness and algebraicity.}  The K\"ahler condition rules out compact positive-dimensional fibers of the proper map $u$, so $u$ has finite fibers and, by~(iii), is surjective.  Borel's algebraicity theorem, applied through the Torelli map with level-$3$ structure, makes every holomorphic map into $\MM'$ algebraic.  Thus $u$ is a finite surjective algebraic morphism, and since it is a homotopy equivalence, the Euler characteristic rigidity theorem of Arapura, Mese and Patel \cite{AMP} shows that it is an isomorphism.
+
+\emph{Full equivariance.}  Finally, uniqueness in Theorem~\ref{theorem:pluriharmonic}, applied on the normal core of $\Gamma'$, upgrades $\Gamma'$-equivariance of the lift of $u$ to $\Gamma$-equivariance.
+
+\subsection*{Relation to other work}
+Part~\ref{part:I} builds on our earlier work on infinite energy harmonic maps from punctured Riemann surfaces \cite{daskal-meseRS} and quasi-compact K\"ahler surfaces \cite{DMsurface}, and on the construction of pluriharmonic maps into Euclidean buildings by Brotbek, Daskalopoulos, Deng and Mese \cite{BDDM}, for which Deng and Mese \cite[Theorem~B]{deng-mese} prove local agreement up to translation in an apartment near almost every point.  We cite these papers where they apply and prove only what is needed beyond them.  On punctured disks, we add a limit lemma for targets that are not locally compact (Lemma~\ref{lem:exhaustion}).  On surfaces, we correct the energy expansion near the divisor in \cite[Proposition~5.13]{DMsurface} and reprove the local energy estimates that depend on it (Section~\ref{sec:surface-existence}); with these estimates, the modified Bochner identity inspired by Mochizuki's work integrates up to the divisor, and Sun's regularity theorem \cite{sun} reduces the analysis on the singular space $\overline{\TT}$ to a smooth K\"ahler stratum (Section~\ref{sec:surface-pluri}).  In higher dimensions we choose compatible sections on algebraic curves by an ultrafilter argument, which avoids the need for uniqueness in intermediate dimensions (Section~\ref{sec:higher}).  Finally, we prove uniqueness for maps into $\TT$ (Theorem~\ref{thm:unique}) on curves, following the proof of \cite[Theorem~1.2(i)]{daskal-meseRS}, which uses the local argument of \cite[Theorem~2 and \S5]{mese-uniqueness}.  The maps take values in $\TT$, where the Weil--Petersson metric is locally CAT($-\kappa$), and the dynamics of pseudo-Anosov classes rule out an invariant geodesic.  Several of these arguments first appeared in our unpublished preprint \cite{daskal-meseIE}.  For $\mathrm{GL}(r,\C)/\mathrm U(r)$ the corresponding result for semisimple representations follows from Mochizuki's construction of pluriharmonic metrics \cite[Theorem~1.1]{mochizuki-decay}.
+
+\subsection*{Organization}
+Sections~\ref{sec:WP} and~\ref{sec:MCG} recall the Weil--Petersson completion and the action of the mapping class group, which are used throughout.  Part~\ref{part:I} (Sections~\ref{sec:npc-prelim}--\ref{sec:existence}) proves Theorem~\ref{theorem:pluriharmonic}, and Part~\ref{part:II} (Sections~\ref{sec:maximality}--\ref{sec:fullMCG}) proves Theorem~\ref{thm:HR} and Corollary~\ref{cor:characterization}, following the four steps above.  Appendix~\ref{app:dim} proves that assumption~(iii) follows from~(i), using \cite{Despotovic}, and Appendix~\ref{app:shell} contains the proof of the shell comparison of Section~\ref{sec:surface-existence}.
+
+\section{Weil--Petersson completion of Teichm\"uller space}\label{sec:WP}
+
+We recall the facts about the Weil--Petersson metric and its completion that we use; for details, see \cite{wo2} and \cite{tromba}.
+
+\subsection{Teichm\"uller space and the Weil--Petersson metric}
+
+Let $S$ be a closed oriented surface of genus $g \geq 2$.  The
+Teichm\"uller space $\TT:=\TT_g$ is the space of marked Riemann surfaces $(X,\phi)$, where $\phi:S\to X$ is an orientation-preserving diffeomorphism, modulo the relation $(X_1,\phi_1)\sim(X_2,\phi_2)$ if there is a biholomorphism $F:X_1\to X_2$ with $F\circ\phi_1$ homotopic to $\phi_2$.  It is a contractible complex manifold of dimension $3g-3$.
+
+The cotangent space $T_X^*\TT$ is naturally identified with the space
+$
+Q(X)=H^0(X,K_X^2)
+$
+of holomorphic quadratic differentials. Under this identification, the
+Weil--Petersson Hermitian pairing is given, for
+$q=\varphi(z)\,dz^2$ and $r=\psi(z)\,dz^2$, by
+\[
+\langle q,r\rangle_{WP,X}
+=\int_X\frac{\varphi\overline\psi}{\rho_X^4}\,dA_X,
+\]
+where $ds_X^2=\rho_X^2|dz|^2$ is the hyperbolic metric and
+$dA_X=\rho_X^2\,dx\,dy$. The Weil--Petersson metric on
+$T_X\TT$ is the dual metric.
+It is K\"ahler \cite{ahlfors} and has negative sectional
+curvature \cite{tromba,wo4}.  More precisely, its curvature tensor is strongly
+negative in the sense of Siu \cite{schumacher}.
+
+\subsection{The Weil--Petersson completion $\overline{\TT}$}
+
+The Weil--Petersson metric is incomplete (cf. \cite{chu}, \cite{wolpertPJ}).  Since $(\TT,g_{WP})$ is non-positively curved and geodesically convex (cf. \cite[Theorems~13--14]{wo2}, \cite{tromba}), its metric completion $\overline{\TT}$ is a complete CAT(0) space (cf. \cite[Corollary II.3.11]{bridson-haefliger}, \cite{yamada}), also called an NPC space. Thus it is a
+natural target for the Korevaar--Schoen theory of harmonic maps into NPC
+spaces (cf.~\cite{korevaar-schoen1,korevaar-schoen2}).
+
+Set-theoretically, $\overline{\TT}$ is the augmented Teichm\"uller space introduced by Bers (cf. \cite{bers}) and subsequently studied systematically by Abikoff (cf. \cite{abikoff}). We recall the stratification of $\overline{\TT}$.  A multicurve on
+$S$ is a finite collection
+\begin{equation} \label{multicurve}
+\sigma=\{\gamma_1,\dots,\gamma_k\}
+\end{equation}
+of pairwise disjoint, pairwise non-isotopic, essential simple closed
+curves.  Pinching the curves in $\sigma$ gives a nodal surface.  The
+corresponding stratum of the augmented Teichm\"uller space is denoted
+$
+\TT_\sigma .
+$
+It is naturally identified with the product of the Teichm\"uller spaces of
+the components of $S\setminus \sigma$, with punctures corresponding to
+the nodes:
+\[
+\TT_\sigma
+\simeq
+\prod_\alpha \TT(S_\alpha).
+\]
+The induced metric on each factor is again the Weil--Petersson metric, and
+each stratum $\TT_\sigma$ is geodesically convex and totally
+geodesic in $\overline{\TT}$. In general the stratum is not closed:
+its closure is the closed convex subset
+\[
+ \overline{\TT_\sigma}
+ =\bigcup_{\tau\supseteq\sigma}\TT_\tau,
+\]
+where $\tau$ ranges over multicurves containing $\sigma$.
+The boundary of $\overline{\TT}$ is
+the union of the strata $\TT_\sigma$ with $\sigma\neq\emptyset$.
+
+Masur initiated the study of the Weil--Petersson metric near the boundary
+of $\overline{\TT}$ \cite{masur}.  Subsequent work of many authors,
+including Schumacher, Daskalopoulos--Wentworth, Yamada, Wolpert, and
+Liu--Sun--Yau, further clarified the geometry near the boundary
+\cite{schumacher,daskal-wentworth,yamada,wo1,wo2,wo3,wobook,liusunyau1,liusunyau2}.
+
+The $C^0$ estimates of Yamada, Daskalopoulos--Wentworth, and Wolpert
+quantify the fact that, near a boundary stratum, $\overline{\TT}$ is
+asymptotic to a product of a lower-dimensional Teichm\"uller space and a
+normal space.  
+In \cite{daskal-meseC1}, we refine these estimates by establishing the corresponding $C^1$-estimates. These estimates provide the foundation for the local regularity theory of harmonic maps near the boundary of $\overline{\TT}$; see \cite{daskal-meseER}, \cite{daskal-meseHR}, and \cite{daskal-mesePDE}. In particular, in \cite{daskal-meseHR}, we showed that the singular set of a harmonic map has codimension at least two. This was sufficient to prove rigidity results for harmonic maps into $\overline{\TT}$.
+
+In her thesis, Y.~Sun improved these results by proving an optimal regularity theorem.
+\begin{theorem}[{Y.~Sun \cite[Theorem~1.1]{sun}}]\autolabel{ysun}
+Let
+$
+u:\Omega^m\to \overline{\TT}
+$
+be a non-constant harmonic map on a connected domain.  If
+$
+u(\Omega)\cap \TT_\sigma\neq \emptyset
+$
+for a stratum $\TT_\sigma$ of $\overline{\TT}$, then
+$
+u(\Omega)\subset \TT_\sigma.
+$
+\end{theorem}
+
+In other words, the image of a non-constant harmonic map lies in a single stratum of $\overline{\TT}$, and the map is smooth as a map into that stratum.
+
+\section{The mapping class group}\label{sec:MCG}
+
+\subsection{The action on $\overline{\TT}$}
+The mapping class group $\Gamma=\Mod(S)=\Diff^+(S)/\Diff^+_0(S)$ acts on $\TT$ by changing the marking, $[f]\cdot (X,\phi)=(X,\phi\circ f^{-1})$.  Since pullback by a biholomorphism preserves the hyperbolic metric, it preserves the Weil--Petersson pairing, so $\Gamma$ acts on $\TT$ by Weil--Petersson isometries.  This action extends isometrically to $\overline{\TT}$.  It is properly discontinuous on $\TT$, so stabilizers of points of $\TT$ are finite, and a torsion-free subgroup of $\Gamma$ acts freely on $\TT$.
+
+\subsection{Semisimple isometries} \label{sec:semisimple}
+
+Let $Z$ be a
+complete CAT(0) space, and let $I$ be an isometry of $Z$.  The
+translation length of $I$ is
+\[
+\Delta_I=\inf_{P\in Z} d(P,IP),
+\]
+and its minimum set is $\Min(I)=\{P\in Z: d(P,IP)=\Delta_I\}$.
+The isometry $I$ is \emph{semisimple} if $\Min(I)\neq\emptyset$.  A semisimple isometry is \emph{elliptic} if
+$\Delta_I=0$ and \emph{hyperbolic} if
+$\Delta_I>0$, in which case it has an axis.  An isometry that is not semisimple is \emph{parabolic}.
+
+By a theorem of Wolpert \cite[Theorem~25]{wo2}, every mapping class
+acts on $\overline{\TT}$ as a semisimple isometry.  In terms of the Nielsen--Thurston classification \cite{daskal-wentworth}, periodic
+mapping classes act elliptically, and pseudo-Anosov classes act hyperbolically with
+Weil--Petersson axes contained in $\TT$.  A reducible mapping class preserves a multicurve, its reduction system, and realizes its translation length on the corresponding boundary stratum; for instance, a Dehn twist is elliptic on $\overline{\TT}$ although it fixes no point of $\TT$.
+
+\subsection{Sufficiently large subgroups}
+
+A pseudo-Anosov mapping class has exactly two fixed points in Thurston's space $\mathcal{PMF}$ of projective measured foliations.
+
+\begin{definition}\autolabel{def:large}
+Two pseudo-Anosov mapping classes are \emph{independent} if their pairs of fixed points in $\mathcal{PMF}$ are distinct \cite[Definition~6.5 and (6.2)]{daskal-wentworth}.  A subgroup of $\Gamma$ is \emph{sufficiently large} if it contains two independent pseudo-Anosov elements, and a homomorphism $\rho:\pi_1(M)\to\Gamma$ is sufficiently large if its image is.
+\end{definition}
+
+A finite-index subgroup $\Gamma_0$ of a sufficiently large subgroup $\Gamma_1$ is sufficiently large: if $f,g\in\Gamma_1$ are independent pseudo-Anosov classes, then suitable positive powers lie in $\Gamma_0$, and they have the same fixed points as $f$ and $g$.  In particular, since $\Gamma$ itself is sufficiently large, every finite-index subgroup of $\Gamma$ is sufficiently large.
+
+\begin{definition}\autolabel{def:proper-npc}
+Let $Z$ be a complete CAT(0) space.  A homomorphism $\rho$ from a finitely generated group with finite generating set $\Lambda$ to $\mathrm{Isom}(Z)$ is \emph{proper} if the sublevel sets of $\delta(P)=\max_{\lambda\in\Lambda}d(\rho(\lambda)P,P)$ are bounded.
+\end{definition}
+
+A proper action fixes no point at infinity of $Z$, since otherwise the displacement of every generator would be bounded along a ray to that point.  By \cite[Definition~2.1 and Theorem~1.2]{daskal-wentworth}, a sufficiently large homomorphism into $\Gamma$ acts properly on $\overline{\TT}$.
+
+\part{Infinite energy pluriharmonic maps into Teichm\"uller space}\label{part:I}
+
+\section{Harmonic sections of flat NPC bundles}\label{sec:npc-prelim}
+
+This section fixes notation and proves an equivariant model at a crossing (Lemma~\ref{lem:flat-torus}), used in Section~\ref{sec:surface-existence}.  In Sections~\ref{sec:npc-prelim}--\ref{sec:curves} we work with an NPC space $Z$, that is, a complete CAT(0) space; the case of interest is $Z=\overline{\TT}$.  We use the Korevaar--Schoen theory of Sobolev spaces and harmonic maps into NPC spaces \cite{korevaar-schoen1,korevaar-schoen2}, in the notation of \cite[\S2]{daskal-meseRS}: $|\nabla f|^2$ is the energy density, $E^f[\Omega]$ the energy, $|f_*(V)|^2$ the directional energy density, and $\pi_f$ the pull-back inner product, which is symmetric, bilinear, nonnegative and tensorial, with continuity in $L^1$ as in \cite[Theorem~2.3.2]{korevaar-schoen1}.  On a Hermitian domain we extend $\pi_f$ complex bilinearly and write $\frac{\partial f}{\partial z^i}\cdot\frac{\partial f}{\partial\bar z^j}=\pi_f(\partial_{z^i},\partial_{\bar z^j})$.  On an annulus, the energy is conformally invariant and equals $\int(|\partial_tf|^2+|\partial_\theta f|^2)\,dt\,d\theta$ in the coordinates $t=-\log|z|$, $\theta=\arg z$.  Harmonic maps are locally Lipschitz with interior bounds depending only on the energy \cite[Theorem~2.4.6]{korevaar-schoen1}; the squared distance between two harmonic maps is subharmonic \cite[Remark~2.4.3]{korevaar-schoen1}, and so is the distance.  For the latter, apply \cite[Theorem~4.18, (4.17)]{gigli-nobili} to the pair of maps into $Z\times Z$ and the convex Lipschitz function $(a,b)\mapsto d(a,b)$.
+
+\subsection{Flat bundles}\label{subsec:flat}
+Let $M$ be a manifold with universal cover $\widetilde M$, and let $\rho:\pi_1(M)\to\mathrm{Isom}(Z)$ be a homomorphism.  Following Donaldson \cite{donaldson}, $\rho$-equivariant maps $\widetilde f:\widetilde M\to Z$, $\widetilde f(\gamma p)=\rho(\gamma)\widetilde f(p)$, correspond to sections $f$ of the flat bundle $\widetilde M\times_\rho Z\to M$.  Since $|\nabla\widetilde f|^2$ and $\pi_{\widetilde f}$ are $\pi_1(M)$-invariant, they descend to $M$; for two sections, $d(f_1,f_2)$ is a well-defined function on $M$.  A section is harmonic if its equivariant lift is.  For isometries we use the notation of Section~\ref{sec:semisimple} and properness in the sense of Definition~\ref{def:proper-npc}; for $Z=\overline{\TT}$, every mapping class acts semisimply.
+
+
+\subsection{Isometries}
+Two commuting semisimple isometries $I_1,I_2$ have a common minimizing point: $I_2$ preserves the closed convex set $\Min(I_1)$, so nearest-point projection onto $\Min(I_1)$ commutes with $I_2$ \cite[Proposition~II.2.4]{bridson-haefliger}, and the projection of a point of $\Min(I_2)$ lies in $\Min(I_1)\cap\Min(I_2)$.
+At a crossing of a normal crossing divisor we need an equivariant model on a torus.  Let $\rho:2\pi\Z\times2\pi\Z\to\mathrm{Isom}(Z)$ send $(2\pi,0)$ and $(0,2\pi)$ to commuting isometries $I_1$ and $I_2$.
+
+\begin{lemma}\autolabel{lem:flat-torus}
+If $I_1$ and $I_2$ are semisimple, there is a totally geodesic $\rho$-equivariant map $h:\R\times\R\to Z$ with
+\[
+\Bigl|\frac{\partial h}{\partial x}\Bigr|^2=\frac{\Delta_{I_1}^2}{4\pi^2},\qquad
+\Bigl|\frac{\partial h}{\partial y}\Bigr|^2=\frac{\Delta_{I_2}^2}{4\pi^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+If both isometries are elliptic, let $h$ be constant at a common fixed point.  Otherwise we may assume that $I_1$ is hyperbolic.  In the splitting $\Min(I_1)=Y\times\R$, the isometry $I_1$ translates the line factor by $\Delta_{I_1}$, and $I_2$ acts by $(P,s)\mapsto(J(P),s+\tau)$ for an isometry $J$ of $Y$ and some $\tau\in\R$ \cite[Theorem~II.6.8]{bridson-haefliger}.  At a common minimizing point, the $Y$-coordinate minimizes the displacement of $J$.  Thus $J$ is semisimple and $\Delta_{I_2}^2=\Delta_J^2+\tau^2$.  Let $\alpha:\R\to Y$ be constant at a fixed point of $J$ if $\Delta_J=0$, and otherwise an axis of $J$ parametrized with speed $\Delta_J/(2\pi)$, so that $\alpha(y+2\pi)=J(\alpha(y))$.  Then
+\[
+h(x,y)=\Bigl(\alpha(y),\frac{\Delta_{I_1}x+\tau y}{2\pi}\Bigr)
+\]
+has the required properties.
+\end{proof}
+
+\section{Harmonic sections on a punctured disk}\label{sec:disk}
+
+This section summarizes the punctured-disk theory of \cite[\S3]{daskal-meseRS}; we give details of the limiting argument in Lemma~\ref{lem:exhaustion} and of the estimates in Remark~\ref{rem:disk-remarks}.  Let $\rho:\pi_1(\D^*)=2\pi\Z\to\mathrm{Isom}(Z)$ be a homomorphism whose generator acts by a semisimple isometry $I$, write $\D_{r,R}=\{r<|z|<R\}$, and put
+\[
+\mathsf E_\rho=\frac{\Delta_I^2}{2\pi},\qquad c_\rho=\frac{\mathsf E_\rho}{2\pi}.
+\]
+More generally, for a semisimple isometry $I$ we write $\mathsf E_I=\Delta_I^2/(2\pi)$, so that $\mathsf E_\rho=\mathsf E_I$; the circle energies $\mathsf E_j$ and $\mathsf E_a$ below are of this form.  Among sections of the flat bundle over the circle, the infimum of the energy is $\mathsf E_\rho$, attained by the constant-speed geodesic from a point $P\in\Min(I)$ to $IP$.
+
+\begin{definition}\autolabel{def:disk-growth}
+A section $f$ on $\D^*$ has \emph{sub-logarithmic growth} if, on a lift of the sector $0\leq\arg z<2\pi$ to the universal cover, $d(\widetilde f(z),P_0)=o(\log(1/|z|))$ for some, hence every, $P_0\in Z$.  It has \emph{logarithmic energy growth} if for some $C$,
+\begin{equation}\label{eq:loggrowth}
+\mathsf E_\rho\log\frac{r_0}{r}\leq E^f[\D_{r,r_0}]\leq\mathsf E_\rho\log\frac{r_0}{r}+C,\qquad 0<r<r_0\leq\tfrac12 .
+\end{equation}
+\end{definition}
+
+The lower bound in \eqref{eq:loggrowth} holds for every finite-energy section (Lemma~\ref{lem:circle-lower}).  We use the same notions for maps from higher-dimensional varieties, by restriction to punctured disks.
+
+\begin{definition}\autolabel{def:growth-general}
+Let $M$ be a smooth quasiprojective variety, $\rho:\pi_1(M)\to\mathrm{Isom}(Z)$ a homomorphism, and $\widetilde u:\widetilde M\to Z$ a $\rho$-equivariant map.  A holomorphic map $f:\D^*\to M$ has \emph{no essential singularity at the origin} if it extends holomorphically over $0$ to a smooth projective compactification of $M$.  Its local monodromy $\gamma_f\in\pi_1(M)$ is defined up to conjugation, and the pullback $f^*u$ is a section over $\D^*$ of the flat bundle with holonomy $\rho(\gamma_f)$.  Suppose that $\rho(\gamma_f)$ is semisimple for every such $f$.  We say that $\widetilde u$ has \emph{logarithmic energy growth} (respectively \emph{sub-logarithmic growth}) if $f^*u$ has this property in the sense of Definition~\ref{def:disk-growth}, with $I=\rho(\gamma_f)$, for every such $f$.
+\end{definition}
+
+For maps into $\overline{\TT}$, every local monodromy acts semisimply, and the leading coefficient in \eqref{eq:loggrowth} is $\Delta^2_{\rho(\gamma_f)}/(2\pi)$, where $\Delta_{\rho(\gamma_f)}$ is the Weil--Petersson translation length.  The following standard lemma compares compactifications.
+
+\begin{lemma}\autolabel{lem:disk-lifting}
+Let
+$
+\mu:\overline X_1\to\overline X
+$
+be a finite composition of blow-ups whose centers are contained in
+$\overline X\setminus X$, so that $\mu$ is an isomorphism over
+$X$. If $a:\D\to\overline X$ is holomorphic and
+$a(\D^*)\subset X$, then $a$ has a unique holomorphic lift
+$
+a_1:\D\to\overline X_1.
+$
+Consequently, if $F:X\to Y$ is an algebraic morphism between
+quasiprojective varieties and $b:\D^*\to X$ is a holomorphic map that
+extends holomorphically over the origin to a projective compactification of $X$, then
+$F\circ b$
+extends holomorphically over the origin to a projective compactification of $Y$.
+\end{lemma}
+
+\begin{proof}
+For a proper map that is an isomorphism over $X$, regard the disk germ as a morphism from $\operatorname{Spec}\C\{t\}$, whose generic point maps into $X$.  Its unique generic lift extends over this valuation ring by \cite[Chapter~II, Theorem~4.7]{hartshorne}.  The resulting coordinate germs converge on a smaller disk, giving the desired holomorphic lift.
+Explicitly, for one blow-up along a closed subvariety $Z\subset\overline X$, let $f_0,\ldots,f_r$ be local defining functions for $Z$ near $a(0)$, and write
+$
+f_j(a(t))=t^m g_j(t),
+$
+where $m$ is the smallest vanishing order, so that some $g_j(0)$ is nonzero. Then
+$
+t\mapsto
+\bigl(a(t),[g_0(t):\cdots:g_r(t)]\bigr)
+$
+is a lift to the blow-up, viewed as the closure of the graph of $[f_0:\cdots:f_r]$ in $\overline X\times\mathbb P^r$.
+Repeating this gives the lift through a finite sequence of blow-ups.  Uniqueness follows because two lifts agree on the dense subset $\D^*$.
+
+For the final assertion, choose projective compactifications
+$\overline X$ and $\overline Y$, and take the closure of the graph
+of $F$ in $\overline X\times\overline Y$. Its projection to
+$\overline X$ is proper and is an isomorphism over $X$. Lift the
+disk to the graph closure and then project to $\overline Y$.
+\end{proof}
+
+
+\begin{lemma}[{\cite[Lemmas~3.2--3.3]{daskal-meseRS}}]\autolabel{lem:sh-puncture}\label{lem:circle-lower}
+\textup{(a)} Let $\nu$ be subharmonic on $\D_R^*$ and continuous up to $|z|=R$.  If $\nu(z)+\epsilon\log|z|\to-\infty$ as $z\to0$ for every $\epsilon>0$, then $\sup_{\D^*_R}\nu\leq\max_{|z|=R}\nu$.
+
+\textup{(b)} For every finite-energy section $f$ on $\D_{r,R}$, $\mathsf E_\rho\log(R/r)\leq E^f[\D_{r,R}]$.
+\end{lemma}
+
+\begin{lemma}\autolabel{lem:disk-prototype}
+For every locally Lipschitz section $k$ on $\overline\D{}^*$ there is a locally Lipschitz section $v$ with $v=k$ on $\partial\D$ and a constant $C$ such that
+\begin{equation}\label{eq:prototype-disk}
+\mathsf E_\rho\log\frac{r_0}{r}\leq E^v[\D_{r,r_0}]\leq\mathsf E_\rho\log\frac{r_0}{r}+C,\qquad 0<r<r_0\leq1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the semisimple case of \cite[Lemma~3.4, (3.2)]{daskal-meseRS}.  Explicitly, for $P\in\Min(I)$ let $\gamma$ be the constant-speed geodesic from $P$ to $IP$, put $v(re^{i\theta})=\gamma(\theta)$ for $r\leq\frac12$, and interpolate along geodesics to $k$ on $\frac12\leq|z|\leq1$.  On $\D_{r,r_0}$ with $r_0\leq\frac12$ the energy of $v$ is exactly $\mathsf E_\rho\log(r_0/r)$. For $r_0>\frac12$, the energy on the fixed outer annulus is finite and is absorbed in the constant.
+\end{proof}
+
+The existence part of \cite[Theorem~3.1]{daskal-meseRS} constructs a harmonic section as a limit of Dirichlet solutions on the annuli $\D_{r,1}$.  The argument in \cite[Lemma~3.5]{daskal-meseRS} passes from (3.5) to (3.6) using equicontinuity.  For this extraction one also needs pointwise relative compactness, which does not follow from boundedness in a general NPC space.  The following lemma provides the limit for an arbitrary NPC target such as $\overline{\TT}$.
+
+\begin{lemma}\autolabel{lem:exhaustion}
+Let $k$ be a locally Lipschitz section on $\overline\D{}^*$, let $v$ be the section of Lemma~\ref{lem:disk-prototype}, and for $0<r<\frac12$ let $u_r$ be the harmonic section on $\D_{r,1}$ with the boundary values of $v$ \cite[proof of Theorem~2.7.2]{korevaar-schoen1}.  As $r\to0$, the sections $u_r$ converge uniformly on every set $\{\rho\leq|z|\leq1\}$, $\rho>0$, to a harmonic section $u$ on $\D^*$ with $u=k$ on $\partial\D$, and there is $C$ independent of $\rho$ with
+\begin{equation}\label{eq:disk-outer}
+E^u[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C,\qquad 0<\rho<1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the cylindrical coordinates $t=-\log|z|$, $\theta=\arg z$, put $T=\log(1/r)$, and identify $\D_{r,1}$ with $(0,T)\times\Sp^1$; the energy is conformally invariant.  Each $u_r$ is locally Lipschitz in the interior and continuous up to the boundary \cite{serbinowski}.
+
+\emph{Energy bounds.}  Since $u_r$ minimizes energy, \eqref{eq:prototype-disk} gives $E^{u_r}[\D_{r,1}]\leq E^v[\D_{r,1}]\leq\mathsf E_\rho T+C$.  On each circle $\{t\}\times\Sp^1$ the angular energy is at least $\mathsf E_\rho$, so
+\begin{equation}\label{eq:radial-uniform}
+\int_0^T\!\!\int_0^{2\pi}\Bigl|\frac{\partial u_r}{\partial t}\Bigr|^2d\theta\,dt\leq C .
+\end{equation}
+Similarly, subtracting the lower bound $E^{u_r}[\D_{r,\rho}]\geq\mathsf E_\rho\log(\rho/r)$ and using \eqref{eq:prototype-disk} on $\D_{r,\rho}$ gives $E^{u_r}[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C$, with $C$ independent of $r$ and $\rho$.  By the interior Lipschitz estimate, the $u_r$ have uniform Lipschitz bounds on compact subsets of $\D^*$.
+
+\emph{Distance to the prototype.}  For almost every $\theta$, the map $t\mapsto u_r(t,\theta)$ is absolutely continuous with speed $|\partial u_r/\partial t|$ \cite[\S1.9]{korevaar-schoen1}, and similarly for $v$.  Since $u_r=v$ at $t=0$, comparing in a flat trivialization along each radius gives
+\[
+d\bigl(u_r(t,\theta),v(t,\theta)\bigr)\leq\int_0^t\Bigl(\Bigl|\frac{\partial u_r}{\partial t}\Bigr|+\Bigl|\frac{\partial v}{\partial t}\Bigr|\Bigr)(\tau,\theta)\,d\tau .
+\]
+The section $v$ is radially constant for $t\geq\log2$ and Lipschitz, so Minkowski's inequality, the Cauchy--Schwarz inequality and \eqref{eq:radial-uniform} give
+\begin{equation}\label{eq:L2-prototype}
+\bigl\|d(u_r,v)(t,\cdot)\bigr\|_{L^2(\Sp^1)}\leq C(1+\sqrt t),\qquad 0\leq t\leq T,
+\end{equation}
+with $C$ independent of $r$.
+
+\emph{The Cauchy estimate.}  Let $0<r'<r<\frac12$ and $T=\log(1/r)$.  The function $\varphi=d(u_r,u_{r'})$ is continuous on $[0,T]\times\Sp^1$ and subharmonic in the interior (Section~\ref{sec:npc-prelim}).  It vanishes at $t=0$, and at $t=T$ it equals $\psi(\theta)=d\bigl(v(T,\theta),u_{r'}(T,\theta)\bigr)$, since $u_r=v$ there.  By \eqref{eq:L2-prototype} for $u_{r'}$, $\|\psi\|_{L^2}\leq C(1+\sqrt T)$.  Let $h$ be the harmonic function on $(0,T)\times\Sp^1$ with these boundary values.  By the maximum principle, $\varphi\leq h$.  Expanding $\psi=\sum_n\psi_ne^{in\theta}$,
+\[
+h(t,\theta)=\psi_0\frac tT+\sum_{n\neq0}\psi_n\frac{\sinh(|n|t)}{\sinh(|n|T)}e^{in\theta}.
+\]
+For $T-t\geq1$ we have $\sinh(|n|t)/\sinh(|n|T)\leq2e^{-|n|(T-t)}$, so the Cauchy--Schwarz inequality gives
+\[
+\varphi(t,\theta)\leq h(t,\theta)\leq C\|\psi\|_{L^2}\Bigl(\frac tT+e^{-(T-t)}\Bigr)\leq C(1+\sqrt T)\Bigl(\frac tT+e^{-(T-t)}\Bigr).
+\]
+For fixed $t_1$, the right-hand side tends to zero as $T\to\infty$, uniformly for $0\leq t\leq t_1$ and $r'<r$.  Hence the $u_r$ converge uniformly on $\{e^{-t_1}\leq|z|\leq1\}$ for every $t_1$, to a continuous section $u$ with $u=v=k$ on $\partial\D$.
+
+\emph{Harmonicity and energy.}  Let $U\Subset\D^*$ be a small disk, and let $\widetilde u$ be the harmonic section on $U$ with the boundary values of $u$, which are Lipschitz.  Since $d(\widetilde u,u_r)$ is subharmonic on $U$, the maximum principle gives $\sup_Ud(\widetilde u,u_r)\leq\sup_{\partial U}d(u,u_r)\to0$.  Hence $u=\widetilde u$ on $U$, and $u$ is harmonic.  The lower semicontinuity of energy \cite[Theorem~1.6.1]{korevaar-schoen1} and the uniform bound $E^{u_r}[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C$ give \eqref{eq:disk-outer}.
+\end{proof}
+
+\begin{theorem}[{cf.~\cite[Theorem~3.1 and Lemma~3.7]{daskal-meseRS}}]\autolabel{thm:disk-dirichlet}
+For every locally Lipschitz section $k$ on $\overline\D{}^*$ there is a harmonic section $u$ on $\D^*$, continuous up to $\partial\D$, with $u=k$ on $\partial\D$, satisfying for some $C>0$:
+\begin{itemize}
+\item[(i)] $\displaystyle\mathsf E_\rho\log\frac{r_0}{r}\leq E^u[\D_{r,r_0}]\leq\mathsf E_\rho\log\frac{r_0}{r}+C$ for $0<r<r_0\leq1$;
+\item[(ii)] $\displaystyle\Bigl|\frac{\partial u}{\partial r}\Bigr|^2\leq\frac{C}{r^2(-\log r)}$ on $\D^*_{1/2}$, and $\displaystyle\lim_{r\to0}(-\log r)\,r^2\Bigl|\frac{\partial u}{\partial r}\Bigr|^2=0$ uniformly in $\theta$;
+\item[(iii)] $u$ has sub-logarithmic growth.
+\end{itemize}
+Moreover, $u$ is the only harmonic section continuous up to the outer boundary with $u=k$ on $\partial\D$ and sub-logarithmic growth, and every harmonic section on $\D^*$ with logarithmic energy growth has sub-logarithmic growth.
+\end{theorem}
+
+\begin{remark}\label{rem:disk-remarks}
+For existence in a target that need not be locally compact, Lemma~\ref{lem:exhaustion} replaces \cite[Lemma~3.5]{daskal-meseRS}.  For the upper bound in (i), subtract the circle lower bound on $\D_{r_0,1}$ from \eqref{eq:disk-outer}.  For (ii), \cite[Lemma~3.7, (3.9)--(3.10)]{daskal-meseRS} gives the radial estimates, with radius $1/4$ in (3.9).  Interior regularity on the compact annulus $1/4\leq r\leq1/2$ gives the stated radius, as in \cite[Theorem~2.16(ii)]{DMsurface}.
+
+Here are details of the uniform limit.  In the coordinates $t=-\log r$, $\theta=\arg z$, translation $\tau_a(t,\theta)=(t+a,\theta)$ commutes with the deck transformations.  Thus $d^2(u,u\circ\tau_a)/a^2$ is subharmonic wherever defined.  For $t\geq4$ and $0<|a|<1$, apply the mean value inequality on the disk of radius $t/2$ in the universal cover of the cylinder.  By Cauchy--Schwarz on the translation segments and periodicity in $\theta$, the result is bounded by
+\[
+ \frac{C}{t}\int_{t/2-1}^{\infty}\int_0^{2\pi}|\partial_s u|^2\,d\theta\,ds=o(1/t).
+\]
+Indeed, the disk meets $O(t)$ periods and has area of order $t^2$, and the radial energy is finite by (i) and the circle lower bound.  Passing to the upper metric derivative gives (ii).  Integrating the radial bound gives (iii).  For uniqueness apply Lemma~\ref{lem:sh-puncture}(a) to the distance between the two sections, which is $o(t)$.
+
+We do not use \cite[(3.7)--(3.8)]{daskal-meseRS}.  In the argument preceding (3.13) there, the integrand $|\partial_\theta u|^2-c_\rho$ can change sign, so enlarging the disk to a strip in the mean value inequality requires additional justification.  For the comparison argument below only the circle integral is needed.
+
+One can nevertheless recover a two-sided angular estimate.  In the holomorphic coordinate $w=t-i\theta$ the Hopf coefficient $\phi=4\pi_u(\partial_w,\partial_w)$ is holomorphic \cite[Lemma~2.12]{breiner-mese-hopf} and periodic, with $\Re\phi=|\partial_t u|^2-|\partial_\theta u|^2$.  It is bounded for large $t$ by (i) on strips of fixed width and the interior Lipschitz estimate.  It therefore extends holomorphically in $z=e^{-w}$ across $z=0$.  Its real circle mean equals $\Re\phi(0)$.  Since the radial energy and the angular excess integrated over circles are integrable in $t$, this constant is $-c_\rho$.  Thus $|\partial_\theta u|^2-c_\rho=|\partial_t u|^2+O(e^{-t})$, which gives the estimate by (ii).
+\end{remark}
+
+\begin{corollary}[{\cite[Corollary~3.11]{daskal-meseRS}}]\autolabel{cor:disk-converse}
+A harmonic section on $\D^*$ continuous up to the outer boundary with Lipschitz boundary values and sub-logarithmic growth satisfies \textup{(i)--(iii)} of Theorem~\ref{thm:disk-dirichlet}.  For a harmonic section on an open punctured disk with sub-logarithmic growth, the same holds on every smaller punctured disk.
+\end{corollary}
+
+\section{Harmonic sections on a punctured Riemann surface}\label{sec:curves}
+
+This section recalls the existence and comparison results of \cite{daskal-meseRS} in the form needed below, and describes the space of harmonic sections by evaluation at a point (Lemma~\ref{lem:evaluation}).
+
+Let $\RR=\overline\RR\setminus\{p^1,\dots,p^n\}$ be a punctured compact Riemann surface, and let $\rho:\pi_1(\RR)\to\mathrm{Isom}(Z)$ be a proper homomorphism such that each peripheral isometry $I^j$ is semisimple.  Fix disjoint coordinate disks $\D^j$ centered at the punctures, put $\D^j_r=\{|z|<r\}$, $\RR_r=\RR\setminus\bigcup_j\D^j_r$, and $\mathsf E_j=\Delta_{I^j}^2/(2\pi)$.
+
+\begin{definition}\autolabel{def:curve-growth}
+A locally finite energy section $f$ of $\widetilde\RR\times_\rho Z$ has \emph{sub-logarithmic growth} (respectively \emph{logarithmic energy growth}) if its restriction to each punctured coordinate disk does, in the sense of Definition~\ref{def:disk-growth}.  Equivalently, in the second case, for some $C$ and all $0<r\leq\frac12$,
+\begin{equation}\label{eq:curve-growth}
+0\leq E^f[\RR_r]-\sum_{j=1}^n\mathsf E_j\log\frac1r\leq C.
+\end{equation}
+\end{definition}
+
+By Corollary~\ref{cor:disk-converse}, for harmonic sections this agrees with Definition~\ref{def:growth-general} for $M=\RR$: a holomorphic map $f:\D^*\to\RR$ extending over a puncture has the form $z\circ f(t)=t^ka(t)$ with $a(0)\neq0$ in a coordinate at the puncture, so sub-logarithmic growth at the puncture implies sub-logarithmic growth of $f^*u$.
+
+\begin{theorem}[{cf.~\cite[Theorem~1.1]{daskal-meseRS}}]\autolabel{thm:curve-existence}
+The flat bundle $\widetilde\RR\times_\rho Z\to\RR$ admits a harmonic section with logarithmic energy growth.
+\end{theorem}
+
+\begin{proof}
+Properness implies hypothesis (A) of \cite[Theorem~1.1, (1.1)]{daskal-meseRS}, and semisimplicity of the peripheral isometries is one alternative in (B).  For a closed surface use \cite[Theorem~2.1.3]{korevaar-schoen2}.  Otherwise choose a prototype $v$ as in \cite[Definition~4.1]{daskal-meseRS}, using Lemma~\ref{lem:disk-prototype} at each puncture.  As in \cite[\S4, (4.3)]{daskal-meseRS}, minimize on $\RR_r$ with trace $v$, obtaining $u_r$.  For $0<r<s\leq1$, minimality and the lower bound on the removed annuli give
+\[
+ E^{u_r}[\RR_s]\leq E^v[\RR_r]-\sum_j\mathsf E_j\log(s/r)
+ \leq\sum_j\mathsf E_j\log(1/s)+C,
+\]
+where $C$ bounds the excess energy of $v$.  We give the limiting argument, since the compact-domain theorem alone does not give a convergent subsequence on an exhaustion.  We will obtain
+\begin{equation}\label{eq:curve-core}
+E^{u}[\RR_s]\leq\sum_j\mathsf E_j\log\frac1s+C,\qquad 0<s\leq1,
+\end{equation}
+with this same constant.
+
+Take $K_j=\RR_{r_j}$ with $r_j\downarrow0$, and extend $u_j=u_{r_j}$ by $v$ off $K_j$.  For locally finite energy sections $f$ equal to $v$ off a compact set, set
+\[
+ J(f)=E^f[K_m]-E^v[K_m]\qquad(m\text{ sufficiently large}).
+\]
+Matching traces give locally finite energy for the extensions.  The difference is independent of $m$, and the lower bound on the ends gives $J(f)\geq-C$.  The admissible classes increase to the full class of such $f$, so $J(u_j)\downarrow a=\inf J$.  On a common truncation energy convexity gives convexity of $J$.
+
+On any compact set the preceding energy bounds on a larger core give uniform interior Lipschitz bounds for all sufficiently large $j$.  Applied along finitely many based loops generating $\pi_1(\RR)$, these bounds control the generator displacements at a lift of the base point.  Properness bounds the images there, and paths in a larger core give $B_m=\sup_j\int_{K_m}d(u_j,v)^2<\infty$.  Give $K_m\setminus K_{m-1}$ weight $2^{-m}/(1+B_m)$, with $K_0=\varnothing$.  The space of sections at finite weighted $L^2$ distance from $v$, modulo equality almost everywhere, is complete CAT(0) by the pointwise CAT(0) inequality and completeness, as in \cite[Lemma~2.1.2]{korevaar-schoen2}.  The sequence is bounded there, so by \cite[Proposition~1.2]{korevaar-schoen2} there is a section
+\[
+ u\in\bigcap_j\overline{\operatorname{conv}}\{u_i:i\geq j\}.
+\]
+Choose $w_j$ obtained by finitely many geodesic interpolations of the $u_i$, $i\geq j$, within weighted distance $1/j$ of $u$.  Then $a\leq J(w_j)\leq J(u_j)$.  The same local energy bounds hold by convexity, and the weight has a positive lower bound on each compact set.  Thus lower semicontinuity \cite[Theorem~1.6.1]{korevaar-schoen1} gives \eqref{eq:curve-core}.  Convexity of distance preserves the local Lipschitz bounds, so local $L^2$ convergence gives locally uniform convergence to a continuous representative.
+
+On a relatively compact ball $D$ in a flat chart, let $h_j$ and $h$ be the harmonic replacements of $w_j$ and $u$.  Replacing $w_j$ on $D$ is admissible for $J$, so
+\[
+ 0\leq E^{w_j}[D]-E^{h_j}[D]\leq J(w_j)-a\longrightarrow0.
+\]
+By the midpoint inequality \cite[(2.2vi)]{korevaar-schoen1} and minimality of $h_j$, the Dirichlet energy of $d(w_j,h_j)$ is at most twice this difference.  The distance has zero trace, so it tends to zero in $L^2(D)$ by Poincar\'e's inequality.  By the maximum principle $\sup_D d(h_j,h)\leq\sup_{\partial D}d(w_j,u)\to0$.  Hence $u=h$, proving harmonicity.
+\end{proof}
+
+We use \eqref{eq:curve-core} in Section~\ref{sec:higher}.  By Theorem~\ref{thm:disk-dirichlet} and Corollary~\ref{cor:disk-converse}, a harmonic section has logarithmic energy growth if and only if it has sub-logarithmic growth.
+
+\subsection{Comparison of harmonic sections}
+The modified energy of \cite[Definition~5.1]{daskal-meseRS} is
+\[
+J_0(f)=\lim_{T\to\infty}\Bigl(E^f[\RR_{e^{-T}}]-T\sum_j\mathsf E_j\Bigr),
+\]
+where the expression in parentheses is nondecreasing in $T$ by Lemma~\ref{lem:circle-lower}.  On a closed surface, $J_0$ is the energy.
+
+\begin{theorem}[Comparison]\autolabel{thm:comparison}
+Let $h,k$ be harmonic sections with logarithmic energy growth, and let $h_s(x)=(1-s)h(x)+sk(x)$, $s\in[0,1]$.  Then $d(h,k)\equiv D$ for a constant $D\geq0$, and for each $s\in[0,1]$, $h_s$ is harmonic and
+\[
+\pi_{h_s}=\pi_h=\pi_k\qquad\text{almost everywhere on }\RR.
+\]
+In particular, $|(h_s)_*(V)|^2=|h_*(V)|^2=|k_*(V)|^2$ for every Lipschitz vector field $V$, and $|\nabla h_s|^2=|\nabla h|^2=|\nabla k|^2$, almost everywhere.
+\end{theorem}
+
+\begin{proof}
+We follow \cite[Lemmas~5.4 and~5.6--5.8]{daskal-meseRS}, including the constant and geodesic cases.  We give the details for each fixed $s$ since \cite[(5.6)]{daskal-meseRS} is stated for almost every $s$.  By the puncture barrier of Lemma~\ref{lem:sh-puncture}(a), the subharmonic function $d(h,k)$ is bounded above on each end.  It extends subharmonically across the punctures and is therefore constant.  In particular $d(h_s,h)=sD$ and $d(h_s,k)=(1-s)D$.
+
+For the estimate used in \cite[Lemma~5.6]{daskal-meseRS}, it suffices to consider the circle average
+\[
+ F(t)=\int_0^{2\pi}|\partial_\theta u|^2\,d\theta-\mathsf E_\rho
+\]
+on each end of a harmonic section $u$ of logarithmic energy growth.  This function is nonnegative by the circle lower bound, integrable by the energy bound and convex by the argument preceding \cite[(3.12)]{daskal-meseRS}.  Thus it is nonincreasing and, as in that equation, $tF(t)\leq 2\int_{t/2}^{t}F(s)\,ds\to0$.
+
+The following extension of the comparison in the proof of \cite[Lemma~5.7]{daskal-meseRS} gives $J_0(h)\leq J_0(w)$ whenever $J_0(w)<\infty$ and $d(w,h)\leq A$.  Indeed, keep $w$ up to $t=T$ and interpolate from $w$ to $h$ with parameter $(t-T)/T$ on each cylinder $T\leq t\leq2T$.  By convexity its angular excess is at most the sum of the two excess tails.  Its radial energy is at most
+\[
+ 3\int_{[T,2T]\times S^1}(|\partial_t w|^2+|\partial_t h|^2)\,dt\,d\theta+6\pi A^2/T=o(1).
+\]
+The harmonic section $h$ minimizes on the truncation with its own boundary values by Dirichlet replacement and distance comparison.  Subtract the common leading energy and let $T\to\infty$.  On a closed curve the same argument applies after deleting one regular point with trivial holonomy.
+
+By symmetry and convexity $J_0(h_s)=J_0(h)=J_0(k)$.  Harmonic replacement of $h_s$ on a relatively compact disk preserves bounded distance from $h$, so the comparison shows that replacement cannot decrease energy.  Thus $h_s$ is harmonic.  For each fixed $s$, convexity of distance gives, almost everywhere,
+\[
+ \big((1-s)\pi_h+s\pi_k-\pi_{h_s}\big)(V,V)
+ \ \geq\ s(1-s)\big(|h_*(V)|-|k_*(V)|\big)^2 .
+\]
+The integral of the trace of the tensor on the left over the truncations tends to zero by equality of the modified energies.  This positive semidefinite tensor therefore vanishes almost everywhere.  At $s=1/2$ the inequality gives equality of the two endpoint speeds, first on a countable dense family of directions in local frames and then on all directions by continuity of the quadratic forms.  Polarization gives $\pi_h=\pi_k$, and the tensor identity now gives the assertion for each $s$.
+\end{proof}
+
+\subsection{Evaluation at a point}
+Let $\mathcal H_\RR$ denote the set of harmonic sections of $\widetilde\RR\times_\rho Z$ with logarithmic energy growth, and for $p\in\RR$ let $\mathbb E_p$ denote the fiber over $p$.
+
+\begin{lemma}\autolabel{lem:evaluation}
+For every $p\in\RR$, the map $h\mapsto h(p)$ is an isometry from $\mathcal H_\RR$, with the metric $d_\RR(h,k)=d(h(p),k(p))$, onto a nonempty bounded closed convex subset of $\mathbb E_p$.  This metric is independent of $p$ and induces the topology of locally uniform convergence.  In particular, $(\mathcal H_\RR,d_\RR)$ is a bounded complete CAT(0) space.
+\end{lemma}
+
+\begin{proof}
+Nonemptiness is Theorem~\ref{thm:curve-existence}.  By Theorem~\ref{thm:comparison}, $d(h(x),k(x))$ is independent of $x$, so evaluation is an isometry and convergence at $p$ is equivalent to locally uniform convergence.  Geodesic interpolation and Theorem~\ref{thm:comparison} give convexity.  Equality of energy densities and the interior Lipschitz estimate give a common Lipschitz bound along finitely many based loops generating $\pi_1(\RR,p)$; hence each generator moves $h(p)$ a uniformly bounded distance, and properness bounds the image.
+
+If $h_j(p)\to b$, the constant distance makes $(h_j)$ uniformly Cauchy on $\RR$, with locally Lipschitz limit $h$ and $h(p)=b$.  On each relatively compact disk, comparing $h_j$ with the harmonic replacement of $h$ and using the maximum principle shows that $h$ is harmonic.  For every $r$, lower semicontinuity and equality of energy densities give $E^h[\RR_r]\leq\liminf_jE^{h_j}[\RR_r]=E^{h_1}[\RR_r]$, so $h$ satisfies \eqref{eq:curve-growth}.  Hence the image is closed.  A closed convex subset of the complete CAT(0) space $\mathbb E_p$ is complete and CAT(0).
+\end{proof}
+
+\section{Harmonic sections on K\"ahler surfaces}\label{sec:surface-existence}
+
+Let $M=\overline M\setminus\Sigma$, where $\overline M$ is a smooth connected projective surface and $\Sigma=\bigcup_j\Sigma_j$ is a simple normal crossing divisor.  Let $\rho:\pi_1(M)\to\mathrm{Isom}(Z)$ be proper, and assume that every element of $\rho(\pi_1(M))$ acts on the NPC space $Z$ as a semisimple isometry; for $Z=\overline{\TT}$ this holds automatically.  Let $\mathbb E=\widetilde M\times_\rho Z\to M$ be the flat bundle.  If $I_j$ is the isometry induced by a positive loop around $\Sigma_j$, put $\mathsf E_j=\Delta_{I_j}^2/(2\pi)$.
+
+This section corrects an energy expansion in \cite{DMsurface} and reproves the local energy estimates that depend on it.  Under properness and Property~$(\star)$, \cite[Theorem~1]{DMsurface} gives existence of a harmonic section on $M$ for a Poincar\'e-type metric.  The estimates near $\Sigma$ are given separately in \cite[\S6]{DMsurface}.  We need to revisit that paper for two reasons.  First, the curvature of the normal bundle of $\Sigma_j$ contributes a term of order $1/t$ to the coefficient of the normal energy, where $t=\log(1/r)$.  This term was omitted in \cite[Proposition~5.13]{DMsurface}, and the smooth-point estimates in \cite[Theorem~6.6]{DMsurface} use that expansion through Lemmas~6.3--6.5 there.  Section~\ref{sec:surface-pluri} also requires the crossing estimates of \cite[Theorem~6.7]{DMsurface}.  Proposition~\ref{prop:shell} below gives the corrected expansion and shows that the comparison in \cite[Proposition~5.14]{DMsurface} persists for sections of locally finite energy on the shell. Theorems~\ref{thm:smooth-points} and~\ref{thm:crossings} then reprove the local estimates.  Second, semisimplicity allows an explicit prototype at the crossings (Lemma~\ref{lem:flat-torus}), which simplifies these arguments.  For the metric and the prototype away from the crossings we follow \cite[\S\S3--4]{DMsurface}.
+
+\subsection{The metric}\label{subsec:surface-metric}
+Use the unitary normal disk bundles and the disjoint holomorphic crossing charts of \cite[\S3.1]{DMsurface}.  In a unitary trivialization over a disk $\Omega\subset\Sigma_j$ disjoint from the crossings, write the base coordinate as $p=x+iy$ and the normal coordinate as $\eta=e^{-t+i\theta}$.  At a crossing, use coordinates $(z^1,z^2)$ in which the two components are the coordinate axes and the normal projections are the coordinate projections.  Let $\mathcal D_r$ be the union in $M$ of the open normal tubes of radius $r$, and put
+\[
+M_r=M\setminus\mathcal D_r,\qquad\mathcal D_{r_1,r_2}=\mathcal D_{r_2}\setminus\overline{\mathcal D}_{r_1},\qquad 0<r_1<r_2\leq R=\tfrac14 .
+\]
+
+\begin{definition}\autolabel{def:poincare-kahler}
+Fix a K\"ahler form $\overline\omega$ on $\overline M$.  Let $\sigma_j$ be the defining section of $\mathcal O(\Sigma_j)$.  Choose smooth Hermitian metrics $h_j$ so that, on each crossing chart where $\Sigma_j=\{z^a=0\}$ and $\sigma_j=z^ae_j$ in a local holomorphic frame, $|e_j|_{h_j}=1$.  Following \cite[Definitions~3.4--3.5]{DMsurface}, set
+\[
+T_j=c_0+\log|\sigma_j|_{h_j}^{-2},\qquad\omega=\overline\omega-\frac{\sqrt{-1}}2\sum_j\partial\bar\partial\log T_j ,
+\]
+with $c_0$ chosen so that $T_j\geq1$.  The contribution of $\Sigma_j$ is
+\[
+-\frac i2\partial\bar\partial\log T_j=\frac i{2T_j^2}\,\partial T_j\wedge\bar\partial T_j-\frac i{2T_j}\,\partial\bar\partial T_j ,
+\]
+whose first term is semipositive.  Away from $\Sigma_j$, $\partial\bar\partial T_j=-\partial\bar\partial\log|e_j|^2_{h_j}$ extends smoothly across $\Sigma_j$.  Replacing $\overline\omega$ by a large multiple, $\omega$ is positive; let $g$ be the corresponding K\"ahler metric.  Write $\Sigma_j^\circ=\Sigma_j\setminus\bigcup_{l\neq j}\Sigma_l$; omitting the $j$th summand and restricting to $\Sigma_j^\circ$ gives the K\"ahler form of a metric $g_{\Sigma_j}$.
+\end{definition}
+
+\subsection{The prototype section}\label{subsec:surface-prototype}
+Over a coordinate disk $\Omega\subset\Sigma_j^\circ$, the unitary frame identifies the punctured normal disk bundle with $\Omega\times\D^*$.  For a section $f$ over this patch set
+\[
+e_\perp(f)=\Bigl|\frac{\partial f}{\partial t}\Bigr|^2+\Bigl|\frac{\partial f}{\partial\theta}\Bigr|^2,\qquad
+e_\parallel(f)=\Bigl|\frac{\partial f}{\partial x}\Bigr|^2+\Bigl|\frac{\partial f}{\partial y}\Bigr|^2,\qquad
+F(f;p,t)=\int_0^{2\pi}e_\perp(f)\,d\theta-\mathsf E_j ,
+\]
+with derivatives taken in flat trivializations, and $dA=dx\,dy$.  Since the energy of a section over a circle is at least $\mathsf E_j$ (Section~\ref{sec:disk}), $F\geq0$ for almost every $(p,t)$.
+
+\emph{Away from the crossings.}  Fix a locally Lipschitz section $k$ of $\mathbb E$.  For $p\in\Omega$ let $v_p$ be the solution of Theorem~\ref{thm:disk-dirichlet} on the punctured normal disk over $p$ with outer trace $k(p,\cdot)$, and set $v_A(p,\eta)=v_p(\eta)$ \cite[\S4.1]{DMsurface}.  Changes of unitary frame rotate the disks, so the uniqueness in Theorem~\ref{thm:disk-dirichlet} shows that $v_A$ is well defined.  Lemma~\ref{lem:sh-puncture}(a) and Theorem~\ref{thm:disk-dirichlet}, applied to $d(v_p,v_q)$ in a flat identification, give $d(v_p(\eta),v_q(\eta))\leq\max_{|\xi|=1}d(k(p,\xi),k(q,\xi))\leq C|p-q|$, so $e_\parallel(v_A)$ is bounded.  Theorem~\ref{thm:disk-dirichlet}(i) gives $\int_{\log4}^\infty F(v_A;p,t)\,dt\leq C$ uniformly in $p$, since on each relatively compact patch the outer traces have a common Lipschitz bound and uniformly bounded distance from a single minimizing angular model in a flat identification.  Interpolation on a fixed outer collar therefore costs uniformly bounded energy.  The interior Lipschitz estimate then shows that $v_A$ is locally Lipschitz.
+
+\emph{At a crossing.}  Write $z^a=e^{-s_a+i\theta_a}$, $a=1,2$, let $\mathsf E_a$ be the circle energy of the isometry $I_a$ of the $\theta_a$-loop, and define $e_a(f)$ and $F_a(f)$ as above in the coordinates $(s_a,\theta_a)$.  The isometries $I_1,I_2$ commute and are semisimple, so Lemma~\ref{lem:flat-torus} gives a totally geodesic equivariant map $h$.  Set
+\[
+\widetilde v_B(s_1,\theta_1,s_2,\theta_2)=h(\theta_1,\theta_2).
+\]
+It descends to a section $v_B$ with
+\[
+\frac{\partial v_B}{\partial s_a}=0,\qquad\Bigl|\frac{\partial v_B}{\partial\theta_a}\Bigr|^2=\frac{\mathsf E_a}{2\pi},\qquad e_a(v_B)=\frac{\mathsf E_a}{2\pi},\qquad F_a(v_B)=0 .
+\]
+This replaces the construction of \cite[\S4.2]{DMsurface}.
+
+\emph{Joining.}  Near $\{z^2=0\}$ in the crossing chart, use $p=z^1$ as the coordinate along the component and $\eta=z^2$ as the normal coordinate; near $\{z^1=0\}$, interchange them.  Choose a smooth $\chi(p)$ equal to $0$ for $|p|\leq\frac12$ and to $1$ for $|p|\geq\frac34$.  On $\frac12\leq|p|\leq\frac34$, $0<|\eta|<R$, let $v(p,\eta)$ be the point at parameter $\chi(p)$ of the geodesic from $v_B(p,\eta)$ to $v_A(p,\eta)$; use $v_B$ closer to the crossing and $v_A$ outside the crossing charts.  A cutoff and geodesic interpolation with $k$ on a compact collar extend $v$ over $M$.  We call $v$ the \emph{prototype section}.
+
+Let $\Omega$ be a disk whose closure lies in a coordinate disk of $\Sigma_j^\circ$ over which the normal bundle is trivialized, and set $t_0=\log4$.  Then
+\begin{equation}\label{eq:surface-prototype-bounds}
+\sup_{p\in\Omega}\int_{t_0}^\infty F(v;p,t)\,dt<\infty,\qquad
+\int_{\Omega\times(t_0,\infty)\times\Sp^1}t^{-2}e_\parallel(v)\,dA\,dt\,d\theta<\infty .
+\end{equation}
+Indeed, $\chi$ is constant on each normal disk, so convexity of energy preserves the annular bound, and on the transition region the tangential speeds of both endpoints are bounded.  With $d_{AB}=d(v_A,v_B)$, we have $e_\parallel(v)\leq C(1+d_{AB}^2)$.  For each $p$, the integral of $|\partial d_{AB}/\partial t|^2$ is bounded by twice the sum of the radial energies of $v_A$ and $v_B$ on that disk.  The one-dimensional Hardy inequality
+\[
+\int_{t_0}^\infty\frac{|d_{AB}(p,t,\theta)-d_{AB}(p,t_0,\theta)|^2}{t^2}\,dt\leq4\int_{t_0}^\infty\Bigl|\frac{\partial d_{AB}}{\partial t}\Bigr|^2dt ,
+\]
+the boundedness of $d_{AB}(p,t_0,\theta)$, and $\int_{t_0}^\infty t^{-2}\,dt<\infty$ give the second bound.
+
+\subsection{Shell comparison}\label{subsec:shell}
+For a section $f$ of $\mathbb E$ with locally finite energy on $V$, write $E^f[V]=\int_V|\nabla f|^2\,d\mathrm{vol}_g$.  The arguments below use only that $\pi_f$ is symmetric, bilinear and nonnegative, so $V\mapsto|f_*(V)|$ is a seminorm almost everywhere.  Constants depend on $\overline M$, $\Sigma$, $g$, $\rho$ and $v$, but not on $f$ or on the radii.
+
+\begin{proposition}[Shell comparison]\autolabel{prop:shell}
+Suppose $\Sigma\neq\varnothing$.  Put $t_i=\log(1/r_i)$ and
+\[
+A_\Sigma=\sum_j\mathsf E_j\,\mathrm{Area}_{g_{\Sigma_j}}(\Sigma_j^\circ),\qquad B_\Sigma=\frac\pi2\sum_j\mathsf E_j\,\Sigma_j^2 ,
+\]
+where $\Sigma_j^2$ is the self-intersection number.  There is $C$ such that for $0<r_1<r_2\leq R$,
+\begin{align}
+\bigl|E^v[\mathcal D_{r_1,r_2}]-A_\Sigma(t_1-t_2)+B_\Sigma\log(t_1/t_2)\bigr|&\leq C,\label{eq:shell-expansion}\\
+E^v[\mathcal D_{r_1,r_2}]&\leq E^f[\mathcal D_{r_1,r_2}]+C\label{eq:shell-comparison}
+\end{align}
+for every section $f$ over $\mathcal D_{r_1,r_2}$ with locally finite energy.
+\end{proposition}
+
+\begin{remark}\label{rem:shell-correction}
+Formula \eqref{eq:shell-expansion} corrects \cite[Proposition~5.13]{DMsurface}.  In the notation of \cite[(3.15)--(3.16), (3.22)]{DMsurface}, let $L=\log|\sigma_j|_{h_j}^2=\log|\zeta|^2-\log b$, where $b=|e|_{h_j}^{-2}$.  Off the divisor the corrected form of \cite[(3.22)]{DMsurface} is
+\[
+ -\frac i2\partial\bar\partial\log(-L)
+ =\frac i2\left(
+ \frac{(d\zeta/\zeta-\partial\log b)\wedge
+ (d\bar\zeta/\bar\zeta-\bar\partial\log b)}{L^2}
+ +\frac{\partial\bar\partial\log b}{L}\right).
+\]
+Thus both mixed terms have negative signs.  The pure quadratic term in $\log b$ retains its positive sign, and the final curvature term has a plus sign with denominator $L$.
+
+The last estimate of \cite[(3.23)]{DMsurface} absorbs the first-order tangential term $-\kappa/\ell$ of Lemma~\ref{lem:smooth-density} into a second-order error.  Consequently this term is missing from \cite[(3.24) and (3.28)]{DMsurface}.  The proof of \cite[Lemma~5.14]{mochizuki-decay} retains the first-order contribution in the metric coefficient $K_1$.  Our integration over the shell gives $-B_\Sigma\log(t_1/t_2)$.  For fixed $r_2$ and $B_\Sigma\neq0$, the error asserted to be bounded in \cite[(3.30)]{DMsurface} therefore grows in magnitude like $\log\log(1/r_1)$.  The same term occurs in the lower bound for every competitor, so the comparison of \cite[Proposition~5.14]{DMsurface} holds in the form \eqref{eq:shell-comparison}.  The coefficient $B_\Sigma$ can be nonzero: on the blowup of $\mathbb P^1\times\mathbb P^1$ at a point of $\{0\}\times\mathbb P^1$, with $\Sigma$ the total transform of $\{0,1,\infty\}\times\mathbb P^1$, the strict transform $\Sigma_0$ and the exceptional curve $\Sigma_e$ have self-intersection $-1$ and the same meridian holonomy, so $B_\Sigma\neq0$ as soon as that holonomy has positive translation length.  The leading coefficient is $\mathrm{Area}_{g_{\Sigma_j}}(\Sigma_j^\circ)=\int_{\Sigma_j}\overline\omega$, since the remaining terms are exact on $\Sigma_j^\circ$ and their boundary contributions near the crossings vanish in the limit.
+\end{remark}
+
+The proof, given in Appendix~\ref{app:shell}, compares the energy on pieces of the shell with explicit model integrals: normal annuli $\Omega'\times\D_{r_1,r_2}$ over pieces $\Omega'$ of the smooth part of $\Sigma$, with model integral \eqref{eq:model-annulus}, and regions $U_{r_1,r_2}$ in bidisks at the crossings, with model integral \eqref{eq:model-crossing}.  In every case the lower bound comes from the circle bound
+\begin{equation}\label{eq:shell-circle}
+\int_0^{2\pi}\Bigl|\frac{\partial f}{\partial\theta}\Bigr|^2d\theta\geq\mathsf E_j
+\end{equation}
+on almost every positive meridian circle of $\Sigma_j$.  Section~\ref{subsec:near-divisor} uses the local versions of these bounds, Lemmas~\ref{lem:shell-annulus} and~\ref{lem:shell-crossing}.
+
+\subsection{Existence}
+
+\begin{theorem}[{cf.~\cite[Theorem~1]{DMsurface}}]\autolabel{thm:surface-existence}
+The flat bundle $\mathbb E\to M$ admits a locally Lipschitz harmonic section $u$ with respect to $g$.  If $\Sigma=\varnothing$, then $u$ has finite energy.  Otherwise
+\begin{equation}\label{eq:surface-upper}
+E^u[M_s]\leq E^v[M_s]+C,\qquad 0<s\leq R .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We follow \cite[\S6.1, (6.1)]{DMsurface}, with Proposition~\ref{prop:shell} in place of \cite[Proposition~5.14]{DMsurface}.  If $\Sigma=\varnothing$, apply \cite[Theorem~2.1.3]{korevaar-schoen2}.  Otherwise let $u_r$ minimize energy on $M_r$ with trace $v$ on $\partial M_r$.  Applying \eqref{eq:shell-comparison} to $u_r$ on $\mathcal D_{r,s}$ gives
+\begin{equation}\label{eq:surface-mpe}
+E^{u_r}[M_s]\leq E^v[M_r]-E^{u_r}[\mathcal D_{r,s}]\leq E^v[M_s]+C,\qquad0<r<s\leq R .
+\end{equation}
+Fix based loops generating $\pi_1(M)$ and choose $s$ so that they lie in the interior of $M_s$.  By \eqref{eq:surface-mpe} and the interior Lipschitz estimate, their lifted images under $\widetilde u_r$ have uniformly bounded length, so properness bounds $\widetilde u_r(\widetilde p)$ at a lift $\widetilde p$ of the base point, and the interior Lipschitz estimate bounds $d(u_r,v)$ on compact subsets of $M$.  We now use the weighted $L^2$ argument in the proof of Theorem~\ref{thm:curve-existence}, with $K_j=M_{r_j}$ and the present prototype $v$.  The shell comparison \eqref{eq:shell-comparison} gives $J(f)\geq-E^v[M_R]-C$, and \eqref{eq:surface-mpe} supplies the bounds on each smaller core.  The same convex combinations and local replacements give a harmonic section $u$, with \eqref{eq:surface-upper} by lower semicontinuity.
+\end{proof}
+
+\begin{lemma}\autolabel{lem:uv-shell}
+If $\Sigma\neq\varnothing$, then $|E^u[\mathcal D_{r_1,r_2}]-E^v[\mathcal D_{r_1,r_2}]|\leq C$ for $0<r_1<r_2\leq R$.  In particular,
+\[
+E^u[\mathcal D_{r_1,r_2}]=A_\Sigma(t_1-t_2)-B_\Sigma\log(t_1/t_2)+O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Psi(s)=E^u[\mathcal D_{s,R}]-E^v[\mathcal D_{s,R}]$.  Proposition~\ref{prop:shell} bounds $\Psi$ below, and \eqref{eq:surface-upper} bounds it above, since $M_s=M_R\cup\mathcal D_{s,R}$ up to boundary.  Taking the difference $\Psi(r_1)-\Psi(r_2)$ gives the comparison in \cite[Lemma~6.2]{DMsurface}.  Now apply \eqref{eq:shell-expansion}.  This is the corrected form of \cite[Lemma~6.3]{DMsurface}.
+\end{proof}
+
+\subsection{Estimates near the divisor}\label{subsec:near-divisor}
+The smooth-point estimates in \cite[Theorem~6.6]{DMsurface} use Lemmas~6.3--6.5 there.  The proof of \cite[Theorem~6.7]{DMsurface} at the crossings instead cites Lemma~5.9 and (3.35) there.  We give a common argument for our prototype.  On each piece $V$ of the shell decomposition in the proof of Proposition~\ref{prop:shell},
+\begin{equation}\label{eq:local-shell-upper}
+E^u[V]\leq m(V)+C ,
+\end{equation}
+where $m(V)$ is given by \eqref{eq:model-annulus} or \eqref{eq:model-crossing}.  Indeed, the energies of $v$ on the pieces are $m(V)+O(1)$; use Lemma~\ref{lem:uv-shell} on the whole shell and subtract the lower bounds for $u$ on the other pieces.  The partition may include any prescribed relatively compact patch of the smooth part of $\Sigma$, after shrinking the crossing bidisks.
+
+\begin{theorem}[Smooth points of the divisor]\autolabel{thm:smooth-points}
+Write $e_\perp=e_\perp(u)$, $e_\parallel=e_\parallel(u)$ and $F=F(u;p,t)$, and let $\Omega$ be a disk whose closure lies in a coordinate disk of $\Sigma_j^\circ$ over which the normal bundle is trivialized.  For $t_0$ sufficiently large,
+\[
+\int_\Omega\int_{t_0}^\infty F\,dt\,dA<\infty,\qquad\int_{\Omega\times(t_0,\infty)\times\Sp^1}\frac{e_\parallel+e_\perp}{t^2}\,dA\,dt\,d\theta<\infty .
+\]
+Both estimates also hold in a smaller holomorphic chart $(w,\zeta=e^{-s+i\alpha})$ with $\Sigma_j=\{\zeta=0\}$, using $(w,s,\alpha)$ in place of $(p,t,\theta)$.  Moreover, for almost every $w$ there is $C(w)<\infty$ with
+\[
+0\leq E^{u(w,\cdot)}[\{l<s<h\}]-\mathsf E_j(h-l)\leq C(w),\qquad s_0\leq l<h .
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:shell-annulus}(iii) with $f=u$ on $\Omega\times\D_{e^{-T},e^{-t_0}}$ and compare with \eqref{eq:local-shell-upper}.  This gives
+\[
+\int_\Omega\int_{t_0}^TF\,dt\,dA+\int_{\Omega\times(t_0,T)\times\Sp^1}t^{-2}e_\parallel\,dA\,dt\,d\theta\leq C
+\]
+independently of $T$.  Let $T\to\infty$; integrating $t^{-2}(\mathsf E_j+F)$ gives the estimate for $t^{-2}e_\perp$.
+
+In the holomorphic chart, choose $p=w$ on the divisor.  Since the normal differential is complex linear and invertible along the divisor, $\zeta=\eta/a_0(p)+O(|\eta|^2)$, so
+\[
+w=p+O(e^{-t}),\qquad s=t+\log|a_0(p)|+O(e^{-t}),\qquad\alpha=\theta-\arg a_0(p)+O(e^{-t}),
+\]
+with first derivatives of the errors $O(e^{-t})$ and Jacobian $1+O(e^{-t})$.  With primes for the energies in the holomorphic chart, $|e'_\perp-e_\perp|\leq Ce^{-t}(e_\parallel+e_\perp)$ and $e'_\parallel\leq C(e_\parallel+e_\perp)$.  Since $s=t+O(1)$, the weighted estimate follows.  For the unweighted one, take a cutoff $\xi(w)$ equal to one on the smaller patch.  In the integral of $\xi(w)e'_\perp$ over $s_0<s<T$, replacing the Jacobian, the energy and the cutoff by $1$, $e_\perp$ and $\xi(p)$ costs at most $C\int e^{-t}(e_\parallel+e_\perp)\,dV_0<\infty$, and shifting the ends by a bounded amount costs $O(1)$.  Hence the integral is at most $\mathsf E_j(T-s_0)\int\xi\,dA+O(1)$.  Subtracting the leading term and letting $T\to\infty$, the nonnegativity of the circle excess and Fubini give a finite total excess for almost every $w$, hence the last bound.
+\end{proof}
+
+\begin{theorem}[Crossings of the divisor]\autolabel{thm:crossings}
+In a crossing bidisk, write $e_a=e_a(u)$ and $F_a=\int_0^{2\pi}e_a\,d\theta_a-\mathsf E_a$.  On $s_1,s_2\geq\log4$, for $\{a,b\}=\{1,2\}$,
+\[
+\int\frac{F_a}{s_b^2}\,ds_a\,ds_b\,d\theta_b<\infty,\qquad\int\frac1{s_b^2}\Bigl|\frac{\partial u}{\partial s_a}\Bigr|^2ds_1\,d\theta_1\,ds_2\,d\theta_2<\infty .
+\]
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{eq:local-shell-upper} to $\B(r)$.  In these coordinates the error coefficient in Lemma~\ref{lem:shell-crossing}(a) is bounded by $\delta=Ce^{-s_1-s_2}$, so outside a fixed compact square the energy density is at least $\sum_a(\lambda_b-\delta)e_a$.  Integrate each term first in $\theta_a$ and subtract $m(\B(r))$.  The terms $\mathsf E_a\delta$ have bounded integral, and $\lambda_b-\delta\geq c/s_b^2$ off the square, so the first integral is bounded independently of $r$.  The circle lower bound gives $F_a\geq\int_0^{2\pi}|\partial u/\partial s_a|^2\,d\theta_a$, which proves the second.
+\end{proof}
+
+\section{Pluriharmonicity on K\"ahler surfaces}\label{sec:surface-pluri}
+
+In this section $X=\overline{\TT}$.  Let $S=\overline S\setminus D$, where $\overline S$ is a smooth connected projective surface and $D$ is a simple normal crossing divisor, let $\rho:\pi_1(S)\to\Gamma$ be a homomorphism whose action on $\overline{\TT}$ is proper, and let $u$ be the harmonic section of Theorem~\ref{thm:surface-existence}, harmonic with respect to the metric $g$ of Definition~\ref{def:poincare-kahler}.  We show that $u$ is pluriharmonic by integrating Siu's Bochner identity, in a form adapted from Mochizuki's harmonic bundle argument \cite{mochizuki-memoirs} (cf.~\cite[Theorem~4.9]{daskal-meseIE}), up to the divisor, using the local energy bounds of Theorems~\ref{thm:smooth-points} and~\ref{thm:crossings}.  This cutoff scheme is the one used for Euclidean buildings in \cite[\S3.1, pp.~28--29]{BDDM}.  For $\overline{\TT}$ the argument is simpler: because of Sun's regularity theorem, no singular set needs to be considered, and the target is a K\"ahler stratum, so Siu's identity can be used directly.
+
+\subsection{Smoothness}
+\begin{lemma}\autolabel{lem:surface-stratum}
+Either the equivariant lift $\widetilde u:\widetilde S\to\overline{\TT}$ is constant, or there is a multicurve $\sigma$ such that $\widetilde u(\widetilde S)\subset\TT_\sigma$ and $\widetilde u$ is smooth as a map into $\TT_\sigma$.  In the second case, $\rho(\pi_1(S))$ preserves $\TT_\sigma$.
+\end{lemma}
+
+\begin{proof}
+The lift is harmonic on the connected manifold $\widetilde S$, so Theorem~\ref{ysun} applies.  If $\widetilde u(\widetilde S)\subset\TT_\sigma$, equivariance gives $\rho(\gamma)\TT_\sigma\cap\TT_\sigma\neq\varnothing$, and since mapping classes permute the strata, $\rho(\gamma)\TT_\sigma=\TT_\sigma$.
+\end{proof}
+
+If $\widetilde u$ is constant, it is pluriharmonic, and every assertion below is trivial.  Assume from now on that $\widetilde u$ is not constant.  The stratum $\TT_\sigma\simeq\prod_\alpha\TT(S_\alpha)$ is a product of Teichm\"uller spaces of punctured surfaces, with the product of their Weil--Petersson metrics.  It is K\"ahler, and its curvature is strongly nonpositive in the sense of Siu (Definition~\ref{def:siu} below), since each factor has strongly negative curvature and the curvature term $Q$ of Lemma~\ref{lem:siu-Q} is additive over the factors.  Strong negativity of the Weil--Petersson metric is due to Schumacher \cite{schumacher}.  His proof uses only the curvature formula of Tromba and Wolpert \cite{tromba,wo4}, which holds for Teichm\"uller spaces of surfaces with punctures, so it applies to each factor; see also \cite[\S2.2, Theorem~2.1]{bridgeman-wu}, where the result is stated for punctured surfaces.  Thus $u$ is a smooth harmonic section of a flat bundle whose fiber $\TT_\sigma$ is a K\"ahler manifold of strongly nonpositive curvature.
+
+\subsection{The modified Bochner identity}
+\begin{definition}[{cf.~\cite[pp.~76--77]{siu}}]\autolabel{def:siu}
+In local holomorphic coordinates on a K\"ahler manifold $(Y,h)$, put
+\[
+R_{i\bar jk\bar l}=-\partial_i\partial_{\bar j}h_{k\bar l}+h^{p\bar q}(\partial_ih_{k\bar q})(\partial_{\bar j}h_{p\bar l}).
+\]
+The curvature is \emph{strongly nonpositive} if $\sum R_{i\bar jk\bar l}Z^{i\bar j}\overline{Z^{l\bar k}}\leq0$ for all $Z^{i\bar j}=A^i\overline{B^j}-C^i\overline{D^j}$ with $A,B,C,D\in T^{1,0}Y$, and \emph{strongly negative} if the inequality is strict whenever $Z\neq0$.
+\end{definition}
+
+Let $u:(M,\omega)\to(Y,h)$ be a smooth map from a K\"ahler manifold of complex dimension $n\geq2$ to a K\"ahler manifold.  Put $E'=u^*T^{1,0}Y$ with the pullback of the Levi-Civita connection, write $\partial u$ and $\bar\partial u$ for the $(1,0)$ and $(0,1)$ parts of the $E'$-component of $du$, and write $\partial_{E'},\bar\partial_{E'}$ for the two parts of the exterior covariant derivative.  For $E'$-valued forms $\psi=\psi_ie_i$ and $\xi=\xi_je_j$ put $\{\psi,\xi\}=\langle e_i,e_j\rangle\psi_i\wedge\overline{\xi_j}$.  The map $u$ is \emph{pluriharmonic} if $\partial_{E'}\bar\partial u=0$; equivalently, its restriction to every holomorphic curve is harmonic.
+
+\begin{lemma}[{cf.~\cite[proof of Proposition~3, (4.1)--(4.3)]{siu}}]\autolabel{lem:siu-Q}
+If $Y$ has strongly nonpositive curvature, the function $Q$ defined by
+\[
+Q\,\frac{\omega^n}{n!}=-R_{i\bar jl\bar k}\,\partial u^l\wedge\bar\partial\bar u^k\wedge\bar\partial u^i\wedge\partial\bar u^j\wedge\frac{\omega^{n-2}}{(n-2)!}
+\]
+is nonnegative.
+\end{lemma}
+
+\begin{theorem}[{cf.~\cite[Proposition~2]{siu} and \cite[Theorems~4.8--4.9]{daskal-meseIE}}]\autolabel{thm:modified-bochner}
+In coordinates with $\omega=(i/2)\sum_i dz^i\wedge d\bar z^i$ at the point under consideration, write $|H|^2=\sum_{i,j}|H_{i\bar j}|^2$ for an $E'$-valued $(1,1)$-form.  For a harmonic map $u:M\to Y$ between K\"ahler manifolds,
+\[
+\partial\bar\partial\{\bar\partial u,\bar\partial u\}\wedge\frac{\omega^{n-2}}{(n-2)!}=\bigl(4|\partial_{E'}\bar\partial u|^2+Q\bigr)\frac{\omega^n}{n!},
+\]
+and
+\[
+d\{\bar\partial_{E'}\partial u,\ \bar\partial u-\partial u\}\wedge\frac{\omega^{n-2}}{(n-2)!}=\bigl(8|\partial_{E'}\bar\partial u|^2+2Q\bigr)\frac{\omega^n}{n!}.
+\]
+\end{theorem}
+
+\begin{proof}
+Wedging Siu's local identity \cite[Proposition~2]{siu} with $\omega^{n-2}/(n-2)!$ and using harmonicity to set the trace of $\partial_{E'}\bar\partial u$ equal to zero gives the first formula in our normalization.  Applying the same computation to the conjugate bundle gives the same right-hand side for $\partial\bar\partial\{\bar\partial\bar u,\bar\partial\bar u\}$.  The torsion-free identity $d_\nabla du=0$ gives $\partial_{E'}\bar\partial u=-\bar\partial_{E'}\partial u$ and $\partial_{E'}\partial u=\bar\partial_{E'}\bar\partial u=0$, and conjugation, which is an isometry $E'\to\overline{E'}$, gives $\{\partial u,\partial u\}=-\{\bar\partial\bar u,\bar\partial\bar u\}$.  Put $\Omega=\omega^{n-2}/(n-2)!$, $A=\partial_{E'}\bar\partial u$ and $\Xi=\{A,\partial u-\bar\partial u\}=\{\bar\partial_{E'}\partial u,\bar\partial u-\partial u\}$.  By bidegree, $\partial\{A,\bar\partial u\}\wedge\Omega$ and $\bar\partial\{A,\partial u\}\wedge\Omega$ vanish, and metric compatibility of the connection gives
+\[
+\partial\Xi\wedge\Omega=-\partial\bar\partial\{\partial u,\partial u\}\wedge\Omega=\partial\bar\partial\{\bar\partial\bar u,\bar\partial\bar u\}\wedge\Omega,\qquad
+\bar\partial\Xi\wedge\Omega=\partial\bar\partial\{\bar\partial u,\bar\partial u\}\wedge\Omega .
+\]
+Adding these and applying the first identity proves the second.
+\end{proof}
+
+On the surface $S$ we apply Theorem~\ref{thm:modified-bochner} to the lift of $u$, with $Y=\TT_\sigma$; the forms below are invariant under the isometries $\rho(\gamma)$ and descend to $S$.  Put
+\[
+H=\partial_{E'}\bar\partial u,\qquad\beta=\bar\partial u-\partial u,\qquad\Xi=\{\bar\partial_{E'}\partial u,\beta\},\qquad\mathcal P=(8|H|^2_g+2Q)\,dV_g ,
+\]
+so that $d\Xi=\mathcal P$ and, by Lemma~\ref{lem:siu-Q}, $\mathcal P\geq8|H|^2_g\,dV_g$.  Since $\beta$ is $i$ times the $E'$-component of $du\circ J$, where $J$ is the complex structure of $S$, we have $|\psi\wedge\beta|_g\leq C|\psi\wedge du\circ J|_g$ for every real one-form $\psi$, and $|\psi\wedge\Xi|_g\leq C|H|_g\,|\psi\wedge\beta|_g$.
+
+\subsection{Cutoff estimates}
+Take a smooth nonincreasing $\eta:[0,\infty)\to[0,1]$ equal to $1$ on $[0,\frac12]$ and to $0$ on $[\frac23,\infty)$, and with the functions $T_j$ of Definition~\ref{def:poincare-kahler} set
+\[
+\chi_N=\prod_j\eta(T_j/N).
+\]
+Each $\chi_N$ has compact support in $S$, $\chi_N\uparrow1$, and $\operatorname{supp}d\chi_N$ eventually misses every compact subset.
+
+\begin{lemma}\autolabel{lem:cutoff}
+There is $C$ independent of $N$ with $\displaystyle\int_S|d\chi_N\wedge du\circ J|_g^2\,dV_g\leq C$.
+\end{lemma}
+
+\begin{proof}
+Use a finite cover of a neighborhood of $D$.  Away from the crossings, choose holomorphic coordinates $(w,\zeta=e^{-s+i\theta})$ with $D=\{\zeta=0\}$ and $dV_0=dA(w)\,ds\,d\theta$.  There $T_j=c_0+2s+\varphi$ with $\varphi$ smooth, the other cutoff factors equal one for large $N$, the metric is comparable to $|dw|^2+s^{-2}(ds^2+d\theta^2)$, and $d\chi_N$ is supported in $cN\leq s\leq CN$.  By Theorem~\ref{thm:smooth-points},
+\[
+\int_{cN\leq s\leq CN}e_\perp\,dV_0=O(N),\qquad\int\Bigl(\Bigl|\frac{\partial u}{\partial s}\Bigr|^2+s^{-2}e_\parallel+s^{-2}e_\perp\Bigr)dV_0<\infty ,
+\]
+since after integration in $\theta$ the angular energy is its constant leading term plus an integrable excess.  The normal part of $du\circ J$ is $-\frac{\partial u}{\partial\theta}\,ds+\frac{\partial u}{\partial s}\,d\theta$, so $ds$ annihilates its $\partial_\theta$-component and
+\[
+|ds\wedge du\circ J|^2_g\,dV_g\leq C\Bigl(s^2\Bigl|\frac{\partial u}{\partial s}\Bigr|^2+e_\parallel\Bigr)dV_0 .
+\]
+Since $|d\chi_N|\leq CN^{-1}(|ds|+|d\varphi|)$ on the strip and $|d\varphi|_g$ is bounded, the integral of $|d\chi_N\wedge du\circ J|_g^2\,dV_g$ there is at most $CN^{-2}\int_{cN\leq s\leq CN}\bigl(s^2|\partial u/\partial s|^2+e_\parallel+e_\perp\bigr)dV_0$, which is bounded by the two displayed estimates.
+
+At a crossing, with the notation of Theorem~\ref{thm:crossings}, $\chi_N=\prod_{a=1}^2\eta((c_0+2s_a)/N)$, and the summand $d[\eta((c_0+2s_a)/N)]\,\eta((c_0+2s_b)/N)$ of $d\chi_N$ is supported in $D_{a,N}=\{cN\leq s_a\leq CN,\ s_0\leq s_b\leq CN\}$, $b\neq a$.  We have $N^{-2}\int_{D_{a,N}}e_b\,dV_0\leq C$, since the $\theta_b$-integral of $e_b$ is $\mathsf E_b+F_b$, the constant is integrated over a rectangle of area $O(N^2)$, and $\int F_b/s_a^2<\infty$.  As before, $ds_a\wedge du\circ J$ eliminates $\frac{\partial u}{\partial\theta_a}\,ds_a$, and $|ds_a\wedge du\circ J|^2_g\,dV_g\leq C\bigl(s_a^2s_b^{-2}|\partial u/\partial s_a|^2+e_b\bigr)dV_0$.  Multiplying by $N^{-2}$ on $D_{a,N}$ and using the radial estimate of Theorem~\ref{thm:crossings} gives the bound.
+\end{proof}
+
+\subsection{Pluriharmonicity}
+\begin{proposition}\autolabel{prop:surface-pluri}
+The section $u$ is pluriharmonic: $\partial_{E'}\bar\partial u=0$ on $S$.  In particular, its restriction to every holomorphic disk in $S$ is harmonic, and $u$ is harmonic with respect to every K\"ahler metric on $S$.
+\end{proposition}
+
+\begin{proof}
+For $f\in C^\infty_c(S,\R)$, Stokes' theorem and $d\Xi=\mathcal P$ give
+\begin{equation}\label{eq:stokes}
+\int_Sf\,\mathcal P=-\int_Sdf\wedge\Xi .
+\end{equation}
+First take $f=\chi_N^2$ and put $I_N=\int_S\chi_N^2\mathcal P$.  Since $|d\chi_N\wedge\Xi|\leq C|H|_g|d\chi_N\wedge\beta|_g\,dV_g$ and $8|H|^2_g\,dV_g\leq\mathcal P$, the Cauchy--Schwarz inequality and Lemma~\ref{lem:cutoff} give
+\[
+I_N\leq CI_N^{1/2}\Bigl(\int_S|d\chi_N\wedge du\circ J|^2_g\,dV_g\Bigr)^{1/2}\leq CI_N^{1/2}.
+\]
+Thus $I_N$ is bounded, and monotone convergence gives $\int_S\mathcal P<\infty$.  Next take $f=\chi_N$ in \eqref{eq:stokes}.  With $S_N=\operatorname{supp}d\chi_N$,
+\[
+\Bigl|\int_Sd\chi_N\wedge\Xi\Bigr|\leq C\Bigl(\int_{S_N}|H|^2_g\,dV_g\Bigr)^{1/2}\Bigl(\int_S|d\chi_N\wedge du\circ J|^2_g\,dV_g\Bigr)^{1/2}\longrightarrow0,
+\]
+since $|H|^2_g$ is integrable and $S_N$ eventually misses every compact set.  Monotone convergence gives $\int_S\mathcal P=0$, so $H=0$ by continuity.  A smooth map with $\partial_{E'}\bar\partial u=0$ restricts to a harmonic map on every holomorphic disk, and is harmonic for every K\"ahler metric, since the tension field is the trace of $\partial_{E'}\bar\partial u$ and its conjugate.
+\end{proof}
+
+\subsection{Transverse disks}
+\begin{lemma}\autolabel{lem:transverse-disk}
+Let $f:\D\to\overline S$ be holomorphic with $f(\D^*)\subset S$, and suppose that $f(0)$ is a smooth point of $D$ at which $f$ is transverse to $D$.  Let $I$ be the holonomy of $f^*u$ around a positive circle about $0$.  Then for every $0<R<1$ there is $C_{f,R}$ with
+\[
+0\leq E^{f^*u}[\D_{r,R}]-\frac{\Delta_I^2}{2\pi}\log\frac Rr\leq C_{f,R},\qquad0<r<R .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose holomorphic coordinates $(w,z)$ near $f(0)$ with $D=\{z=0\}$ and $f(\zeta)=(0,\zeta)$: transversality makes a defining function $z_1$ for $D$ a parameter on the disk, so use $z=(z_1\circ f)^{-1}\circ z_1$ as normal coordinate and subtract $w(f(z))$ from a tangential coordinate.  On a product $W\times\D_\delta^*$, parallel transport along the simply connected $w$-disks identifies the restrictions $u_w=u(w,\cdot)$ with harmonic sections of one flat bundle with holonomy $I$; they are harmonic by Proposition~\ref{prop:surface-pluri}.
+
+Fix $R_0<\delta$.  By Theorem~\ref{thm:smooth-points}, the annular estimate holds for $u_w$ for almost every $w$; choose such $w_j\to0$.  By Theorem~\ref{thm:disk-dirichlet}, each $u_{w_j}$ has sub-logarithmic growth.  Let $v$ be the solution of Theorem~\ref{thm:disk-dirichlet} on $\D^*_{R_0}$ with the outer values of $u_0$, which are Lipschitz by interior regularity.  The distance $d(u_{w_j},v)$ is subharmonic and $o(\log(1/|z|))$, so Lemma~\ref{lem:sh-puncture} gives
+\[
+\sup_{0<|z|<R_0}d(u_{w_j},v)\leq\max_{|z|=R_0}d(u_{w_j},u_0)\longrightarrow0 .
+\]
+Hence $u_0=v$, and Theorem~\ref{thm:disk-dirichlet}(i) gives the upper bound for $R\leq R_0$.  For $R>R_0$ add the finite energy between the two circles.  Lemma~\ref{lem:circle-lower} gives the lower bound.
+\end{proof}
+
+\begin{theorem}[Pluriharmonic sections on surfaces]\autolabel{thm:surface}
+Let $\overline S$ be a connected smooth projective surface, $D\subset\overline S$ a simple normal crossing divisor, $S=\overline S\setminus D$, and $\rho:\pi_1(S)\to\Gamma$ a homomorphism whose action on $\overline{\TT}$ is proper.  Then the flat bundle $\widetilde S\times_\rho\overline{\TT}\to S$ admits a locally Lipschitz pluriharmonic section $u$, which is either constant or smooth with values in a single $\rho$-invariant stratum.  Its restriction to every holomorphic disk in $S$ is harmonic, and for every holomorphic disk transverse to $D$ at a smooth point, the conclusion of Lemma~\ref{lem:transverse-disk} holds.
+\end{theorem}
+
+\begin{proof}
+Combine Theorem~\ref{thm:surface-existence}, Lemma~\ref{lem:surface-stratum}, Proposition~\ref{prop:surface-pluri} and Lemma~\ref{lem:transverse-disk}.
+\end{proof}
+
+\section{Pluriharmonic sections in higher dimensions}\label{sec:higher}
+
+Let $M=\overline M\setminus\Sigma$ be a connected smooth quasiprojective variety of dimension $n\geq2$, where $\overline M$ is a smooth projective compactification with simple normal crossing boundary $\Sigma$, and let $\rho:\pi_1(M)\to\Gamma$ be a homomorphism whose action on $\overline{\TT}$ is proper.  Put $\mathbb E=\widetilde M\times_\rho\overline{\TT}\to M$, and for $x\in M$ write $\mathbb E_x$ for the fiber, with its distance $d_{\mathbb E_x}$.  We construct a pluriharmonic section of $\mathbb E$ by choosing compatible harmonic sections on algebraic curves in $M$.  The construction, by surfaces through finitely many curves and an ultrafilter argument, is new; it avoids the induction on dimension of \cite[\S2.10]{BDDM}, which requires uniqueness in every dimension.  For the local regularity of the resulting section we rely on \cite{BDDM}.
+
+\subsection{Restriction to curves}
+We use the Lefschetz theorem for a smooth pair in the form stated in \cite[Theorem~2.12]{BDDM}.
+
+\begin{lemma}\autolabel{lem:lefschetz}
+If $\overline Y\subset\overline M$ is a smooth very ample divisor transverse to all strata of $\Sigma$ and $Y=\overline Y\setminus\Sigma$, then the inclusion induces a surjection $\pi_1(Y)\to\pi_1(M)$.
+\end{lemma}
+
+If $\iota:Y\to M$ is the inclusion of a connected subvariety with $\iota_*$ surjective, let $\widetilde Y$ be the universal cover of $Y$ and $\rho_Y=\rho\circ\iota_*$.  The pullback $\iota^*\widetilde M$ is $\widetilde Y/\ker\iota_*$, so $\widetilde Y\times_{\rho_Y}\overline{\TT}=\iota^*\mathbb E$.  Thus sections of $\mathbb E$ restrict to sections of $\widetilde Y\times_{\rho_Y}\overline{\TT}$, and sections of the latter are maps $Y\to \mathbb E$ over $\iota$.  Since $\rho_Y$ and $\rho$ have the same image, $\rho_Y$ is proper.
+
+Let $\mathscr C$ be the set of smooth connected algebraic curves $C\subset M$, closed in $M$, for which $\pi_1(C)\to\pi_1(M)$ is surjective.  By Lemma~\ref{lem:lefschetz} applied successively, $\mathscr C$ contains the open parts of smooth complete intersections of sufficiently ample divisors transverse to $\Sigma$ and avoiding its crossings; through every point of $M$ there is such a curve.  For $C\in\mathscr C$, let $\mathcal H_C$ be the space of harmonic sections of $\mathbb E|_C$ with logarithmic energy growth at the punctures of the smooth completion of $C$.  By Lemma~\ref{lem:evaluation}, $(\mathcal H_C,d_C)$ is a nonempty bounded complete CAT(0) space, and evaluation at any $x\in C$ is an isometry onto a closed convex subset of $\mathbb E_x$.
+
+\subsection{Compatibility on finitely many curves}
+
+\begin{lemma}\autolabel{lem:surface-through-curves}
+For any $C_1,\dots,C_m\in\mathscr C$ there is an irreducible normal projective surface $\overline S\subset\overline M$ containing the reduced union $D=\bigcup_i\overline C_i$.
+\end{lemma}
+
+\begin{proof}
+If $n=2$, take $\overline S=\overline M$.  If $n\geq3$, let $\mathcal I_D$ be the ideal sheaf of $D$, fix a very ample $L$ and $d$ so large that $\mathcal I_D\otimes L^{d-1}$ is globally generated, and let $\overline S$ be the scheme-theoretic common zero locus of $n-2$ general sections of $\mathcal I_D\otimes L^d$.  On $\overline M\setminus D$, products of sections of $\mathcal I_D\otimes L^{d-1}$ and of $L$ separate points and tangent directions, so by Bertini $\overline S\setminus D$ is a smooth irreducible surface.  Every component of $\overline S$ has dimension at least two and so meets $\overline S\setminus D$; hence $\overline S$ is irreducible of codimension $n-2$, a local complete intersection, and Cohen--Macaulay.  At one smooth point of each component of $D$, global generation gives a surjection onto the twisted conormal fiber, of dimension $n-1$, so the $n-2$ general sections have independent differentials there.  By the Jacobian criterion $\overline S$ is smooth at the generic point of every component of $D$, so it satisfies $R_1$, and Serre's criterion shows that it is normal.
+\end{proof}
+
+\begin{lemma}\autolabel{lem:finite-compat}
+For any $C_1,\dots,C_m\in\mathscr C$ there are $h_i\in\mathcal H_{C_i}$ with $h_i(x)=h_j(x)$ in $\mathbb E_x$ for every $x\in C_i\cap C_j$.
+\end{lemma}
+
+\begin{proof}
+Take $\overline S$ as in Lemma~\ref{lem:surface-through-curves} and a projective resolution $\mu:\widehat S\to\overline S$, with further point blowups so that the reduced inverse image of $\overline S\setminus M$ is a simple normal crossing divisor and the strict transforms $\widehat C_i$ are smooth and meet it transversely at smooth points.  Put $S^\circ=\mu^{-1}(\overline S\cap M)$ and let $q:S^\circ\to M$ be induced by $\mu$.  The restriction of $\mu$ to $\widehat C_i\cap S^\circ$ is a proper birational morphism of smooth curves onto $C_i$, hence an isomorphism; its inverse gives $j_i:C_i\to S^\circ$ with $q\circ j_i=\iota_i$.  Since $(\iota_i)_*$ is surjective, so is $q_*$, and $\rho\circ q_*$ is proper.  Let $v$ be the section of $q^*\mathbb E\to S^\circ$ given by Theorem~\ref{thm:surface}, and put $h_i=j_i^*v$, a section of $(q\circ j_i)^*\mathbb E=\mathbb E|_{C_i}$.  It is harmonic because $v$ is harmonic on holomorphic disks, and it has logarithmic energy growth by the transverse disk estimate of Theorem~\ref{thm:surface}.  Thus $h_i\in\mathcal H_{C_i}$.
+
+Fix $x\in C_i\cap C_j$.  The fiber $F=\mu^{-1}(x)$ is compact and connected, by the connectedness of fibers of a proper birational morphism onto a normal variety.  Since $q$ is constant on $F$, $q^*\mathbb E|_F=F\times \mathbb E_x$, and $v(y)=(y,b(y))$ for a map $b:F\to \mathbb E_x$.  For each irreducible curve $A\subset F$ with normalization $\nu:A^\nu\to A$, the map $b\circ\nu$ is harmonic on the compact Riemann surface $A^\nu$, so for any $a\in A^\nu$ the function $d_{\mathbb E_x}(b\circ\nu,b(\nu(a)))^2$ is subharmonic and hence constant, equal to zero.  By connectedness $b$ is constant on $F$, and $h_i(x)=b(j_i(x))=b(j_j(x))=h_j(x)$.
+\end{proof}
+
+\subsection{Choosing compatible sections on all curves}
+Let $I$ be the set of finite subsets of $\mathscr C$, and for $A_0\in I$ put $I(A_0)=\{A\in I:A_0\subseteq A\}$.  Since $I(A_1)\cap\cdots\cap I(A_m)=I(A_1\cup\cdots\cup A_m)$, these sets form a base of a proper filter, and by the ultrafilter lemma there is an ultrafilter $\mathcal U$ on $I$ containing every $I(A_0)$.  For each $A\in I$, choose $h_C^A\in\mathcal H_C$ for $C\in A$ by Lemma~\ref{lem:finite-compat}, agreeing at every intersection point, and choose $h^A_C\in\mathcal H_C$ arbitrarily for $C\notin A$.  In the bounded complete CAT(0) space $\mathcal H_C$, let $h_C$ be the minimizer of
+\[
+h\longmapsto\lim_{A\to\mathcal U}d_C(h,h^A_C)^2 ,
+\]
+where the limit of a bounded real family along $\mathcal U$ is the unique $a$ such that $\{A:|a_A-a|<\epsilon\}\in\mathcal U$ for every $\epsilon>0$.  The minimizer exists and is unique, since the CAT(0) midpoint inequality makes minimizing sequences Cauchy.  For $x\in C$, $h_C(x)$ also minimizes $b\mapsto\lim_{A\to\mathcal U}d_{\mathbb E_x}(b,h^A_C(x))^2$ on all of $\mathbb E_x$: evaluation is an isometry onto a closed convex subset, and nearest-point projection onto it decreases the distance to each of its points.
+
+\begin{lemma}\autolabel{lem:compatible-family}
+If $x\in C\cap C'$ with $C,C'\in\mathscr C$, then $h_C(x)=h_{C'}(x)$.
+\end{lemma}
+
+\begin{proof}
+For $A\in I(\{C,C'\})$, $h^A_C(x)=h^A_{C'}(x)$.  Since $I(\{C,C'\})\in\mathcal U$, the functions $b\mapsto\lim_{\mathcal U}d_{\mathbb E_x}(b,h^A_C(x))^2$ and $b\mapsto\lim_{\mathcal U}d_{\mathbb E_x}(b,h^A_{C'}(x))^2$ coincide, so their unique minimizers $h_C(x)$ and $h_{C'}(x)$ agree.
+\end{proof}
+
+Define $u(x)=h_C(x)$ for any $C\in\mathscr C$ containing $x$.  By Lemma~\ref{lem:compatible-family}, $u$ is a well-defined section of $\mathbb E$ with $u|_C=h_C$ for every $C\in\mathscr C$.
+
+\subsection{Regularity and pluriharmonicity}
+
+\begin{proposition}\autolabel{prop:global-regularity}
+The section $u$ is locally Lipschitz, its restriction to every holomorphic disk in $M$ is harmonic, and it is harmonic for the Euclidean metric of every holomorphic coordinate chart.  Its lift $\widetilde u$ is either constant or a smooth pluriharmonic map into a single $\rho$-invariant stratum $\TT_\sigma$; in particular $u$ is harmonic for every K\"ahler metric on $M$.
+\end{proposition}
+
+\begin{proof}
+\emph{Lipschitz bound.}  By \cite[Proposition~2.9 and Claim~2.23]{BDDM}, every $p\in M$ has coordinates $z_i=s_i/s_0$, $1\leq i\leq n$, on a polydisk $U$, given by sections of a common very ample line bundle with $s_0$ nonvanishing on $U$.  Each coordinate disk $\{z_j=c_j,\ j\neq i\}$ lies in a curve $C_w\in\mathscr C$, a complete intersection of hypersurfaces transverse to $\Sigma$ and avoiding its crossings, and these curves form a topologically trivial family over the parameter polydisk.
+
+Following the method of \cite[proof of Theorem~2.1, Step~2]{BDDM}, we make the energy bound uniform.  After shrinking the parameter polydisk, choose disjoint holomorphic product coordinates at the marked points on the completed curves.  Trivialize the smooth family so as to preserve these coordinates on smaller disks.  Indeed, the product lifts of the parameter vector fields there extend to smooth lifts by a partition of unity, and integration along radial paths gives the trivialization.  Use flat transport along these paths to carry a fixed prototype to the nearby fibers.  On each end it is still the constant-speed model of Lemma~\ref{lem:disk-prototype}, with the same leading energy.  On the compact complement its energy is uniformly bounded by smooth dependence of the trivialization and the metrics, after shrinking once more.  Thus the excess in \eqref{eq:curve-core} is uniformly bounded.  The section given by Theorem~\ref{thm:curve-existence} on $C_w$ consequently has uniformly bounded energy on the coordinate disks in a smaller chart.  By Theorem~\ref{thm:comparison}, $h_{C_w}$ has the same energy density as that section, so the same bound holds for $h_{C_w}$.  The interior Lipschitz estimate gives a common Lipschitz constant $L$ along the coordinate disks, and changing one coordinate at a time gives $d(u(z),u(z'))\leq L\sum_i|z_i-z'_i|$.
+
+\emph{Harmonicity on holomorphic disks.}  After shrinking and relabeling, an embedded holomorphic disk in the chart is a graph $(t,f_2(t),\dots,f_n(t))$.  Approximate the $f_j$ by Taylor polynomials $P_j$, homogenize $z_j-P_j(z_1)$ using $s_0$, and perturb the resulting sections arbitrarily little so that their common zero set is a smooth connected complete intersection transverse to the boundary and avoiding its crossings; its open part lies in $\mathscr C$.  By the implicit function theorem, these zero sets contain graphs converging locally uniformly to the given graph, and $u$ is harmonic on each.  The limit is harmonic, by comparison with the harmonic replacement of the limit and the maximum principle.  A nonconstant holomorphic disk is locally embedded off isolated critical points, where the removable singularity theorem for finite-energy harmonic maps applies; constant disks are trivial.
+
+\emph{Euclidean harmonicity.}  Since $u$ is locally Lipschitz and harmonic on every coordinate disk, the slicing argument of \cite[proof of Theorem~2.1, Step~2]{BDDM} shows that $u$ is harmonic for the Euclidean metric of the chart.  Indeed, the energy of a competitor on a polydisk is the sum over coordinate directions of the integrals of its slice energies.  In each direction almost every slice has the prescribed trace, so its energy is at least that of the corresponding slice of $u$.
+
+\emph{Smoothness and pluriharmonicity.}  By Theorem~\ref{ysun}, applied to the harmonic map $\widetilde u$ on each coordinate ball, every point of $\widetilde M$ has a neighborhood on which $\widetilde u$ is constant or maps smoothly into a single stratum.  As in the proof of Lemma~\ref{lem:surface-stratum}, the stratum containing $\widetilde u(x)$ is locally constant, hence constant, in $x$, and equivariance shows that it is $\rho$-invariant.  If $\widetilde u$ is not constant, it is a smooth map into the K\"ahler manifold $\TT_\sigma$ that is harmonic on every holomorphic disk.  On the complex line in direction $\xi$ this gives $\sum_{i,j}\xi^i\bar\xi^j\nabla_{\bar j}\partial_iu=0$, and polarization gives $\nabla_{\bar j}\partial_iu=0$, so $u$ is pluriharmonic.  Its trace in any K\"ahler metric vanishes, so $u$ is harmonic for every K\"ahler metric as a map into $\TT_\sigma$, and hence as a map into $\overline{\TT}$: on small balls its image lies in a closed convex ball of $\TT_\sigma$, which is geodesically convex in $\overline{\TT}$, and nearest-point projection onto such a ball decreases the energy of competitors.
+\end{proof}
+
+\subsection{Energy growth on arbitrary punctured disks}
+
+\begin{lemma}\autolabel{lem:all-disks}
+Let $u$ be the section of Theorem~\ref{thm:curve-existence} if $\dim_\C M=1$, and the section constructed above if $\dim_\C M\geq2$.  Let $f:\D^*\to M$ extend holomorphically over $0$ to a smooth projective compactification with simple normal crossing boundary, and let $g_f$ be the holonomy of $f^*\mathbb E$ around a positive circle.  Then for each $0<R<1$ there is $C_{f,R}$ with
+\[
+0\leq E^{f^*u}[\D_{r,R}]-\frac{\Delta_{g_f}^2}{2\pi}\log\frac Rr\leq C_{f,R},\qquad 0<r<R .
+\]
+In particular, $f^*u$ has logarithmic energy growth in the sense of Definition~\ref{def:disk-growth}.
+\end{lemma}
+
+For Euclidean buildings, a statement of this kind is \cite[\S4.2, Theorem~4.7, (4.7)]{BDDM}; the following proof uses only the punctured-disk theory and the curves of $\mathscr C$.
+
+\begin{proof}
+If $f(0)\in M$, the pullback has finite energy on a smaller closed disk and trivial holonomy.  In dimension one, a nonconstant map at a puncture has the form $z(t)=t^ka(t)$ with $a(0)\neq0$; the section on the target curve has sub-logarithmic growth by Theorem~\ref{thm:disk-dirichlet}, hence so does $f^*u$, and Corollary~\ref{cor:disk-converse} gives the estimate.  Assume $n\geq2$ and $f(0)\in\Sigma$.
+
+First let $p$ be a smooth point of the boundary of some simple normal crossing compactification.  Choose a sufficiently high very ample power, a section $s_0$ nonzero at $p$, and general sections $s_1,\dots,s_{n-1}$ vanishing at $p$ whose ratios $w_j=s_j/s_0$ have independent differentials on $T_p\Sigma$.  By Bertini away from $p$, applied also on the boundary strata, and the prescribed independence at $p$, the curves cut out by $s_j-\lambda_js_0=0$ are, for all small $\lambda$, smooth connected complete intersections transverse to the strata, and Lemma~\ref{lem:lefschetz} puts their open parts in $\mathscr C$.  This works after any sequence of blowups at boundary points, since $\mathscr C$ is defined using only $M$.  With a local defining function $z$ of the boundary, $(w_1,\dots,w_{n-1},z)$ are coordinates at $p$, and $w=\lambda$ are normal disks on these curves.  Identify the flat bundles on the punctured slices by transport in the $w$-directions and write $u_\lambda$ for the restrictions.  Each $u_\lambda$ has logarithmic, hence sub-logarithmic, growth, and $d(u_\lambda,u_0)$ is subharmonic and $o(\log(1/|z|))$ on the punctured disk.  Lemma~\ref{lem:sh-puncture} bounds it by its maximum on an outer circle, which is bounded uniformly for $\lambda$ in a smaller closed ball.  Hence along any holomorphic graph $(w(z),z)$ the section stays within bounded distance of $u_0(z)$, and so has sub-logarithmic growth.
+
+For a nonconstant $f$, let the branch be the germ at $f(0)$ of the image of $f$, parametrized by its normalization $\C\{\tau\}\supset A$, where $\dim_\C\C\{\tau\}/A<\infty$.  If the branch is singular, choose a coordinate $x$ of least positive order along it; in the $x$-chart of the point blowup, the local ring of the strict transform contains $A$ and the ratios $x_i/x$, and it is strictly larger than $A$, since otherwise the maximal ideal of $A$ would be $(x)$ and the branch would be smooth.  So finitely many point blowups make the branch smooth.  Further blowups at its intersection with the boundary make it transverse to a single boundary component: a component of contact order $m$ has contact order $m-1$ on its strict transform.  These blowups have centers in the boundary, preserve simple normal crossings, and do not change $M$.  In the resulting chart the strict transform is a graph over the transverse coordinate $z$, and $z(t)=t^ka(t)$ with $a(0)\neq0$, so $\log(1/|z(t)|)=k\log(1/|t|)+O(1)$.  A sector in $t$ meets finitely many lifts of a $z$-sector, so $f^*u$ has sub-logarithmic growth.  It is harmonic by Proposition~\ref{prop:global-regularity}, and $g_f$ is semisimple.  Corollary~\ref{cor:disk-converse}, applied on a smaller disk with its own Lipschitz outer trace, gives the upper bound after rescaling, and Lemma~\ref{lem:circle-lower} gives the lower bound.  Enlarging the outer radius changes only the constant.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{theorem}\autolabel{thm:existence-WP}
+Let $M$ be a connected smooth quasiprojective variety and $\rho:\pi_1(M)\to\Gamma$ a homomorphism whose action on $\overline{\TT}$ is proper.  Then there is a locally Lipschitz $\rho$-equivariant map $\widetilde u:\widetilde M\to\overline{\TT}$ with the following properties.
+\begin{itemize}
+\item[(a)] $\widetilde u$ is harmonic for the Euclidean metric of every holomorphic coordinate chart and for every K\"ahler metric on $M$, and its restriction to every holomorphic disk is harmonic.
+\item[(b)] $\widetilde u$ is either constant or a smooth pluriharmonic map into a single $\rho$-invariant stratum $\TT_\sigma$.
+\item[(c)] If $f:\D^*\to M$ extends holomorphically over the origin to a smooth projective compactification of $M$ with simple normal crossing boundary, the pullback of $\widetilde u$ by $f$ satisfies the estimate of Lemma~\ref{lem:all-disks}.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+If $\dim_\C M=1$, take the lift of the section of Theorem~\ref{thm:curve-existence}; (a) and (b) follow from Theorem~\ref{ysun} as in Lemma~\ref{lem:surface-stratum}, since on a curve harmonicity is conformally invariant, and (c) is Lemma~\ref{lem:all-disks}.  If $\dim_\C M\geq2$, combine Proposition~\ref{prop:global-regularity} and Lemma~\ref{lem:all-disks}.
+\end{proof}
+
+
+\section{Equivariant pluriharmonic maps into Teichm\"uller space}
+\label{sec:existence}
+
+In this section we prove Theorem~\ref{theorem:pluriharmonic}.  The existence statements fit together as follows.  For $\rho$ acting properly on $\overline{\TT}$, Theorem~\ref{thm:existence-WP} gives an equivariant map into $\overline{\TT}$ that is constant or smooth into a single stratum.  For $\rho$ sufficiently large, Proposition~\ref{prop:existence} shows that this map takes values in $\TT$ and has logarithmic energy growth.  Theorem~\ref{thm:unique} proves uniqueness.  We use the notions of equivariant maps and sections from Section~\ref{subsec:flat} and of pluriharmonicity from Section~\ref{sec:surface-pluri}.  The total energy of an equivariant map may be infinite; the logarithmic growth condition below controls the energy near the boundary.
+
+\subsection{Existence}
+
+\begin{proposition}\autolabel{prop:existence}
+Let $M$ be a connected smooth quasiprojective variety and let $\rho:\pi_1(M)\to\Gamma$ be sufficiently large.  Then there exists a smooth $\rho$-equivariant pluriharmonic map
+\[
+\widetilde u:\widetilde M\longrightarrow\TT
+\]
+of logarithmic energy growth.
+\end{proposition}
+
+\begin{proof}
+By Section~\ref{sec:MCG}, $\rho$ acts properly on $\overline{\TT}$.  Let $\widetilde u:\widetilde M\to\overline{\TT}$ be the map of Theorem~\ref{thm:existence-WP}.
+
+\emph{The image lies in $\TT$.}
+By Theorem~\ref{thm:existence-WP}(b), $\widetilde u$ is constant or maps into a single $\rho$-invariant stratum $\TT_\sigma$.  A constant value would be fixed by the pseudo-Anosov elements of the image of $\rho$, which have no fixed point in $\overline{\TT}$.  A nonempty $\sigma$ would be an essential multicurve invariant under a pseudo-Anosov element, which is impossible.  Hence $\sigma=\varnothing$, and $\widetilde u$ is a smooth pluriharmonic map into $\TT$.
+
+\emph{Logarithmic energy growth.}
+Let $f:\mathbb D^*\to M$ have no essential singularity at the origin, so that $f$ extends holomorphically to a smooth projective compactification $\overline M$.  By Hironaka's theorem on log resolution, that is, principalization of the ideal sheaf of $\overline M\setminus M$ \cite{hironaka,kollar-resolution}, there is a finite sequence of blow-ups $\mu:\overline M_1\to\overline M$ along smooth centers lying over $\overline M\setminus M$ such that $\overline M_1\setminus M$ is a simple normal crossing divisor.  In particular, $\mu$ is an isomorphism over $M$.  By Lemma~\ref{lem:disk-lifting}, the extension of $f$ lifts to $\overline M_1$.  Theorem~\ref{thm:existence-WP}(c), with $R=\frac12$, therefore shows that $f^*u$ satisfies \eqref{eq:loggrowth}.
+\end{proof}
+
+\subsection{Uniqueness}
+
+\begin{proposition}\autolabel{prop:unique-curve}
+Let $C$ be a smooth connected algebraic curve and let $\rho:\pi_1(C)\to\Gamma$ be sufficiently large.  If $u,v:\widetilde C\to\TT$ are $\rho$-equivariant harmonic maps of logarithmic energy growth, then $u=v$.
+\end{proposition}
+
+\begin{proof}
+Pluriharmonicity on a curve is harmonicity.
+
+\emph{Step 1: $u$ and $v$ are harmonic sections into $\overline{\TT}$.}
+Let $p\in\widetilde C$.  Since $\TT$ is open in $\overline{\TT}$, there is $r>0$ such that the closed ball $\overline B$ of radius $r$ about $u(p)$ in $\overline{\TT}$ lies in $\TT$ and is a geodesically convex ball of the smooth nonpositively curved manifold $\TT$.  On a small disk $U$ about $p$ with $u(\overline U)\subset B$, the smooth harmonic map $u|_U$ minimizes energy among maps into $\overline B$ with its boundary values, by convexity of energy for maps into a convex ball of nonpositive curvature.  Every competitor into $\overline{\TT}$ can be composed with the nearest-point projection onto the closed convex set $\overline B$, which is $1$-Lipschitz \cite[Chapter~II.2, Proposition~2.4]{bridson-haefliger} and does not increase energy.  Hence $u$ is locally energy minimizing into $\overline{\TT}$, and likewise $v$.  Restricted to punctured coordinate disks, Definition~\ref{def:growth-general} shows that both have logarithmic energy growth in the sense of Definition~\ref{def:curve-growth}.
+
+\emph{Step 2: if $D>0$, then $u$ maps a neighborhood of each point into a geodesic.}
+We follow the proof of \cite[Theorem~1.2(i)]{daskal-meseRS}, which treats targets that are locally CAT($-\kappa$) at every point.  The completion $\overline{\TT}$ is not, but the maps $u,v$ take values in $\TT$, which suffices.  Let $u_s(x)$ be the point at parameter $s\in[0,1]$ of the geodesic from $u(x)$ to $v(x)$.  By Theorem~\ref{thm:comparison}, $d(u,v)\equiv D$, each $u_s$ is harmonic, and $|(u_s)_*(V)|=|u_*(V)|$ almost everywhere for every $V$.  Fix $p\in\widetilde C$.  Since $u(p)\in\TT$ and the Weil--Petersson sectional curvature is negative and continuous, there are $R,\kappa>0$ such that the closed ball $B$ of radius $R$ about $u(p)$ in $\overline{\TT}$ is a compact subset of $\TT$ on which the curvature is at most $-\kappa$.  The ball $B$ is convex in the CAT(0) space $\overline{\TT}$, so with the induced metric it is complete, simply connected and locally CAT($-\kappa$), hence CAT($-\kappa$) \cite[Theorem~II.4.1]{bridson-haefliger}.  Choose $s_0\in(0,1]$ and a neighborhood $U$ of $p$ with $u_s(U)\subset B$ for $0\leq s\leq s_0$.  If $D>0$, then $d(u,u_{s_0})\equiv s_0D>0$, and the pair $u,u_{s_0}$ has constant distance and equal directional energies.  The midpoint $u_{s_0/2}$ has the same directional energies as well.  Applying the local argument of \cite[\S5, proof of Theorem~2]{mese-uniqueness} inside the CAT($-\kappa$) ball $B$, we conclude that $u$ maps a neighborhood of $p$ into a geodesic.
+
+\emph{Step 3: if $D>0$, the image of $u$ lies in a $\rho$-invariant geodesic line.}
+If $u$ is constant, its value is fixed by the pseudo-Anosov elements of $\rho(\pi_1(C))$, which have no fixed point in $\TT$.  Thus $u$ is not constant, and by unique continuation for harmonic maps into a smooth manifold it is not constant on any open set.  Since geodesics in $\TT$ are uniquely determined by any nontrivial subarc, the local geodesics of Step~2 agree on overlaps.  As $\widetilde C$ is connected, $u(\widetilde C)$ lies in a single maximal geodesic $c:I\to\TT$, where $I\subset\mathbb R$ is an open interval.  For $\gamma\in\pi_1(C)$, equivariance gives $\rho(\gamma)u(\widetilde C)=u(\widetilde C)$, so $\rho(\gamma)c$ is a maximal geodesic containing the same nontrivial arc, and $\rho(\gamma)c=c$.
+
+Let $f$ be a pseudo-Anosov element of $\rho(\pi_1(C))$.  It acts on $I$ by an isometry without fixed points, so by a translation, and hence $I=\mathbb R$: $c$ is a complete geodesic line in $\TT$ translated by $f$.
+
+\emph{Step 4: contradiction with sufficient largeness.}
+Recall Definition~\ref{def:large}.  Let $f,g$ be independent pseudo-Anosov elements of the image.  Fix a torsion-free finite-index subgroup of $\Gamma$, and choose $m,n\geq1$ such that $f^m$ and $g^n$ lie in it.  Both translate the line $c$, so the commutator $h=[f^m,g^n]$ acts on $c$ as a translation by zero and fixes $c$ pointwise.  Since $\Gamma$ acts properly discontinuously on $\TT$, point stabilizers are finite, so $h$ has finite order.  As $h$ lies in a torsion-free group, $h=1$, and $f^m$ and $g^n$ commute.  Then $g^n$ permutes the two fixed points of $f^m$ in $\mathcal{PMF}$, which are those of $f$, so $g^{2n}$ fixes them.  A pseudo-Anosov class has exactly two fixed points in $\mathcal{PMF}$, so $g^{2n}$, and hence $g$, has the same fixed points as $f$.  This contradicts independence.
+
+Therefore $D=0$, that is, $u=v$.
+\end{proof}
+
+\begin{theorem}\autolabel{thm:unique}
+Let $M$ be a connected smooth quasiprojective variety and let
+$\rho:\pi_1(M)\to\Gamma$ be sufficiently large.
+If $u,v:\widetilde M\to\TT$ are $\rho$-equivariant
+pluriharmonic maps of logarithmic energy growth, then $u=v$.
+\end{theorem}
+
+\begin{proof}
+If $M$ is a curve, this is Proposition~\ref{prop:unique-curve}.
+
+Now let $n=\dim_{\mathbb C}M\geq2$. Choose a smooth projective
+compactification $\overline M$ with simple normal crossing boundary $D$.
+For any $x\in M$, Bertini and the quasiprojective Lefschetz theorem
+give a smooth sufficiently ample complete-intersection curve
+$\overline C$ through $x$, transverse to $D$ and avoiding its
+higher-codimension strata, such that
+\[
+ C=\overline C\setminus D,\qquad
+ \iota_*:\pi_1(C)\twoheadrightarrow\pi_1(M).
+\]
+See Lemma~\ref{lem:lefschetz} and Section~\ref{sec:higher}. Hence
+$\rho_C=\rho\circ\iota_*$ has the same image as $\rho$ and is
+sufficiently large.
+
+Let $\widetilde C$ be the universal cover of $C$, and choose an
+$\iota_*$-equivariant lift
+$\widetilde\iota:\widetilde C\to\widetilde M$.
+The maps $u\circ\widetilde\iota$ and $v\circ\widetilde\iota$ are
+$\rho_C$-equivariant harmonic maps with logarithmic energy growth.
+Proposition~\ref{prop:unique-curve} makes them equal. Consequently $u$ and $v$ agree
+above $x$; equivariance gives agreement at every lift of $x$.
+As $x$ is arbitrary, $u=v$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{theorem:pluriharmonic}}
+Existence is Proposition~\ref{prop:existence}, and uniqueness is Theorem~\ref{thm:unique}. \qed
+
+  
+  
+ 
+
+
+\part{Holomorphic rigidity}\label{part:II}
+
+\section{Maximality at infinity}
+\label{sec:maximality}
+
+\subsection{Definition of maximality}
+
+We introduce the condition at infinity that replaces the
+codimension-three compactification hypothesis of
+\cite{daskal-meseHR}. It requires that every holomorphic disk meeting the boundary only at its center have local monodromy with nontrivial image under the given representation.  
+
+\begin{definition}[Maximality at infinity]
+\autolabel{def:maximality}
+Let $X$ be a connected smooth quasiprojective variety and let
+$\rho:\pi_1(X)\to G$ be a homomorphism. Choose a projective
+compactification $X\subset\cX$. The pair $(X,\rho)$ is
+\emph{maximal} if, for every holomorphic map
+$a:\D\to\cX$ satisfying
+\[
+a(\D^*)\subset X,
+\qquad
+a(0)\in\cX\setminus X,
+\]
+the composition
+\[
+\pi_1(\D^*)\simeq\Z
+\xrightarrow{(a|_{\D^*})_*}
+\pi_1(X)
+\xlongrightarrow{\rho}
+G
+\]
+is nontrivial. Choices of basepoints and
+connecting paths affect this homomorphism only by conjugation.
+\end{definition}
+
+For a maximal pair $(X,\rho)$, the homomorphism in Definition~\ref{def:maximality} has infinite image.  Otherwise, precomposing $a$ with $t\mapsto t^N$ for a suitable $N\geq1$ would produce a boundary disk with trivial monodromy under $\rho$.
+
+This formulation of maximality is due to Brunebarbe
+\cite[Definition~3.1]{Brunebarbe}, who also discusses its connection
+with properness in the theory of period maps \cite[Proposition~3.4]{Brunebarbe}.
+In Section~\ref{sec:holomorphic-properness}, we combine
+it with the Kobayashi hyperbolicity of $\MM'$ to prove properness of the
+holomorphic homotopy equivalence $M\to\MM'$.
+
+Maximality is independent of the chosen compactification \cite[Remark~3.2]{Brunebarbe}; Lemma~\ref{lem:disk-lifting} gives a direct way to compare compactifications.
+
+\begin{remark}\label{rem:local-maximality}
+Maximality can be checked locally.  Choose a smooth projective compactification $\cX$ whose boundary $D$ is a simple normal crossing divisor.  Near $p\in D$, choose coordinates $(z^1,\ldots,z^n)$ with $D=\{z^1\cdots z^k=0\}$, and let $\mu_p:\Z^k\cong\pi_1(U\cap X)\to\pi_1(X)$ be induced by inclusion, where the standard generators are small loops around the local branches of $D$.  Then $(X,\rho)$ is maximal if and only if
+\[
+\ker(\rho\circ\mu_p)\cap\Z_{\geq0}^k=\{0\}
+\qquad\text{for every }p\in D.
+\]
+Indeed, a disk $a$ centered at $p$ with $a(\D^*)\subset X$ has $z^j(a(t))=t^{n_j}v_j(t)$ with $v_j(0)\neq0$ and $n_j\geq1$ for $j\leq k$, and its local monodromy is $\mu_p(n_1,\ldots,n_k)$.  Conversely, every nonzero $(n_1,\ldots,n_k)\in\Z^k_{\geq0}$ arises from the disk $z^j(a(t))=t^{n_j}$ when $n_j>0$, with the remaining coordinates small nonzero constants, after shrinking the disk.  When some $n_j=0$, the center lies on a nearby stratum, and the meridians are identified in the same coordinate chart.  In particular, if $\gamma_1,\ldots,\gamma_k$ are the classes of small loops around the local branches of $D$ at $p$, then $\rho(\gamma_1)^{a_1}\cdots\rho(\gamma_k)^{a_k}\neq1$ for every nonzero $(a_1,\ldots,a_k)\in\Z_{\geq0}^k$.
+\end{remark}
+
+\subsection{Maximality of a finite cover of moduli space}
+
+\begin{lemma}\autolabel{lem:moduli-maximal}
+Let $\Gamma'\subset\Gamma$ be a torsion-free subgroup of finite index and $\MM'=\TT/\Gamma'$.  Then the pair $(\MM',\mathrm{id}_{\Gamma'})$ is maximal.
+\end{lemma}
+
+\begin{proof}
+Choose a compactification $\overline{\MM'}$ such that $q:\MM'\to\MM$ extends to a holomorphic map
+\[
+\overline q:\overline{\MM'}\longrightarrow\overline{\MM},
+\qquad
+\overline q^{-1}(\MM)=\MM',
+\]
+by normalizing the Deligne--Mumford compactification $\overline{\MM}$ in the function field of $\MM'$.
+
+Let $a:\D\to\overline{\MM'}$ satisfy
+$a(\D^*)\subset\MM'$ and
+$a(0)\in\overline{\MM'}\setminus\MM'$, and set
+\[
+\gamma=(a|_{\D^*})_*(1)\in
+\pi_1(\MM')\simeq\Gamma',
+\]
+where $1$ denotes the positive generator of $\pi_1(\D^*)\simeq\mathbb Z$.  For the analytic description of the local quotient charts and their identification with the Deligne--Mumford compactification, see \cite[Proposition~12.2 and Theorem~13.1]{HubbardKoch}.
+
+The quotient $\MM'$ carries the pullback of the universal curve over the moduli stack.  Pulling back by $a|_{\D^*}$ gives a family $\mathcal C$ of smooth genus-$g$ curves.  More precisely, the germ of $a$ defines a morphism from $\operatorname{Spec}\C\{t\}$ to $\overline{\MM'}$ whose generic point lies in $\MM'$.  Apply stable reduction \cite[Corollary~(2.7)]{DeligneMumford} to the curve over the fraction field of this discrete valuation ring.  By convergent Puiseux expansion, after a further finite extension if necessary, the base change is $t=s^N$ for some $N\geq1$.  The stable model and the generic isomorphism are of finite presentation, so they give a stable family on a smaller disk agreeing with the pulled-back family on the punctured disk.  By separatedness its central moduli point is $\overline q(a(0))\in\overline\MM\setminus\MM$.  Thus the central fiber is singular.
+
+By the Picard--Lefschetz formula for a nodal degeneration, up to conjugation in $\Gamma$,
+\[
+\gamma^N=T_{c_1}^{m_1}\cdots T_{c_r}^{m_r},
+\qquad r\geq 1,\quad m_i\in\mathbb Z_{>0},
+\]
+where the $c_i$ are the pairwise disjoint, pairwise
+nonisotopic essential simple closed curves that collapse
+to the nodes of the central fiber, and $T_{c_i}$
+denotes the positive Dehn twist about $c_i$.  Near the $i$th node the family has the form $xy=t^{m_i}u_i(t)$ with $u_i(0)\neq0$, which accounts for the exponent $m_i$.
+These Dehn twists generate a free abelian subgroup of rank $r$ in
+$\Gamma$, so the product is nontrivial.
+Thus $\gamma\neq 1$, proving maximality.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:moduli-maximal} concerns the smooth cover $\MM'$, whose fundamental group is $\Gamma'$.  The coarse moduli space $\MM$ is simply connected \cite{Maclachlan}, so it is not maximal with respect to its ordinary fundamental group.  This is compatible with Lemma~\ref{lem:moduli-maximal}, since the map $\MM'\to\MM$ is branched along the locus with nontrivial effective stabilizer (in genus two one first divides out the hyperelliptic involution).
+\end{remark}
+
+\section{From pluriharmonic to holomorphic}
+\label{sec:phtoh}
+
+\subsection{Standing assumptions}\label{subsec:standing}
+From now on we assume the hypotheses of Theorem~\ref{thm:HR}.  Thus $\Gamma'$ is a torsion-free finite-index subgroup of $\Gamma$, $M=\widetilde M/\Gamma'$, $\MM'=\TT/\Gamma'$, and the pair $(M,\operatorname{id}_{\pi_1(M)})$ is maximal.
+Let $\rho:\pi_1(M)\simeq\Gamma'\hookrightarrow\Gamma$ be the inclusion.  By the paragraph following Definition~\ref{def:large}, $\rho$ is sufficiently large.  Thus Theorem~\ref{theorem:pluriharmonic} gives a $\rho$-equivariant
+pluriharmonic map
+$
+ \widetilde u:\widetilde M\to\TT
+$
+of logarithmic energy growth, which descends to a pluriharmonic map
+\begin{equation} \label{u}
+u:M\to\MM'
+\end{equation}
+inducing the identity $\pi_1(M)\simeq\Gamma'\simeq\pi_1(\MM')$.  Since $M$ and $\MM'$ are $K(\Gamma',1)$ spaces, $u$ is a homotopy equivalence.  Sections~\ref{sec:phtoh}--\ref{sec:fullMCG} prove that $u$ is
+biholomorphic or anti-biholomorphic and that $\widetilde u$ is equivariant under the full mapping class group.
+
+\begin{proposition}\autolabel{hol}
+The pluriharmonic map  $u:M \to \MM'$ of \eqref{u} is a
+holomorphic or conjugate holomorphic homotopy equivalence.
+\end{proposition}
+
+\subsection{The rank of $u$}
+\label{subsec:rank}
+We show that $u$ has real rank at least $4g-5\geq3$ at some point.
+
+The following elementary rank obstruction follows from the de Rham theorem with local coefficients. Since we will apply it to a local system whose fibers may be infinite-dimensional, we include a proof for completeness. For finite-dimensional local systems, the result follows from the standard de Rham theorem for flat vector bundles (cf.~\cite[Section~7.2, pp.~99--101]{EtingofFrenkelKirillov}). For local systems with arbitrary real vector-space fibers, the same conclusion follows from the abstract de Rham theorem for resolutions of sheaves; see \cite{Bredon}.  Every local system \(\mathscr V\) is a locally constant sheaf of real vector spaces. If its fibers are finite-dimensional, then \(\mathscr V\) is also the sheaf of parallel sections of an associated finite-rank flat real vector bundle over \(Y\).
+
+\begin{lemma}\autolabel{highrank}
+Let $f:X\to Y$ be a smooth homotopy equivalence between connected
+smooth manifolds, and let $\mathscr V$ be a local system of real vector
+spaces on $Y$.  If the singular cohomology with local coefficients is nonzero; i.e.
+\[
+H^d(Y;\mathscr V)\neq0
+\]
+for some $d\geq1$, then there exists $x \in X$ such that 
+\[
+\operatorname{rank}_{\mathbb R}(df_x)\geq d.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+\mathscr A_Y^k(\mathscr V)
+:=
+\mathscr A_Y^k\otimes_{\mathbb R_Y}\mathscr V
+\]
+where $\mathscr A_Y^k$ denote the sheaf of smooth real
+$k$-forms and $\mathbb R_Y$ the constant sheaf.
+The de Rham complex with local coefficients
+\[
+0\longrightarrow\mathscr V
+\longrightarrow
+\mathscr A_Y^0(\mathscr V)
+\xrightarrow{d}
+\mathscr A_Y^1(\mathscr V)
+\xrightarrow{d}\cdots
+\]
+is a fine resolution of $\mathscr V$.  Hence
+\[
+H^k\bigl(\Gamma(Y,\mathscr A_Y^\bullet(\mathscr V))\bigr)
+\simeq
+H^k(Y;\mathscr V).
+\]
+This follows from \cite[Chapter~III, \S3]{Bredon}, where local systems with arbitrary fibers are considered; thus, the result applies directly in the present setting.  The same holds on $X$ with
+coefficients in $f^{-1}\mathscr V$.
+
+Suppose, to the contrary, that
+\[
+\operatorname{rank}_{\mathbb R}(df_x)<d
+\qquad\text{for every }x\in X.
+\]
+Then the pullback of every ordinary $d$-form on $Y$ vanishes.
+Consequently,
+\[
+f^*:
+\Gamma\bigl(Y,\mathscr A_Y^d(\mathscr V)\bigr)
+\longrightarrow
+\Gamma\bigl(X,\mathscr A_X^d(f^{-1}\mathscr V)\bigr)
+\]
+is the zero map.  By naturality of the de Rham comparison, the induced
+map
+\[
+f^*:H^d(Y;\mathscr V)
+\longrightarrow
+H^d(X;f^{-1}\mathscr V)
+\]
+is therefore zero.
+
+On the other hand, since $f$ is a homotopy equivalence, homotopy
+invariance of singular cohomology with local coefficients implies that
+this same map is an isomorphism.  This contradicts
+$H^d(Y;\mathscr V)\neq0$.
+\end{proof}
+
+We now specify the coefficient system we will use.  Let $\mathscr R$ be the local system on
+\[
+\MM'=\TT/\Gamma'
+\]
+associated to the left regular $\Gamma'$-module
+\[
+\mathbb R[\Gamma']
+=
+\bigoplus_{\gamma\in\Gamma'}\mathbb R e_\gamma
+\]
+which is infinite-dimensional because $\Gamma'$ is infinite. 
+
+\begin{lemma}\autolabel{lem:hol-local-cohomology}
+We have
+\begin{equation}\label{eq:hol-local-cohomology}
+H^{4g-5}(\MM';\mathscr R)\neq 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the virtual duality theorem of Harer
+\cite{harer-vcd} and Ivanov
+\cite[Theorem~6.6]{ivanov-duality}, the torsion-free finite-index
+subgroup $\Gamma'$ is a duality group of dimension $4g-5$, with integral
+dualizing module
+\[
+H^{4g-5}\bigl(\Gamma';\mathbb Z[\Gamma']\bigr)
+\cong
+\widetilde H_{2g-2}\bigl(\mathcal C(S);\mathbb Z\bigr).
+\]
+The curve complex $\mathcal C(S)$ has the homotopy type of a nonempty
+wedge of $(2g-2)$-spheres.  Hence $H^{4g-5}\bigl(\Gamma';\mathbb Z[\Gamma']\bigr)$ is a nonzero free
+abelian group; see \cite[Theorem~1.1 and \S1.2]{broaddus}.
+
+Passing to real coefficients gives
+\[
+H^{4g-5}\bigl(\Gamma';\mathbb R[\Gamma']\bigr)
+\cong H^{4g-5}\bigl(\Gamma';\mathbb Z[\Gamma'] \otimes_{\mathbb Z}\mathbb R\bigr)  \cong 
+H^{4g-5}\bigl(\Gamma';\mathbb Z[\Gamma']\bigr) \otimes_{\mathbb Z}\mathbb R
+\neq0.
+\]
+For the second isomorphism above,  we used that $\Gamma'$ is of type $\mathrm{FP}$ and that
+$\mathbb R$ is flat over $\mathbb Z$ \cite[Definition~2.8 and \S4.2, (4.2)]{brown-lectures}.  Indeed, in a resolution by finitely generated projectives the coefficient change commutes with $\operatorname{Hom}$ in each degree, and flatness allows passage to cohomology.
+Since $\TT$ is contractible,
+$\MM'$ is a $K(\Gamma',1)$, and the standard identification of
+group cohomology with cohomology of a $K(\Gamma',1)$ with local
+coefficients gives
+\[
+H^k(\MM';\mathscr R)
+\cong
+H^k\bigl(\Gamma';\mathbb R[\Gamma']\bigr).
+\]
+Consequently, we obtain \eqref{eq:hol-local-cohomology}.
+\end{proof}
+
+Combining Lemma~\ref{highrank} and Lemma~\ref{lem:hol-local-cohomology}, we obtain:
+
+\begin{lemma}\autolabel{u_is_high_rank}
+There exists $x \in M$ such that the pluriharmonic map  $u:M \to \MM'$ of \eqref{u} satisfies 
+\[
+\operatorname{rank}_{\mathbb R}(du_x)\geq 4g-5.
+\] 
+\end{lemma}
+
+\begin{remark}\label{rem:rank-elementary}
+Only $\operatorname{rank}_\R(du_x)\geq3$ is needed below, and this weaker bound also follows from Lemma~\ref{highrank} with constant coefficients, avoiding infinite-dimensional local systems, once $H^k(\MM';\R)\neq0$ for some $k\geq3$ after passing to a finite cover.  For $g=3,5$ and $g\geq7$ use \cite[Theorem~1.1]{melody}, for $g=6$ use \cite[Corollary~6.1]{melody}, and for $g=4$ use \cite[Theorem~1.4]{tom}.  These give a nonzero rational class in degree at least three on $\MM_g$.  It pulls back injectively to $\MM'$ by transfer, using a common normal finite-index subgroup and averaging over the finite quotient.
+
+For $g=2$, intersect $\Gamma'$ with the subgroup fixing all six Weierstrass points.  By Birman--Hilden theory \cite{birman-hilden} and the isomorphism $\TT_2\cong\TT_{0,6}$ \cite[\S6(G)]{BersFinite}, the resulting quotient is a finite unramified cover of $\MM_{0,6}$.  Here $H^3(\MM_{0,6};\R)\neq0$ (cf.~\cite{kisin}).  Indeed, after fixing three labels at $0,1,\infty$, send the other three coordinates to their arguments in $(S^1)^3$.  Choosing three distinct fixed radii in $(0,1)$ gives a section, so the map induces an injection on $H^3$.  Transfer gives the claim on the cover.
+\end{remark}
+
+\subsection{Proof of Proposition~\ref{hol}}
+
+The holomorphicity rests on the following pointwise consequence of strong negativity.  Siu's original statement assumes real rank at least four \cite[Theorem~1]{siu}; for strongly negative targets the argument works with rank at least three (compare the compact-domain statement in \cite[Theorem~4.18]{loustau}).
+
+\begin{lemma}\autolabel{lem:rank-three}
+Let $Y$ be a K\"ahler manifold with strongly negative curvature in the sense of Siu, let $u:M\to Y$ be smooth, and let $p\in M$.  In holomorphic coordinates $z^1,\dots,z^n$ at $p$, orthonormal for the K\"ahler form at $p$, put
+\[
+a_i=\partial u(\partial/\partial z^i),\qquad b_i=\bar\partial u(\partial/\partial\bar z^i),\qquad Z_{ij}=a_i\otimes\overline{b_j}-a_j\otimes\overline{b_i},
+\]
+with $a_i,b_i\in T^{1,0}_{u(p)}Y$.  If $Q(p)=0$, where $Q$ is as in Lemma~\ref{lem:siu-Q}, then $Z_{ij}=0$ for all $i,j$.  If moreover $\operatorname{rank}_\R(du_p)\geq3$, then $\partial u(p)=0$ or $\bar\partial u(p)=0$.
+\end{lemma}
+
+\begin{proof}
+With our curvature convention the calculation in \cite[proof of Proposition~3, (4.1)--(4.3)]{siu} writes $Q(p)$ as a positive multiple of $-\sum_{i<j}R(Z_{ij},\overline{Z_{ij}})$, after replacing his $\xi_{ij}=b_i\otimes\overline{a_j}-b_j\otimes\overline{a_i}$ by $Z_{ij}$; this does not change the sum, since $\xi_{ij}^{\alpha\bar\beta}=-\overline{Z_{ij}^{\beta\bar\alpha}}$ and the curvature tensor is real.  Each $Z_{ij}$ has the form $A\otimes\bar B-C\otimes\bar D$ of Definition~\ref{def:siu}, so by strong negativity each term is nonnegative and vanishes only if $Z_{ij}=0$.  Hence $Q(p)=0$ gives $a_i\otimes\overline{b_j}=a_j\otimes\overline{b_i}$ for all $i,j$.
+
+Suppose that some $a_i$ and some $b_k$ are nonzero.  If $a_k=0$, the identity with $j=k$ gives $a_i\otimes\overline{b_k}=0$ for every $i$, a contradiction; so $a_k\neq0$.  Comparing decomposable tensors in the identity with $j=k$ gives $\lambda_i\in\C$ with $a_i=\lambda_ia_k$ and $b_i=\overline{\lambda_i}\,b_k$ for all $i$ (cf.~\cite[proof of Lemma~2, Case~2]{siu}).  For a real tangent vector $V=\xi+\bar\xi$ with $\xi=\sum\xi^i\partial/\partial z^i$, put $w=\sum_i\lambda_i\xi^i$.  The $T^{1,0}Y$-component of $du_p(V)$ is $\sum_i\xi^ia_i+\sum_i\overline{\xi^i}b_i=wa_k+\bar wb_k$.  A real tangent vector is determined by its $(1,0)$-component, so the image of $du_p$ has real dimension at most two.  Hence rank at least three forces $\partial u(p)=0$ or $\bar\partial u(p)=0$.
+\end{proof}
+
+By Theorem~\ref{theorem:pluriharmonic}, $u$ is a smooth pluriharmonic map into $\MM'$, and its lift takes values in $\TT$, whose Weil--Petersson metric is K\"ahler with strongly negative curvature \cite{schumacher}.  For a pluriharmonic map, commuting two covariant derivatives of the $(0,1)$-differential gives $R(du(Z),du(W))du(\overline V)=0$ for $(1,0)$-vectors $Z,W,V$; contracting as in Lemma~\ref{lem:siu-Q} gives $Q\equiv0$.  No integration is needed, so the noncompactness of $M$ and the incompleteness of the Weil--Petersson metric play no role.
+
+By Lemma~\ref{u_is_high_rank}, the open set $U=\{\operatorname{rank}_\R(du)\geq3\}$ is nonempty.  Let $U_0$ be a connected component.  By Lemma~\ref{lem:rank-three}, $U_0$ is the union of the closed sets $\{\partial u=0\}\cap U_0$ and $\{\bar\partial u=0\}\cap U_0$, which are disjoint because $du\neq0$ on $U_0$.  By connectedness one of them, say the second, is all of $U_0$.  Aronszajn's unique continuation theorem, applied to the pluriharmonic equation $\partial_{E'}\bar\partial u=0$ as in \cite[proof of Proposition~4, pp.~88--89]{siu}, shows that $\bar\partial u\equiv0$ on the connected manifold $M$, so $u$ is holomorphic.  In the other case $u$ is conjugate holomorphic.  Covering projections are local biholomorphisms, so the lift has the same property.
+
+\begin{remark}
+If $u$ is  
+conjugate-holomorphic, we can replace $M$ and $\widetilde M$ by their conjugate complex
+manifolds to obtain a holomorphic map.  Hence, for the rest of this paper, we may assume $u$ is holomorphic. The conclusion for the
+original complex structures is then anti-biholomorphic.
+\end{remark}
+
+\section{From holomorphic to proper maps}\label{sec:holomorphic-properness}
+
+\begin{proposition}\autolabel{prop:proper}
+The holomorphic homotopy equivalence $u:M\to\MM'$ of
+Proposition~\ref{hol} is proper.
+\end{proposition}
+
+\begin{proof}
+The manifold $\MM'=\TT/\Gamma'$ is Kobayashi
+hyperbolic.  Indeed, by Royden's theorem, the Kobayashi metric of
+$\TT$ is the Teichm\"uller metric and is nondegenerate \cite{royden}.
+Since
+\[
+\TT\longrightarrow\TT/\Gamma'
+\]
+is an unramified holomorphic covering, the infinitesimal Kobayashi
+metric downstairs pulls back to that upstairs.  The descended infinitesimal metric is continuous and locally
+bounded below by a positive multiple of a Hermitian metric.
+The integrated distance of this infinitesimal metric is the Kobayashi distance. The local lower bound implies that this distance separates points, so $\MM'$ is Kobayashi hyperbolic.
+
+The pair $(M,\operatorname{id}_{\pi_1(M)})$ is maximal by assumption. Since $u$ is a homotopy equivalence, the induced homomorphism
+\[
+u_*:\pi_1(M)\longrightarrow\pi_1(\MM')
+\]
+is an isomorphism. Maximality is preserved under composition with an isomorphism of the target group, so $(M,u_*)$ is maximal.  Therefore, $u$ is proper by the following Lemma~\ref{lemma:maxproper}.
+\end{proof}
+
+Recall that holomorphic and conjugate-holomorphic maps decrease
+Kobayashi distance, and that on a Kobayashi hyperbolic complex
+manifold this distance induces the manifold topology; see
+\cite[Chapter~III]{kobayashi-hyperbolic}.
+
+\begin{lemma}\autolabel{lemma:maxproper}
+Let $X$ be a connected smooth quasiprojective variety and let $Y$
+be a connected Kobayashi hyperbolic complex manifold. Let
+\[
+\rho:\pi_1(X)\longrightarrow\pi_1(Y)
+\]
+be a homomorphism. Suppose that there exists a $\rho$-equivariant
+holomorphic or conjugate-holomorphic map
+\[
+\widetilde f:\widetilde X\longrightarrow\widetilde Y
+\]
+between the universal covers, and let
+\[
+f:X\longrightarrow Y
+\]
+be the induced map. If $(X,\rho)$ is maximal, then $f$ is proper.
+\end{lemma}
+
+\begin{proof}
+Choose a smooth projective compactification $\overline X$ with
+simple normal-crossing boundary $D_X=\overline X\setminus X$.
+Suppose that $f$ is not proper. Then there are a compact set
+$K\subset Y$ and a sequence $p_i\in f^{-1}(K)$ leaving every
+compact subset of $X$. After passing to a subsequence, compactness
+of $\overline X$ gives
+\[
+ p_i\longrightarrow p \in D_X.
+\]
+Let $n=\dim_{\mathbb C}X$, and choose holomorphic coordinates
+$(z^1,\ldots,z^n)$ centered at $p$ on a neighborhood $U$
+such that
+\[
+D_X\cap U=\{z^1\cdots z^k=0\},
+\qquad 1\leq k\leq n.
+\]
+For all sufficiently large $i$, write
+$p_i=(z_{1,i},\ldots,z_{n,i})\in U\cap X$. In particular,
+$z_{j,i}\neq0$ for $j=1, \dots, k$, and $z_{j,i}\to0$ for $j=1, \dots, n$.
+Write $z_{1,i}=r_i e^{\sqrt{-1}\theta_i}$.
+
+Choose $\varepsilon>0$, independent of $i$, such that
+\[
+a_i:\D_\varepsilon\longrightarrow\overline X,
+ \qquad
+a_i(\zeta)=(\zeta,z_{2,i},\ldots,z_{n,i})
+\]
+is defined for all sufficiently large $i$, with
+$a_i(\D_\varepsilon^*)\subset X$ and
+$a_i(0)\in D_X$. Let
+\[
+ c_i(\theta)=r_i e^{\sqrt{-1}(\theta_i+\theta)},
+ \qquad
+ \gamma_i=a_i\circ c_i,
+ \qquad 0\leq\theta\leq2\pi.
+\]
+With the
+curvature $-4$ normalization, the Poincar\'e length of $c_i$ in
+$\D_\varepsilon^*$ is
+\[
+ L_i:=\operatorname{length}_{P}(c_i)
+ =\frac{2\pi}{|\log(r_i^2/\varepsilon^2)|}
+ \longrightarrow0.
+\]
+The holomorphic or the conjugate holomorphic map $f\circ a_i$ decreases Kobayashi distance.  Thus, 
+\[
+ d_Y\bigl(f(p_i),f(\gamma_i(\theta))\bigr)
+ \leq d_{\D_\varepsilon^*}\bigl(c_i(0),c_i(\theta)\bigr)
+ \leq L_i \ \ \text{ for every } \theta
+\]
+where $d_Y$ denotes the Kobayashi distance on $Y$.
+
+After passing to a further subsequence, assume
+$f(p_i)\to q\in K$. Choose a simply connected coordinate
+ball $B\subset Y$ containing $q$. Since $d_Y$ induces
+the manifold topology, there is a $\delta>0$ such that
+$B_{d_Y}(q,\delta)\subset B$, and
+$d_Y(q,f(p_i))\to0$. The triangle inequality gives
+\[
+ d_Y\bigl(q,f(\gamma_i(\theta))\bigr)
+ \leq d_Y(q,f(p_i))+L_i<\delta
+\]
+for all $\theta$ and all sufficiently large $i$. Hence
+$f\circ\gamma_i$ lies in $B$ and is null-homotopic in $Y$.
+
+On the other hand, $a_i$ is a holomorphic disk meeting the
+boundary only at its center. Maximality therefore implies that the image of $[\gamma_i]$ under $\rho$, after choosing a path to the fixed basepoint, is nontrivial.  This contradiction implies that  $f$ is proper.
+\end{proof}
+
+\section{From proper holomorphic maps to biholomorphisms}\label{sec:properness}
+
+Throughout this section, $u:M\to\MM'$ denotes the proper holomorphic homotopy equivalence of Proposition~\ref{prop:proper}.
+
+\begin{proposition}\autolabel{prop:algebraicmorphism}
+The map $u$ is an algebraic isomorphism.  In particular, $u$ is a biholomorphism.
+\end{proposition}
+
+The proof is given at the end of this section.
+
+\subsection{Finiteness, surjectivity, and algebraicity}
+
+\begin{lemma}\autolabel{fiber}
+The map $u$ has finite fibers.
+\end{lemma}
+
+\begin{proof}
+Suppose that a fiber $u^{-1}(y)$ has positive dimension.
+Since $u$ is proper, this fiber is a compact analytic subset
+of $M$. It therefore contains an irreducible compact analytic
+subvariety $Z$ of complex dimension $r\geq 1$.
+
+Let $\omega$ be a K\"ahler form on $M$. By Wirtinger's theorem,
+\[
+\int_Z\omega^r=r! \operatorname{Vol}(Z)>0.
+\]
+If $[Z]=0$, then $Z$ bounds a real singular $(2r+1)$-chain $C$.  By Stokes' theorem,
+\[
+\int_Z \omega^r =\int_C d(\omega^r) =0.
+\]
+This contradiction shows 
+\[
+[Z]\neq 0\quad\text{in }H_{2r}(M;\mathbb R).
+\]
+On the other hand, $u(Z)=\{y\}$, so
+\[
+u_*[Z]=0\quad\text{in }H_{2r}(\MM';\mathbb R).
+\]
+But since $u$ is a homotopy equivalence, $u_*$ is injective.  This contradiction implies 
+that every fiber is zero-dimensional. Properness implies that
+each fiber is compact and hence finite. 
+\end{proof}
+
+\begin{lemma}\autolabel{fullrank}
+The map $u$ is surjective.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be the maximum complex rank of $du$, and choose
+$p\in M$ such that
+\[
+\operatorname{rank}_{\mathbb C}du(p)=r.
+\]
+Since $r$ is maximal, the rank is constant and equal to $r$
+in a neighborhood of $p$. By the holomorphic constant-rank
+theorem, the fiber through $p$ is locally a complex submanifold
+of dimension $\dim_{\mathbb C}M-r$. By Lemma~\ref{fiber},
+$\dim_{\mathbb C}M-r=0$. Therefore,
+\[
+\dim_{\mathbb C}M=r
+\leq \dim_{\mathbb C}\MM'=3g-3.
+\]
+Combining this with the reverse inequality in assumption~$(iii)$, we obtain
+\[
+\dim_{\mathbb C}M=r=\dim_{\mathbb C}\MM'.
+\]
+Thus $du(p)$ is an isomorphism. The holomorphic inverse function
+theorem implies that $u(M)$ contains a nonempty open subset of
+$\MM'$. Remmert's proper mapping theorem implies that
+$u(M)$ is a closed analytic subset of $\MM'$. An analytic
+subset of a connected complex manifold that contains a nonempty open
+subset is the entire manifold. Hence $u(M)=\MM'$.
+\end{proof}
+
+\begin{lemma} \autolabel{lem:Borel}
+Any holomorphic map from a quasiprojective variety to $\MM'$ is algebraic.  In particular, $u$ is algebraic.  Algebraicity of $u$ is needed to apply the Euler characteristic rigidity theorem of \cite{AMP}, whose proof uses algebraic methods.
+
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma(3)\subset\Gamma$ be the kernel of the action of $\Gamma$ on $H_1(S;\Z/3)$, and put $\Gamma''=\Gamma'\cap\Gamma(3)$, a torsion-free subgroup of finite index in $\Gamma'$.  Then $\MM''=\TT/\Gamma''$ is a smooth quasiprojective variety, and the natural maps
+\[
+\MM''\longrightarrow\MM_g[3]=\TT/\Gamma(3),\qquad \MM''\longrightarrow\MM'
+\]
+are finite \'etale by the Riemann existence theorem \cite[Expos\'e~XII, Theorem~5.1]{SGA1}.  Let $\mathcal A_g[3]=\mathrm{Sp}(2g,\Z)(3)\backslash\mathfrak h_g$ be the moduli space of principally polarized abelian varieties with level-$3$ structure, and let $\tau_3:\MM_g[3]\to\mathcal A_g[3]$ be the Torelli map with level structure.  Composed with the finite map $\mathcal A_g[3]\to\mathcal A_g$, it equals the composite of the finite map $\MM_g[3]\to\MM_g$ with the Torelli map $\MM_g\to\mathcal A_g$, which is quasi-finite by the Torelli theorem.  Hence $\tau_3$ is quasi-finite, and so is the composite $\MM''\to\mathcal A_g[3]$.
+
+The principal congruence subgroup $\mathrm{Sp}(2g,\Z)(3)$ is torsion-free, so by Borel's algebraicity theorem \cite[Theorem~3.10]{borel-algebraicity} every holomorphic map from a quasiprojective variety to $\mathcal A_g[3]$ is algebraic; that is, $\mathcal A_g[3]$ is Borel hyperbolic.  Since $\MM''\to\mathcal A_g[3]$ is quasi-finite, $\MM''$ is Borel hyperbolic by \cite[Theorem~1.4]{JK}.  (Borel's theorem does not apply to the coarse moduli space $\mathcal A_g$, which is not Borel hyperbolic: for a fixed principally polarized abelian variety $B$ of dimension $g-1$, the products $E\times B$ give a nonconstant algebraic map $\mathcal A_1\simeq\mathbb A^1\to\mathcal A_g$, and its composition with $z\mapsto e^z$ is not algebraic.)
+
+The map $\MM''\to\MM'$ is finite \'etale and surjective, so $\MM'$ is Borel hyperbolic by \cite[Theorem~1.5]{JK}.
+\end{proof}
+
+\begin{proposition}\autolabel{prop:fsa}
+The map $u$ is a finite surjective algebraic morphism.
+\end{proposition}
+
+\begin{proof}
+Lemmas~\ref{fiber}, \ref{fullrank}, and \ref{lem:Borel} imply that
+$u$ is a surjective algebraic morphism with finite fibers.  Its analytic properness implies algebraic properness by \cite[Expos\'e~XII, Proposition~3.2(v)]{SGA1}.  A proper morphism with finite fibers is finite.
+
+\end{proof}
+
+\subsection{Euler characteristic rigidity}
+
+We are now in a position to apply the Euler-characteristic rigidity
+theorem of Arapura--Mese--Patel \cite{AMP} and complete the proof.
+
+\begin{proof}[Proof of Proposition~\ref{prop:algebraicmorphism}]
+By Proposition~\ref{prop:fsa}, $u$ is a finite surjective algebraic
+morphism. Since $u$ is a homotopy equivalence,
+\[
+\chi(M)=\chi(\MM').
+\]
+By \cite[Corollary~1.6]{AMP}, $u$ is an algebraic isomorphism and
+hence a biholomorphism.
+\end{proof}
+
+\section{Equivariance under the full mapping class group}\label{sec:fullMCG}
+
+We conclude by showing that the
+resulting $\Gamma'$-equivariant biholomorphism of universal covers
+is in fact equivariant under the full mapping class group.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:HR}]
+By Proposition~\ref{prop:algebraicmorphism}, $u:M\to\MM'$ is a biholomorphism.  Its lift
+$\widetilde u:\widetilde M\to\TT$ is a
+$\Gamma'$-equivariant biholomorphism. It remains to prove equivariance
+under the full group $\Gamma=\Mod(S)$.
+
+Let
+\[
+ H=\bigcap_{\gamma\in\Gamma}\gamma\Gamma'\gamma^{-1}
+\]
+be the normal core of $\Gamma'$. It is normal in $\Gamma$, has
+finite-index, and is torsion-free because $H\subset\Gamma'$.
+The finite covers
+\[
+ M_H=\widetilde M/H,\qquad \MM_H=\TT/H
+\]
+are smooth quasiprojective varieties. The map
+$u_H:M_H\to \MM_H$ induced by $\widetilde u$ is the
+biholomorphism of the finite \'etale covers corresponding to $H$ under $u$.  Identifying the bases by the algebraic isomorphism $u$, full faithfulness in \cite[Expos\'e~XII, Theorem~5.1]{SGA1} makes this an algebraic isomorphism of finite \'etale covers.
+
+For $\gamma\in\Gamma$, the normality of $H$ implies we can define
+\[
+a_\gamma:M_H\longrightarrow M_H,
+\qquad
+a_\gamma([x]_H)=[\gamma x]_H.
+\]
+Moreover, $a_\gamma$ is a holomorphic automorphism  because the action of $\gamma$ on $\widetilde M$ is biholomorphic, and its inverse is $a_{\gamma^{-1}}$. By Lemma~\ref{lem:Borel}, $\MM_H$ is Borel hyperbolic, so $u_H\circ a_\gamma$ is algebraic.
+Since $u_H^{-1}$ is algebraic, $a_\gamma$ is algebraic as well.
+Consider
+\[
+ U_\gamma(x)=\gamma^{-1}\widetilde u(\gamma x).
+\]
+For $h\in H$, normality and $H$-equivariance of $\widetilde u$ give
+\[
+ U_\gamma(hx)
+ =\gamma^{-1}(\gamma h\gamma^{-1})\widetilde u(\gamma x)
+ =hU_\gamma(x).
+\]
+Thus $U_\gamma$ is equivariant for the same inclusion
+$H\hookrightarrow\Gamma$ as $\widetilde u$.
+
+The map $u_H$ has logarithmic energy growth on $M_H$, by pullback
+from $M$. Let
+\[
+b:\D^*\longrightarrow M_H
+\]
+be a holomorphic map from the punctured disk that extends to a projective compactification of $M_H$.  Since $a_\gamma$ is algebraic, it induces a rational self-map of a projective compactification of $M_H$.
+ Resolve its indeterminacy by blow-ups with centers in the boundary. Lemma~\ref{lem:disk-lifting} lifts the extension of $b$ through these blow-ups, and composing with the resolved map shows that
+\[
+a_\gamma\circ b:\D^*\longrightarrow M_H
+\]
+also extends holomorphically to a projective compactification of $M_H$. The logarithmic energy estimate for $u_H$ therefore applies to $a_\gamma\circ b$. Since the action of $\gamma^{-1}$ on $\mathcal T$ is isometric, the same estimate holds for $U_\gamma$ along $b$. Hence $U_\gamma$ has logarithmic energy growth.
+Both maps are pluriharmonic. The subgroup $H$ is sufficiently large,
+so Theorem~\ref{thm:unique} implies $U_\gamma=\widetilde u$. Therefore
+\[
+ \widetilde u(\gamma x)=\gamma \widetilde u(x),
+ \ \ \forall \gamma\in \Gamma.
+\]
+\end{proof}
+
+\subsection{Maximality is necessary}\label{subsec:necessary}
+
+\begin{proposition}\autolabel{prop:necessary}
+Let $\Gamma'\subset\Gamma$ be a torsion-free subgroup of finite index, let $\widetilde M$ be a complex manifold with a free properly discontinuous action of $\Gamma'$ by biholomorphisms, and suppose that $M=\widetilde M/\Gamma'$ is a smooth quasiprojective variety.  If there is a $\Gamma'$-equivariant biholomorphism or anti-biholomorphism $\Phi:\widetilde M\to\TT$, then the pair $(M,\operatorname{id}_{\pi_1(M)})$ is maximal.
+\end{proposition}
+
+Together with Theorem~\ref{thm:HR}, Proposition~\ref{prop:necessary} proves Corollary~\ref{cor:characterization}.
+
+\begin{proof}
+\emph{Reduction to the holomorphic case.}  If $\Phi$ is anti-holomorphic, replace $\widetilde M$ and $M$ by their conjugate complex manifolds.  The conjugate of $M$ is again a smooth quasiprojective variety, compactified by the conjugate of a compactification $\overline M$ of $M$.  A holomorphic disk in the conjugate structure is an antiholomorphic disk in the original one; precomposing with $z\mapsto\bar z$ gives a holomorphic disk with the same center and inverse local monodromy.  Hence $M$ is maximal if and only if its conjugate is, and we may assume that $\Phi$ is holomorphic.
+
+\emph{The quotient map is an algebraic isomorphism.}  Since $\Phi$ is $\Gamma'$-equivariant, it descends to a biholomorphism $F:M\to\MM'=\TT/\Gamma'$, and under the identifications of $\pi_1(M)$ and $\pi_1(\MM')$ with $\Gamma'$, the induced map $F_*$ is the identity, up to conjugation coming from the choice of basepoints.  By Lemma~\ref{lem:Borel}, $F$ is an algebraic morphism.  It is bijective, hence quasi-finite and, in characteristic zero, birational.  Since $\MM'$ is smooth, hence normal, Zariski's main theorem \cite[Chapter~III, \S9, form~I]{mumford-red} shows that $F$ is an open immersion, and as it is surjective, $F$ is an isomorphism of varieties.  In particular, $F^{-1}$ is algebraic.
+
+\emph{Boundary disks.}  Let $\overline M$ be a projective compactification of $M$, and let $a:\D\to\overline M$ be holomorphic with $a(\D^*)\subset M$ and $a(0)\in\overline M\setminus M$.  By Lemma~\ref{lem:disk-lifting}, $F\circ a|_{\D^*}$ extends to a holomorphic map $b:\D\to\overline{\MM'}$ into a projective compactification of $\MM'$.  Suppose that $b(0)=q\in\MM'$.  Then $a(t)=F^{-1}(b(t))\to F^{-1}(q)$ in $M$, and hence in $\overline M$, as $t\to0$.  Since also $a(t)\to a(0)$, we get $a(0)=F^{-1}(q)\in M$, a contradiction.  Thus $b(0)\in\overline{\MM'}\setminus\MM'$.
+
+\emph{Monodromy.}  By Lemma~\ref{lem:moduli-maximal}, and since maximality does not depend on the compactification, $(b|_{\D^*})_*(1)\neq1$ in $\pi_1(\MM')\simeq\Gamma'$.  As $b|_{\D^*}=F\circ a|_{\D^*}$ and $F_*$ is the identity of $\Gamma'$ up to conjugation, $(a|_{\D^*})_*(1)\neq1$.  Hence $(M,\operatorname{id}_{\pi_1(M)})$ is maximal.
+\end{proof}
+
+\appendix
+\section{The dimension assumption}\label{app:dim}
+
+Using the unpublished thesis of Despotovi\'c \cite{Despotovic}, we show that assumption~(iii) of Theorem~\ref{thm:HR}, namely $\dim_{\mathbb C}M\geq3g-3$, follows from assumption~(i).
+
+We will need the following dimensional invariants for a finitely generated discrete group $G$:
+\begin{itemize}
+\item[1.] 
+$\operatorname{actdim}(G)$ is the \emph{action dimension} given in \cite[Definition~14]{BKK}.  It is the smallest real dimension of a
+contractible manifold admitting a proper action of $G$, or $+\infty$ if no such manifold exists.  
+\item[2.] $\operatorname{obdim}(G)$ is the  \emph{obstructor dimension} given in \cite[Definition~10]{BKK}.  
+The relevant properties are:
+\begin{itemize}
+\item[(a)] By \cite[Theorem~15 and equation~(1)]{BKK}, 
+\begin{equation} \label{obactdim}
+\operatorname{obdim}(G)\leq \operatorname{actdim}(G).
+\end{equation}
+\item[(b)] The invariance
+of $\operatorname{obdim}$ under passage to finite-index subgroups.
+Indeed, \cite[Remark~11 and p.~227, before Lemma~16]{BKK} shows
+that $\operatorname{obdim}$ is a quasi-isometry invariant,  and a
+finitely generated group and its finite-index subgroup are
+quasi-isometric.
+\end{itemize}
+\end{itemize}
+
+\begin{lemma} \autolabel{lem:dimensions}
+If the mapping class group $\Gamma$ acts properly discontinuously by biholomorphisms on a contractible complex manifold $\widetilde M$, and $\Gamma'\subset\Gamma$ is a torsion-free subgroup of finite index, then $M=\widetilde M/\Gamma'$ satisfies
+\[
+3g-3=\dim_{\mathbb C}\MM' \leq  \dim_{\mathbb C}M.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\Gamma'$ acts properly on the contractible real
+$(6g-6)$-manifold $\TT$, 
+\[
+\operatorname{actdim}(\Gamma')\leq6g-6.
+\]
+Furthermore, by \cite{Despotovic} (see also the discussion and proof of \cite[Proposition~2.5]{wu-action}), 
+\[
+\operatorname{obdim}(\Gamma)=6g-6.
+\]
+The fact that $\Gamma'$ has finite index in $\Gamma$ and inequality \eqref{obactdim} imply 
+\[
+6g-6
+=
+\operatorname{obdim}(\Gamma')
+\leq
+\operatorname{actdim}(\Gamma') \leq 6g-6.
+\]
+Thus,
+\[
+\operatorname{actdim}(\Gamma')=6g-6.
+\]
+
+By hypothesis, $\Gamma'$ also acts properly on the contractible
+manifold $\widetilde M$. The definition of action dimension
+therefore gives
+\[
+2 \dim_{\C} \MM' =6g-6
+=
+\operatorname{actdim}(\Gamma')
+\leq
+\dim_{\mathbb R}\widetilde M
+=
+2\dim_{\mathbb C}M.
+\]
+\end{proof}
+
+
+\section{Proof of the shell comparison}\label{app:shell}
+
+We prove Proposition~\ref{prop:shell}, with the notation of Section~\ref{sec:surface-existence}.  The proof compares the energy on pieces of the shell with explicit model integrals.  Away from the crossings the shell is a union of normal annuli, and near each crossing it is a region in a bidisk.  In every case the lower bound comes from the circle bound \eqref{eq:shell-circle}, and the upper bound for $v$ uses \eqref{eq:surface-prototype-bounds}.
+
+\subsection*{Near a smooth point of the divisor}
+Fix $\Sigma_j$ and $\Omega$ as above, and use the product coordinates of \cite[Definition~3.1]{DMsurface}, with $z^1=x+iy$ along $\Sigma_j$ and $z^2=re^{i\theta}$ complex linear on each normal disk.  Put $t=\log(1/r)$ and use the frame and measure
+\[
+X_1=\partial_x,\ X_2=\partial_y,\ X_3=r\partial_r,\ X_4=\partial_\theta,\qquad dV_0=dA\,dt\,d\theta .
+\]
+Write $g_{\Sigma_j}=\lambda|dz^1|^2$ on $\Omega$.  Let $e$ be the holomorphic frame of $\mathcal O(\Sigma_j)$ of \cite[(3.15)--(3.16)]{DMsurface}, and write $\sigma_j=\zeta e$ and $b=|e|_{h_j}^{-2}$.  By \cite[(3.17)--(3.19)]{DMsurface}, $\zeta=z^2(1+\varepsilon)/a_0(z^1)$ with $a_0$ smooth and nonvanishing, $\varepsilon=O(r)$, and $d\log\zeta-d\log z^2$ has bounded coefficients.  Put
+\[
+\kappa=\bigl(\log b|_{\Sigma_j}\bigr)_{z^1\bar z^1},\qquad A=c_0+\log|a_0|^2+\log b|_{\Sigma_j},\qquad\ell=2t+A .
+\]
+Then $\frac i2\partial\bar\partial\log b|_{\Sigma_j}=\kappa\,dA$, $T_j=\ell+O(r)$, and $t\leq\ell\leq3t$ for large $t$.
+
+\begin{lemma}\autolabel{lem:smooth-density}
+There are $r_0\in(0,R]$ and $c,C>0$ such that on $\Omega\times\{0<r<r_0\}$, for every section $f$ with locally finite energy, almost everywhere
+\[
+\Bigl(\lambda-\frac\kappa\ell-\frac C{\ell^2}\Bigr)e_\perp(f)+\frac c{\ell^2}e_\parallel(f)\leq\frac{|\nabla f|^2\,d\mathrm{vol}_g}{dV_0}\leq\Bigl(\lambda-\frac\kappa\ell+\frac C{\ell^2}\Bigr)e_\perp(f)+\frac C{\ell^2}e_\parallel(f),
+\]
+and $\lambda-\kappa/\ell-C/\ell^2\geq\lambda/2$.
+\end{lemma}
+
+\begin{proof}
+Off $\Sigma_j$, $\log|\sigma_j|^{-2}_{h_j}=-\log|\zeta|^2+\log b$ and $\partial\bar\partial\log|\zeta|^2=0$, so the $j$th summand of $\omega$ is
+\[
+\frac i2\,\frac{\varpi\wedge\bar\varpi}{T_j^2}-\frac i2\,\frac{\partial\bar\partial\log b}{T_j},\qquad\varpi=\frac{d\zeta}\zeta-\partial\log b .
+\]
+The rest of $\omega$ is smooth and restricts to the K\"ahler form of $g_{\Sigma_j}$ on $\Sigma_j$.  Write $g$ in the frame $X_1,\dots,X_4$ with tangential block $S_0$, mixed block $B$ and normal block $N$.  Since $\varpi(X_3)=1+O(r)$, $\varpi(X_4)=i+O(r)$ and $\varpi(X_1),\varpi(X_2)$ are bounded, while a smooth tensor has normal entries $O(r^2)$, mixed entries $O(r)$ and tangential entries equal to their values on $\Sigma_j$ up to $O(r)$, we get
+\[
+S_0=\Bigl(\lambda-\frac\kappa\ell\Bigr)I+O(\ell^{-2}),\qquad B=O(\ell^{-2}),\qquad N=\ell^{-2}\bigl(I+O(r\ell^2)\bigr).
+\]
+The Schur complement $S=S_0-BN^{-1}B^{\mathsf T}$ satisfies $S=(\lambda-\kappa/\ell)I+O(\ell^{-2})$, and $d\mathrm{vol}_g=(\det N)^{1/2}(\det S)^{1/2}dV_0$ with $(\det S)^{1/2}=\lambda-\kappa/\ell+O(\ell^{-2})$.  Let $Y_k=X_k-\sum_m(BN^{-1})_{km}X_{m+2}$, $k=1,2$, be the $g$-orthogonal projections of $X_1,X_2$ onto the complement of $\mathrm{span}\{X_3,X_4\}$; the coefficients are bounded.  Then
+\[
+|\nabla f|^2=\operatorname{tr}(N^{-1}\Pi_N)+\operatorname{tr}(S^{-1}\Pi_Y),
+\]
+where $\Pi_N=(\pi_f(X_a,X_b))_{a,b=3,4}$, with trace $e_\perp(f)$, and $\Pi_Y=(\pi_f(Y_k,Y_l))_{k,l=1,2}$.  Since $(\det N)^{1/2}N^{-1}=I+O(r\ell^2)$ and $r\ell^2=O(\ell^{-2})$, the normal term contributes $(\lambda-\kappa/\ell+O(\ell^{-2}))e_\perp(f)$.  The tangential term is comparable to $\ell^{-2}(|f_*Y_1|^2+|f_*Y_2|^2)$, and the seminorm property gives $\frac12|f_*X_k|^2-Ce_\perp(f)\leq|f_*Y_k|^2\leq2|f_*X_k|^2+Ce_\perp(f)$.  Adding the two terms proves the lemma, after shrinking $r_0$.
+\end{proof}
+
+For a measurable $\Omega'\subset\Omega$ and $0<r_1<r_2\leq R$, the \emph{model integral} of the normal annulus $V=\Omega'\times\D_{r_1,r_2}$ is
+\begin{equation}\label{eq:model-annulus}
+m(V)=\mathsf E_j\,\mathrm{Area}_{g_{\Sigma_j}}(\Omega')(t_1-t_2)-\frac{\mathsf E_j}2\Bigl(\int_{\Omega'}\frac i2\partial\bar\partial\log b\Big|_{\Sigma_j}\Bigr)\log\frac{t_1}{t_2}.
+\end{equation}
+
+\begin{lemma}\autolabel{lem:shell-annulus}
+There are $c,C>0$ such that for all $\Omega'$, $r_1<r_2\leq R$ and $f$ as above:
+\begin{enumerate}
+\item[(i)] $|E^v[V]-m(V)|\leq C$;
+\item[(ii)] $E^f[V]\geq m(V)-C$;
+\item[(iii)] if $r_2\leq r_0$, then $E^f[V]\geq m(V)-C+c\int_{\Omega'}\int_{t_2}^{t_1}F(f;p,t)\,dt\,dA+c\int_Vt^{-2}e_\parallel(f)\,dV_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $r_2\leq r_0$.  By \eqref{eq:shell-circle}, $\int_0^{2\pi}e_\perp(f)\,d\theta=\mathsf E_j+F(f;p,t)$ with $F\geq0$.  Integrating the lower bound of Lemma~\ref{lem:smooth-density} first in $\theta$ gives
+\[
+E^f[V]\geq\int_{\Omega'}\int_{t_2}^{t_1}\Bigl[\Bigl(\lambda-\frac\kappa\ell-\frac C{\ell^2}\Bigr)\mathsf E_j+\frac\lambda2F(f;p,t)\Bigr]dt\,dA+\frac c9\int_Vt^{-2}e_\parallel(f)\,dV_0 .
+\]
+Since $|\ell^{-1}-(2t)^{-1}|+\ell^{-2}\leq Ct^{-2}$, $\int_{t_2}^{t_1}dt/(2t)=\frac12\log(t_1/t_2)$ and $\int_{\Omega'}\lambda\,dA=\mathrm{Area}_{g_{\Sigma_j}}(\Omega')$, the $\mathsf E_j$-term is $m(V)+O(1)$.  This proves (iii), hence (ii), when $r_2\leq r_0$.  For $v$, integrating the upper bound of Lemma~\ref{lem:smooth-density} and using \eqref{eq:surface-prototype-bounds} for the terms with $F(v)$ and $e_\parallel(v)$ gives $E^v[V]\leq m(V)+C$, and (ii) with $f=v$ gives (i).  If $r_2>r_0$, split $V$ at $r=r_0$; on the outer piece the model integral and $E^v$ are bounded and $E^f\geq0$.
+\end{proof}
+
+\subsection*{At a crossing}
+Near a point of $\Sigma_i\cap\Sigma_j$, with $\Sigma_i=\{z^1=0\}$ and $\Sigma_j=\{z^2=0\}$, write
+\[
+z^1=\varrho e^{i\phi},\quad z^2=re^{i\theta},\qquad e_1(f)=\varrho^2|\partial_\varrho f|^2+|\partial_\phi f|^2,\quad e_2(f)=r^2|\partial_rf|^2+|\partial_\theta f|^2,
+\]
+and $dV_0=(d\varrho/\varrho)\,d\phi\,(dr/r)\,d\theta$.  Write the area forms of $g_{\Sigma_j}$ on $\{z^2=0\}$ and of $g_{\Sigma_i}$ on $\{z^1=0\}$ as $\lambda_1(z^1)\,(d\varrho/\varrho)\,d\phi$ and $\lambda_2(z^2)\,(dr/r)\,d\theta$.  For $V$ in the bidisk $\{\varrho<R,\ r<R\}$ set
+\begin{equation}\label{eq:model-crossing}
+m(V)=\int_V\frac{\mathsf E_j\lambda_1+\mathsf E_i\lambda_2}{2\pi}\,dV_0 ,
+\end{equation}
+and for $0<s\leq R$ put $\B(s)=\D_{s,R}\times\D_{s,R}$.  In the bidisk, the shell $\mathcal D_{r_1,r_2}$ is, up to boundary, $U_{r_1,r_2}=\B(r_1)\setminus\B(r_2)$.
+
+\begin{lemma}\autolabel{lem:shell-crossing}
+\textup{(a)} There is $C$ such that on the bidisk, for every section $f$ with locally finite energy, almost everywhere
+\[
+\Bigl|\frac{|\nabla f|^2\,d\mathrm{vol}_g}{dV_0}-\bigl(\lambda_1e_2(f)+\lambda_2e_1(f)\bigr)\Bigr|\leq C\varrho r\bigl(e_1(f)+e_2(f)\bigr).
+\]
+\textup{(b)} For $0<r_1<r_2\leq R$ and every such $f$,
+\[
+E^v[U_{r_1,r_2}]\leq m(U_{r_1,r_2})+C,\qquad E^f[U_{r_1,r_2}]\geq m(U_{r_1,r_2})-C,
+\]
+and $m(U_{r_1,r_2})=\bigl(\mathsf E_j\,\mathrm{Area}_{g_{\Sigma_j}}(\D^*_R)+\mathsf E_i\,\mathrm{Area}_{g_{\Sigma_i}}(\D^*_R)\bigr)(t_1-t_2)+O(1)$, where $\D^*_R$ is the punctured disk of radius $R$ about the crossing point in the corresponding component.
+\end{lemma}
+
+\begin{proof}
+(a) On the chart, $T_i=c_0-\log|z^1|^2$ and $T_j=c_0-\log|z^2|^2$, so $-\frac i2\partial\bar\partial\log T_i=\frac i2\,dz^1\wedge d\bar z^1/(|z^1|^2T_i^2)$, and similarly for $T_j$, while the other summands are smooth.  Hence, writing $\omega=\frac i2\sum G_{a\bar b}\,dz^a\wedge d\bar z^b$,
+\[
+G=\begin{pmatrix}\varrho^{-2}T_i^{-2}&0\\0&r^{-2}T_j^{-2}\end{pmatrix}+H
+\]
+with $H$ smooth on the closed bidisk.  Since $\frac14|\nabla f|^2=G^{a\bar b}\partial_af\cdot\partial_{\bar b}f$, $d\mathrm{vol}_g=\det G\,d\mathcal L$, and $\det G\cdot G^{-1}$ is the adjugate matrix,
+\[
+|\nabla f|^2\,d\mathrm{vol}_g=4\bigl(G_{2\bar2}|\partial_{z^1}f|^2+G_{1\bar1}|\partial_{z^2}f|^2\bigr)d\mathcal L+\mathcal E,\qquad|\mathcal E|\leq8|H_{1\bar2}|\,|\partial_{z^1}f|\,|\partial_{z^2}f|\,d\mathcal L .
+\]
+In polar coordinates $4|\partial_{z^2}f|^2=r^{-2}e_2(f)$, $4|\partial_{z^1}f|^2=\varrho^{-2}e_1(f)$ and $d\mathcal L=\varrho^2r^2dV_0$.  The $j$th summand has no $dz^1\wedge d\bar z^1$ component, so $\varrho^2G_{1\bar1}=\lambda_1+O(\varrho^2r)$, and similarly $r^2G_{2\bar2}=\lambda_2+O(r^2\varrho)$.  This proves (a).
+
+(b) Since $\lambda_1\geq c(1+\log(1/\varrho))^{-2}$ and $\lambda_2\geq c(1+\log(1/r))^{-2}$, there is $\delta>0$ such that $\lambda_a-C\varrho r\geq0$ wherever $\min(\varrho,r)\leq\delta$.  On $K=\{\varrho\geq\delta,\ r\geq\delta\}$ the model integral is bounded and $E^f\geq0$.  On $U_{r_1,r_2}\setminus K$, which is invariant under both rotations, (a) bounds the energy density below by $(\lambda_1-C\varrho r)e_2+(\lambda_2-C\varrho r)e_1$; integrating $e_2$ in $\theta$ and $e_1$ in $\phi$ and using \eqref{eq:shell-circle} gives at least $m(U_{r_1,r_2}\setminus K)-C(\mathsf E_i+\mathsf E_j)\int_0^R\!\int_0^R d\varrho\,dr$.  This proves the lower bound.  On the bidisk $v=v_B$, and $e_a(v_B)$ is constant with $F_a(v_B)=0$, so by (a)
+\[
+E^v[U_{r_1,r_2}]\leq m(U_{r_1,r_2})+C\int\varrho r\bigl(e_1(v_B)+e_2(v_B)\bigr)dV_0\leq m(U_{r_1,r_2})+C .
+\]
+Finally, $m(\B(s))=\bigl(\mathsf E_j\mathrm{Area}_{g_{\Sigma_j}}(\D_{s,R})+\mathsf E_i\mathrm{Area}_{g_{\Sigma_i}}(\D_{s,R})\bigr)\log(R/s)$, and since $\lambda_1\leq C(1+\log(1/\varrho))^{-2}$, the area of $\{|z^1|<s\}$ is $O(1/\log(1/s))$, and similarly for $\Sigma_i$.  Replacing $\D_{s,R}$ by $\D^*_R$ therefore costs $O(1)$, and subtracting the values at $s=r_2$ and $s=r_1$ gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:shell}]
+In each crossing chart take the bidisk of radius $R$.  Remove from each $\Sigma_j$ the open disks of radius $R$ about its crossing points, cover the remainder by finitely many disks $\Omega$ as in Lemma~\ref{lem:shell-annulus}, and partition it into measurable sets $\Omega'$, each contained in one of these disks.  For $0<r_1<r_2\leq R$, the shell $\mathcal D_{r_1,r_2}$ is, up to boundary, the union of the normal annuli $\Omega'\times\D_{r_1,r_2}$ and the regions $U_{r_1,r_2}$.  Adding Lemmas~\ref{lem:shell-annulus} and~\ref{lem:shell-crossing} over the pieces, with $m$ the sum of the model integrals, gives $|E^v[\mathcal D_{r_1,r_2}]-m|\leq C$ and $E^f[\mathcal D_{r_1,r_2}]\geq m-C$.  The area terms add up to $A_\Sigma(t_1-t_2)$.  The form $\frac i2\partial\bar\partial\log b|_{\Sigma_j}$ is independent of the frame and vanishes on the crossing disks, so by the Chern--Weil formula
+\[
+\int_{\Sigma_j}\frac i2\partial\bar\partial\log b\Big|_{\Sigma_j}=\pi\deg N_{\Sigma_j/\overline M}=\pi\Sigma_j^2 ,
+\]
+and the curvature terms add up to $-B_\Sigma\log(t_1/t_2)$.  Thus $m=A_\Sigma(t_1-t_2)-B_\Sigma\log(t_1/t_2)$, which gives \eqref{eq:shell-expansion} and \eqref{eq:shell-comparison}.
+\end{proof}
+
+\section*{Acknowledgments}
+
+\emph{Use of AI tools.} We used AI in preparing this paper. The results and the strategies of their proofs are due to the authors, and many of the arguments appear in our earlier preprint \cite{daskal-meseIE} (arXiv:2112.13961, first posted December 2021). The AI helped reorganize the manuscript and remove overlap with \cite{daskal-meseIE}, \cite{daskal-meseRS}, \cite{DMsurface} and \cite{BDDM}. It drafted Part~\ref{part:I} by adapting the arguments of \cite{daskal-meseIE} to the Weil--Petersson setting and replacing arguments already in \cite{daskal-meseRS}, \cite{DMsurface} and \cite{BDDM} with citations. It also wrote out several proofs from the authors' outlines: the curve case of the uniqueness theorem (Proposition~\ref{prop:unique-curve}), which follows the proof of \cite[Theorem~1.2(i)]{daskal-meseRS} and the argument of \cite{mese-uniqueness}, using that the maps remain in $\TT$ by Sun's theorem \cite{sun}, where the Weil--Petersson metric is locally CAT($-\kappa$); the proof that maximality is necessary (Proposition~\ref{prop:necessary}); and the pointwise argument of Siu \cite{siu} (Lemma~\ref{lem:rank-three}). The AI also helped improve the exposition of the introduction and check the bibliography. The authors checked every proof line by line, rewrote it where necessary, and verified cited results against their sources. The authors take full responsibility for the paper.
+
+\begin{thebibliography}{Brown}
+\label{references}
+
+\bibitem[Ab]{abikoff} W. Abikoff. Augmented Teichm\"uller spaces. Bull. AMS 82 (1976) 333--334.
+
+\bibitem[AMP]{AMP}
+D.~Arapura, C.~Mese, and D.~Patel.
+\emph{A higher dimensional log Riemann--Hurwitz inequality and rigidity of covers}.
+Preprint, \href{https://arxiv.org/abs/2609.13081}{arXiv:2609.13081}, 2026.
+
+\bibitem[Ah]{ahlfors} L.~V.~Ahlfors, {\it Some remarks on Teichm\"uller’s space of Riemann surfaces}.
+Ann.~Math. 74 (1961) 171--191.
+
+\bibitem[Be1]{bers} L.~Bers. {\it Spaces of degenerating Riemann surfaces}. 
+in Discontinuous Groups and Riemann Surfaces, Annals of Mathematics Studies 79, Princeton University Press, 1974, pp. 43--55.
+
+\bibitem[Be2]{BersFinite}
+L.~Bers,
+\emph{Finite-dimensional Teichm\"uller spaces and generalizations},
+Bull. Amer. Math. Soc. (N.S.) \textbf{5} (1981), no.~2, 131--172.
+
+\bibitem[BiHi]{birman-hilden}
+J.~S.~Birman and H.~M.~Hilden,
+\emph{On isotopies of homeomorphisms of Riemann surfaces},
+Ann. of Math. (2) \textbf{97} (1973), 424--439.
+
+\bibitem[BDDM]{BDDM} D.~Brotbek, G.~Daskalopoulos, Y.~Deng and C.~Mese. {\it Pluriharmonic maps into buildings and symmetric differentials.} \href{https://arxiv.org/abs/2206.11835v3}{arXiv:2206.11835v3} (2024).
+
+\bibitem[Bor]{borel-algebraicity}
+A.~Borel.
+\emph{Some metric properties of arithmetic quotients of symmetric
+spaces and an extension theorem}.
+J.~Differential Geom. \textbf{6} (1972), no.~4, 543--560.
+
+\bibitem[BKK]{BKK}
+M.~Bestvina, M.~Kapovich, and B.~Kleiner,
+\newblock Van Kampen's embedding obstruction for discrete groups,
+\newblock \emph{Invent. Math.} \textbf{150} (2002), no.~2, 219--235.
+
+\bibitem[BM]{breiner-mese-hopf} C.~Breiner and C.~Mese. {\it Harmonic branched coverings and uniformization of CAT($k$) spheres.} J. Reine Angew. Math. \textbf{779} (2021), 123--166. \href{https://arxiv.org/abs/2011.12802}{Author version, arXiv:2011.12802}.
+
+\bibitem[Bre]{Bredon}
+G.~E.~Bredon.
+\emph{Sheaf Theory}.
+Second edition, Graduate Texts in Mathematics, vol.~170.
+Springer-Verlag, New York, 1997.
+
+\bibitem[BH]{bridson-haefliger}  M.~R.~Bridson and A.~Haefliger.  {\it Metric Spaces of Non-Positive Curvature}.  Springer-Verlag, Berlin 1999.
+
+\bibitem[BW]{bridgeman-wu} M.~Bridgeman and Y.~Wu. {\it Uniform bounds on harmonic Beltrami differentials and Weil--Petersson curvatures.} J. Reine Angew. Math. \textbf{770} (2021), 159--181.
+
+\bibitem[Bro]{broaddus}
+N.~Broaddus,
+\newblock Homology of the curve complex and the Steinberg module of the
+mapping class group,
+\newblock \emph{Duke Math. J.} \textbf{161} (2012), no.~10, 1943--1969.
+
+\bibitem[Brown]{brown-lectures}
+K.~S.~Brown.
+\emph{Lectures on the cohomology of groups}.
+In \emph{Cohomology of groups and algebraic K-theory},
+Advanced Lectures in Mathematics, vol.~12,
+International Press, Somerville, MA, 2010, pp.~131--166.
+\href{https://pi.math.cornell.edu/~kbrown/papers/cohomology_hangzhou.pdf}{Author's online version}.
+
+\bibitem[Bru]{Brunebarbe}
+Y.~Brunebarbe.
+\emph{Existence of the Shafarevich morphism for semisimple
+local systems on quasiprojective varieties}.
+Preprint, arXiv:2305.09741, 2023.
+
+\bibitem[CGP]{melody} M. Chan, S. Galatius and S. Payne. {\it Tropical curves, graph complexes, and top weight cohomology of $\MM_g$.} J. Amer. Math. Soc. \textbf{34} (2021), no.~2, 565--594.
+
+\bibitem[Chu]{chu}  T. Chu.  Thesis, Columbia University, 1976.
+
+\bibitem[Co]{corlette}  K.~Corlette. {\it Flat $G$-bundles with canonical metrics}.   J.~Differential Geom. 28 (1988) 361--382.
+
+ 
+ 
+ 
+
+\bibitem[DM0]{daskal-meseIE} G. Daskalopoulos and C. Mese.  {\it Infinite energy maps and rigidity.} Unpublished preprint, arXiv:2112.13961.
+
+\bibitem[DM1]{daskal-meseDM} G. Daskalopoulos and C. Mese.  {\it On the Singular Set of Harmonic Maps into DM-Complexes.} Memoirs of the AMS \textbf{239} (2016), no.~1129.  
+
+\bibitem[DM2]{daskal-meseC1} G. Daskalopoulos and C. Mese.
+ {\it $C^1$-estimates for the Weil--Petersson metric.} Trans.~AMS   369 (2017) 2917--2950.
+
+\bibitem[DM3]{daskal-meseER}  G. Daskalopoulos and C. Mese.  {\it Essential Regularity of the Model Space for the Weil--Petersson Metric}.  Journal f\"ur die reine und angewandte Mathematik 750 (2019) 53--96.
+
+\bibitem[DM4]{daskal-meseHR}
+G. Daskalopoulos, C. Mese.  {\it Rigidity of Teichm\"uller Space.}  Invent.~Math. 224 (2021) 791-- 916.
+
+\bibitem[DM5]{daskal-mesePDE} G. Daskalopoulos and C. Mese.
+\emph{On the singular set of a nonlinear degenerate PDE arising in Teichmüller theory}.
+Proc. Amer. Math. Soc. 150 (2022), no. 1, 411--422.
+
+\bibitem[DM6]{daskal-meseRS} G.~Daskalopoulos and C.~Mese. {\it Infinite energy harmonic maps from Riemann surfaces to CAT(0) spaces.} J. Geom. Anal. \textbf{33} (2023), no.~10, Paper No.~337. \href{https://doi.org/10.1007/s12220-023-01382-y}{doi:10.1007/s12220-023-01382-y}.
+
+\bibitem[DM7]{DMsurface} G.~Daskalopoulos and C.~Mese. {\it Infinite energy harmonic maps from quasi-compact K\"ahler surfaces.} Adv. Nonlinear Stud. \textbf{24} (2024), 103--140. \href{https://doi.org/10.1515/ans-2023-0122}{doi:10.1515/ans-2023-0122}.
+
+\bibitem[DM9]{icm} G.~Daskalopoulos and C.~Mese. {\it Harmonic maps in singular geometry and rigidity.} Proceedings of the International Congress of Mathematicians, Philadelphia, 2026, vol.~4, 103--120. \href{https://doi.org/10.1137/25M1807630}{doi:10.1137/25M1807630}.
+
+ 
+
+\bibitem[DW]{daskal-wentworth} G. Daskalopoulos and R. Wentworth. {\it Classification of Weil--Petersson isometries} Amer. J. Math. 125 (2003) 941--975.
+
+
+\bibitem[DeMe]{deng-mese} Y.~Deng and C.~Mese. {\it Existence and unicity of pluriharmonic maps to Euclidean buildings and applications.} arXiv:2410.07871.
+
+\bibitem[DeMu]{DeligneMumford}
+P.~Deligne and D.~Mumford,
+\emph{The irreducibility of the space of curves of given genus},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{36} (1969),
+75--109.
+
+\bibitem[Des]{Despotovic}
+Z.~Despotovi\'c.
+\emph{Action dimension of mapping class groups}.
+Ph.D. dissertation, University of Utah, 2006.
+
+ 
+
+\bibitem[Do]{donaldson} S.~K.~Donaldson. {\it Twisted harmonic maps and the self-duality equations.} Proc. London Math. Soc. (3) \textbf{55} (1987), 127--131.
+
+\bibitem[EFK]{EtingofFrenkelKirillov}
+P.~I. Etingof, I.~B. Frenkel, and A.~A. Kirillov, Jr.
+{\it Lectures on Representation Theory and
+Knizhnik--Zamolodchikov Equations}.
+Mathematical Surveys and Monographs, vol.~58,
+American Mathematical Society, Providence, RI, 1998.
+
+\bibitem[GN]{gigli-nobili} N.~Gigli and F.~Nobili. {\it A differential perspective on gradient flows on CAT($\kappa$)-spaces and applications.} J. Geom. Anal. \textbf{31} (2021), 11780--11818.
+
+\bibitem[Har]{harer-vcd}
+J.~L.~Harer.
+{\it The virtual cohomological dimension of the mapping class group
+of an orientable surface}.
+Invent. Math. \textbf{84} (1986), no.~1, 157--176.
+
+\bibitem[Hart]{hartshorne}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics, Vol.~52,
+Springer-Verlag, New York--Heidelberg, 1977.
+
+\bibitem[Hir]{hironaka}
+H.~Hironaka,
+\emph{Resolution of singularities of an algebraic variety over a field of characteristic zero. I, II},
+Ann. of Math. (2) \textbf{79} (1964), 109--203; 205--326.
+
+\bibitem[IvD]{ivanov-duality}
+N.~V.~Ivanov.
+{\it Complexes of curves and the Teichm\"uller modular group}.
+Russian Math. Surveys \textbf{42} (1987), no.~3, 55--107.
+
+\bibitem[JY]{jost-yau} J.~Jost and S.~T.~Yau. {\it On the rigidity of certain discrete groups and algebraic varieties.} Math.~Ann 278 (1987) 481--496.
+
+\bibitem[JK]{JK}
+A.~Javanpeykar and R.~A.~Kucharczyk.
+\emph{Algebraicity of analytic maps to a hyperbolic variety}.
+Math. Nachr. \textbf{293} (2020), no.~8, 1490--1504.
+\href{https://doi.org/10.1002/mana.201900098}{doi:10.1002/mana.201900098}.
+
+
+\bibitem[JZ]{jost-zuo} J. Jost and K. Zuo.  {\it Harmonic maps of infinite energy and rigidity results for representations of fundamental groups of quasiprojective varieties.} J. of Diff. Geom. 47 (1997) 469--503.
+
+\bibitem[K-L]{kisin} M. Kisin and G. Lehrer.  {\it Equivariant Poincar\'e polynomials and counting points over finite fields.} J. Algebra \textbf{247} (2002), 435--451.
+
+\bibitem[Ko]{kobayashi-hyperbolic}
+S.~Kobayashi.
+\emph{Hyperbolic Complex Spaces}.
+Grundlehren der mathematischen Wissenschaften, Vol.~318,
+Springer-Verlag, Berlin--Heidelberg, 1998.
+
+\bibitem[Kol]{kollar-resolution}
+J.~Koll\'ar,
+\emph{Lectures on Resolution of Singularities},
+Annals of Mathematics Studies, Vol.~166,
+Princeton University Press, Princeton, NJ, 2007.
+
+\bibitem[KS1]{korevaar-schoen1} N. J. Korevaar and R. M. Schoen.
+{\it Sobolev spaces and harmonic maps for metric space targets.}
+Comm. Anal. Geom. 1 (1993)  561--659.
+
+\bibitem[KS2]{korevaar-schoen2}  N. Korevaar and R. Schoen.  {\it
+Global existence theorems for harmonic maps to non-locally compact spaces.}  Comm.~Anal.~Geom. 5 (1997) 333--387.
+
+\bibitem[HK]{HubbardKoch}
+J.~H.~Hubbard and S.~Koch,
+An analytic construction of the Deligne--Mumford compactification
+of the moduli space of curves,
+\textit{J. Differential Geom.} \textbf{98} (2014), no.~2, 261--313. \href{https://arxiv.org/abs/1301.0062}{Author version, arXiv:1301.0062}.
+
+\bibitem[LSY1] {liusunyau1} K. Liu, X. Sun and S-T. Yau. {\it Canonical metrics on the moduli space of Riemann surfaces. I}. J. Differential Geom., 68(3), 571--637, 2004.
+
+\bibitem[LSY2] {liusunyau2}   K. Liu, X. Sun and S-T. Yau. {\it Canonical metrics on the moduli space of Riemann surfaces. II.} J. Differential Geom., 69(1), 163--216, 2005.
+
+\bibitem[Loh]{lohkamp} J. Lohkamp. {\it An existence theorem for harmonic maps}. Manuscripta Math. \textbf{67} (1990), 21--23.
+
+\bibitem[Lou]{loustau} B.~Loustau. {\it Harmonic maps from K\"ahler manifolds.} arXiv:2010.03545.
+
+\bibitem[Mac]{Maclachlan}
+C.~Maclachlan.
+\emph{Modulus space is simply-connected}.
+Proc. Amer. Math. Soc. \textbf{29} (1971), no.~1, 85--86.
+
+\bibitem[Mas]{masur} H. Masur. { \it The Extension of the Weil--Petersson Metric to the Boundary of Teichm\"uller Space.}  Duke Math. J. 43, 623--635, 1976.
+
+\bibitem[Me]{mese-uniqueness} C.~Mese. {\it Uniqueness theorems for harmonic maps into metric spaces.} Commun. Contemp. Math. \textbf{4} (2002), no.~4, 725--750. \href{https://math.jhu.edu/~cmese/uniqueness.pdf}{Author's version}.
+
+\bibitem[Mo]{mochizuki-memoirs}  T.~Mochizuki.  {\it Asymptotic behaviour of tame harmonic bundles and an application to pure twistor D-modules}. Memoirs of the AMS \textbf{185} (2007), parts I--II, nos.~869--870. 
+
+\bibitem[Mo2]{mochizuki-decay} T.~Mochizuki. {\it A characterization of semisimple local system by tame pure imaginary pluri-harmonic metric.} arXiv:math/0402122.
+
+\bibitem[Mum]{mumford-red}
+D.~Mumford,
+\emph{The Red Book of Varieties and Schemes},
+second, expanded edition, Lecture Notes in Mathematics, Vol.~1358,
+Springer-Verlag, Berlin, 1999.
+
+\bibitem[Ro]{royden}
+H.~L.~Royden.
+\emph{Automorphisms and isometries of Teichm\"uller space}.
+In \emph{Advances in the Theory of Riemann Surfaces},
+Annals of Mathematics Studies, Vol.~66,
+Princeton University Press, Princeton, NJ, 1971, 369--383.
+
+\bibitem[Sch]{schumacher} G.~Schumacher. {\it Harmonic maps of the moduli space of compact Riemann surfaces.} Math. Ann. \textbf{275} (1986), no.~3, 455--466.
+
+\bibitem[SGA1]{SGA1} A.~Grothendieck. {\it Rev\^etements \'etales et groupe fondamental (SGA~1).} Lecture Notes in Mathematics, Vol.~224, Springer-Verlag, Berlin, 1971.
+
+\bibitem[Se]{serbinowski} T.~Serbinowski. {\it Boundary regularity of harmonic maps to nonpositively curved metric spaces.} Comm. Anal. Geom. \textbf{2} (1994), 139--153.
+
+\bibitem[Siu]{siu} Y.-T. Siu. {\it The complex analyticity of harmonic maps and the strong rigidity of
+compact K\"{a}hler manifolds}. Ann.~of~Math. 112 (1980) 73--111.
+
+\bibitem[Siu2]{siu2} Y.-T. Siu. {\it Strong rigidity for K\"{a}hler manifolds and the construction of bounded holomorphic functions}. Discrete groups in  Geometry and Analysis: Papers in honor of G.D. Mostow on his sixtieth birthday. Howe, R (ed) 124--151, Birkh\"auser (1987).
+
+\bibitem[Sun]{sun} Y.~Sun. {\it Regularity of harmonic maps into Teichmüller space.}      arXiv:2509.05506, 2025.
+
+\bibitem[To]{tom} O. Tommasi. {\it Rational cohomology of the moduli space of genus 4 curves.} Compos. Math. \textbf{141} (2005), no.~2, 359--384.
+
+\bibitem[Tr]{tromba} A.~Tromba. {\it Teichm{\"u}ller Theory in Riemannian Geometry}. Lectures in Mathematics ETH Z{\"u}rich
+Birkh{\"a}user, 1992, Basel.
+
+\bibitem[Wo]{wolf} M. Wolf. {\it Infinite energy harmonic maps and degeneration of hyperbolic surfaces in moduli space}. J. Differential Geom. \textbf{33} (1991), 487--539.
+
+\bibitem[Wo1]{wo1} S. Wolpert.  {\it The hyperbolic metric and the geometry of the universal curve.} Journ. of Diff. Geom. 31 (1990) 417--472.
+
+\bibitem[Wo2]{wo2} S. Wolpert. {\it Geometry of the Weil--Petersson completion of Teichm\"uller space.}  Surveys in Differential Geometry VIII, 357–393.  Papers in Honor of Calabi, Lawson, Siu and Uhlenbeck, editor S. T. Yau, International Press,  2003. 
+
+\bibitem[Wo3]{wo3} S. Wolpert.  {\it Extension of the Weil--Petersson connection}. Duke Math. J., 146 (2009), no. 2, 281--303.
+
+\bibitem[Wo4]{wo4} S. Wolpert. {\it Chern forms and the Riemann tensor for the moduli space of curves.} Invent. Math., 85(1), 119--145, 1986.
+
+\bibitem[Wo5]{wolpertPJ}  S. Wolpert.  {\it Noncompleteness of the Weil--Petersson metric for Teichm\"{u}ller space}, Pacific J. of Math. 61 (1975) 573--577.
+ 
+\bibitem[Wo6]{wobook} S. Wolpert.  {\it Families of Riemann Surfaces and Weil--Petersson Geometry.}  Conference Board of the Mathematical Sciences, Regional Conference Series in Mathematics No. 113, AMS Publications, Providence, R.I. (2010).
+
+\bibitem[Wu]{wu-action} Y.~Wu. {\it A note on Riemannian metrics on the moduli space of Riemann surfaces.} Proc. Amer. Math. Soc. \textbf{144} (2016), no.~6, 2513--2519. \href{https://doi.org/10.1090/proc/12936}{doi:10.1090/proc/12936}.
+
+\bibitem[Y]{yamada} S.~Yamada.  {\it Weil--Petersson Completion of Teichmueller Spaces and Mapping Class Group Actions}.  	arXiv:math/0112001.
+
+\bibitem[Zu]{zuo}  K.~Zuo.  {\it
+Representations of fundamental groups of algebraic varieties.}  Lecture Notes in Mathematics 1708, Springer 1999.
+\end{thebibliography}
+
+\end{document}
+	​
+
