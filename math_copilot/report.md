@@ -6,7 +6,7 @@ The formalization covers **256** statements: 97 from your document and 159 suppo
 
 **196** of the 256 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-**Proofs: 14/18 goal statements fully proved (77.8%).**
+**Proofs: 14/17 goal statements fully proved (82.4%).**
 
 *Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
 
@@ -325,55 +325,7 @@ axiom DiskSection.dirichlet_converse_smaller {X : Type*} [MetricSpace X] [Comple
       diskDirichletEstimates I U hf
 ```
 
-Independent reading of the Lean statement:
-
-> Throughout, $X$ is a complete CAT(0) metric space and $I$ is an isometry of $X$ onto itself which is semisimple: its minimal set is nonempty, i.e. the displacement $x\mapsto d(x,Ix)$ attains its infimum $\tau(I)$, the translation length. Write $\kappa(I)=\tau(I)^2/(2\pi)$.
-> 
-> **Coordinates and objects.**
-> 
-> - **Half-cylinder.** For $R>0$, $\lambda(R)=\log(1/R)$ and $H_R=\{p\in\mathbb C:\operatorname{Re}p>\lambda(R)\}$. So $H_1=\{\operatorname{Re}p>0\}$, and $p=t+i\theta$ stands for $z=e^{-t+i\theta}$.
-> - **Disk section.** A disk section $u$ over $H_R$ twisted by $I$ is a map $u:H_R\to X$ with $u(p+2\pi i)=I(u(p))$ for all $p$. Its ambient extension $\tilde u:\mathbb C\to X$ equals $u$ on $H_R$ and is the constant $u(\lambda(R)+1)$ off $H_R$.
-> - **Rectangle.** For $0<r<r_0$, $A(r,r_0)=\{p:\lambda(r_0)<\operatorname{Re}p<\lambda(r),\ 0<\operatorname{Im}p<2\pi\}$.
-> - **Locally finite energy.** A map $f:\mathbb C\to X$ has this on an open set $\Omega$ if it is a.e. strongly measurable on $\Omega$ and, for every compact $K\subseteq\Omega$, two things hold. First, $\int_K d(f,q)^2<\infty$ for every $q\in X$. Second, there are $C<\infty$ and $\delta>0$ such that for all $0<\rho<\delta$,
-> $$\int_K \frac{\int_{B_\rho(x)\cap\Omega} d(f(x),f(y))^2\,dy}{\rho^2\,|B_\rho(x)\cap\Omega|}\,dx\le C,$$
-> with Lebesgue measure and Euclidean balls.
-> - **Energy.** For such $f$, the energy of a set $V$ is $E_f(V)=\int_V \max(0,\pi_x(1,1)+\pi_x(i,i))\,dx$. Here $x\mapsto\pi_x$ is the "pullback tensor" attached to $f$, which is an unspecified object (it has no definition). All that is known about it is its structure fields:
->   - for a.e. $x\in\Omega$, $\pi_x$ is a symmetric bilinear form on $\mathbb C\cong\mathbb R^2$ with $\pi_x(v,v)\ge0$;
->   - for every direction $v$ and every compact $K\subseteq\Omega$, $\int_K\bigl|d(f(x+tv),f(x))^2/t^2-\pi_x(v,v)\bigr|\,dx\to0$ as $t\to0^+$.
-> - **Harmonic.** $f$ is KS-harmonic on $\Omega$ if three things hold:
->   - $f$ is continuous on all of $\mathbb C$;
->   - $f$ has locally finite energy on $\Omega$;
->   - every $x\in\Omega$ has an open neighbourhood $B$ with compact closure in $\Omega$ such that $E_f(B)\le E_w(B)$ for every $w$ of locally finite energy on $\Omega$ that agrees with $f$ outside some compact subset of $B$.
-> - **Sublogarithmic growth.** $u$ has this if there is $P\in X$ with $d(u(p),P)=o(\operatorname{Re}p)$ as $\operatorname{Re}p\to\infty$ with $0\le\operatorname{Im}p<2\pi$.
-> - **Radial speed.** For a map $U$, set
-> $$S_U(r,\theta)=\Bigl(\limsup_{s\to r,\ s\in(0,1)\setminus\{r\}}\frac{d\bigl(U(\lambda(s)+i\theta),U(\lambda(r)+i\theta)\bigr)}{|s-r|}\Bigr)^2.$$
-> This is a real-valued limsup. If the quotient is unbounded above near $r$, the limsup is a conventional value, not $+\infty$.
-> 
-> **The estimates.** "The Dirichlet estimates hold for $U$" (with its energy on $H_1$) means there is a constant $C>0$ such that the following three statements hold:
-> 
-> 1. For all $0<r<r_0\le1$: $\kappa(I)\log(r_0/r)\le E_U(A(r,r_0))\le\kappa(I)\log(r_0/r)+C$. In particular this energy is finite.
-> 2. For all $0<r<1/2$ and all real $\theta$: $S_U(r,\theta)\le C/(r^2(-\log r))$.
-> 3. For every $\varepsilon>0$ there is $\delta>0$ such that $(-\log r)\,r^2\,S_U(r,\theta)<\varepsilon$ for all $0<r<\delta$ and all $\theta$.
-> 
-> **First axiom.** Let $u$ be a disk section over $H_1$ twisted by $I$, and let $U:\mathbb C\to X$ satisfy:
-> 
-> - $U=u$ on $H_1$;
-> - $U(p+2\pi i)=I(U(p))$ for all $p$ with $\operatorname{Re}p\ge0$;
-> - $U$ is KS-harmonic on $H_1$;
-> - $\theta\mapsto U(i\theta)$ is Lipschitz on $[0,2\pi]$;
-> - $u$ has sublogarithmic growth.
-> 
-> Then $U$, with the locally finite energy on $H_1$ that comes from its harmonicity, satisfies the Dirichlet estimates.
-> 
-> **Second axiom.** Let $R$ be real and $u$ a disk section over $H_R$ twisted by $I$. Assume $u$ is locally harmonic: every $p\in H_R$ has an open neighbourhood $V\subseteq H_R$ and a map $F:\mathbb C\to X$ with $F=\tilde u$ on $V$ and $F$ KS-harmonic on $V$. Assume also that $u$ has sublogarithmic growth. Let $0<r<R$.
-> 
-> Then there exists $U:\mathbb C\to X$ such that:
-> 
-> - $U$ has locally finite energy on $H_1$;
-> - $U(\operatorname{Re}p-\lambda(r)+i\operatorname{Im}p)=u(p)$ for every $p\in H_r$. That is, on $H_1$, $U$ is $u$ restricted to $H_r$ and translated by $-\lambda(r)$, which corresponds to rescaling $z\mapsto z/r$;
-> - $U$ satisfies the Dirichlet estimates.
-> 
-> Nothing is asserted about $U$ outside $H_1$.
+*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
 
 ### lemma: Siu: the curvature term Q is nonnegative
 
@@ -3481,59 +3433,7 @@ axiom ks_dirichlet_equivariant {E M N Z G : Type*}
         ContinuousOn u (closure D) ∧ EqOn u φ (frontier D))
 ```
 
-Independent reading of the Lean statement:
-
-> The two axioms below are stated with two unspecified objects. The first is the "pullback tensor" $\pi_f$, attached to any map $f$ with locally finite energy on an open set $U$. All that is known about it are the fields of its structure type: $\pi_f(x)$ is a continuous bilinear form on $T_xM$; for a.e. $x\in U$ it is symmetric and positive semidefinite; and for every point $a$, vector $v\in E$ and compact $K\subseteq U$ lying inside the chart domain of $a$ (with chart image inside the interior of the chart target), as $t\to0^+$ we have $\int_K\big|\,d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2/t^2-\pi_f(x)(V,V)\big|\,dx\to0$. Here $e$ is the chart at $a$ and $V=D(e^{-1})_{e(x)}v$. The second is the "trace" $\mathrm{tr}(f)$, an unspecified a.e.-class of maps $\partial U\to Z$ with respect to the boundary measure $\sigma_U$. Neither should be read as the actual Korevaar–Schoen tensor or trace. Every energy, harmonicity condition and trace condition below depends on these unspecified objects.
-> 
-> **Setting.** $E$ is a finite-dimensional real normed space, with $n=\dim E$. $M$ is a $C^\infty$ manifold modelled on $E$ without boundary. It carries an extended metric $\mathrm{edist}$, which is not assumed to be related to the Riemannian distance. $M$ is second countable, carries its Borel $\sigma$-algebra, and has a continuous Riemannian metric compatible with the manifold structure. Let $\mu$ be the Riemannian volume. $Z$ is a complete CAT(0) metric space: a geodesic space satisfying the Bruhat–Tits CN inequality.
-> 
-> **Definitions used.**
-> 
-> - **Locally finite energy on $U$.** $U$ is open; $f$ is a.e.-strongly measurable on $U$; and for every compact $K\subseteq U$:
->   - $\int_K d(f,q)^2<\infty$ for every $q\in Z$;
->   - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
->   $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C,$$
->   where the balls are taken in the Riemannian distance.
-> - **Energy.** The energy density is $e_f(x)=\sum_i\pi_f(x)(b_i,b_i)$ for an orthonormal basis $(b_i)$ of $T_xM$. The energy of $f$ on a set $V$ is $\mathcal E_f(V)=\int_V\max(e_f,0)\,d\mu$.
-> - **Finite energy on $U$.** Locally finite energy on $U$, $\mathcal E_f(U)<\infty$, and $\int_U d(f,q)^2<\infty$ for some $q$.
-> - **Lipschitz domain.** $\Omega$ is open, and near each $x\in\partial\Omega$, after the chart at $x$ and an affine change of coordinates $E\cong\mathbb R\times\mathbb R^{n-1}$, the image of $\Omega$ is the supergraph $\{p_1>g(p_2)\}$ of a Lipschitz $g$ with $g(0)=0$, inside some open neighbourhood $W$ of $0$ that lies in the image of the chart target.
-> - **Boundary measure.** $\sigma_U$ on $\partial U$ is the $(n-1)$-dimensional Hausdorff measure of $\mathrm{edist}$, restricted to $\partial U$.
-> - **KS-harmonic on an open $B$.** $v$ is continuous on all of $M$ and has locally finite energy on $B$. Moreover, each $x\in B$ has an open neighbourhood $B'$ with compact closure $\overline{B'}\subseteq B$ such that $\mathcal E_v(B')\le\mathcal E_w(B')$ for every $w$ with locally finite energy on $B$ that agrees with $v$ outside some compact $K\subseteq B'$.
-> 
-> **First axiom.** Assume:
-> - $\Omega\subseteq M$ is a Lipschitz domain and $\overline\Omega$ is compact;
-> - for every $x\in\Omega$, the closure of the connected component of $\Omega$ containing $x$ meets $\partial\Omega$;
-> - $\varphi:M\to Z$ has finite energy on $\Omega$.
-> 
-> Then there exists $u:M\to Z$ with finite energy on $\Omega$ such that:
-> 1. $\mathrm{tr}(u)=\mathrm{tr}(\varphi)$, as classes on $\partial\Omega$.
-> 2. Every $x\in\Omega$ has an open neighbourhood $B\subseteq\Omega$ and a map $v$ with $u=v$ on $B$ and $v$ KS-harmonic on $B$.
-> 3. $u$ is locally Lipschitz on $\Omega$ with respect to $\mathrm{edist}$.
-> 4. For every $w$ with finite energy on $\Omega$ and $\mathrm{tr}(w)=\mathrm{tr}(\varphi)$: $\mathcal E_u(\Omega)\le\mathcal E_w(\Omega)$, and if $\mathcal E_w(\Omega)=\mathcal E_u(\Omega)$ then $u=w$ $\mu$-a.e. on $\Omega$.
-> 5. Every $v$ that is continuous on $\Omega$ and equals $u$ $\mu$-a.e. on $\Omega$ equals $u$ everywhere on $\Omega$.
-> 6. If $\varphi$ is Lipschitz on $\overline\Omega$ for some constant, then $u$ is continuous on $\overline\Omega$ and $u=\varphi$ on $\partial\Omega$.
-> 
-> **Second axiom (equivariant version).** Take $M$, $Z$, $\Omega$ and the two hypotheses on $\Omega$ as in the first axiom. Assume further:
-> - $N$ is another manifold of the same kind as $M$, with its own extended metric, Borel structure and continuous Riemannian metric; let $\nu$ be its Riemannian volume.
-> - A group $G$ acts on $N$, and $p:N\to M$ is a quotient covering map for this action. That is: $p$ is a topological quotient map; each element of $G$ acts continuously; $p(y)=p(z)$ if and only if $y$ and $z$ lie in the same $G$-orbit; and every point has a neighbourhood $U$ such that $gU\cap U\ne\emptyset$ forces $g=1$.
-> - The action is free.
-> - Every point of $N$ has an open neighbourhood on which $p$ preserves $\mathrm{edist}$.
-> - Each $\gamma\in G$ acts as a $C^1$ diffeomorphism of $N$ that is an $\mathrm{edist}$-isometry.
-> - $\rho:G\to\mathrm{Isom}(Z)$ is a group homomorphism.
-> - $\varphi:N\to Z$ satisfies $\varphi(\gamma x)=\rho(\gamma)\varphi(x)$ for all $\gamma\in G$ and $x\in N$.
-> - $\varphi$ has locally finite energy on $D=p^{-1}(\Omega)$.
-> - $F\subseteq N$ is a measure-theoretic fundamental domain for the $G$-action with respect to $\nu$.
-> - The section energy $\mathcal E_\varphi(D\cap F)$ is finite.
-> 
-> Say that $w$ "has the same trace as $\varphi$" if the following holds for every $U\subseteq D$ that is a Lipschitz domain with compact closure and on which both $w$ and $\varphi$ have finite energy: $\mathrm{tr}_U(w)=\mathrm{tr}_U(\varphi)$ almost everywhere for $\sigma_U$ restricted to the points of $\partial U$ that lie in $\partial D$.
-> 
-> Then there exists $u:N\to Z$ such that:
-> 1. $u(\gamma x)=\rho(\gamma)u(x)$ for all $\gamma,x$; $u$ has locally finite energy on $D$; $E_u:=\mathcal E_u(D\cap F)<\infty$; and $u$ has the same trace as $\varphi$.
-> 2. Every $x\in D$ has an open neighbourhood $B\subseteq D$ and a map $v$ with $u=v$ on $B$ and $v$ KS-harmonic on $B$.
-> 3. $u$ is locally Lipschitz on $D$.
-> 4. For every $\rho$-equivariant $w$ with locally finite energy on $D$, $E_w:=\mathcal E_w(D\cap F)<\infty$ and the same trace as $\varphi$: $E_u\le E_w$, and if $E_w=E_u$ then $u=w$ $\nu$-a.e. on $D$.
-> 5. Every $v$ that is continuous on $D$ and equals $u$ a.e. on $D$ equals $u$ everywhere on $D$.
-> 6. If $\varphi$ is locally Lipschitz on $\overline D$, then $u$ is continuous on $\overline D$ and $u=\varphi$ on $\partial D$.
+*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
 
 ### theorem: Lower semicontinuity of energy
 
@@ -3898,57 +3798,7 @@ axiom exists_ksHarmonic_equivariant_of_compact
       IsKSHarmonicOn (𝓘(ℝ, E)) Set.univ (u : X → Z)
 ```
 
-Independent reading of the Lean statement:
-
-> Let $E$ be a finite-dimensional real normed space. The data are as follows.
-> 
-> The base $M$ is a compact Hausdorff $C^1$ manifold modelled on $E$ (without boundary). It carries a continuous Riemannian metric on its tangent bundle. Nothing ties this metric to a distance on $M$.
-> 
-> The space $X$ is a $C^1$ manifold modelled on $E$. It carries an extended metric, the Borel $\sigma$-algebra and a second-countable topology. It also carries a continuous Riemannian metric, and its extended metric is the Riemannian distance $d_X$ (this is what being a Riemannian manifold means here). $X$ is simply connected. Let $\mu$ be the Riemannian volume measure of $X$, i.e. the measure given in each chart by Lebesgue measure weighted by $\sqrt{\det g}$.
-> 
-> $G$ is a group acting on $X$, with no topology or countability assumption. $Z$ is a nonempty complete CAT(0) space. Here CAT(0) means a geodesic metric space satisfying the Bruhat–Tits CN inequality: if $m$ is a midpoint of $x,y$, then for every $z$, $d(z,m)^2\le \tfrac12(d(z,x)^2+d(z,y)^2)-\tfrac14 d(x,y)^2$.
-> 
-> The hypotheses are:
-> 
-> (i) $p:X\to M$ is a quotient covering map for the action of $G$. That is, $p$ is a topological quotient map, each $x\mapsto gx$ is continuous, $p(x_1)=p(x_2)$ iff $x_1\in Gx_2$, and every $x\in X$ has a neighbourhood $U$ such that $gU\cap U\neq\emptyset$ forces $g=1$.
-> 
-> (ii) $p$ is a local Riemannian isometry: it is $C^\infty$, its differential is invertible at every point, and its differential preserves inner products (for the given metrics on $X$ and $M$).
-> 
-> (iii) $\rho:G\to \mathrm{Isom}(Z)$ is a homomorphism, and $\Lambda\subseteq G$ is a finite set generating $G$.
-> 
-> (iv) $\rho$ is "proper" in the following sense. For every $c\in\mathbb R$, the set $\{P\in Z:\ \max_{\lambda\in\Lambda} d(\rho(\lambda)P,P)\le c\}$ is bounded. The maximum is taken to be $0$ if $\Lambda$ is empty.
-> 
-> (v) $F\subseteq X$ is a fundamental domain for $G$ with respect to $\mu$ in the usual measure-theoretic sense: $F$ is null-measurable, $\mu$-almost every point of $X$ lies in some $gF$, and the translates $gF$, $g\neq 1$, are $\mu$-a.e. disjoint from $F$.
-> 
-> Next, the notions used in the conclusion. A map $f:X\to Z$ has locally finite KS energy (on all of $X$) if two things hold. First, $f$ is $\mu$-a.e. strongly measurable. Second, for every compact $K\subseteq X$:
-> 
-> (a) $\int_K d(f(x),q)^2\,d\mu<\infty$ for every $q\in Z$;
-> 
-> (b) there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B(x,r)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B(x,r))}\,d\mu(x)\le C,$$
-> where $B(x,r)$ is the open ball of radius $r$ for $d_X$. The integrals are computed in $[0,\infty]$, with that arithmetic's conventions for division.
-> 
-> For such $f$, the development attaches a "pullback tensor" $\pi_f$. This object is unspecified: it is declared without a definition. All that is known is that it assigns to each $x$ a continuous bilinear form $\pi_f(x)$ on $T_xX$ with two properties:
-> 
-> (1) For $\mu$-a.e. $x$, $\pi_f(x)$ is symmetric and positive semidefinite.
-> 
-> (2) Take any chart $e$ (the extended chart at any point), any $v\in E$, and any compact $K$ inside the chart domain whose image lies in the interior of the chart target. Write $V_x$ for the vector $v$ pushed forward to $T_xX$ by $e^{-1}$. Then
-> $$\int_K\Bigl|\frac{d(f(e^{-1}(e(x)+tv)),f(x))^2}{t^2}-\pi_f(x)(V_x,V_x)\Bigr|\,d\mu(x)\to 0\quad\text{as } t\to 0^+.$$
-> 
-> The energy density is $|\nabla f|^2(x)=\sum_i \pi_f(x)(b_i,b_i)$, where $(b_i)$ is a fixed chosen orthonormal basis of $T_xX$. The energy of a set $S$ is
-> $$E_f(S)=\int_S \max(|\nabla f|^2,0)\,d\mu\in[0,\infty].$$
-> 
-> A map $f$ is KS-harmonic on $X$ if three things hold: $f$ is continuous; $f$ has locally finite KS energy; and every $x\in X$ has an open neighbourhood $B$ with compact closure such that $E_f(B)\le E_w(B)$ for every $w:X\to Z$ that has locally finite KS energy and agrees with $f$ outside some compact $K\subseteq B$. Such $w$ need not be equivariant.
-> 
-> The axiom asserts the following. There exists a $\rho$-equivariant map $u:X\to Z$, meaning $u(gx)=\rho(g)(u(x))$ for all $g\in G$ and $x\in X$, with locally finite KS energy, such that:
-> 
-> (1) $E_u(F)<\infty$;
-> 
-> (2) $E_u(F)\le E_v(F)$ for every $\rho$-equivariant map $v:X\to Z$ with locally finite KS energy, so $u$ minimises energy over the fixed fundamental domain $F$ among all such maps;
-> 
-> (3) $u$ is KS-harmonic on $X$.
-> 
-> Every energy in this statement is built from the unspecified tensor $\pi_f$. So the statement says something about the actual Korevaar–Schoen energy only to the extent that properties (1) and (2) of $\pi_f$ pin $\pi_f$ down.
+*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
 
 ### theorem: Weighted L^2 spaces of sections are complete CAT(0)
 

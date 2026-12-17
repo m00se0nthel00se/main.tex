@@ -7,15 +7,15 @@
     "goal_nodes": 49
   },
   "closed": 14,
-  "goal_denominator": 18,
-  "percent_closed": 77.8,
-  "gradable": 18,
-  "percent_of_gradable": 77.8,
+  "goal_denominator": 17,
+  "percent_closed": 82.4,
+  "gradable": 17,
+  "percent_of_gradable": 82.4,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 31,
+  "author_blocked": 32,
   "author_blocked_nodes": [],
-  "unsettled": 31,
+  "unsettled": 32,
   "pipeline_blocked": 31,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
@@ -30,7 +30,7 @@
     },
     {
       "source_id": "def_section_energy",
-      "status": "not_attempted",
+      "status": "unsettled_context",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "61b19adb631f7b2c"
@@ -365,7 +365,7 @@
       "statement_sha": "b2591f32520100f6"
     }
   ],
-  "store_read_at": 1797543144.839282,
+  "store_read_at": 1797547038.088185,
   "final_assembly": "pass",
   "final_assembly_kernel": "4651 declaration(s) replayed through the kernel in 84s",
   "final_assembly_axioms": {
