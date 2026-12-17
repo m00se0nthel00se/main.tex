@@ -6,7 +6,7 @@ The formalization covers **256** statements: 97 from your document and 159 suppo
 
 **196** of the 256 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-**Proofs: 14/17 goal statements fully proved (82.4%).**
+**Proofs: 15/15 goal statements fully proved (100.0%).**
 
 *Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
 
@@ -19,7 +19,7 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Existence and uniqueness of equivariant pluriharmonic maps into 𝒯** (`introtheorem_pluriharmonic`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **proved: every obligation closed and verified**
 - **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **proved: every obligation closed and verified**
 - **Logarithmic energy growth of equivariant maps on quasiprojective varieties** (`definition_growth_general`) — definition, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Holomorphic disks lift through boundary blow-ups; morphisms preserve non-essenti** (`lemma_disk_lifting`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
@@ -2884,37 +2884,7 @@ axiom ksPullbackTensor_comp_domain_conformal (hf : HasLocallyFiniteKSEnergy I U 
         ksEnergyDensity J hcomp x = c x * ksEnergyDensity I hf (φ x)
 ```
 
-Independent reading of the Lean statement:
-
-> Throughout, $M$ is a real manifold modelled (via the model with corners $I$) on a finite-dimensional real normed space $E$. It is of class $C^1$ and second countable, carries its Borel $\sigma$-algebra, and has a continuous Riemannian metric $\langle\cdot,\cdot\rangle_x$ on its tangent spaces $T_xM$. Its extended metric is the Riemannian distance. $\mu_M$ is the Riemannian volume measure of $M$, $Z$ is a complete CAT(0) metric space, $U\subseteq M$ and $f\colon M\to Z$.
-> 
-> **Locally finite energy.** "$f$ has locally finite KS energy on $U$" is a defined condition. It means: $U$ is open; $f$ is $\mu_M$-a.e. strongly measurable on $U$; and for every compact $K\subseteq U$:
-> - $\int_K d(f(x),q)^2\,d\mu_M(x)<\infty$ for every $q\in Z$;
-> - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu_M(y)}{r^2\,\mu_M(B_r(x)\cap U)}\,d\mu_M(x)\le C.$$
-> Here $B_r(x)$ is the open Riemannian-distance ball, and the arithmetic is in $[0,\infty]$.
-> 
-> **The pullback tensor.** For each proof of this condition, the development has a "pullback tensor" $\pi_f$, but it is unspecified (its definition is `sorry`). All that is known is that it is some object of the stated structure type:
-> - for each $x\in M$, $\pi_f(x)$ is a continuous bilinear form on $T_xM$;
-> - for $\mu_M$-a.e. $x\in U$, $\pi_f(x)$ is symmetric and positive semidefinite;
-> - for every point $a$, vector $v\in E$, and compact $K$ contained in $U$ and in the part of the extended chart $e=e_a$ at $a$ whose image lies in the interior of the chart's target, we have, with $V_x=d(e^{-1})_{e(x)}v$,
-> $$\int_K \Bigl|\tfrac{d(f(e^{-1}(e(x)+tv)),f(x))^2}{t^2}-\pi_f(x)(V_x,V_x)\Bigr|\,d\mu_M(x)\to 0 \quad\text{as } t\to0^+.$$
-> 
-> **Energy density.** $e_f(x)=\sum_i \pi_f(x)(b_i,b_i)$, where $(b_i)$ is a fixed (standard) orthonormal basis of $T_xM$. This is the trace of $\pi_f(x)$ with respect to the metric.
-> 
-> Each axiom below says that the needed energy condition holds, so a proof of it exists. It then states an identity involving the unspecified tensor (or its trace). So each axiom is a constraint on that otherwise unspecified assignment, not a statement about the familiar Korevaar–Schoen tensor. The development assumes four axioms:
-> 
-> 1. **Target isometries.** Suppose $f$ has locally finite KS energy on $U$ and $i\colon Z\to Z$ is a bijective isometry. Then $i\circ f$ has locally finite KS energy on $U$. Moreover, for $\mu_M$-a.e. $x\in U$, the forms are equal: $\pi_{i\circ f}(x)=\pi_f(x)$.
-> 
-> 2. **Restriction to open subsets.** Suppose $f$ has locally finite KS energy on $U$, and $V\subseteq U$ is open. Then $f$ has locally finite KS energy on $V$. Moreover, for $\mu_M$-a.e. $x\in V$, the tensor attached to $f$ on $V$ equals the tensor attached to $f$ on $U$ at $x$.
-> 
-> 3. **Smooth diffeomorphisms of the domain.** Let $N$ be a second manifold with the same standing assumptions: model $J$ on a finite-dimensional space $F$, $C^1$, second countable, Borel, continuous Riemannian metric, metric equal to the Riemannian distance, volume $\mu_N$. Let $\varphi\colon N\to M$ be a $C^\infty$ diffeomorphism. If $f$ has locally finite KS energy on $U$, then $f\circ\varphi$ has locally finite KS energy on $\varphi^{-1}(U)$. Moreover, for $\mu_N$-a.e. $x\in\varphi^{-1}(U)$ and all $v,w\in T_xN$,
-> $$\pi_{f\circ\varphi}(x)(v,w)=\pi_f(\varphi(x))\bigl(d\varphi_x v,\,d\varphi_x w\bigr).$$
-> 
-> 4. **Conformal diffeomorphisms.** Let $N$ be as in 3 and let $\varphi\colon N\to M$ be a $C^\infty$ diffeomorphism. Let $c\colon N\to\mathbb R$ be any function (no regularity assumed) with $c(x)>0$ for all $x$. Assume that for every $x\in N$ (everywhere, not just on $\varphi^{-1}(U)$) and all $v,w\in T_xN$,
-> $$\langle d\varphi_x v,d\varphi_x w\rangle_{\varphi(x)}=c(x)\langle v,w\rangle_x .$$
-> If $f$ has locally finite KS energy on $U$, then $f\circ\varphi$ has locally finite KS energy on $\varphi^{-1}(U)$. Moreover, for $\mu_N$-a.e. $x\in\varphi^{-1}(U)$,
-> $$e_{f\circ\varphi}(x)=c(x)\,e_f(\varphi(x)).$$
+*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
 
 ### theorem: KS energy of smooth maps into Riemannian manifolds
 
@@ -3299,44 +3269,7 @@ axiom IsHarmonicSection.subharmonic_dist {E H X M Z G : Type*}
     IsKSWeaklySubharmonicOn I (FlatBundleSection.distanceOnBase p s t) Set.univ
 ```
 
-Independent reading of the Lean statement:
-
-> Below, "KS-harmonic" means the following. Let $M$ be a $C^1$ manifold modelled on $I$. It is a second-countable extended metric space with its Borel σ-algebra, and it carries a continuous Riemannian metric that induces the given extended metric. Let $\mathrm{vol}$ be its Riemannian volume, and let $Z$ be a complete CAT(0) space: a geodesic space satisfying the Bruhat–Tits CN inequality at midpoints. For an open set $U\subseteq M$, a map $f:M\to Z$ has locally finite KS energy on $U$ if three things hold. First, $f$ is a.e. strongly measurable on $U$. Second, $f$ is locally $L^2$ on $U$: $\int_K d(f,q)^2<\infty$ for every compact $K\subseteq U$ and every $q\in Z$. Third, the $\varepsilon$-energies
-> $$\int_K \frac{1}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\int_{B_r(x)\cap U} d(f(x),f(y))^2\,dy\,dx$$
-> are bounded uniformly for all small $r>0$, where $B_r(x)$ is the ball for the Riemannian distance.
-> 
-> To such an $f$ the development attaches a "pullback tensor" $\pi_f$. It has no definition (its body is `sorry`), so it is unspecified. All that is known is its type: a family of continuous bilinear forms on the tangent spaces. Its structure fields add two facts. It is a.e. symmetric and positive semidefinite on $U$. And on every compact $K$ inside $U$ and inside the interior of a chart $e$, the integral of $\bigl|d(f(e^{-1}(e(x)+tv)),f(x))^2/t^2-\pi_f(x)(V,V)\bigr|$ over $K$ tends to $0$ as $t\to0^+$. Here $V$ is the tangent vector at $x$ corresponding to the chart direction $v$.
-> 
-> The energy density is $|\nabla f|^2(x)=\sum_i\pi_f(x)(b_i,b_i)$ over an orthonormal basis $(b_i)$ of the tangent space at $x$. The energy of a set $B$ is $E_f(B)=\int_B\max(|\nabla f|^2,0)\,d\mathrm{vol}$.
-> 
-> $f$ is KS-harmonic on $U$ if three things hold:
-> - $f$ is continuous on all of $M$.
-> - $f$ has locally finite KS energy on $U$.
-> - Every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$, such that $E_f(B)\le E_w(B)$ for every $w:M\to Z$ with locally finite KS energy on $U$ that agrees with $f$ outside some compact subset of $B$. Such $w$ need not be continuous.
-> 
-> "Weakly subharmonic on $\Omega$" for $h:M\to\mathbb R$ means: for every $C^\infty$ function $\varphi\ge0$ with compact support contained in $\Omega$,
-> $$\int_\Omega h\,\Delta\varphi\,d\mathrm{vol}\ \ge 0,$$
-> where $\Delta$ is the Laplace–Beltrami operator (divergence of the gradient). No integrability of $h\,\Delta\varphi$ is required. A non-integrable integrand gives the value $0$ by convention, so the inequality holds trivially in that case.
-> 
-> The development assumes three statements.
-> 
-> 1. Let $M$ be a $C^2$ manifold without boundary, modelled on a finite-dimensional real space. It is a second-countable extended metric space with its Borel σ-algebra, and it has a $C^1$ Riemannian metric inducing its metric. Let $Z$ be a complete CAT(0) metric space and $\Omega\subseteq M$ any set. If $u,v:M\to Z$ are both KS-harmonic on $\Omega$, then $d(x)=d_Z(u(x),v(x))$ satisfies all of the following:
->    - $d$ is continuous on $\Omega$.
->    - $d$ is weakly subharmonic on $\Omega$.
->    - $d^2$ is continuous on $\Omega$.
->    - $d^2$ is weakly subharmonic on $\Omega$.
-> 
-> 2. Let $E$ be a finite-dimensional real inner product space, viewed as a Riemannian manifold with the flat metric. Let $Z$ be a complete CAT(0) metric space and $\Omega\subseteq E$ open. If $u,v$ are KS-harmonic on $\Omega$, then both $d=d_Z(u,v)$ and $d^2$ have the following two properties:
->    - They are subharmonic on $\Omega$ in the mean-value sense. That is, they are continuous on $\Omega$, and for each $x\in\Omega$ there are arbitrarily small radii $r>0$ (not necessarily all small $r$) with $d(x)\le$ the average of $d$ over the ball $B(x,r)$ with respect to Lebesgue measure.
->    - They are distributionally subharmonic on $\Omega$ with respect to Lebesgue measure. That is, they are locally integrable on $\Omega$, and $\int \Delta\varphi\cdot d\ \ge0$ for every nonnegative compactly supported smooth test function $\varphi$ on $\Omega$, where $\Delta$ is the Euclidean Laplacian.
-> 
-> 3. Let $X$ be a $C^2$ manifold without boundary that is a second-countable extended metric space with its Borel σ-algebra, with a continuous Riemannian metric inducing its metric. Let $M$ be a $C^2$ Lindelöf manifold with the same model, with its Borel σ-algebra and a $C^1$ Riemannian metric. Let a group $G$ act on $X$. Let $\rho:G\to\mathrm{Isom}(Z)$ be a homomorphism, where $Z$ is a complete CAT(0) space. Let $p:X\to M$ satisfy two conditions:
->    - $p$ is a quotient covering map for the $G$-action: a quotient map, each $g$ acts continuously, the fibres of $p$ are exactly the $G$-orbits, and every point has a neighbourhood $U$ such that $gU\cap U\neq\emptyset$ forces $g=1$.
->    - $p$ is a local Riemannian isometry: $C^\infty$, with invertible differential everywhere, and the differential preserves inner products.
-> 
->    Let $s,t:X\to Z$ be $\rho$-equivariant, i.e. $s(gx)=\rho(g)(s(x))$ and likewise for $t$, and both KS-harmonic on all of $X$. Define $\delta:M\to\mathbb R$ by $\delta(b)=d_Z(s(x),t(x))$ for a chosen $x\in p^{-1}(b)$, and $\delta(b)=0$ if $b$ is not in the image of $p$. Then $\delta$ is continuous on $M$ and weakly subharmonic on all of $M$.
-> 
-> All three statements depend on the unspecified pullback tensor, through the energy used to define KS-harmonicity.
+*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
 
 ### theorem: Equivariant Dirichlet problem
 

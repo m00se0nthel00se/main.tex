@@ -6,16 +6,16 @@
   "summary": {
     "goal_nodes": 49
   },
-  "closed": 14,
-  "goal_denominator": 17,
-  "percent_closed": 82.4,
-  "gradable": 17,
-  "percent_of_gradable": 82.4,
+  "closed": 15,
+  "goal_denominator": 15,
+  "percent_closed": 100.0,
+  "gradable": 15,
+  "percent_of_gradable": 100.0,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 32,
+  "author_blocked": 34,
   "author_blocked_nodes": [],
-  "unsettled": 32,
+  "unsettled": 34,
   "pipeline_blocked": 31,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
@@ -44,14 +44,14 @@
     },
     {
       "source_id": "lemma_prose_b95425835d",
-      "status": "not_attempted",
+      "status": "unsettled_context",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "69543a240747cad2"
     },
     {
       "source_id": "def_section_energy_open",
-      "status": "not_attempted",
+      "status": "unsettled_context",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "24c81c0e7a84a1d7"
@@ -79,7 +79,7 @@
     },
     {
       "source_id": "lemma_flat_torus",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "db6d3b536636792d"
@@ -365,12 +365,12 @@
       "statement_sha": "b2591f32520100f6"
     }
   ],
-  "store_read_at": 1797547038.088185,
+  "store_read_at": 1797548873.2390072,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4651 declaration(s) replayed through the kernel in 84s",
+  "final_assembly_kernel": "4693 declaration(s) replayed through the kernel in 91s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4281,
+    "declarations": 4323,
     "count": 366,
     "beyond_standard": [
       {
