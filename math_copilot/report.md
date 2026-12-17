@@ -4,9 +4,11 @@
 
 The formalization covers **256** statements: 97 from your document and 159 supporting background statements added alongside them; 147 of the 256 are assumed as background rather than proved here.
 
-**220** of the 256 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
+**196** of the 256 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-Proofs have not been attempted for this draft yet.
+**Proofs: 14/18 goal statements fully proved (77.8%).**
+
+*Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
 
 ## Formalized statements
 
@@ -15,32 +17,32 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Holomorphic rigidity of Teichmüller space** (`introtheorem_hr`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Characterization of Teichmüller space by maximality** (`introcorollary_characterization`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Existence and uniqueness of equivariant pluriharmonic maps into 𝒯** (`introtheorem_pluriharmonic`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formal statement drafted and verified**
-- **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formal statement drafted and verified**
-- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **formal statement drafted and verified**
-- **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **formal statement drafted and verified**
-- **Logarithmic energy growth of equivariant maps on quasiprojective varieties** (`definition_growth_general`) — definition, from your paper. **formal statement drafted and verified**
-- **Holomorphic disks lift through boundary blow-ups; morphisms preserve non-essenti** (`lemma_disk_lifting`) — lemma, from your paper. **formal statement drafted and verified**
-- **Prototype section on the punctured disk** (`lemma_disk_prototype`) — lemma, from your paper. **formal statement drafted and verified**
-- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **formal statement drafted and verified**
-- **Dirichlet problem on the punctured disk with energy and growth estimates** (`theorem_disk_dirichlet`) — theorem, from your paper. **formal statement drafted and verified**
-- **Growth conditions for sections over a punctured Riemann surface** (`definition_curve_growth`) — definition, from your paper. **formal statement drafted and verified**
-- **Existence of harmonic sections with logarithmic energy growth on curves** (`theorem_curve_existence`) — theorem, from your paper. **formal statement drafted and verified**
-- **Comparison of harmonic sections with logarithmic energy growth** (`theorem_comparison`) — theorem, from your paper. **formal statement drafted and verified**
-- **Evaluation at a point identifies the space of harmonic sections** (`lemma_evaluation`) — lemma, from your paper. **formal statement drafted and verified**
-- **Poincaré-type Kähler metric on the complement of an SNC divisor** (`definition_poincare_kahler`) — definition, from your paper. **formal statement drafted and verified**
-- **Shell comparison (corrected energy expansion)** (`proposition_shell`) — theorem, from your paper. **formal statement drafted and verified**
-- **Existence of harmonic sections on quasiprojective surfaces** (`theorem_surface_existence`) — theorem, from your paper. **formal statement drafted and verified**
-- **The harmonic section has the prototype energy on shells** (`lemma_uv_shell`) — lemma, from your paper. **formal statement drafted and verified**
-- **Energy estimates near smooth points of the divisor** (`theorem_smooth_points`) — theorem, from your paper. **formal statement drafted and verified**
-- **Energy estimates at crossings of the divisor** (`theorem_crossings`) — theorem, from your paper. **formal statement drafted and verified**
-- **The harmonic section lies smoothly in one invariant stratum** (`lemma_surface_stratum`) — lemma, from your paper. **not yet formalized**
-- **Strongly nonpositive / strongly negative curvature in the sense of Siu** (`definition_siu`) — definition, from your paper. **formal statement drafted and verified**
-- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **formal statement drafted and verified**
-- **Cutoff estimate for the Bochner boundary term** (`lemma_cutoff`) — lemma, from your paper. **not yet formalized**
-- **Pluriharmonicity on quasiprojective surfaces** (`proposition_surface_pluri`) — theorem, from your paper. **not yet formalized**
-- **Energy estimate on disks transverse to the divisor** (`lemma_transverse_disk`) — lemma, from your paper. **not yet formalized**
-- **Pluriharmonic sections on quasiprojective surfaces** (`theorem_surface`) — theorem, from your paper. **not yet formalized**
+- **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **proved: every obligation closed and verified**
+- **Logarithmic energy growth of equivariant maps on quasiprojective varieties** (`definition_growth_general`) — definition, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Holomorphic disks lift through boundary blow-ups; morphisms preserve non-essenti** (`lemma_disk_lifting`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Prototype section on the punctured disk** (`lemma_disk_prototype`) — lemma, from your paper. **proved: every obligation closed and verified**
+- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **proved: every obligation closed and verified**
+- **Dirichlet problem on the punctured disk with energy and growth estimates** (`theorem_disk_dirichlet`) — theorem, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Growth conditions for sections over a punctured Riemann surface** (`definition_curve_growth`) — definition, from your paper. **formal statement drafted; not yet verified**
+- **Existence of harmonic sections with logarithmic energy growth on curves** (`theorem_curve_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **Comparison of harmonic sections with logarithmic energy growth** (`theorem_comparison`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **Evaluation at a point identifies the space of harmonic sections** (`lemma_evaluation`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Poincaré-type Kähler metric on the complement of an SNC divisor** (`definition_poincare_kahler`) — definition, from your paper. **proved: every obligation closed and verified**
+- **Shell comparison (corrected energy expansion)** (`proposition_shell`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **Existence of harmonic sections on quasiprojective surfaces** (`theorem_surface_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **The harmonic section has the prototype energy on shells** (`lemma_uv_shell`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Energy estimates near smooth points of the divisor** (`theorem_smooth_points`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **Energy estimates at crossings of the divisor** (`theorem_crossings`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **The harmonic section lies smoothly in one invariant stratum** (`lemma_surface_stratum`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Strongly nonpositive / strongly negative curvature in the sense of Siu** (`definition_siu`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **proved: every obligation closed and verified**
+- **Cutoff estimate for the Bochner boundary term** (`lemma_cutoff`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Pluriharmonicity on quasiprojective surfaces** (`proposition_surface_pluri`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **Energy estimate on disks transverse to the divisor** (`lemma_transverse_disk`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Pluriharmonic sections on quasiprojective surfaces** (`theorem_surface`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **A normal projective surface through finitely many curves** (`lemma_surface_through_curves`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Compatible harmonic sections on finitely many curves** (`lemma_finite_compat`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The ultrafilter sections agree at intersection points** (`lemma_compatible_family`) — lemma, from your paper. **formal statement drafted; not yet verified**
@@ -48,87 +50,78 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Logarithmic energy growth along arbitrary punctured disks** (`lemma_all_disks`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Existence of equivariant pluriharmonic maps into 𝒯̄ for proper actions** (`theorem_existence_wp`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Existence of an equivariant pluriharmonic map into 𝒯 of logarithmic energy growt** (`proposition_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Uniqueness on curves** (`proposition_unique_curve`) — theorem, from your paper. **not yet formalized**
+- **Uniqueness on curves** (`proposition_unique_curve`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Uniqueness of equivariant pluriharmonic maps into 𝒯** (`theorem_unique`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Maximality at infinity** (`definition_maximality`) — definition, from your paper. **formal statement drafted and verified**
-- **Finite covers of moduli space are maximal** (`lemma_moduli_maximal`) — lemma, from your paper. **formal statement drafted and verified**
+- **Maximality at infinity** (`definition_maximality`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Finite covers of moduli space are maximal** (`lemma_moduli_maximal`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The pluriharmonic homotopy equivalence is holomorphic or conjugate holomorphic** (`proposition_hol`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Nonvanishing local-coefficient cohomology forces high rank** (`lemma_highrank`) — lemma, from your paper. **formal statement drafted and verified**
-- **Top cohomology of 𝓜' with regular-representation coefficients is nonzero** (`lemma_hol_local_cohomology`) — lemma, from your paper. **formal statement drafted and verified**
+- **Nonvanishing local-coefficient cohomology forces high rank** (`lemma_highrank`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Top cohomology of 𝓜' with regular-representation coefficients is nonzero** (`lemma_hol_local_cohomology`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The standing map has real rank at least 4g-5 somewhere** (`lemma_u_is_high_rank`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **formal statement drafted and verified**
+- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **proved: every obligation closed and verified**
 - **The holomorphic homotopy equivalence is proper** (`proposition_proper`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Maximality plus Kobayashi hyperbolicity gives properness** (`lemma_maxproper`) — lemma, from your paper. **formal statement drafted and verified**
+- **Maximality plus Kobayashi hyperbolicity gives properness** (`lemma_maxproper`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The standing map is an algebraic isomorphism** (`proposition_algebraicmorphism`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Finite fibers** (`lemma_fiber`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Surjectivity** (`lemma_fullrank`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Holomorphic maps into 𝓜' are algebraic** (`lemma_borel`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The standing map is a finite surjective algebraic morphism** (`proposition_fsa`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Maximality is necessary** (`proposition_necessary`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Hypothesis (iii) follows from (i)** (`lemma_dimensions`) — lemma, from your paper. **formal statement drafted and verified**
-- **Energy density near a smooth point of the divisor** (`lemma_smooth_density`) — lemma, from your paper. **formal statement drafted and verified**
-- **Shell bounds on normal annuli** (`lemma_shell_annulus`) — lemma, from your paper. **formal statement drafted and verified**
-- **Shell bounds at a crossing** (`lemma_shell_crossing`) — lemma, from your paper. **formal statement drafted and verified**
-- **Isometric action of Γ on 𝒯̄** (`def_mcg_completion_action`) — definition, added to support the formalization. **the formal statement currently has errors**
-
-  Most recent error:
-
-```
-Axioms (treat as errors):
-`mcgCompletionAction_coe`: its proof depends on `wp_preconnectedSpace`, `wp_t3Space` — a proof may rest only on propext, Classical.choice and Quot.sound (and on assumed upstream statements, which reach it as sorryAx or as the axiom Lean builds from them); never on `native_decide` (Lean.ofReduceBool), an `axiom` you declared, or an `opaque` constant
-`mcgCompletionAction_hom`: its proof depends on `wp_preconnectedSpace`, `wp_t3Space` — a proof may rest only on propext, Classical.choice and Quot.sound (and on assumed upstream statements, which reach it as sorryAx or as the axiom Lean builds from them); never on `native_decide` (Lean.ofReduceBool), an `axiom` you declared, or an `opaque` constant
-```
-
-- **Multicurves** (`def_multicurve`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Level-3 congruence subgroup Γ(3)** (`def_level3_subgroup`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Finite-index subgroups of sufficiently large subgroups are sufficiently large** (`lemma_prose_6c116ae380`) — lemma, from your paper. **formal statement drafted and verified**
-- **Energy density and energy** (`def_ks_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Harmonic maps into NPC spaces (locally energy minimizing)** (`def_harmonic_npc`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Local monodromy of a punctured holomorphic disk** (`def_local_monodromy`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Energy of a section over a region of the base** (`def_section_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Sections over punctured disks with holonomy I** (`def_disk_section_model`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Circle energy of a semisimple holonomy** (`definition_prose_7443efc657`) — definition, from your paper. **formal statement drafted and verified**
-- **Minimal energy over a circle** (`lemma_prose_e81e27b157`) — lemma, from your paper. **formal statement drafted and verified**
-- **Punctured curve setup: disks, cores, peripheral circle energies** (`definition_prose_a7b464b829`) — definition, from your paper. **formal statement drafted and verified**
-- **Space of harmonic sections of logarithmic energy growth** (`definition_prose_df33b6c81d`) — definition, from your paper. **formal statement drafted and verified**
-- **Normal tubes, cores and shells** (`definition_prose_965a96a31d`) — definition, from your paper. **formal statement drafted and verified**
-- **Normal and tangential energy densities, circle defect F** (`definition_prose_72f392f8cd`) — definition, from your paper. **formal statement drafted and verified**
-- **The prototype section** (`definition_prose_d66fe329bb`) — definition, from your paper. **formal statement drafted and verified**
-- **Prototype bounds near smooth points** (`lemma_prose_c775244cea`) — lemma, from your paper. **formal statement drafted and verified**
-- **Coordinates and functions near a smooth point of Σ** (`definition_prose_09129439dc`) — definition, from your paper. **formal statement drafted and verified**
-- **Model integral of a normal annulus** (`definition_prose_e8722169ae`) — definition, from your paper. **formal statement drafted and verified**
-- **Crossing coordinates and model integral** (`definition_prose_96d5db74ae`) — definition, from your paper. **formal statement drafted and verified**
-- **Local upper bound on shell pieces** (`lemma_prose_442f69e0ad`) — lemma, from your paper. **formal statement drafted and verified**
-- **Bochner forms on the surface and their bounds** (`lemma_prose_006eb180b3`) — lemma, from your paper. **not yet formalized**
-- **Cutoff functions χ\_N** (`definition_prose_6cf8ac478a`) — definition, from your paper. **formal statement drafted and verified**
-- **Restriction of the flat bundle to subvarieties** (`lemma_prose_1bbe43ac30`) — lemma, from your paper. **formal statement drafted and verified**
-- **The family 𝒞 of π\_1-surjective curves** (`definition_prose_ff15d3a2db`) — definition, from your paper. **formal statement drafted and verified**
-- **Curves of 𝒞 through every point** (`lemma_prose_a1d7756e32`) — lemma, from your paper. **formal statement drafted and verified**
-- **Spaces ℋ\_C for C ∈ 𝒞** (`definition_prose_8ff3f412e2`) — definition, from your paper. **not yet formalized**
+- **Hypothesis (iii) follows from (i)** (`lemma_dimensions`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Energy density near a smooth point of the divisor** (`lemma_smooth_density`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Shell bounds on normal annuli** (`lemma_shell_annulus`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Shell bounds at a crossing** (`lemma_shell_crossing`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Isometric action of Γ on 𝒯̄** (`def_mcg_completion_action`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Multicurves** (`def_multicurve`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Level-3 congruence subgroup Γ(3)** (`def_level3_subgroup`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Finite-index subgroups of sufficiently large subgroups are sufficiently large** (`lemma_prose_6c116ae380`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Energy density and energy** (`def_ks_energy`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Harmonic maps into NPC spaces (locally energy minimizing)** (`def_harmonic_npc`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Local monodromy of a punctured holomorphic disk** (`def_local_monodromy`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Energy of a section over a region of the base** (`def_section_energy`) — definition, added to support the formalization. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Sections over punctured disks with holonomy I** (`def_disk_section_model`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Circle energy of a semisimple holonomy** (`definition_prose_7443efc657`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Minimal energy over a circle** (`lemma_prose_e81e27b157`) — lemma, from your paper. **proved: every obligation closed and verified**
+- **Punctured curve setup: disks, cores, peripheral circle energies** (`definition_prose_a7b464b829`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Space of harmonic sections of logarithmic energy growth** (`definition_prose_df33b6c81d`) — definition, from your paper. **formal statement drafted; not yet verified**
+- **Normal tubes, cores and shells** (`definition_prose_965a96a31d`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Normal and tangential energy densities, circle defect F** (`definition_prose_72f392f8cd`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **The prototype section** (`definition_prose_d66fe329bb`) — definition, from your paper. **formal statement drafted; not yet verified**
+- **Prototype bounds near smooth points** (`lemma_prose_c775244cea`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Coordinates and functions near a smooth point of Σ** (`definition_prose_09129439dc`) — definition, from your paper. **proved: every obligation closed and verified**
+- **Model integral of a normal annulus** (`definition_prose_e8722169ae`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Crossing coordinates and model integral** (`definition_prose_96d5db74ae`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Local upper bound on shell pieces** (`lemma_prose_442f69e0ad`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Bochner forms on the surface and their bounds** (`lemma_prose_006eb180b3`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Cutoff functions χ\_N** (`definition_prose_6cf8ac478a`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Restriction of the flat bundle to subvarieties** (`lemma_prose_1bbe43ac30`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **The family 𝒞 of π\_1-surjective curves** (`definition_prose_ff15d3a2db`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Curves of 𝒞 through every point** (`lemma_prose_a1d7756e32`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Spaces ℋ\_C for C ∈ 𝒞** (`definition_prose_8ff3f412e2`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Ultrafilter on finite subfamilies and the limit functional** (`definition_prose_8e73408c32`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **The ultrafilter minimizer exists, is unique, and evaluates to the pointwise mini** (`lemma_prose_083b0547b6`) — lemma, from your paper. **not yet formalized**
+- **The ultrafilter minimizer exists, is unique, and evaluates to the pointwise mini** (`lemma_prose_083b0547b6`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The global section u** (`definition_prose_246ccb3a97`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **Pluriharmonic maps (and the E'-valued calculus)** (`definition_prose_c6c96a0b6e`) — definition, from your paper. **formal statement drafted and verified**
+- **Pluriharmonic maps (and the E'-valued calculus)** (`definition_prose_c6c96a0b6e`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **The standing pluriharmonic map u : M → 𝓜'** (`definition_prose_e6be7f1618`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **The standing map is a homotopy equivalence** (`lemma_prose_3d8145da4a`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **The regular local system 𝓡 on 𝓜'** (`definition_prose_855e7ba4a5`) — definition, from your paper. **formal statement drafted and verified**
-- **Smooth quasiprojective structure on a complex manifold** (`def_qp_structure`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Blow-ups with centers in the boundary** (`def_boundary_blowup`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Algebraic morphisms between quasiprojective varieties** (`def_algebraic_morphism`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Closed subvarieties and curves of a quasiprojective variety** (`def_projective_subvariety`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Borel hyperbolicity** (`def_borel_hyperbolic`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Quasi-finite morphisms** (`def_morphism_quasi_finite`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Finite morphisms** (`def_morphism_finite`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Étale morphisms** (`def_morphism_etale`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Renormalized energy J\_0 at the punctures** (`def_renormalized_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Harmonic sections of flat bundles** (`definition_prose_685e20bc70`) — definition, from your paper. **formal statement drafted and verified**
-- **Curve growth agrees with the all-disks growth condition** (`lemma_prose_3bf9acde7c`) — lemma, from your paper. **formal statement drafted and verified**
-- **Logarithmic energy growth iff sub-logarithmic growth for harmonic sections** (`lemma_prose_9ae0464f73`) — lemma, from your paper. **formal statement drafted and verified**
-- **Logarithmic energy growth of a curve section via its truncated cores** (`lemma_curve_growth_core`) — lemma, added to support the formalization. **formal statement drafted and verified**
-- **The truncated energy excess is nondecreasing and converges to J\_0** (`lemma_prose_609c1e573e`) — lemma, from your paper. **formal statement drafted and verified**
-- **Support and convergence of the cutoffs χ\_N** (`lemma_prose_bd959cfd21`) — lemma, from your paper. **formal statement drafted and verified**
-- **Distance between two sections descends** (`lemma_prose_b95425835d`) — lemma, from your paper. **formal statement drafted and verified**
-- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **The regular local system 𝓡 on 𝓜'** (`definition_prose_855e7ba4a5`) — definition, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Smooth quasiprojective structure on a complex manifold** (`def_qp_structure`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Blow-ups with centers in the boundary** (`def_boundary_blowup`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Algebraic morphisms between quasiprojective varieties** (`def_algebraic_morphism`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Closed subvarieties and curves of a quasiprojective variety** (`def_projective_subvariety`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Borel hyperbolicity** (`def_borel_hyperbolic`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Quasi-finite morphisms** (`def_morphism_quasi_finite`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Finite morphisms** (`def_morphism_finite`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Étale morphisms** (`def_morphism_etale`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Renormalized energy J\_0 at the punctures** (`def_renormalized_energy`) — definition, added to support the formalization. **formal statement drafted; not yet verified**
+- **Harmonic sections of flat bundles** (`definition_prose_685e20bc70`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Curve growth agrees with the all-disks growth condition** (`lemma_prose_3bf9acde7c`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Logarithmic energy growth iff sub-logarithmic growth for harmonic sections** (`lemma_prose_9ae0464f73`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Logarithmic energy growth of a curve section via its truncated cores** (`lemma_curve_growth_core`) — lemma, added to support the formalization. **formal statement drafted; not yet verified**
+- **The truncated energy excess is nondecreasing and converges to J\_0** (`lemma_prose_609c1e573e`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Support and convergence of the cutoffs χ\_N** (`lemma_prose_bd959cfd21`) — lemma, from your paper. **proved: every obligation closed and verified**
+- **Distance between two sections descends** (`lemma_prose_b95425835d`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Reduction of the antiholomorphic case to the holomorphic one** (`remark_d6dc6eb3c7`) — lemma, from your paper. **formal statement drafted; not yet verified**
 
 ## Added nodes assumed as background
@@ -334,49 +327,53 @@ axiom DiskSection.dirichlet_converse_smaller {X : Type*} [MetricSpace X] [Comple
 
 Independent reading of the Lean statement:
 
-> Throughout, $X$ is a complete CAT(0) metric space and $I$ is an isometry of $X$ onto itself. The isometry $I$ is assumed semisimple, meaning its displacement $x\mapsto d(x,Ix)$ attains its infimum $\ell(I)$, the translation length. Write $c(I)=\ell(I)^2/(2\pi)$.
+> Throughout, $X$ is a complete CAT(0) metric space and $I$ is an isometry of $X$ onto itself which is semisimple: its minimal set is nonempty, i.e. the displacement $x\mapsto d(x,Ix)$ attains its infimum $\tau(I)$, the translation length. Write $\kappa(I)=\tau(I)^2/(2\pi)$.
 > 
-> For $R\in\mathbb R$ put $\lambda(R)=\log(1/R)$. The half-cylinder is $H_R=\{p\in\mathbb C:\operatorname{Re}p>\lambda(R)\}$; in particular $H_1=\{\operatorname{Re}p>0\}$. For $0<r<r_0$ the rectangle $A(r,r_0)$ is $\{p:\ \log(1/r_0)<\operatorname{Re}p<\log(1/r),\ 0<\operatorname{Im}p<2\pi\}$.
+> **Coordinates and objects.**
 > 
-> **Disk sections.** A disk section over $H_R$ twisted by $I$ is a map $u:H_R\to X$ with $u(p+2\pi i)=I(u(p))$. Such a $u$ has sublogarithmic growth if there is a point $P\in X$ with $d(u(p),P)=o(\operatorname{Re}p)$ as $\operatorname{Re}p\to\infty$, with $p$ restricted to $0\le\operatorname{Im}p<2\pi$. A map $U:\mathbb C\to X$ is a closed lift of a section $u$ over $H_1$ if two conditions hold:
+> - **Half-cylinder.** For $R>0$, $\lambda(R)=\log(1/R)$ and $H_R=\{p\in\mathbb C:\operatorname{Re}p>\lambda(R)\}$. So $H_1=\{\operatorname{Re}p>0\}$, and $p=t+i\theta$ stands for $z=e^{-t+i\theta}$.
+> - **Disk section.** A disk section $u$ over $H_R$ twisted by $I$ is a map $u:H_R\to X$ with $u(p+2\pi i)=I(u(p))$ for all $p$. Its ambient extension $\tilde u:\mathbb C\to X$ equals $u$ on $H_R$ and is the constant $u(\lambda(R)+1)$ off $H_R$.
+> - **Rectangle.** For $0<r<r_0$, $A(r,r_0)=\{p:\lambda(r_0)<\operatorname{Re}p<\lambda(r),\ 0<\operatorname{Im}p<2\pi\}$.
+> - **Locally finite energy.** A map $f:\mathbb C\to X$ has this on an open set $\Omega$ if it is a.e. strongly measurable on $\Omega$ and, for every compact $K\subseteq\Omega$, two things hold. First, $\int_K d(f,q)^2<\infty$ for every $q\in X$. Second, there are $C<\infty$ and $\delta>0$ such that for all $0<\rho<\delta$,
+> $$\int_K \frac{\int_{B_\rho(x)\cap\Omega} d(f(x),f(y))^2\,dy}{\rho^2\,|B_\rho(x)\cap\Omega|}\,dx\le C,$$
+> with Lebesgue measure and Euclidean balls.
+> - **Energy.** For such $f$, the energy of a set $V$ is $E_f(V)=\int_V \max(0,\pi_x(1,1)+\pi_x(i,i))\,dx$. Here $x\mapsto\pi_x$ is the "pullback tensor" attached to $f$, which is an unspecified object (it has no definition). All that is known about it is its structure fields:
+>   - for a.e. $x\in\Omega$, $\pi_x$ is a symmetric bilinear form on $\mathbb C\cong\mathbb R^2$ with $\pi_x(v,v)\ge0$;
+>   - for every direction $v$ and every compact $K\subseteq\Omega$, $\int_K\bigl|d(f(x+tv),f(x))^2/t^2-\pi_x(v,v)\bigr|\,dx\to0$ as $t\to0^+$.
+> - **Harmonic.** $f$ is KS-harmonic on $\Omega$ if three things hold:
+>   - $f$ is continuous on all of $\mathbb C$;
+>   - $f$ has locally finite energy on $\Omega$;
+>   - every $x\in\Omega$ has an open neighbourhood $B$ with compact closure in $\Omega$ such that $E_f(B)\le E_w(B)$ for every $w$ of locally finite energy on $\Omega$ that agrees with $f$ outside some compact subset of $B$.
+> - **Sublogarithmic growth.** $u$ has this if there is $P\in X$ with $d(u(p),P)=o(\operatorname{Re}p)$ as $\operatorname{Re}p\to\infty$ with $0\le\operatorname{Im}p<2\pi$.
+> - **Radial speed.** For a map $U$, set
+> $$S_U(r,\theta)=\Bigl(\limsup_{s\to r,\ s\in(0,1)\setminus\{r\}}\frac{d\bigl(U(\lambda(s)+i\theta),U(\lambda(r)+i\theta)\bigr)}{|s-r|}\Bigr)^2.$$
+> This is a real-valued limsup. If the quotient is unbounded above near $r$, the limsup is a conventional value, not $+\infty$.
+> 
+> **The estimates.** "The Dirichlet estimates hold for $U$" (with its energy on $H_1$) means there is a constant $C>0$ such that the following three statements hold:
+> 
+> 1. For all $0<r<r_0\le1$: $\kappa(I)\log(r_0/r)\le E_U(A(r,r_0))\le\kappa(I)\log(r_0/r)+C$. In particular this energy is finite.
+> 2. For all $0<r<1/2$ and all real $\theta$: $S_U(r,\theta)\le C/(r^2(-\log r))$.
+> 3. For every $\varepsilon>0$ there is $\delta>0$ such that $(-\log r)\,r^2\,S_U(r,\theta)<\varepsilon$ for all $0<r<\delta$ and all $\theta$.
+> 
+> **First axiom.** Let $u$ be a disk section over $H_1$ twisted by $I$, and let $U:\mathbb C\to X$ satisfy:
+> 
 > - $U=u$ on $H_1$;
-> - $U(p+2\pi i)=I(U(p))$ for all $p$ with $\operatorname{Re}p\ge 0$.
+> - $U(p+2\pi i)=I(U(p))$ for all $p$ with $\operatorname{Re}p\ge0$;
+> - $U$ is KS-harmonic on $H_1$;
+> - $\theta\mapsto U(i\theta)$ is Lipschitz on $[0,2\pi]$;
+> - $u$ has sublogarithmic growth.
 > 
-> **Energy.** $\mathbb C$ carries its Riemannian structure as the model space of real dimension 2; this should be the flat metric with Lebesgue measure.
+> Then $U$, with the locally finite energy on $H_1$ that comes from its harmonicity, satisfies the Dirichlet estimates.
 > 
-> A map $f$ has locally finite Korevaar–Schoen energy on an open set $\Omega$ if three conditions hold:
-> - $f$ is a.e. strongly measurable on $\Omega$;
-> - $\int_K d(f,q)^2<\infty$ for every compact $K\subset\Omega$ and every $q\in X$;
-> - the $\varepsilon$-approximate energies $\int_K \frac{1}{\varepsilon^2|B_\varepsilon(x)\cap\Omega|}\int_{B_\varepsilon(x)\cap\Omega} d(f(x),f(y))^2\,dy\,dx$ are bounded uniformly for all small $\varepsilon$.
+> **Second axiom.** Let $R$ be real and $u$ a disk section over $H_R$ twisted by $I$. Assume $u$ is locally harmonic: every $p\in H_R$ has an open neighbourhood $V\subseteq H_R$ and a map $F:\mathbb C\to X$ with $F=\tilde u$ on $V$ and $F$ KS-harmonic on $V$. Assume also that $u$ has sublogarithmic growth. Let $0<r<R$.
 > 
-> The energy $E_f(V)$ of a set $V$ is $\int_V \max(\operatorname{tr}\pi_x,0)\,dx$. Here $\pi$ is the "pullback tensor" attached to $f$. This tensor has no definition in the development. All that is known about it are the fields of its structure:
-> - $\pi_x$ is a bilinear form on $T_x\cong\mathbb R^2$;
-> - for a.e. $x$ in $\Omega$ it is symmetric and nonnegative;
-> - in every chart, for every vector $v$ and every compact $K$ inside $\Omega$ and the chart, the difference quotients $d(f(x+tv),f(x))^2/t^2$ converge to $\pi_x(v,v)$ in $L^1(K)$ as $t\downarrow 0$.
+> Then there exists $U:\mathbb C\to X$ such that:
 > 
-> That convergence pins $\pi$ down a.e., so the energy is determined despite the missing definition.
+> - $U$ has locally finite energy on $H_1$;
+> - $U(\operatorname{Re}p-\lambda(r)+i\operatorname{Im}p)=u(p)$ for every $p\in H_r$. That is, on $H_1$, $U$ is $u$ restricted to $H_r$ and translated by $-\lambda(r)$, which corresponds to rescaling $z\mapsto z/r$;
+> - $U$ satisfies the Dirichlet estimates.
 > 
-> **Harmonicity.** $U$ is KS-harmonic on an open set $\Omega$ if three conditions hold:
-> - $U$ is continuous on all of $\mathbb C$;
-> - $U$ has locally finite energy on $\Omega$;
-> - every $x\in\Omega$ has an open neighbourhood $B$ with compact closure in $\Omega$ such that $E_U(B)\le E_w(B)$ for every $w$ of locally finite energy on $\Omega$ that agrees with $U$ outside some compact subset of $B$.
-> 
-> **Radial speed.** For $U:\mathbb C\to X$, $0<r<1$ and $\theta\in\mathbb R$, set
-> $$S_U(r,\theta)=\Big(\limsup_{s\to r,\ s\in(0,1)\setminus\{r\}}\frac{d\big(U(\log(1/s)+i\theta),\,U(\log(1/r)+i\theta)\big)}{|s-r|}\Big)^2 .$$
-> This is a real limsup; if it is not finite, Lean's convention substitutes a default value.
-> 
-> **The Dirichlet estimates.** $U$ (with locally finite energy on $H_1$) satisfies the Dirichlet estimates for $I$ if there is a constant $C>0$ such that:
-> 1. for all $0<r<r_0\le 1$, $\;c(I)\log(r_0/r)\le E_U(A(r,r_0))\le c(I)\log(r_0/r)+C$, comparing in $[0,\infty]$ with negative right-hand sides read as $0$;
-> 2. for all $0<r<1/2$ and all $\theta$, $\;S_U(r,\theta)\le C/\big(r^2(-\log r)\big)$;
-> 3. for every $\varepsilon>0$ there is $\delta>0$ such that $(-\log r)\,r^2\,S_U(r,\theta)<\varepsilon$ for all $0<r<\delta$ and all $\theta$.
-> 
-> **First axiom.** Let $I$ be semisimple and let $u$ be an $I$-twisted disk section over $H_1$. Let $U:\mathbb C\to X$ be a closed lift of $u$ that is KS-harmonic on $H_1$. Suppose $\theta\mapsto U(i\theta)$ is Lipschitz on $[0,2\pi]$ and $u$ has sublogarithmic growth. Then $U$ satisfies the Dirichlet estimates for $I$, with energies computed from the harmonicity of $U$.
-> 
-> **Second axiom.** Let $I$ be semisimple, $R\in\mathbb R$, and $u$ an $I$-twisted disk section over $H_R$. Suppose $u$ is locally harmonic: each $p\in H_R$ has an open neighbourhood $V\subseteq H_R$ and a map $F$, equal on $V$ to $u$ (extended by a fixed value outside $H_R$), that is KS-harmonic on $V$. Suppose also that $u$ has sublogarithmic growth. Then for every $r$ with $0<r<R$ there exist $U:\mathbb C\to X$, together with a proof that $U$ has locally finite energy on $H_1$, with two properties:
-> - $U(\operatorname{Re}p-\log(1/r)+i\operatorname{Im}p)=u(p)$ for every $p\in H_r$;
-> - $U$ satisfies the Dirichlet estimates for $I$, with respect to that energy proof.
-> 
-> The second axiom does not assert that $U$ is harmonic, nor that it is twisted-equivariant.
+> Nothing is asserted about $U$ outside $H_1$.
 
 ### lemma: Siu: the curvature term Q is nonnegative
 
@@ -1178,7 +1175,29 @@ axiom mcgCompletionAction_isSemisimple {g : ℕ} [Fact (2 ≤ g)]
     Metric.IsSemisimple (mcgCompletionAction g γ)
 ```
 
-*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
+Independent reading of the Lean statement:
+
+> For each integer $g \ge 2$ these two axioms make claims about how mapping classes act on the metric completion of a metric on Teichmüller space. I could not find the Lean definitions of the three properties they use (elliptic, hyperbolic, semisimple for an isometry). The meanings below are the standard ones and are an assumption, not checked against the source.
+> 
+> **The objects.**
+> 
+> - **Mapping class group.** $\mathrm{Mod}_g$ is the group of orientation-preserving automorphisms of the genus-$g$ surface group $\pi_1(\Sigma_g)$, modulo inner automorphisms.
+> - **Teichmüller space.** $\mathcal T_g$ is the set of marked closed Fuchsian surface groups. Each is a subgroup of $\mathrm{PSL}(2,\mathbb R)$ with an orientation-compatible isomorphism from $\pi_1(\Sigma_g)$. Two are identified when they differ by conjugation in $\mathrm{PSL}(2,\mathbb R)$. $\mathrm{Mod}_g$ acts on $\mathcal T_g$ by changing the marking.
+> - **The metric.** $\mathcal T_g$ gets a smooth manifold structure from a chart structure that is unspecified (it has no definition). It also gets a smooth Riemannian metric taken from an unspecified data package called "Weil–Petersson metric data". Nothing is known about that package beyond the properties it is required to have: the metric is Hermitian (invariant under multiplication by $i$), and it is related to holomorphic quadratic differentials through the Weil–Petersson pairing. So the metric is "the Weil–Petersson metric" only in the sense that it satisfies these requirements. The distance $d$ on $\mathcal T_g$ is the length metric induced by this Riemannian metric.
+> - **Isometries.** The fact that each mapping class acts by an isometry of $d$ is itself assumed without proof.
+> - **The completion.** $\overline{\mathcal T_g}$ is the metric completion of $(\mathcal T_g, d)$. Each $\gamma \in \mathrm{Mod}_g$ gives an isometry $\overline\gamma$ of $\overline{\mathcal T_g}$, namely the unique isometric extension of $x \mapsto \gamma\cdot x$. The map $\gamma \mapsto \overline\gamma$ is a group homomorphism.
+> 
+> **First axiom.** For every $g \ge 2$ and every $\gamma \in \mathrm{Mod}_g$, the isometry $\overline\gamma$ of $\overline{\mathcal T_g}$ is elliptic or hyperbolic.
+> 
+> **Second axiom.** For every $g \ge 2$ and every $\gamma \in \mathrm{Mod}_g$, the isometry $\overline\gamma$ is semisimple.
+> 
+> **Standard meaning of the terms.** Take the displacement function $x \mapsto d(x, \overline\gamma x)$ on $\overline{\mathcal T_g}$, and let $|\overline\gamma|$ be its infimum.
+> 
+> - **Semisimple:** the infimum $|\overline\gamma|$ is attained at some point.
+> - **Elliptic:** $\overline\gamma$ has a fixed point in $\overline{\mathcal T_g}$.
+> - **Hyperbolic:** the infimum is attained and is strictly positive.
+> 
+> With these meanings the two axioms say the same thing: every mapping class acts on the completion with minimal displacement attained, so no element acts parabolically. If the project's definitions differ, for example in whether "hyperbolic" requires attainment, the two axioms could differ in strength, and I could not check this.
 
 ### definition: Isotopy classes of essential simple closed curves
 
@@ -1366,7 +1385,27 @@ axiom wpStratum_image_mcgCompletionAction {g : ℕ} [Fact (2 ≤ g)]
     (mcgCompletionAction g γ) '' (wpStratum σ) = wpStratum (γ • σ)
 ```
 
-*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
+Independent reading of the Lean statement:
+
+> Let $g \ge 2$. Write $\mathcal T_g$ for the Teichmüller space of closed genus-$g$ surfaces as the library defines it: equivalence classes $[S]$ of marked closed hyperbolic surfaces $S$. Write $\mathrm{Mod}_g$ for the library's mapping class group, which acts on $\mathcal T_g$. Write $\overline{\mathcal T_g}$ for the completion of the metric space $\mathcal T_g$, with $\iota:\mathcal T_g\to\overline{\mathcal T_g}$ the canonical map.
+> 
+> The metric on $\mathcal T_g$ is the Riemannian distance of a smooth Riemannian metric whose definition is not given. It is a field of the undefined object weilPeterssonMetricData, on a manifold structure taken from the undefined object teichmullerComplexStructure. Nothing is known about this metric beyond what those structures' fields require. Those fields include: the metric is Hermitian, and under a duality its inner product is the real part of a Weil–Petersson pairing of holomorphic quadratic differentials. So it is meant to be the Weil–Petersson metric, but it is only pinned down to that extent.
+> 
+> The terms in the statement are as follows.
+> 
+> A curve is a primitive essential curve class on the closed genus-$g$ surface (no punctures) that is simple. A multicurve $\sigma$ is a finite set of curves such that any two distinct members are disjoint. $\mathrm{Mod}_g$ acts on curves through its action on primitive essential curves. A separately stated, unproved result guarantees that this action preserves simplicity, and preserves disjointness of distinct pairs in both directions. $\mathrm{Mod}_g$ acts on multicurves by taking images: $\gamma\cdot\sigma=\{\gamma\cdot a : a\in\sigma\}$.
+> 
+> For $\gamma\in\mathrm{Mod}_g$, the map $\Phi_\gamma$ is the isometry of $\overline{\mathcal T_g}$ obtained by extending $X\mapsto \gamma\cdot X$ to the completion. That this map is an isometry is itself an unproved result. $\Phi_\gamma$ is characterised by $\Phi_\gamma(\iota X)=\iota(\gamma\cdot X)$.
+> 
+> A curve $a$ is pinched at a point $x\in\overline{\mathcal T_g}$ when, for every $\varepsilon>0$, $x$ lies in the closure in $\overline{\mathcal T_g}$ of the set
+> $$\iota\{X\in\mathcal T_g : X=[S] \text{ for some marked surface } S \text{ with } \ell_S(a)<\varepsilon\}.$$
+> Here $\ell_S(a)$ is the library's length of the essential curve $a$ computed from the marking homomorphism of $S$.
+> 
+> The stratum $\mathcal S(\sigma)\subseteq\overline{\mathcal T_g}$ is a field of the undefined object wpStratumData, so its definition is not given. That structure's fields do require two things. First, $x\in\mathcal S(\sigma)$ exactly when the set of curves pinched at $x$ is precisely $\sigma$. Second, $\mathcal S(\emptyset)=\iota(\mathcal T_g)$. Through the first field, $\mathcal S(\sigma)$ is determined by $\sigma$ alone, assuming such data exists.
+> 
+> The axiom asserts: for every $g\ge 2$, every mapping class $\gamma\in\mathrm{Mod}_g$ and every multicurve $\sigma$,
+> $$\Phi_\gamma\big(\mathcal S(\sigma)\big)=\mathcal S(\gamma\cdot\sigma).$$
+> In words, the extension of $\gamma$ to the completed space maps the stratum of $\sigma$ onto the stratum of the multicurve $\gamma\cdot\sigma$, as an equality of sets.
 
 ### theorem: Strata are geodesically convex
 
@@ -1913,7 +1952,30 @@ axiom wpStratum_mcg_preserves_metric {g : ℕ} [Fact (2 ≤ g)]
         D.2.metric.inner x u v
 ```
 
-*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
+Independent reading of the Lean statement:
+
+> Throughout, $g\ge 2$. Let $\mathcal T_g$ be the Teichmüller space of the development, with its given action of the mapping class group $\mathrm{Mod}_g$ (the action itself is not shown here), and let $\overline{\mathcal T}_g$ be its metric completion. The metric on $\mathcal T_g$ is the path-length metric of a Riemannian metric that comes from the unspecified object weilPeterssonMetricData. Each $\gamma\in\mathrm{Mod}_g$ acts on $\mathcal T_g$ by a map that is assumed, through an unproved lemma, to be an isometry. This map extends uniquely to an isometry $\hat\gamma$ of $\overline{\mathcal T}_g$.
+> 
+> A multicurve $\sigma$ is a finite set of simple essential primitive curves that are pairwise disjoint. $\mathrm{Mod}_g$ acts on multicurves by taking the image of each curve, written $\gamma\cdot\sigma$.
+> 
+> The stratum $S_\sigma\subseteq\overline{\mathcal T}_g$ comes from the unspecified object wpStratumData. Its specification still pins it down: $x\in S_\sigma$ exactly when the set of curves pinched at $x$ equals $\sigma$. A curve $a$ is pinched at $x$ if, for every $\varepsilon>0$, $x$ lies in the closure of the set of points of $\mathcal T_g$ at which the hyperbolic length of $a$ is less than $\varepsilon$.
+> 
+> The map $r_{\gamma,\sigma}\colon S_\sigma\to S_{\gamma\cdot\sigma}$ is $x\mapsto\hat\gamma(x)$. Its target is correct only because of an unproved lemma, $\hat\gamma(S_\sigma)=S_{\gamma\cdot\sigma}$.
+> 
+> Each stratum $S_\sigma$ comes with a dimension $n_\sigma$, an atlas of charts with values in $\mathbb C^{n_\sigma}$, and a Riemannian metric $\langle\cdot,\cdot\rangle^\sigma$. This metric is a family of real inner products $\langle\cdot,\cdot\rangle^\sigma_x$ on the model space $\mathbb C^{n_\sigma}$, which serves as the tangent space at each point $x$. Where this data comes from depends on $\sigma$:
+> 
+> - **Empty $\sigma$.** $n_\sigma=3g-3$. The charts and metric are carried over from $\mathcal T_g$, using the natural identification of $\mathcal T_g$ with $S_\emptyset$. On $\mathcal T_g$, both the complex charts and the metric are themselves unspecified objects.
+> - **Non-empty $\sigma$.** The dimension, charts and metric are entirely unspecified. All that is known is that they satisfy the fields of the data structure. These say that the charts form a complex manifold structure and the metric is smooth and Kähler. They also say that $S_\sigma$ is biholomorphic, by a map whose components are holomorphic, to a product of Teichmüller spaces of punctured surfaces (the pieces of the surface cut along $\sigma$), and that the metric is the sum of the pullbacks of the factors' (unspecified) metrics.
+> 
+> So these structures on the strata carry no content beyond the stated properties.
+> 
+> The statement consists of two axioms. Both hold for every $\gamma\in\mathrm{Mod}_g$ and every multicurve $\sigma$.
+> 
+> The first axiom (holomorphy) says the map $r_{\gamma,\sigma}\colon S_\sigma\to S_{\gamma\cdot\sigma}$ is complex differentiable at every point, for the charts above, with models $\mathbb C^{n_\sigma}$ and $\mathbb C^{n_{\gamma\cdot\sigma}}$. Concretely, at each point it is continuous and its expression in charts is complex differentiable there. In other words, it is holomorphic.
+> 
+> The second axiom (isometry) is about the real manifold derivative of $r_{\gamma,\sigma}$, taken with the same charts but regarding $\mathbb C^{n}$ as a real vector space. At a point $x$ this derivative is a real linear map $d_x\colon\mathbb C^{n_\sigma}\to\mathbb C^{n_{\gamma\cdot\sigma}}$, and by convention $d_x=0$ if the map is not differentiable at $x$. The axiom says that for every $x\in S_\sigma$ and all $u,v\in\mathbb C^{n_\sigma}$,
+> $$\langle d_x u,\,d_x v\rangle^{\gamma\cdot\sigma}_{r_{\gamma,\sigma}(x)}=\langle u,v\rangle^{\sigma}_x .$$
+> That is, $r_{\gamma,\sigma}$ pulls the metric on $S_{\gamma\cdot\sigma}$ back to the metric on $S_\sigma$.
 
 ### definition: Thurston's space of projective measured foliations
 
@@ -2195,7 +2257,19 @@ axiom pseudoAnosov_wp_exists_axis {g : ℕ} [Fact (2 ≤ g)]
       Metric.IsAxis (mcgCompletionAction g f) (fun t => Completion.coe' (γ t))
 ```
 
-*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
+Independent reading of the Lean statement:
+
+> For $g\ge 2$, let $f$ be a mapping class of genus $g$ that satisfies the project's predicate "pseudo-Anosov". This predicate is defined as follows. $f$ is represented by an automorphism $\varphi$ of the surface group $\Gamma$ (a fixed Fuchsian group acting on the upper half-plane $\mathbb H$). There is an orientation-preserving homeomorphism $F:\mathbb H\to\mathbb H$ with $F(\delta x)=\varphi(\delta)F(x)$ for all $\delta\in\Gamma$. There is a $\Gamma$- and $F$-invariant discrete set $S$ of cone points of angle $k\pi$ with $k\ge 3$. There is a half-translation atlas on $\mathbb H\setminus S$ whose transition maps are of the form $z\mapsto \pm z+b$, and $\Gamma$ acts on it by maps of that form. In these charts $F$ acts locally as $z\mapsto \pm(r\,\mathrm{Re}\,z+i\,r^{-1}\mathrm{Im}\,z)+b$ for some fixed $r>1$.
+> 
+> The space involved is as follows. Teichmüller space $\mathcal T_g$ carries the complex-manifold structure given by the object `teichmullerComplexStructure`. It also carries the Riemannian metric given by the object `weilPeterssonMetricData`; the names suggest the Weil–Petersson metric. Both objects have no definition and are unspecified. All that is known about them is what their structure types require: a charted complex manifold structure, and a smooth Hermitian Riemannian metric satisfying the listed compatibility conditions with quadratic differentials. Give $\mathcal T_g$ the path-length distance $d$ of this metric, and let $\overline{\mathcal T_g}$ be its metric completion. The mapping class group acts on $\mathcal T_g$ by isometries; that this action is isometric is a theorem whose proof is left unfinished. Each mapping class extends uniquely to an isometry of $\overline{\mathcal T_g}$. Write $\hat f$ for the isometry of $\overline{\mathcal T_g}$ induced by $f$. The translation length of $\hat f$ is $\ell(\hat f)=\inf_{x\in\overline{\mathcal T_g}} d(x,\hat f x)$.
+> 
+> The block contains three axioms, all about this pseudo-Anosov $f$:
+> 
+> 1. The isometry $\hat f$ is "hyperbolic" in the project's sense. I could not read this definition. A same-named notion elsewhere in the library is the Bridson–Haefliger notion: $\ell(\hat f)>0$ and the infimum $\ell(\hat f)$ is attained at some point.
+> 
+> 2. The translation length is strictly positive: $\ell(\hat f)>0$, that is, $\inf_x d(x,\hat f x)>0$.
+> 
+> 3. There is a map $\gamma:\mathbb R\to\mathcal T_g$, with values in Teichmüller space itself rather than its completion, such that the curve $t\mapsto\gamma(t)$, viewed in $\overline{\mathcal T_g}$, is an "axis" of $\hat f$. I could not read the definition of "axis" either. The standard meaning would be that $\gamma$ is a geodesic line on which $\hat f$ acts by translation by $\ell(\hat f)$, that is, $\hat f(\gamma(t))=\gamma(t+\ell(\hat f))$, but I cannot confirm this is what the project's definition says.
 
 ### theorem: Pseudo-Anosov classes fix no nonempty multicurve
 
@@ -2304,7 +2378,42 @@ axiom mcgCompletionAction_isProperNPCRepresentation {G : Type*} [Group G]
     IsProperNPCRepresentation ((mcgCompletionAction g).comp ρ) Λ hgen
 ```
 
-*(Not translated yet: this statement, or a definition it relies on, is still being revised.)*
+Independent reading of the Lean statement:
+
+> Throughout, $g$ is a natural number with $g \ge 2$. $\mathrm{Mod}_g$ is the project's mapping class group of genus $g$, and $\mathcal T_g$ is the project's Teichmüller space, on which $\mathrm{Mod}_g$ acts. I could not find the source of these two objects, or of the action, in the libraries. From the context, $\mathrm{Mod}_g$ is the group of orientable automorphisms of the genus-$g$ surface group modulo inner automorphisms.
+> 
+> The axiom asserts the following.
+> 
+> Let $G$ be any group, and let $\rho : G \to \mathrm{Mod}_g$ be a homomorphism whose image is "sufficiently large". This means there are $a, b$ in the image of $\rho$ such that:
+> 
+> 1. $a$ and $b$ are both "pseudo-Anosov" in the sense defined below.
+> 2. In the space $\mathcal{PMF}_g$, each of $a$ and $b$ has exactly two fixed points.
+> 3. The fixed-point set of $a$ is different from the fixed-point set of $b$.
+> 
+> Here $\mathcal{PMF}_g$ is a topological space and the action of $\mathrm{Mod}_g$ on it is by homeomorphisms. Both the space and the action are completely unspecified in the development: they are named "projective measured foliations", but nothing is known about them beyond their types. So condition 2 and condition 3 are conditions about an arbitrary, unknown action.
+> 
+> An element $\gamma \in \mathrm{Mod}_g$ is called pseudo-Anosov if all of the following hold:
+> 
+> - $\gamma$ is the class of an orientable automorphism $\varphi$ of the surface group.
+> - There is an orientation-preserving homeomorphism $f$ of the upper half-plane $\mathbb H$ that is $\varphi$-equivariant for the fixed Fuchsian realisation $\Gamma$ of the surface group.
+> - There is a set $S \subset \mathbb H$ and a family $A$ of charts (open partial homeomorphisms $\mathbb H \to \mathbb C$) with these properties:
+>   - every chart's domain misses $S$, and the domains cover $\mathbb H \setminus S$;
+>   - transition maps between charts are locally of the form $z \mapsto \pm z + b$;
+>   - each $x \in S$ is an isolated point of $S$ with a local coordinate $e$, $e(x)=0$, such that every chart $c$ satisfies $(c - b)^2 = e^k$ locally, for some integer $k \ge 3$;
+>   - $S$ and the chart structure are $\Gamma$-invariant, and elements of $\Gamma$ are locally $z \mapsto \pm z + b$ in charts.
+> - There is a real $r > 1$ such that $f$ preserves $S$, and in charts $f$ is locally $x+iy \mapsto \pm(rx + i r^{-1} y) + b$.
+> 
+> Let $\Lambda \subset G$ be any finite set that generates $G$ as a group. Let $\overline{\mathcal T_g}$ be the metric completion of $\mathcal T_g$, with the following metric on $\mathcal T_g$:
+> 
+> - It is the length metric induced by the Riemannian metric in a data package that is itself unspecified.
+> - That metric lives on a complex-manifold structure on $\mathcal T_g$ that is also unspecified.
+> - The package is only constrained by its structure fields. These say the metric is smooth and Hermitian, and that its dual on the cotangent spaces (identified with holomorphic quadratic differentials) equals the real part of the Weil–Petersson pairing.
+> 
+> Each $\gamma \in \mathrm{Mod}_g$ acts on $\mathcal T_g$, and this action is asserted, by an unproved lemma, to be an isometry. It then extends to an isometry of $\overline{\mathcal T_g}$. Composing with $\rho$ gives an action of $G$ on $\overline{\mathcal T_g}$ by isometries. Here $\overline{\mathcal T_g}$ is also equipped with a CAT(0) structure, supplied by another unproved lemma; the property below does not otherwise use it.
+> 
+> Conclusion: for every real number $c$, the set
+> $$\{P \in \overline{\mathcal T_g} : \max_{\lambda \in \Lambda} d(\rho(\lambda)P, P) \le c\}$$
+> is bounded in $\overline{\mathcal T_g}$, where the maximum over an empty $\Lambda$ is taken to be $0$. In other words, the maximal displacement by the generators is a proper function on the completed space.
 
 ### definition: Dehn twists
 
@@ -2485,36 +2594,33 @@ axiom exists_compatible_moduliQuasiProjectiveStructures (g : ℕ) (hg : 2 ≤ g)
 
 Independent reading of the Lean statement:
 
-> Fix an integer $g \ge 2$. In what follows:
+> Fix an integer $g \ge 2$. Throughout, the following objects are used.
 > 
-> - $\mathcal T_g$ is the project's Teichmüller space. From the library it is the set of marked closed Fuchsian surface groups of genus $g$, taken up to conjugation in $\mathrm{PSL}_2(\mathbb R)$.
-> - $\mathrm{Mod}_g$ is the project's mapping class group. It is the group of orientation-preserving automorphisms of the genus-$g$ surface group, modulo inner automorphisms. It acts on $\mathcal T_g$ by changing the marking.
-> - For a subgroup $H \le \mathrm{Mod}_g$, the space $\mathcal T_g/H$ is the orbit space of $H$ acting on $\mathcal T_g$, with the quotient topology.
+> The group $\mathrm{Mod}_g$ is the quotient of the group of "orientation-preserving" automorphisms of the genus-$g$ surface group $\pi_1(\Sigma_g)$ by its inner automorphisms. An automorphism counts as orientation-preserving when it is induced by an orientation-preserving self-homeomorphism of the upper half-plane $\mathbb{H}$ that is equivariant with respect to a fixed reference Fuchsian group.
 > 
-> The complex-manifold structure on $\mathcal T_g$ comes from an object $\mathcal C_g$ that has no definition in the development, so $\mathcal C_g$ is unspecified. All that is known about it is what its structure type requires. It supplies:
+> The space $\mathcal{T}_g$ is the set of marked closed hyperbolic surfaces of genus $g$ up to $\mathrm{PSL}_2(\mathbb{R})$-conjugation. A marked surface is a closed Fuchsian group $\Gamma$ together with an orientation-preserving marking isomorphism $\pi_1(\Sigma_g) \cong \Gamma$. The topology on $\mathcal{T}_g$ is induced from the representation space modulo conjugation (the Fricke topology). $\mathrm{Mod}_g$ acts on $\mathcal{T}_g$ by precomposing markings.
 > 
-> - a charted-space structure on $\mathcal T_g$ modelled on $\mathbb C^{3g-3}$, made into a smooth complex manifold with smoothness of order $\infty$ in the complex sense;
-> - the requirement that this atlas comes from "Bers-type" charts on a space of uniformized marked Riemann surfaces, transported to $\mathcal T_g$ by a homeomorphism.
+> $\mathcal{T}_g$ carries a complex-manifold atlas with model space $\mathbb{C}^{3g-3}$. This atlas comes from an unspecified construction (it has no definition in the development). All that is known is that it satisfies the fields of the structure it belongs to: global Bers-type charts, with a transported atlas that is holomorphically compatible.
 > 
-> From $\mathcal C_g$ (together with assumed results whose proofs are omitted, saying that $\mathrm{Mod}_g$ acts holomorphically and properly discontinuously), each torsion-free $H$ gives $\mathcal T_g/H$ a quotient complex-manifold structure modelled on $\mathbb C^{3g-3}$. It is also connected, because $\mathcal T_g$ is assumed homeomorphic to $\mathbb R^{6g-6}$. For $K \le H$, let $\pi_{K,H}\colon \mathcal T_g/K \to \mathcal T_g/H$ be the natural map sending a $K$-orbit to the $H$-orbit containing it.
+> For a subgroup $H \le \mathrm{Mod}_g$, let $\mathcal{T}_g/H$ be the orbit space with the quotient topology. When $H$ is torsion-free, $\mathcal{T}_g/H$ has the complex-manifold structure that descends from $\mathcal{T}_g$. $\mathcal{T}_g/H$ is connected. For $K \le H$, let $p_{K,H}\colon \mathcal{T}_g/K \to \mathcal{T}_g/H$ be the natural map sending a $K$-orbit to the $H$-orbit that contains it.
 > 
-> A "smooth quasi-projective structure" on a connected complex manifold $M$ modelled on a finite-dimensional complex space $E$ consists of the following data:
+> A "smooth quasi-projective structure" on a connected complex manifold $M$ of dimension $n$ (here $n = 3g-3$) consists of the following data:
+> - a scheme $X$ over $\mathbb{C}$ that is integral, smooth over $\mathbb{C}$ and quasi-projective over $\mathbb{C}$;
+> - a bijection $\iota$ from $M$ to the set $X(\mathbb{C})$ of $\mathbb{C}$-points of $X$ (sections of $X \to \operatorname{Spec}\mathbb{C}$).
 > 
-> 1. A scheme $X$ over $\mathrm{Spec}\,\mathbb C$ that is integral, smooth over $\mathbb C$, and quasi-projective over $\mathbb C$.
-> 2. A bijection $\iota$ between $M$ and the set of $\mathbb C$-points of $X$ (sections of the structure morphism).
-> 3. For every Zariski open $U \subseteq X$, the set of $x \in M$ whose $\mathbb C$-point lies in $U$ is open in $M$.
-> 4. Every regular function on $U$, evaluated at these $\mathbb C$-points, is a holomorphic function on that open subset of $M$.
-> 5. Every $x \in M$ has local algebraic coordinates. That is, there are an affine open $U$, an open neighbourhood $V$ of $x$ whose points all land in $U$, and regular functions $f_1,\dots,f_n$ on $U$ with $n = \dim_{\mathbb C} E$. Evaluating the $f_j$ on $V$ gives a holomorphic diffeomorphism (of order $\infty$) from $V$ onto an open subset of $\mathbb C^n$.
+> These data must satisfy three conditions:
+> 1. For every Zariski open $U \subseteq X$, the set $\{x \in M : \iota(x) \in U\}$ is open in $M$.
+> 2. For every Zariski open $U$ and every regular function $f$ on $U$, the function $x \mapsto f(\iota(x)) \in \mathbb{C}$ is holomorphic on that open set.
+> 3. Every point $x \in M$ has an open neighbourhood $V$ with the following property. There are an affine open $U \subseteq X$ with $\iota(V) \subseteq U$, regular functions $f_1, \dots, f_n$ on $U$, and an open set $W \subseteq \mathbb{C}^n$ such that $y \mapsto (f_1(\iota(y)), \dots, f_n(\iota(y)))$ is a biholomorphism $V \to W$.
 > 
-> The axiom asserts the following. There is an assignment $Q$ giving a smooth quasi-projective structure $Q(H)$ on $\mathcal T_g/H$ for every subgroup $H \le \mathrm{Mod}_g$ that has finite index and is torsion-free. Here $\mathcal T_g/H$ carries the manifold structure described above, built from the unspecified $\mathcal C_g$. Write $X_H$ for the scheme of $Q(H)$. Then for all finite-index torsion-free subgroups $K \le H$ of $\mathrm{Mod}_g$:
+> For two such structures $(X_K, \iota_K)$ and $(X_H, \iota_H)$, a map $f$ between the manifolds is "finite" (respectively "étale") in the following sense. There exists a morphism of $\mathbb{C}$-schemes $\phi\colon X_K \to X_H$ such that $\phi \circ \iota_K = \iota_H \circ f$ on $\mathbb{C}$-points. Moreover, a choice of such a morphism, made once and for all by the axiom of choice, is a finite (respectively étale) morphism of schemes.
 > 
-> (i) $\pi_{K,H}$ is a covering map of topological spaces.
+> The axiom asserts the following. Suppose that to every subgroup $H \le \mathrm{Mod}_g$ that is of finite index and torsion-free, one assigns a smooth quasi-projective structure $Q(H)$ on the complex manifold $\mathcal{T}_g/H$. Then there exists such an assignment $Q$ with the following property. For all finite-index torsion-free subgroups $K \le H$ of $\mathrm{Mod}_g$:
+> - the map $p_{K,H}$ is a topological covering map;
+> - $p_{K,H}$ is a finite map from $Q(K)$ to $Q(H)$, in the sense above;
+> - $p_{K,H}$ is an étale map from $Q(K)$ to $Q(H)$, in the sense above.
 > 
-> (ii) $\pi_{K,H}$ is "finite": there is a morphism of $\mathbb C$-schemes $\phi\colon X_K \to X_H$ that induces $\pi_{K,H}$ on $\mathbb C$-points, meaning $\phi \circ \iota_K(x) = \iota_H(\pi_{K,H}(x))$ for every $x$. Moreover, the lift picked out by a fixed choice from the nonempty set of such lifts is a finite morphism.
-> 
-> (iii) $\pi_{K,H}$ is "étale": the same chosen lift is an étale morphism.
-> 
-> The lift chosen in (ii) and (iii) is the same one. The axiom puts no condition on how the structures $Q(H)$ relate beyond (i)–(iii). In particular, it does not require any compatibility with the action of $\mathrm{Mod}_g$ (for example under conjugation of subgroups). Because the complex structure on $\mathcal T_g$ is unspecified, the axiom concerns whatever manifold structures $\mathcal C_g$ induces, not necessarily the classical complex structure on Teichmüller space.
+> The finiteness and étaleness conditions only use the underlying scheme of each structure and its bijection with $\mathbb{C}$-points.
 
 ### definition: Locally finite energy maps (W^{1,2}\_loc into a metric space)
 
@@ -3243,60 +3349,42 @@ axiom IsHarmonicSection.subharmonic_dist {E H X M Z G : Type*}
 
 Independent reading of the Lean statement:
 
-> The development assumes three separate axioms. All three depend on the notion "KS-harmonic", and that notion depends on an unspecified object, described first.
+> Below, "KS-harmonic" means the following. Let $M$ be a $C^1$ manifold modelled on $I$. It is a second-countable extended metric space with its Borel σ-algebra, and it carries a continuous Riemannian metric that induces the given extended metric. Let $\mathrm{vol}$ be its Riemannian volume, and let $Z$ be a complete CAT(0) space: a geodesic space satisfying the Bruhat–Tits CN inequality at midpoints. For an open set $U\subseteq M$, a map $f:M\to Z$ has locally finite KS energy on $U$ if three things hold. First, $f$ is a.e. strongly measurable on $U$. Second, $f$ is locally $L^2$ on $U$: $\int_K d(f,q)^2<\infty$ for every compact $K\subseteq U$ and every $q\in Z$. Third, the $\varepsilon$-energies
+> $$\int_K \frac{1}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\int_{B_r(x)\cap U} d(f(x),f(y))^2\,dy\,dx$$
+> are bounded uniformly for all small $r>0$, where $B_r(x)$ is the ball for the Riemannian distance.
 > 
-> **Background notions.**
+> To such an $f$ the development attaches a "pullback tensor" $\pi_f$. It has no definition (its body is `sorry`), so it is unspecified. All that is known is its type: a family of continuous bilinear forms on the tangent spaces. Its structure fields add two facts. It is a.e. symmetric and positive semidefinite on $U$. And on every compact $K$ inside $U$ and inside the interior of a chart $e$, the integral of $\bigl|d(f(e^{-1}(e(x)+tv)),f(x))^2/t^2-\pi_f(x)(V,V)\bigr|$ over $K$ tends to $0$ as $t\to0^+$. Here $V$ is the tangent vector at $x$ corresponding to the chart direction $v$.
 > 
-> The energy notion rests on an unspecified object. For a Riemannian manifold $M$, an open set $U$, and a map $f:M\to Z$ into a complete CAT(0) space with "locally finite Korevaar–Schoen energy" on $U$, the development uses a field of bilinear forms $\pi_f(x)$ on the tangent spaces $T_xM$. This field, `ksPullbackTensor`, has no definition. All that is known is the content of its structure fields:
-> - for almost every $x\in U$, $\pi_f(x)$ is symmetric and positive semidefinite;
-> - in charts, a certain integrated difference-quotient limit holds.
+> The energy density is $|\nabla f|^2(x)=\sum_i\pi_f(x)(b_i,b_i)$ over an orthonormal basis $(b_i)$ of the tangent space at $x$. The energy of a set $B$ is $E_f(B)=\int_B\max(|\nabla f|^2,0)\,d\mathrm{vol}$.
 > 
-> The "energy density" is $e_f(x)=\sum_i \pi_f(x)(b_i,b_i)$, where $(b_i)$ is an orthonormal basis of $T_xM$. The "energy" on a set $B$ is $E_f(B)=\int_B \max(e_f,0)\,d\mathrm{vol}$, where $\mathrm{vol}$ is the Riemannian volume measure. Because $\pi_f$ is unspecified, so are $e_f$ and $E_f$.
+> $f$ is KS-harmonic on $U$ if three things hold:
+> - $f$ is continuous on all of $M$.
+> - $f$ has locally finite KS energy on $U$.
+> - Every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$, such that $E_f(B)\le E_w(B)$ for every $w:M\to Z$ with locally finite KS energy on $U$ that agrees with $f$ outside some compact subset of $B$. Such $w$ need not be continuous.
 > 
-> $f$ has locally finite KS energy on $U$ when all of the following hold:
-> - $U$ is open;
-> - $f$ is a.e. strongly measurable on $U$;
-> - for every compact $K\subseteq U$:
->   - $\int_K d(f(x),q)^2\,d\mathrm{vol}<\infty$ for every $q\in Z$;
->   - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mathrm{vol}(y)}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\,d\mathrm{vol}(x)\le C,$$
->     where $B_r(x)$ is the ball of radius $r$ for the Riemannian distance.
+> "Weakly subharmonic on $\Omega$" for $h:M\to\mathbb R$ means: for every $C^\infty$ function $\varphi\ge0$ with compact support contained in $\Omega$,
+> $$\int_\Omega h\,\Delta\varphi\,d\mathrm{vol}\ \ge 0,$$
+> where $\Delta$ is the Laplace–Beltrami operator (divergence of the gradient). No integrability of $h\,\Delta\varphi$ is required. A non-integrable integrand gives the value $0$ by convention, so the inequality holds trivially in that case.
 > 
-> $f$ is KS-harmonic on $U$ when all of the following hold:
-> - $f$ is continuous on all of $M$, not just on $U$;
-> - $f$ has locally finite KS energy on $U$, so in particular $U$ is open;
-> - every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$, such that $E_f(B)\le E_w(B)$ for every $w$ that has locally finite KS energy on $U$ and agrees with $f$ outside some compact $K\subseteq B$.
+> The development assumes three statements.
 > 
-> Since $E$ is unspecified, this minimality condition is relative to an unspecified energy.
+> 1. Let $M$ be a $C^2$ manifold without boundary, modelled on a finite-dimensional real space. It is a second-countable extended metric space with its Borel σ-algebra, and it has a $C^1$ Riemannian metric inducing its metric. Let $Z$ be a complete CAT(0) metric space and $\Omega\subseteq M$ any set. If $u,v:M\to Z$ are both KS-harmonic on $\Omega$, then $d(x)=d_Z(u(x),v(x))$ satisfies all of the following:
+>    - $d$ is continuous on $\Omega$.
+>    - $d$ is weakly subharmonic on $\Omega$.
+>    - $d^2$ is continuous on $\Omega$.
+>    - $d^2$ is weakly subharmonic on $\Omega$.
 > 
-> A function $f:M\to\mathbb R$ is weakly subharmonic on $\Omega$ when $0\le\int_\Omega f\,\Delta\varphi\,d\mathrm{vol}$ for every nonnegative $C^\infty$ function $\varphi$ with compact support and $\operatorname{supp}\varphi\subseteq\Omega$. Here $\Delta=\operatorname{div}\circ\operatorname{grad}$ is the Laplace–Beltrami operator. The integral is a Bochner integral, which is set to $0$ when the integrand is not integrable. So the inequality holds automatically for any $\varphi$ for which $f\Delta\varphi$ is not integrable on $\Omega$.
+> 2. Let $E$ be a finite-dimensional real inner product space, viewed as a Riemannian manifold with the flat metric. Let $Z$ be a complete CAT(0) metric space and $\Omega\subseteq E$ open. If $u,v$ are KS-harmonic on $\Omega$, then both $d=d_Z(u,v)$ and $d^2$ have the following two properties:
+>    - They are subharmonic on $\Omega$ in the mean-value sense. That is, they are continuous on $\Omega$, and for each $x\in\Omega$ there are arbitrarily small radii $r>0$ (not necessarily all small $r$) with $d(x)\le$ the average of $d$ over the ball $B(x,r)$ with respect to Lebesgue measure.
+>    - They are distributionally subharmonic on $\Omega$ with respect to Lebesgue measure. That is, they are locally integrable on $\Omega$, and $\int \Delta\varphi\cdot d\ \ge0$ for every nonnegative compactly supported smooth test function $\varphi$ on $\Omega$, where $\Delta$ is the Euclidean Laplacian.
 > 
-> **Axiom 1.** Let $M$ be a $C^2$ manifold without boundary, modelled on a finite-dimensional real normed space, with the following structure:
-> - a $C^1$ Riemannian metric;
-> - an extended metric equal to the Riemannian distance;
-> - the Borel σ-algebra;
-> - a second countable topology.
+> 3. Let $X$ be a $C^2$ manifold without boundary that is a second-countable extended metric space with its Borel σ-algebra, with a continuous Riemannian metric inducing its metric. Let $M$ be a $C^2$ Lindelöf manifold with the same model, with its Borel σ-algebra and a $C^1$ Riemannian metric. Let a group $G$ act on $X$. Let $\rho:G\to\mathrm{Isom}(Z)$ be a homomorphism, where $Z$ is a complete CAT(0) space. Let $p:X\to M$ satisfy two conditions:
+>    - $p$ is a quotient covering map for the $G$-action: a quotient map, each $g$ acts continuously, the fibres of $p$ are exactly the $G$-orbits, and every point has a neighbourhood $U$ such that $gU\cap U\neq\emptyset$ forces $g=1$.
+>    - $p$ is a local Riemannian isometry: $C^\infty$, with invertible differential everywhere, and the differential preserves inner products.
 > 
-> Let $Z$ be a complete CAT(0) space: a geodesic space satisfying the Bruhat–Tits CN inequality. Let $\Omega\subseteq M$ be any set, and let $u,v:M\to Z$ both be KS-harmonic on $\Omega$. Then all four of the following hold:
-> - $x\mapsto d(u(x),v(x))$ is continuous on $\Omega$;
-> - $x\mapsto d(u(x),v(x))$ is weakly subharmonic on $\Omega$, in the sense above;
-> - $x\mapsto d(u(x),v(x))^2$ is continuous on $\Omega$;
-> - $x\mapsto d(u(x),v(x))^2$ is weakly subharmonic on $\Omega$.
+>    Let $s,t:X\to Z$ be $\rho$-equivariant, i.e. $s(gx)=\rho(g)(s(x))$ and likewise for $t$, and both KS-harmonic on all of $X$. Define $\delta:M\to\mathbb R$ by $\delta(b)=d_Z(s(x),t(x))$ for a chosen $x\in p^{-1}(b)$, and $\delta(b)=0$ if $b$ is not in the image of $p$. Then $\delta$ is continuous on $M$ and weakly subharmonic on all of $M$.
 > 
-> **Axiom 2 (Euclidean case).** Let $E$ be a finite-dimensional real inner product space, viewed as a Riemannian manifold with its flat metric and Borel σ-algebra. Let $Z$ be a complete CAT(0) space, $\Omega\subseteq E$ open, and $u,v:E\to Z$ both KS-harmonic on $\Omega$. Then:
-> - $d(u,v)$ and $d(u,v)^2$ are both subharmonic on $\Omega$ in the sense of the library's `TauCeti.SubharmonicOn`. I could not find this definition in the source, so its exact content is not confirmed here.
-> - $d(u,v)$ and $d(u,v)^2$ are both distributionally subharmonic on $\Omega$ with respect to the Lebesgue measure $\lambda$ that comes with the inner product. That is, each is locally integrable on $\Omega$, and $0\le\int\Delta\varphi\cdot w\,d\lambda$ for every nonnegative test function $\varphi$ supported in $\Omega$, where $w$ is the function in question.
-> 
-> **Axiom 3 (equivariant sections).** Assume the following:
-> - $X$ is a manifold with the same structure as $M$ in Axiom 1, except that its Riemannian metric is only assumed continuous.
-> - $M$ is a $C^2$ manifold on the same model, Lindelöf, with a $C^1$ Riemannian metric and its Borel σ-algebra.
-> - $Z$ is a complete CAT(0) space.
-> - $G$ is a group acting on $X$, and $\rho:G\to\mathrm{Isom}(Z)$ is a homomorphism.
-> - $p:X\to M$ is a quotient covering map for $G$. That is, $p$ is a quotient map, each $g\in G$ acts by a homeomorphism, $p(x)=p(y)$ exactly when $x$ and $y$ lie in the same $G$-orbit, and every point has a neighbourhood $U$ such that $gU\cap U\neq\emptyset$ forces $g=1$.
-> - $p$ is a local Riemannian isometry: it is $C^\infty$, its differential is invertible at every point, and its differential preserves inner products.
-> - $s,t:X\to Z$ are $\rho$-equivariant, meaning $s(gx)=\rho(g)(s(x))$ and likewise for $t$, and both are KS-harmonic on all of $X$.
-> 
-> Define $d_{s,t}:M\to\mathbb R$ as follows: $d_{s,t}(b)=d(s(x),t(x))$ for some chosen $x$ with $p(x)=b$, and $d_{s,t}(b)=0$ if no such $x$ exists. Since $p$ is surjective, the second case never occurs. Then $d_{s,t}$ is continuous on $M$, and it is weakly subharmonic on all of $M$ in the sense above, using the Riemannian volume and Laplace–Beltrami operator of $M$.
+> All three statements depend on the unspecified pullback tensor, through the energy used to define KS-harmonicity.
 
 ### theorem: Equivariant Dirichlet problem
 
@@ -3395,76 +3483,57 @@ axiom ks_dirichlet_equivariant {E M N Z G : Type*}
 
 Independent reading of the Lean statement:
 
-> The text below states two axioms. Both depend on two objects that have no definition: the Korevaar–Schoen "pullback tensor" and the "trace". Everything the axioms say about traces is a statement about an object that is completely unspecified.
+> The two axioms below are stated with two unspecified objects. The first is the "pullback tensor" $\pi_f$, attached to any map $f$ with locally finite energy on an open set $U$. All that is known about it are the fields of its structure type: $\pi_f(x)$ is a continuous bilinear form on $T_xM$; for a.e. $x\in U$ it is symmetric and positive semidefinite; and for every point $a$, vector $v\in E$ and compact $K\subseteq U$ lying inside the chart domain of $a$ (with chart image inside the interior of the chart target), as $t\to0^+$ we have $\int_K\big|\,d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2/t^2-\pi_f(x)(V,V)\big|\,dx\to0$. Here $e$ is the chart at $a$ and $V=D(e^{-1})_{e(x)}v$. The second is the "trace" $\mathrm{tr}(f)$, an unspecified a.e.-class of maps $\partial U\to Z$ with respect to the boundary measure $\sigma_U$. Neither should be read as the actual Korevaar–Schoen tensor or trace. Every energy, harmonicity condition and trace condition below depends on these unspecified objects.
 > 
-> **Standing setting.** $E$ is a finite-dimensional real normed space, and $n=\dim E$. $M$ (and, in the second axiom, $N$) is a second-countable smooth manifold without boundary, modelled on $E$. It carries an extended metric and its Borel σ-algebra, together with a continuous Riemannian metric on its tangent bundle, and the extended metric is the Riemannian distance. $\mu_M$ is the Riemannian volume measure. $Z$ is a complete CAT(0) metric space: a geodesic space satisfying the Bruhat–Tits CN inequality.
+> **Setting.** $E$ is a finite-dimensional real normed space, with $n=\dim E$. $M$ is a $C^\infty$ manifold modelled on $E$ without boundary. It carries an extended metric $\mathrm{edist}$, which is not assumed to be related to the Riemannian distance. $M$ is second countable, carries its Borel $\sigma$-algebra, and has a continuous Riemannian metric compatible with the manifold structure. Let $\mu$ be the Riemannian volume. $Z$ is a complete CAT(0) metric space: a geodesic space satisfying the Bruhat–Tits CN inequality.
 > 
-> **Auxiliary notions.**
+> **Definitions used.**
 > 
-> (a) Locally finite energy. A map $f$ has locally finite energy on $U\subseteq M$ if the following hold:
-> - $U$ is open.
-> - $f$ is $\mu_M|_U$-a.e. strongly measurable.
-> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f,q)^2\,d\mu_M<\infty$.
-> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$:
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu_M(y)}{r^2\,\mu_M(B_r(x)\cap U)}\,d\mu_M(x)\le C.$$
-> Here the quantities lie in $[0,\infty]$, and $B_r(x)$ is the open Riemannian-distance ball.
+> - **Locally finite energy on $U$.** $U$ is open; $f$ is a.e.-strongly measurable on $U$; and for every compact $K\subseteq U$:
+>   - $\int_K d(f,q)^2<\infty$ for every $q\in Z$;
+>   - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+>   $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C,$$
+>   where the balls are taken in the Riemannian distance.
+> - **Energy.** The energy density is $e_f(x)=\sum_i\pi_f(x)(b_i,b_i)$ for an orthonormal basis $(b_i)$ of $T_xM$. The energy of $f$ on a set $V$ is $\mathcal E_f(V)=\int_V\max(e_f,0)\,d\mu$.
+> - **Finite energy on $U$.** Locally finite energy on $U$, $\mathcal E_f(U)<\infty$, and $\int_U d(f,q)^2<\infty$ for some $q$.
+> - **Lipschitz domain.** $\Omega$ is open, and near each $x\in\partial\Omega$, after the chart at $x$ and an affine change of coordinates $E\cong\mathbb R\times\mathbb R^{n-1}$, the image of $\Omega$ is the supergraph $\{p_1>g(p_2)\}$ of a Lipschitz $g$ with $g(0)=0$, inside some open neighbourhood $W$ of $0$ that lies in the image of the chart target.
+> - **Boundary measure.** $\sigma_U$ on $\partial U$ is the $(n-1)$-dimensional Hausdorff measure of $\mathrm{edist}$, restricted to $\partial U$.
+> - **KS-harmonic on an open $B$.** $v$ is continuous on all of $M$ and has locally finite energy on $B$. Moreover, each $x\in B$ has an open neighbourhood $B'$ with compact closure $\overline{B'}\subseteq B$ such that $\mathcal E_v(B')\le\mathcal E_w(B')$ for every $w$ with locally finite energy on $B$ that agrees with $v$ outside some compact $K\subseteq B'$.
 > 
-> (b) The pullback tensor. To each such $f$ the development assigns a family of bilinear forms $\pi_x$ on $T_xM$, but this assignment is unspecified. The only known properties are these:
-> - For $\mu_M$-a.e. $x\in U$, $\pi_x$ is symmetric and positive semidefinite.
-> - Take any point $a$, any $v\in E$, and any compact $K$ lying in $U$, in the domain of the extended chart $e$ at $a$, and in $e^{-1}(\operatorname{int}\,\mathrm{target})$. Then
-> $$\int_K \Big|\, d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2/t^2-\pi_x(V_x,V_x)\Big|\,d\mu_M(x)\to 0 \quad\text{as } t\to0^+,$$
-> where $V_x=D(e^{-1})_{e(x)}v$.
-> 
-> (c) Energy. The energy density is $|df|^2(x)=\sum_i\pi_x(b_i,b_i)$ for an orthonormal basis $(b_i)$ of $T_xM$. For a set $V$, the energy is $\mathcal E(f;V)=\int_V\max(|df|^2,0)\,d\mu_M$.
-> 
-> (d) Finite energy. $f$ has finite energy on $U$ if it has locally finite energy on $U$, $\mathcal E(f;U)<\infty$, and $\int_U d(f,q)^2\,d\mu_M<\infty$ for some $q\in Z$.
-> 
-> (e) Lipschitz domain. $U$ is a Lipschitz domain if it is open and the following holds at every boundary point $x$. Let $c$ be the extended chart at $x$. There exist:
-> - a linear isomorphism $L:E\to\mathbb R\times\mathbb R^{n-1}$;
-> - a Lipschitz function $g:\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$;
-> - an open set $W\ni0$ contained in the image of the chart target under $\alpha(y)=L(y-c(x))$;
-> 
-> such that $\alpha(c(U\cap\mathrm{dom}\,c))\cap W=\{(s,y):s>g(y)\}\cap W$.
-> 
-> (f) Boundary measure. The boundary measure on $\partial U$ is the $(n-1)$-dimensional Hausdorff measure, restricted to the frontier $\partial U$.
-> 
-> (g) The trace. For a Lipschitz domain $U$ with compact closure and $f$ of finite energy on $U$, $\operatorname{tr}_U f$ is some element of the space of a.e.-classes of measurable maps $\partial U\to Z$ (with respect to the boundary measure). It is unspecified: nothing whatever is known about it.
-> 
-> (h) Harmonic. $v$ is harmonic on $B$ if both of the following hold:
-> - $v$ is continuous on all of $M$ and has locally finite energy on $B$.
-> - Every $x\in B$ has an open neighbourhood $B'$ with compact closure $\overline{B'}\subseteq B$ such that $\mathcal E(v;B')\le\mathcal E(w;B')$ for every $w$ that has locally finite energy on $B$ and agrees with $v$ outside some compact subset of $B'$.
-> 
-> **First axiom.** Suppose:
-> - $\Omega\subseteq M$ is a Lipschitz domain with compact closure;
-> - for every $x\in\Omega$, the closure of the connected component of $x$ in $\Omega$ meets $\partial\Omega$;
+> **First axiom.** Assume:
+> - $\Omega\subseteq M$ is a Lipschitz domain and $\overline\Omega$ is compact;
+> - for every $x\in\Omega$, the closure of the connected component of $\Omega$ containing $x$ meets $\partial\Omega$;
 > - $\varphi:M\to Z$ has finite energy on $\Omega$.
 > 
-> Then there is $u:M\to Z$ with finite energy on $\Omega$ such that all of the following hold:
-> 1. $\operatorname{tr}_\Omega u=\operatorname{tr}_\Omega\varphi$.
-> 2. Every $x\in\Omega$ has an open neighbourhood $B\subseteq\Omega$ and a map $v:M\to Z$ with $u=v$ on $B$ and $v$ harmonic on $B$.
-> 3. $u$ is locally Lipschitz on $\Omega$.
-> 4. Let $w$ have finite energy on $\Omega$ with $\operatorname{tr}_\Omega w=\operatorname{tr}_\Omega\varphi$. Then $\mathcal E(u;\Omega)\le\mathcal E(w;\Omega)$, and if the two energies are equal, then $u=w$ $\mu_M$-a.e. on $\Omega$.
-> 5. Every $v$ that is continuous on $\Omega$ and equals $u$ $\mu_M$-a.e. on $\Omega$ equals $u$ at every point of $\Omega$.
-> 6. If $\varphi$ is Lipschitz on $\overline\Omega$, then $u$ is continuous on $\overline\Omega$ and $u=\varphi$ at every point of $\partial\Omega$.
+> Then there exists $u:M\to Z$ with finite energy on $\Omega$ such that:
+> 1. $\mathrm{tr}(u)=\mathrm{tr}(\varphi)$, as classes on $\partial\Omega$.
+> 2. Every $x\in\Omega$ has an open neighbourhood $B\subseteq\Omega$ and a map $v$ with $u=v$ on $B$ and $v$ KS-harmonic on $B$.
+> 3. $u$ is locally Lipschitz on $\Omega$ with respect to $\mathrm{edist}$.
+> 4. For every $w$ with finite energy on $\Omega$ and $\mathrm{tr}(w)=\mathrm{tr}(\varphi)$: $\mathcal E_u(\Omega)\le\mathcal E_w(\Omega)$, and if $\mathcal E_w(\Omega)=\mathcal E_u(\Omega)$ then $u=w$ $\mu$-a.e. on $\Omega$.
+> 5. Every $v$ that is continuous on $\Omega$ and equals $u$ $\mu$-a.e. on $\Omega$ equals $u$ everywhere on $\Omega$.
+> 6. If $\varphi$ is Lipschitz on $\overline\Omega$ for some constant, then $u$ is continuous on $\overline\Omega$ and $u=\varphi$ on $\partial\Omega$.
 > 
-> **Second axiom.** Let $M,N$ be as above, both modelled on $E$, and let $\Omega\subseteq M$ satisfy the same three hypotheses as in the first axiom. Let a group $G$ act on $N$ (with no topology on $G$). Let $p:N\to M$ satisfy:
-> - $p$ is a quotient covering map for $G$: it is a topological quotient map, each $\gamma$ acts continuously, $p(x)=p(y)$ if and only if $x\in Gy$, and each point has a neighbourhood $U$ such that $\gamma U\cap U\neq\emptyset$ implies $\gamma=1$;
-> - the action is free;
-> - every point of $N$ has an open neighbourhood on which $p$ preserves the extended distance;
-> - each $\gamma$ acts by a $C^1$ diffeomorphism of $N$ that preserves the extended distance.
+> **Second axiom (equivariant version).** Take $M$, $Z$, $\Omega$ and the two hypotheses on $\Omega$ as in the first axiom. Assume further:
+> - $N$ is another manifold of the same kind as $M$, with its own extended metric, Borel structure and continuous Riemannian metric; let $\nu$ be its Riemannian volume.
+> - A group $G$ acts on $N$, and $p:N\to M$ is a quotient covering map for this action. That is: $p$ is a topological quotient map; each element of $G$ acts continuously; $p(y)=p(z)$ if and only if $y$ and $z$ lie in the same $G$-orbit; and every point has a neighbourhood $U$ such that $gU\cap U\ne\emptyset$ forces $g=1$.
+> - The action is free.
+> - Every point of $N$ has an open neighbourhood on which $p$ preserves $\mathrm{edist}$.
+> - Each $\gamma\in G$ acts as a $C^1$ diffeomorphism of $N$ that is an $\mathrm{edist}$-isometry.
+> - $\rho:G\to\mathrm{Isom}(Z)$ is a group homomorphism.
+> - $\varphi:N\to Z$ satisfies $\varphi(\gamma x)=\rho(\gamma)\varphi(x)$ for all $\gamma\in G$ and $x\in N$.
+> - $\varphi$ has locally finite energy on $D=p^{-1}(\Omega)$.
+> - $F\subseteq N$ is a measure-theoretic fundamental domain for the $G$-action with respect to $\nu$.
+> - The section energy $\mathcal E_\varphi(D\cap F)$ is finite.
 > 
-> Let $\rho:G\to\mathrm{Isom}(Z)$ be a homomorphism, and let $\varphi:N\to Z$ be $\rho$-equivariant: $\varphi(\gamma x)=\rho(\gamma)\varphi(x)$. Put $D=p^{-1}(\Omega)$, and suppose $\varphi$ has locally finite energy on $D$. Let $F$ be a measure-theoretic fundamental domain for $G$ with respect to $\mu_N$. Suppose the section energy is finite: $\mathcal E_\varphi(D\cap F)<\infty$, where $\mathcal E_\varphi$ is the energy computed from the unspecified tensor attached to $\varphi$ on $D$.
+> Say that $w$ "has the same trace as $\varphi$" if the following holds for every $U\subseteq D$ that is a Lipschitz domain with compact closure and on which both $w$ and $\varphi$ have finite energy: $\mathrm{tr}_U(w)=\mathrm{tr}_U(\varphi)$ almost everywhere for $\sigma_U$ restricted to the points of $\partial U$ that lie in $\partial D$.
 > 
-> Say that $w$ has the same trace as $\varphi$ if the following holds. Take any Lipschitz domain $U\subseteq D$ in $N$ with compact closure on which both $w$ and $\varphi$ have finite energy. Then $\operatorname{tr}_Uw=\operatorname{tr}_U\varphi$ almost everywhere with respect to the boundary measure of $\partial U$ restricted to $\partial U\cap\partial D$. This condition holds vacuously if there are no such $U$.
-> 
-> Then there is a $\rho$-equivariant $u:N\to Z$ with locally finite energy on $D$ such that all of the following hold:
-> 1. $E_u:=\mathcal E_u(D\cap F)<\infty$.
-> 2. $u$ has the same trace as $\varphi$.
-> 3. Every $x\in D$ has an open neighbourhood $B\subseteq D$ and a map $v$ with $u=v$ on $B$ and $v$ harmonic on $B$.
-> 4. $u$ is locally Lipschitz on $D$.
-> 5. Let $w$ be $\rho$-equivariant, with locally finite energy on $D$, with $E_w=\mathcal E_w(D\cap F)<\infty$, and with the same trace as $\varphi$. Then $E_u\le E_w$, and $E_w=E_u$ implies $u=w$ $\mu_N$-a.e. on $D$.
-> 6. Every $v$ that is continuous on $D$ and equals $u$ a.e. on $D$ equals $u$ everywhere on $D$.
-> 7. If $\varphi$ is locally Lipschitz on $\overline D$, then $u$ is continuous on $\overline D$ and $u=\varphi$ at every point of $\partial D$.
+> Then there exists $u:N\to Z$ such that:
+> 1. $u(\gamma x)=\rho(\gamma)u(x)$ for all $\gamma,x$; $u$ has locally finite energy on $D$; $E_u:=\mathcal E_u(D\cap F)<\infty$; and $u$ has the same trace as $\varphi$.
+> 2. Every $x\in D$ has an open neighbourhood $B\subseteq D$ and a map $v$ with $u=v$ on $B$ and $v$ KS-harmonic on $B$.
+> 3. $u$ is locally Lipschitz on $D$.
+> 4. For every $\rho$-equivariant $w$ with locally finite energy on $D$, $E_w:=\mathcal E_w(D\cap F)<\infty$ and the same trace as $\varphi$: $E_u\le E_w$, and if $E_w=E_u$ then $u=w$ $\nu$-a.e. on $D$.
+> 5. Every $v$ that is continuous on $D$ and equals $u$ a.e. on $D$ equals $u$ everywhere on $D$.
+> 6. If $\varphi$ is locally Lipschitz on $\overline D$, then $u$ is continuous on $\overline D$ and $u=\varphi$ on $\partial D$.
 
 ### theorem: Lower semicontinuity of energy
 
@@ -3831,62 +3900,55 @@ axiom exists_ksHarmonic_equivariant_of_compact
 
 Independent reading of the Lean statement:
 
-> The setting consists of the following data.
+> Let $E$ be a finite-dimensional real normed space. The data are as follows.
 > 
-> $E$ is a finite-dimensional real normed space. $M$ is a compact Hausdorff $C^1$ manifold modelled on $E$ (without boundary). Its tangent bundle carries a continuous Riemannian metric. $M$ is given no metric or measure, and nothing ties a distance on $M$ to that metric.
+> The base $M$ is a compact Hausdorff $C^1$ manifold modelled on $E$ (without boundary). It carries a continuous Riemannian metric on its tangent bundle. Nothing ties this metric to a distance on $M$.
 > 
-> $X$ is a $C^1$ manifold modelled on $E$ that also carries an extended metric, a Borel $\sigma$-algebra and a second-countable topology. It has a continuous Riemannian metric on its tangent bundle, and its extended metric is the Riemannian distance $d_X$ of that metric. $X$ is simply connected. Write $\mu$ for the Riemannian volume measure of $X$.
+> The space $X$ is a $C^1$ manifold modelled on $E$. It carries an extended metric, the Borel $\sigma$-algebra and a second-countable topology. It also carries a continuous Riemannian metric, and its extended metric is the Riemannian distance $d_X$ (this is what being a Riemannian manifold means here). $X$ is simply connected. Let $\mu$ be the Riemannian volume measure of $X$, i.e. the measure given in each chart by Lebesgue measure weighted by $\sqrt{\det g}$.
 > 
-> $G$ is a group acting on $X$.
+> $G$ is a group acting on $X$, with no topology or countability assumption. $Z$ is a nonempty complete CAT(0) space. Here CAT(0) means a geodesic metric space satisfying the Bruhat–Tits CN inequality: if $m$ is a midpoint of $x,y$, then for every $z$, $d(z,m)^2\le \tfrac12(d(z,x)^2+d(z,y)^2)-\tfrac14 d(x,y)^2$.
 > 
-> $Z$ is a nonempty complete metric space carrying the project's CAT(0) structure (I take this to mean the CAT(0) condition; I did not read its definition). The group of isometries of $Z$ acts on $Z$ by evaluation.
+> The hypotheses are:
 > 
-> The axiom makes the following assumptions.
+> (i) $p:X\to M$ is a quotient covering map for the action of $G$. That is, $p$ is a topological quotient map, each $x\mapsto gx$ is continuous, $p(x_1)=p(x_2)$ iff $x_1\in Gx_2$, and every $x\in X$ has a neighbourhood $U$ such that $gU\cap U\neq\emptyset$ forces $g=1$.
 > 
-> (1) $p : X \to M$ is a quotient covering map for the $G$-action. This means:
-> - $p$ is a topological quotient map;
-> - each $g \in G$ acts on $X$ continuously;
-> - $p(x_1) = p(x_2)$ if and only if $x_1 \in G x_2$;
-> - every $x \in X$ has a neighbourhood $U$ such that $gU \cap U \neq \emptyset$ forces $g = 1$.
+> (ii) $p$ is a local Riemannian isometry: it is $C^\infty$, its differential is invertible at every point, and its differential preserves inner products (for the given metrics on $X$ and $M$).
 > 
-> (2) $p$ is a local Riemannian isometry. That is, $p$ is $C^\infty$, its differential is invertible at every point, and the differential preserves the inner products.
+> (iii) $\rho:G\to \mathrm{Isom}(Z)$ is a homomorphism, and $\Lambda\subseteq G$ is a finite set generating $G$.
 > 
-> (3) $\rho : G \to \mathrm{Isom}(Z)$ is a group homomorphism. $\Lambda \subset G$ is a finite set that generates $G$.
+> (iv) $\rho$ is "proper" in the following sense. For every $c\in\mathbb R$, the set $\{P\in Z:\ \max_{\lambda\in\Lambda} d(\rho(\lambda)P,P)\le c\}$ is bounded. The maximum is taken to be $0$ if $\Lambda$ is empty.
 > 
-> (4) $\rho$ is "proper" in this sense: for every $c \in \mathbb{R}$, the set $\{P \in Z : \max_{g \in \Lambda} d(\rho(g)P, P) \le c\}$ is bounded in $Z$.
+> (v) $F\subseteq X$ is a fundamental domain for $G$ with respect to $\mu$ in the usual measure-theoretic sense: $F$ is null-measurable, $\mu$-almost every point of $X$ lies in some $gF$, and the translates $gF$, $g\neq 1$, are $\mu$-a.e. disjoint from $F$.
 > 
-> (5) $F \subset X$ is a fundamental domain for the $G$-action with respect to $\mu$, in measure theory's sense: $F$ is null-measurable, its $G$-translates cover $X$ up to a $\mu$-null set, and distinct translates $gF$, $hF$ for $g \neq h$ meet in a $\mu$-null set.
+> Next, the notions used in the conclusion. A map $f:X\to Z$ has locally finite KS energy (on all of $X$) if two things hold. First, $f$ is $\mu$-a.e. strongly measurable. Second, for every compact $K\subseteq X$:
 > 
-> Several auxiliary notions are needed. All are taken on $X$ with the open set $U = X$.
+> (a) $\int_K d(f(x),q)^2\,d\mu<\infty$ for every $q\in Z$;
 > 
-> A map $f : X \to Z$ has locally finite KS energy if:
-> - $f$ is $\mu$-a.e. strongly measurable;
-> - for every compact $K \subset X$ and every $q \in Z$, $\int_K d(f(x), q)^2 \, d\mu(x) < \infty$;
-> - for every compact $K$ there are $C < \infty$ and $\delta > 0$ such that for all $0 < r < \delta$,
-> $$\int_K \frac{\int_{B_r(x)} d(f(x), f(y))^2 \, d\mu(y)}{r^2 \, \mu(B_r(x))} \, d\mu(x) \le C,$$
-> where $B_r(x) = \{y : d_X(x, y) < r\}$ and the quotient is computed in $[0, \infty]$.
+> (b) there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B(x,r)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B(x,r))}\,d\mu(x)\le C,$$
+> where $B(x,r)$ is the open ball of radius $r$ for $d_X$. The integrals are computed in $[0,\infty]$, with that arithmetic's conventions for division.
 > 
-> To each such $f$ the development assigns a "pullback tensor": for each $x$, a bilinear form $\pi_x$ on $T_xX$. This assignment is unspecified (it is declared without a definition). All that is known about it is the following:
-> - $\pi_x$ is symmetric and positive semidefinite for $\mu$-a.e. $x$;
-> - for every point $a$, every vector $v \in E$, and every compact $K$ inside the part of the domain of the extended chart $e = e_a$ that maps into the interior of the chart's image, let $V_x$ denote the image of $v$ under the derivative of $e^{-1}$ at $e(x)$. Then
-> $$\int_K \Big| \frac{d\big(f(e^{-1}(e(x) + t v)), f(x)\big)^2}{t^2} - \pi_x(V_x, V_x) \Big| \, d\mu(x) \to 0 \quad \text{as } t \to 0^+.$$
+> For such $f$, the development attaches a "pullback tensor" $\pi_f$. This object is unspecified: it is declared without a definition. All that is known is that it assigns to each $x$ a continuous bilinear form $\pi_f(x)$ on $T_xX$ with two properties:
 > 
-> The energy density at $x$ is $|\nabla f|^2(x) = \sum_i \pi_x(b_i, b_i)$, where $(b_i)$ is a fixed orthonormal basis of $T_xX$. For a set $A \subset X$, the energy is
-> $$\mathcal{E}(f; A) = \int_A \max\big(|\nabla f|^2, 0\big) \, d\mu \in [0, \infty].$$
-> Since the energy is built from the unspecified tensor, it is likewise determined only up to the properties just listed.
+> (1) For $\mu$-a.e. $x$, $\pi_f(x)$ is symmetric and positive semidefinite.
 > 
-> A map $f$ is KS-harmonic on $X$ if:
-> - $f$ is continuous and has locally finite KS energy;
-> - every $x \in X$ has an open neighbourhood $B$ with compact closure such that $\mathcal{E}(f; B) \le \mathcal{E}(w; B)$ for every $w : X \to Z$ that has locally finite KS energy and agrees with $f$ outside some compact subset of $B$. Such $w$ need not be equivariant.
+> (2) Take any chart $e$ (the extended chart at any point), any $v\in E$, and any compact $K$ inside the chart domain whose image lies in the interior of the chart target. Write $V_x$ for the vector $v$ pushed forward to $T_xX$ by $e^{-1}$. Then
+> $$\int_K\Bigl|\frac{d(f(e^{-1}(e(x)+tv)),f(x))^2}{t^2}-\pi_f(x)(V_x,V_x)\Bigr|\,d\mu(x)\to 0\quad\text{as } t\to 0^+.$$
 > 
-> A map $u : X \to Z$ is $\rho$-equivariant if $u(gx) = \rho(g)(u(x))$ for all $g \in G$ and $x \in X$. No continuity is required.
+> The energy density is $|\nabla f|^2(x)=\sum_i \pi_f(x)(b_i,b_i)$, where $(b_i)$ is a fixed chosen orthonormal basis of $T_xX$. The energy of a set $S$ is
+> $$E_f(S)=\int_S \max(|\nabla f|^2,0)\,d\mu\in[0,\infty].$$
 > 
-> The axiom asserts that, under assumptions (1)–(5), there exists a $\rho$-equivariant map $u : X \to Z$ such that:
-> - (a) $u$ has locally finite KS energy and $\mathcal{E}(u; F) < \infty$;
-> - (b) $\mathcal{E}(u; F) \le \mathcal{E}(v; F)$ for every $\rho$-equivariant $v : X \to Z$ with locally finite KS energy;
-> - (c) $u$ is KS-harmonic on all of $X$ in the sense above.
+> A map $f$ is KS-harmonic on $X$ if three things hold: $f$ is continuous; $f$ has locally finite KS energy; and every $x\in X$ has an open neighbourhood $B$ with compact closure such that $E_f(B)\le E_w(B)$ for every $w:X\to Z$ that has locally finite KS energy and agrees with $f$ outside some compact $K\subseteq B$. Such $w$ need not be equivariant.
 > 
-> Two features of the statement as written are worth noting. The finite generating set $\Lambda$ enters only through the properness condition (4). Nothing in the hypotheses links the metric on $M$ to a distance on $M$; the only link between $M$ and $X$ is that $p$ is a local Riemannian isometry.
+> The axiom asserts the following. There exists a $\rho$-equivariant map $u:X\to Z$, meaning $u(gx)=\rho(g)(u(x))$ for all $g\in G$ and $x\in X$, with locally finite KS energy, such that:
+> 
+> (1) $E_u(F)<\infty$;
+> 
+> (2) $E_u(F)\le E_v(F)$ for every $\rho$-equivariant map $v:X\to Z$ with locally finite KS energy, so $u$ minimises energy over the fixed fundamental domain $F$ among all such maps;
+> 
+> (3) $u$ is KS-harmonic on $X$.
+> 
+> Every energy in this statement is built from the unspecified tensor $\pi_f$. So the statement says something about the actual Korevaar–Schoen energy only to the extent that properties (1) and (2) of $\pi_f$ pin $\pi_f$ down.
 
 ### theorem: Weighted L^2 spaces of sections are complete CAT(0)
 
@@ -7586,26 +7648,34 @@ noncomputable def levelThreeTorelli (g : ℕ) (hg : 2 ≤ g) :
 
 Independent reading of the Lean statement:
 
-> The axiom is the declaration levelThreeTorelli, a definition whose body is sorry. Its content is therefore that the following set is nonempty. Fix an integer $g \ge 2$.
+> For each natural number $g \ge 2$, the axiom asserts that a certain set of maps is nonempty. It is declared with no body, so the development assumes such a map exists without constructing it. Here is what each ingredient means and what the map must satisfy.
 > 
-> **Level-3 subgroup.** $\Gamma_g(3)$ is a subgroup of the mapping class group $\mathrm{Mod}_g$. Take $\iota$, the given homomorphism from $\mathrm{Mod}_g$ to the "peripheral" outer automorphisms of the genus-$g$ surface group $\pi = \pi_1(\Sigma_g)$, and compose it with the given homology representation $\mathrm{Out}(\pi)\to GL_{2g}(\mathbb Z)$. Then $\Gamma_g(3)$ is the preimage of the principal congruence subgroup $\ker\big(GL_{2g}(\mathbb Z)\to GL_{2g}(\mathbb Z/3)\big)$. The proved lemma levelThreeTorelliSubgroupProperties says $\Gamma_g(3)$ has finite index and is torsion-free. It relies on the unproved claim that $\iota$ is injective.
+> **The domain.** Let $\mathrm{Mod}_g$ be the project's mapping class group of the closed orientable genus-$g$ surface. The relevant subgroup is defined as follows.
+> - $\pi = \pi_1(\Sigma_g)$ is the project's surface group, with standard generators $a_1,\dots,a_g,b_1,\dots,b_g$.
+> - $\iota$ is a fixed homomorphism from $\mathrm{Mod}_g$ into a subgroup of $\mathrm{Out}(\pi)$ (outer classes of the orientation-related automorphisms).
+> - $\rho$ is the project's "capped homology" representation, from that subgroup of $\mathrm{Out}(\pi)$ to integer matrices indexed by a set of $2g$ elements.
+> - $\Gamma_g[3]$ is the preimage under $\rho\circ\iota$ of the matrices congruent to the identity mod $3$.
 > 
-> **Teichmüller quotient.** Teichmüller space $\mathcal T_g$ is the set of marked closed Fuchsian surfaces up to conjugation in $PSL_2(\mathbb R)$. A marked closed Fuchsian surface $S$ is a closed Fuchsian surface subgroup $S.\mathrm{group}\le PSL_2(\mathbb R)$ together with an orientation-preserving isomorphism $S.\mathrm{marking}:\pi\to S.\mathrm{group}$. Write $[S]$ for the class of $S$ in $\mathcal T_g$. Let $\mathcal M = \mathcal T_g/\Gamma_g(3)$ be the orbit space for the given action of $\mathrm{Mod}_g$, with projection $p$. Its complex-manifold structure comes from an unspecified structure on $\mathcal T_g$ (teichmullerComplexStructure, which has no definition).
+> A companion statement shows that $\Gamma_g[3]$ has finite index and is torsion-free.
 > 
-> **Siegel quotient.** Let $\mathfrak H_g$ be the Siegel upper half-space: complex symmetric $g\times g$ matrices with positive definite imaginary part. Let $\mathcal A = \mathfrak H_g/\Gamma^{\mathrm{Sp}}_g(3)$, where $\Gamma^{\mathrm{Sp}}_g(3)$ is the set of integral symplectic matrices congruent to $1$ entrywise mod $3$, acting through the given action on $\mathfrak H_g$. Write $\mathrm{pr}$ for the quotient map.
+> $\mathrm{Mod}_g$ acts on Teichmüller space $\mathcal T_g$, whose points are classes $[S]$ of marked closed surfaces. A marked closed surface $S$ is a closed Fuchsian surface group $G_S \subset \mathrm{PSL}(2,\mathbb R)$ together with an isomorphism $m_S\colon \pi \to G_S$. The domain of the map is the orbit space $M := \mathcal T_g/\Gamma_g[3]$.
 > 
-> **Algebraic structures.** Take $Q$, a family of smooth quasi-projective structures defined by choice. Such a family exists by an unproved theorem: one structure on $\mathcal T_g/H$ for every torsion-free finite-index $H\le\mathrm{Mod}_g$, such that the projections between them are covering maps and finite étale algebraic morphisms. Let $X_{\mathcal M}$ be the $Q$-structure for $H=\Gamma_g(3)$. A smooth quasi-projective structure is an integral, smooth, quasi-projective $\mathbb C$-scheme with a bijection between its $\mathbb C$-points and the manifold, compatible with topology, holomorphic functions and local coordinates. On the Siegel side, $X_{\mathcal A}$ is the structure siegelLevelThreeQuasiProjective, which is unspecified: nothing is known about it beyond being some such structure on $\mathcal A$.
+> $M$ carries a complex manifold structure induced from a complex structure on $\mathcal T_g$. That complex structure comes from a structure (teichmullerComplexStructure) that has no definition in the source, so it is unspecified beyond the fields of its type.
 > 
-> **Torelli period matrix.** For a marked surface $S$, a matrix $Z\in\mathfrak H_g$ is a Torelli period matrix of $S$ if there are functions $F_1,\dots,F_g:\mathbb C\to\mathbb C$ such that:
-> - each $F_i$ is holomorphic on the upper half-plane $\mathbb H$;
-> - for every $\gamma\in S.\mathrm{group}$, the difference $F_i(\gamma z)-F_i(z)$ is the same for all $z\in\mathbb H$;
-> - for all $i,j$ and all $z\in\mathbb H$, $F_i(S.\mathrm{marking}(a_j)\,z)-F_i(z)=\delta_{ij}$ and $F_i(S.\mathrm{marking}(b_j)\,z)-F_i(z)=Z_{ij}$. Here $a_1,b_1,\dots,a_g,b_g$ are the standard generators of $\pi$.
+> $M$ also carries a smooth quasi-projective algebraic structure $Q(\Gamma_g[3])$. Here $Q$ is an arbitrary choice from an existence statement (itself assumed without proof): a family of such structures on $\mathcal T_g/H$ for every finite-index torsion-free $H$, making the projections between them covering maps that are finite and étale.
 > 
-> **The assertion.** There exists a map $j:\mathcal M\to\mathcal A$ with two properties:
-> 1. $j$ is algebraic from $X_{\mathcal M}$ to $X_{\mathcal A}$. That is, there is a morphism of $\mathbb C$-schemes whose action on $\mathbb C$-points matches $j$ under the two point bijections. Nothing further is required: no holomorphy, finiteness or injectivity.
-> 2. For every marked closed Fuchsian surface $S$ there is a Torelli period matrix $Z\in\mathfrak H_g$ of $S$ with $j(p([S]))=\mathrm{pr}(Z)$.
+> **The target.** $A := \mathfrak H_g/\mathrm{Sp}_{2g}(\mathbb Z)[3]$ is the orbit space of the Siegel upper half space $\mathfrak H_g$ (complex symmetric $g\times g$ matrices with positive-definite imaginary part) under the principal level-3 congruence subgroup. It carries the quasi-projective structure siegelLevelThreeQuasiProjective, which has no definition in the source and is therefore an unspecified smooth quasi-projective structure on $A$.
 > 
-> Because siegelLevelThreeQuasiProjective is unspecified, the algebraicity condition in property 1 is a condition relative to an arbitrary, unknown algebraic structure on $\mathcal A$. The same applies on the Teichmüller side, since $X_{\mathcal M}$ comes from a mere existence choice.
+> **The assertion.** There exists a map $j\colon M \to A$ with the following two properties.
+> 
+> 1. $j$ is algebraic between the underlying schemes. That is, there is a morphism of $\mathbb C$-schemes from the scheme of $Q(\Gamma_g[3])$ to the scheme of the Siegel structure that induces $j$ on $\mathbb C$-points.
+> 
+> 2. For every marked closed surface $S$ there is a matrix $Z \in \mathfrak H_g$ such that $j([S] \bmod \Gamma_g[3]) = [Z] \bmod \mathrm{Sp}_{2g}(\mathbb Z)[3]$, and $Z$ is a "Torelli period matrix" of $S$. This means there are functions $F_1,\dots,F_g\colon \mathbb C\to\mathbb C$ such that:
+>    - each $F_i$ is holomorphic on $\{\operatorname{Im} z>0\}$;
+>    - for every $\gamma\in G_S$, the difference $F_i(\gamma z)-F_i(z)$ is the same for all $z \in \mathbb H$;
+>    - for all $i,j$ and all $z\in\mathbb H$, $F_i(m_S(a_j)z)-F_i(z)=\delta_{ij}$ and $F_i(m_S(b_j)z)-F_i(z)=Z_{ij}$.
+> 
+> In other words, $j$ is an algebraic map that sends each level-3 marked surface to the class of a period matrix computed from holomorphic functions with additive periods normalized on the $a$-cycles. The axiom asserts nothing further about $j$: not injectivity, not holomorphy beyond what being algebraic gives, and not uniqueness.
 
 ### theorem: The Torelli map is quasi-finite
 
@@ -7630,26 +7700,30 @@ axiom levelThreeTorelli_fiber_ncard_le_two (g : ℕ) (hg : 2 ≤ g)
 
 Independent reading of the Lean statement:
 
-> Fix an integer $g \ge 2$. The objects involved are as follows.
+> Fix an integer $g \ge 2$. The objects involved are the following.
 > 
-> The moduli side. Let $\mathcal T_g$ be the Teichmüller space of genus $g$. Let $\Gamma_g[3]$ be the level-3 subgroup of the mapping class group. It is the preimage of the principal congruence subgroup of level $3$ under the representation of the mapping class group on $H_1(\Sigma_g;\mathbb Z/3)$; the representation is taken through the identification of mapping classes with outer automorphisms of the surface group. The development proves that $\Gamma_g[3]$ has finite index and is torsion-free. Write $M_g[3] = \mathcal T_g/\Gamma_g[3]$ for the orbit space. Let $Q$ be the family of smooth quasi-projective structures obtained by choice from a compatibility theorem whose proof is not given. Then $Q(\Gamma_g[3])$ consists of a smooth, integral, quasi-projective $\mathbb C$-scheme $X$ together with a bijection $\iota_X$ from $M_g[3]$ onto the set of $\mathbb C$-points of $X$, meaning sections of $X \to \operatorname{Spec}\mathbb C$.
+> The source space is $\mathcal M_g[3] = \mathcal T_g/\Gamma_g[3]$. Here $\mathcal T_g$ is the Teichmüller space of closed genus-$g$ surfaces, viewed as a space of marked closed surfaces up to the Teichmüller equivalence. The group $\Gamma_g[3]$ is the subgroup of the mapping class group $\mathrm{Mod}_g$ of classes whose induced action on homology (through the outer automorphism group of the surface group and the capped homology representation) lies in the principal congruence subgroup of level $3$. The quotient is the set of $\Gamma_g[3]$-orbits on $\mathcal T_g$, written $\pi:\mathcal T_g\to\mathcal M_g[3]$.
 > 
-> The Siegel side. Let $\mathfrak H_g$ be the Siegel upper half-space and $\Gamma(3) \subset \mathrm{Sp}_{2g}(\mathbb Z)$ the principal congruence subgroup of level $3$. Write $A_g[3] = \mathfrak H_g/\Gamma(3)$ for the orbit space. The quasi-projective structure on $A_g[3]$ has no definition in the development, so it is unspecified. All that is known is that it gives some smooth, integral, quasi-projective $\mathbb C$-scheme $Y$ and a bijection $\iota_Y$ from $A_g[3]$ onto the $\mathbb C$-points of $Y$, satisfying the compatibility axioms of such a structure.
+> The target space is $\mathcal A_g[3] = \mathfrak H_g/\Gamma(3)$. Here $\mathfrak H_g$ is the Siegel upper half space of symmetric complex $g\times g$ matrices with positive definite imaginary part, and $\Gamma(3)\subseteq \mathrm{Sp}_{2g}(\mathbb Z)$ is the principal congruence subgroup of level $3$. The quotient is the set of $\Gamma(3)$-orbits, written $p:\mathfrak H_g\to\mathcal A_g[3]$.
 > 
-> The map. The map $j\colon M_g[3] \to A_g[3]$ also has no definition, so it is unspecified. Its type guarantees only two properties:
+> The algebraic models are as follows.
 > 
-> 1. $j$ is algebraic: some morphism of $\mathbb C$-schemes $X \to Y$ induces $j$ on $\mathbb C$-points through $\iota_X$ and $\iota_Y$.
-> 2. For every marked closed hyperbolic surface $S$ of genus $g$ there is a $Z \in \mathfrak H_g$ satisfying the period condition below, such that $j$ sends the class of $S$ in $M_g[3]$ to the class of $Z$ in $A_g[3]$.
+> - On $\mathcal M_g[3]$: the development proves (by an unproved placeholder) that a compatible family of smooth quasi-projective structures exists on the quotients $\mathcal T_g/H$, for finite-index torsion-free $H\le \mathrm{Mod}_g$. It then picks one such family arbitrarily. The structure it uses on $\mathcal M_g[3]$ is the member of that family, so it is unspecified beyond those compatibility properties. It comes with an integral, smooth, quasi-projective $\mathbb C$-scheme $X$ and a bijection $\iota_X$ from $\mathcal M_g[3]$ onto the set of $\mathbb C$-points of $X$, i.e. sections $\operatorname{Spec}\mathbb C\to X$ of the structure morphism.
+> - On $\mathcal A_g[3]$: the smooth quasi-projective structure is entirely unspecified (it has no definition). It likewise supplies a $\mathbb C$-scheme $Y$ and a bijection $\iota_Y$ from $\mathcal A_g[3]$ onto the $\mathbb C$-points of $Y$.
 > 
-> The period condition says there exist functions $F_1,\dots,F_g$, holomorphic on the upper half-plane, with these properties:
-> - For each $\gamma$ in the Fuchsian group of $S$, the difference $F_i(\gamma z) - F_i(z)$ does not depend on $z$.
-> - For each $j$, the differences along the images under the marking of the standard generators $a_j$ and $b_j$ are $\delta_{ij}$ and $Z_{ij}$ respectively.
+> The map is "levelThreeTorelli", which is unspecified. All that is known is that it is some function $j:\mathcal M_g[3]\to\mathcal A_g[3]$ with two properties:
 > 
-> Let $\phi\colon X \to Y$ be the scheme morphism picked by choice to witness that $j$ is algebraic.
+> 1. **Algebraic.** There exists a morphism of $\mathbb C$-schemes $h:X\to Y$ such that $h\circ\iota_X(x)=\iota_Y(j(x))$ for every $x$.
+> 2. **Torelli compatibility.** For every marked closed surface $S$ there is a $Z\in\mathfrak H_g$ with $j(\pi[S])=p(Z)$, where $Z$ is a period matrix of $S$ in the following sense. There are holomorphic functions $F_1,\dots,F_g$ on the upper half plane such that:
+>    - for each deck transformation $\gamma$ of $S$, the difference $F_i(\gamma z)-F_i(z)$ does not depend on $z$;
+>    - for the images of the standard generators $a_k$, the difference equals $\delta_{ik}$;
+>    - for the images of the standard generators $b_k$, the difference equals $Z_{ik}$.
 > 
-> The assertion. For every $y \in A_g[3]$, consider the set of $\mathbb C$-points $x$ of $X$ such that $\phi \circ x = \iota_Y(y)$. The axiom asserts that this set is finite and has at most $2$ elements.
+> Let $h$ be one such morphism, chosen arbitrarily. For $y\in\mathcal A_g[3]$, its complex fiber is the set of $\mathbb C$-points $x$ of $X$ with $h\circ x=\iota_Y(y)$.
 > 
-> Because $\iota_X$ is a bijection and $\phi$ induces $j$ on points, this set corresponds exactly to $j^{-1}(y)$. So the axiom amounts to saying that every fibre of the unspecified map $j$ has at most two points.
+> The axiom asserts: for every $g\ge 2$ and every $y\in\mathcal A_g[3]$, this set of $\mathbb C$-points of $X$ is finite and has at most $2$ elements.
+> 
+> The fiber does not depend on which $h$ was chosen. Because $\iota_X$ is a bijection and $h\circ\iota_X=\iota_Y\circ j$, the fiber is exactly $\iota_X\bigl(j^{-1}(y)\bigr)$. So the axiom is equivalent to: every fiber of this unspecified map $j$ is finite with at most two points.
 
 ### theorem: Borel extension theorem for 𝒜\_g\[3\]
 
@@ -7992,22 +8066,37 @@ axiom finite_moduli_cover_map_isIso_of_eulerChar_eq
 
 Independent reading of the Lean statement:
 
-> Fix an integer $g \ge 2$. Let $\mathrm{Mod}_g$ be the group the library calls the mapping class group of genus $g$. Let $H \le \mathrm{Mod}_g$ be a subgroup of finite index that is torsion-free. $H$ acts on the space $\mathcal T_g$ that the library calls Teichmüller space, and $\mathcal T_g/H$ is the orbit space of that action. This orbit space is given the structure of a connected complex manifold of dimension $3g-3$, modelled on $\mathbb C^{3g-3}$. That structure is the quotient of a chart structure on $\mathcal T_g$, and that chart structure comes from an unspecified object (`teichmullerComplexStructure`, whose body is `sorry`). Nothing is known about it beyond the conditions its structure type imposes, such as charts that are related to Bers-type data, so it should not be read as the standard complex structure.
+> The axiom states the following.
 > 
-> The axiom asserts the following. Let $X$ be a connected complex manifold, modelled on a finite-dimensional complex normed space $E$ with holomorphic transition maps. Let $Q_X$ be a smooth quasi-projective structure on $X$. This means $Q_X$ supplies:
+> Let $g \ge 2$ be a natural number. Here $\mathrm{Mod}_g$, the mapping class group of the genus-$g$ surface, is defined as $\mathrm{Out}^+(\pi_1\Sigma_g)$: the group of orientation-preserving automorphisms of the genus-$g$ surface group, modulo inner automorphisms. Let $H \le \mathrm{Mod}_g$ be a subgroup of finite index that is torsion-free.
 > 
-> - an integral scheme $X_{\mathrm{alg}}$ over $\mathbb C$ that is smooth and quasi-projective over $\mathbb C$;
-> - a bijection $\iota$ from $X$ to the set of $\mathbb C$-points of $X_{\mathrm{alg}}$;
-> - with $\iota$ satisfying three conditions: preimages of Zariski-open sets are open in $X$; every regular function on a Zariski-open set gives a holomorphic function on the corresponding open set of $X$; and near each point of $X$ some regular functions $g_1,\dots,g_n$ on an affine open set, with $n=\dim_{\mathbb C}E$, define a biholomorphism onto an open subset of $\mathbb C^n$.
+> Teichmüller space $\mathcal T_g$ is the set of marked closed hyperbolic surfaces of genus $g$ up to $\mathrm{PSL}_2(\mathbb R)$-conjugacy. Its topology is the one pulled back from the Fricke character space. Write $\mathcal T_g/H$ for the set of $H$-orbits with the quotient topology.
 > 
-> Then for every smooth quasi-projective structure $Q_Y$ on $\mathcal T_g/H$, with its complex structure as above, and every map $f\colon X\to\mathcal T_g/H$, the following holds. Suppose $f$ is finite with respect to the two algebraic models. That is, some morphism of $\mathbb C$-schemes $X_{\mathrm{alg}}\to Y_{\mathrm{alg}}$ induces $f$ on $\mathbb C$-points, and the lift picked by choice is a finite morphism. Suppose further that:
+> The quotient $\mathcal T_g/H$ carries a complex-manifold atlas modelled on $\mathbb C^{3g-3}$ (Euclidean space $\mathbb C^{3g-3}$), descended from an atlas on $\mathcal T_g$. That atlas on $\mathcal T_g$ comes from an object, the "Teichmüller complex structure", that has no definition in the development. Beyond its type, the only facts about it are the fields of its structure (Bers-chart-type conditions). So the complex structure on $\mathcal T_g/H$ is not specified concretely. The quotient is connected.
 > 
-> 1. $f$ is surjective;
-> 2. $\chi(X)=\chi(\mathcal T_g/H)$.
+> Let $E$ be a finite-dimensional complex normed space. Let $X$ be a connected smooth complex manifold modelled on $E$. A smooth quasi-projective structure $Q_X$ on $X$ consists of the following data:
+> - an integral scheme $X_{\mathrm{alg}}$ that is smooth and quasi-projective over $\operatorname{Spec}\mathbb C$;
+> - a bijection $\iota$ from $X$ onto the set of $\mathbb C$-points (sections) of $X_{\mathrm{alg}}$.
 > 
-> Then the chosen morphism of schemes $X_{\mathrm{alg}}\to Y_{\mathrm{alg}}$ lifting $f$ is an isomorphism of schemes.
+> These must satisfy three conditions:
+> - preimages of Zariski-open sets are open;
+> - regular functions become holomorphic functions on those preimages;
+> - near every point, some regular functions on an affine open give holomorphic coordinates, meaning they form a biholomorphism onto an open subset of $\mathbb C^{\dim E}$.
 > 
-> Here $\chi$ is the library's Euler characteristic for spaces of finite CW type, meaning spaces homotopy equivalent to a finite CW complex. I could not read its definition; the surrounding files point to singular homology, but I did not confirm this. For both spaces, finite CW type is not proved: it is derived from another axiom of this development. That axiom says every connected complex manifold with a smooth quasi-projective structure is homeomorphic to a specific subspace. One takes the geometric realization of an abstract simplicial complex with finitely many faces, together with a collection $P$ of finite vertex sets. The subspace is the set of points whose supporting face does not lie in $P$. Since having finite CW type is a property, not extra data, $\chi$ does not depend on which witness is used.
+> The axiom asserts the following. Take any smooth quasi-projective structure $Q_X$ on such an $X$ and any smooth quasi-projective structure $Q_Y$ on $\mathcal T_g/H$ (with its manifold structure above). Take any map of sets $f : X \to \mathcal T_g/H$ that is a "finite map". This means there is a morphism of $\mathbb C$-schemes $\varphi : X_{\mathrm{alg}} \to Y_{\mathrm{alg}}$ whose action on $\mathbb C$-points corresponds to $f$ under the two bijections $\iota$, and the chosen such $\varphi$ is a finite morphism. Suppose two further conditions hold:
+> - (i) $f$ is surjective;
+> - (ii) $\chi(X) = \chi(\mathcal T_g/H)$.
+> 
+> Then the morphism $\varphi$ is an isomorphism of schemes. Here $\varphi$ is the lift picked by the choice operator from the finiteness hypothesis. Since both schemes are reduced and of finite type over $\mathbb C$, that lift is presumably unique.
+> 
+> The Euler characteristic $\chi$ is defined for spaces of "finite CW type", meaning spaces homotopy equivalent to a finite CW complex. It is the cellular Euler characteristic of such a complex. Both $X$ and $\mathcal T_g/H$ get finite CW type from a second axiom, which says the following. For any such $X$ with a smooth quasi-projective structure, there exist:
+> - a vertex set $V$;
+> - an abstract simplicial complex $K$ on $V$ with finitely many faces;
+> - a family $P$ of vertex subsets;
+> 
+> such that $X$ is homeomorphic to the subspace of the geometric realization $|K|$ made of the points whose support simplex does not lie in $P$.
+> 
+> There are no hypotheses on $f$ beyond existence and finiteness of the algebraic lift, and surjectivity. In particular, $f$ is not assumed to be étale or a covering map, and $Q_Y$ is an arbitrary smooth quasi-projective structure on the quotient.
 
 ### theorem: Maximality is independent of the compactification
 
@@ -9018,62 +9107,59 @@ noncomputable def CurveDivisorRestriction.selfIntersection {A : Type} [Topologic
 
 Independent reading of the Lean statement:
 
-> The block contains three axioms. Each is stated below, after the objects it uses.
+> The block contains three axioms. They are stated in order below. Two definitions could not be fully confirmed in the library, and the places where this matters are flagged.
 > 
-> **Conventions and objects.**
+> Setting and objects used by all three. A "holomorphic line bundle" $L$ on a space $C$ with charts in $\mathbb C$ is given by the following data:
+> - an open cover $(U_i)_{i\in I}$ of $C$;
+> - functions $g_{ij}:C\to\mathbb C$, each holomorphic and nowhere zero on $U_i\cap U_j$, with $g_{ii}=1$ on $U_i$ and $g_{ij}g_{jk}=g_{ik}$ on triple overlaps.
 > 
-> A holomorphic line bundle $L$ on a space $X$ charted over $\mathbb C$ (or over $\mathbb C^2$) is given by cocycle data:
-> - an open cover $(U_i)_{i\in I}$ of $X$;
-> - functions $g_{ij}:X\to\mathbb C$ that are holomorphic on $U_i\cap U_j$ and nonvanishing there;
-> - the conditions $g_{ii}=1$ on $U_i$ and $g_{ij}g_{jk}=g_{ik}$ on triple overlaps.
+> A "Hermitian metric" $h$ on $L$ is a family of real-smooth functions $h_i:U_i\to(0,\infty)$ with $h_j=|g_{ij}|^2h_i$ on $U_i\cap U_j$.
 > 
-> A Hermitian metric $h$ on $L$ is a family of real-smooth positive functions $h_i:U_i\to\mathbb R$ with $h_j=|g_{ij}|^2h_i$ on overlaps.
+> A "smooth section" $s$ of $L$ is a family of real-smooth functions $s_i:U_i\to\mathbb C$ with $s_i=g_{ij}s_j$ on overlaps.
 > 
-> A smooth section $s$ of $L$ is a family of real-$C^\infty$ functions $s_i:U_i\to\mathbb C$ with $s_i=g_{ij}s_j$ on $U_i\cap U_j$.
-> 
-> For an integer $n$, "$s$ has zero count $n$" means the following. There is a finite set $F\subset X$ and signs $\varepsilon:F\to\{\pm1\}$ such that:
-> - for every $i$ and every $x\in U_i$, $s_i(x)=0$ if and only if $x\in F$;
-> - at each $x\in F\cap U_i$, the determinant of the real derivative $ds_i(x):\mathbb R^2\to\mathbb R^2$ (taken in the manifold charts) is nonzero, with sign $\varepsilon(x)$;
+> Signed zero count. Say that $s$ has signed zero count $n\in\mathbb Z$ if there are a finite set $F\subset C$ and signs $\varepsilon:C\to\mathbb Z$ such that:
+> - for every $i$ and every $x\in U_i$, $s_i(x)=0$ exactly when $x\in F$;
+> - for every $i$ and every $x\in F\cap U_i$, the real-linear differential $ds_i(x)$, read in charts as an $\mathbb R$-linear map $\mathbb C\to\mathbb C$, has nonzero determinant $d$, with $\varepsilon(x)=1$ if $d>0$ and $\varepsilon(x)=-1$ if $d<0$;
 > - $n=\sum_{x\in F}\varepsilon(x)$.
 > 
-> The degree $\deg L$ is the infimum in $\mathbb Z$ of the set of all $n$ for which some smooth section has zero count $n$. By the Lean convention for $\mathbb Z$, this is the least element if the set is nonempty and bounded below, and $0$ otherwise. The same convention applies to the other two infima below.
+> Degree. The "degree" $\deg L$ is the infimum in $\mathbb Z$ of the set of all $n$ such that some smooth section has signed zero count $n$. Under the Lean convention for infima of integer sets, this is the least element if the set is nonempty and bounded below, and $0$ otherwise. In particular, $\deg L=0$ if no such section exists.
 > 
-> The first Chern form at $x$ is defined as follows:
-> - Let $\varphi$ be the chosen chart at $x$, and choose arbitrarily an index $i$ with $x\in U_i$.
-> - Put $H(z)=h_i(\varphi^{-1}(z))$ when $\varphi^{-1}(z)\in U_i$, and $H(z)=1$ otherwise.
-> - Set $c(x)=\frac{i}{2\pi}\bigl(-\partial_{\bar z}\partial_z\log H\bigr)(\varphi(x))$. Here $\partial_z$ and $\partial_{\bar z}$ are the Wirtinger derivatives, built from real Fréchet derivatives.
-> - For tangent vectors $v,w\in\mathbb C$ (in the chart at $x$), set $\omega_x(v,w)=\operatorname{Re}\bigl(c(x)\,(v\bar w-w\bar v)\bigr)$.
+> Axiom 1. Let $C$ be a compact Hausdorff complex curve: a space with charts in $\mathbb C$ and holomorphic transition maps, equipped with its Borel $\sigma$-algebra. Let $L$ be a holomorphic line bundle on $C$, $h$ a Hermitian metric on $L$, and $g$ a real-smooth Riemannian metric on the real tangent bundle of $C$. Each tangent space is identified with $\mathbb C$ via the preferred chart $\varphi_x$ at $x$.
 > 
-> The integral of a pointwise form value $\omega$ against a real-smooth Riemannian metric $g$ is
-> $$\int_C \frac{\omega_x(1,i)}{\sqrt{g_x(1,1)\,g_x(i,i)-g_x(1,i)^2}}\,d\mathrm{vol}_g(x),$$
-> where $1$ and $i$ are the coordinate tangent vectors in the chosen chart at $x$, and $\mathrm{vol}_g$ is the Riemannian volume measure of $g$. This is a Bochner integral, so it equals $0$ if the integrand is not integrable.
+> For each $x\in C$, choose an index $i$ with $x\in U_i$ (by choice). Define a function on $\mathbb C$ by $z\mapsto h_i(\varphi_x^{-1}(z))$ when $\varphi_x^{-1}(z)\in U_i$, and $1$ otherwise. Apply to it the library operation "coordFirstChernForm", which produces a coordinate $(1,1)$-form, i.e. a $1\times1$ coefficient function $\Omega$. I could not read its definition; it is presumably a normalised multiple of $\partial\bar\partial\log$ of the input, but its exact normalisation and sign were not confirmed. Set
+> $$\omega(x)(v,w)=\operatorname{Re}\big(\Omega(\varphi_x(x))\,(v\bar w-w\bar v)\big),$$
+> so that $\omega(x)(1,i)=\operatorname{Re}(-2i\,\Omega(\varphi_x(x)))$.
 > 
-> **Axiom 1.** Let $C$ be a compact Hausdorff complex manifold of complex dimension 1, with its Borel σ-algebra. It need not be connected. Let $L$ be a holomorphic line bundle on $C$ and $h$ a Hermitian metric on $L$. Let $g$ be any $C^\infty$ Riemannian metric on the underlying real surface; it need not be compatible with the complex structure. Then
-> $$\int_C \frac{\omega_x(1,i)}{\sqrt{g_x(1,1)\,g_x(i,i)-g_x(1,i)^2}}\,d\mathrm{vol}_g(x)=\deg L,$$
-> with $\omega$ the Chern form of $h$ just defined.
+> The axiom asserts
+> $$\int_C \frac{\omega(x)(1,i)}{\sqrt{g_x(1,1)\,g_x(i,i)-g_x(1,i)^2}}\;d\mathrm{vol}_g(x)=\deg L,$$
+> where $\mathrm{vol}_g$ is the Riemannian volume measure of $g$. The integral is the Lebesgue (Bochner) integral, which by convention equals $0$ if the integrand is not integrable.
 > 
-> **Setting for Axioms 2 and 3.** Let $A$ be a compact Hausdorff complex manifold of complex dimension 2. Let $D\subset A$ carry the subspace topology together with some complex-1-dimensional manifold structure of its own. A "curve divisor restriction" $P$ on $D$ consists of:
-> - the fact that $D$ is closed in $A$, and the inclusion $D\hookrightarrow A$ is holomorphic;
-> - a holomorphic line bundle $L_P$ on $D$, whose cover sets are $U_i\cap D$ for open sets $U_i\subset A$;
-> - functions $f_i:A\to\mathbb C$, holomorphic on $U_i$, such that for $y\in U_i$, $f_i(y)=0$ exactly when $y\in D$;
-> - at each $x\in D\cap U_i$: the complex derivative $df_i(x)$ is surjective, and the image of the tangent line of $D$ under the derivative of the inclusion equals $\ker df_i(x)$;
-> - for all $i,j$, a function $u_{ij}$ that is holomorphic on $U_i\cap U_j$, nonvanishing there, satisfies $f_i=u_{ij}f_j$ there, and agrees with the cocycle $g_{ij}$ of $L_P$ on $D\cap U_i\cap U_j$.
+> Setting for Axioms 2 and 3. Let $A$ be a compact Hausdorff complex surface: charts in $\mathbb C^2$, holomorphic atlas. Let $D\subset A$ carry its own chart structure in $\mathbb C$ with holomorphic transition maps. Let $P$ be a "curve divisor restriction" datum. It consists of:
+> - the facts that $D$ is closed and the inclusion $\iota:D\to A$ is holomorphic;
+> - a holomorphic line bundle on $D$ with cover $(U_i)$ and cocycle $(g_{ij})$;
+> - open sets $W_i\subset A$ with $U_i=D\cap W_i$;
+> - functions $f_i:A\to\mathbb C$ such that:
+>   - $f_i$ is holomorphic on $W_i$, with $\{f_i=0\}\cap W_i=D\cap W_i$;
+>   - $df_i(x)$ is surjective and $\operatorname{im} d\iota(x)=\ker df_i(x)$ for $x\in D\cap W_i$;
+>   - for all $i,j$ there is a function $u$, holomorphic and nowhere zero on $W_i\cap W_j$, with $f_i=u\,f_j$ there and $g_{ij}(x)=u(x)$ for $x\in U_i\cap U_j$.
 > 
-> For $x\in D$, the normal space is $N_x=\mathbb C^2/\operatorname{im}(d\,\mathrm{incl}_x)$. Since $\ker df_i(x)$ is the tangent line, $df_i(x)$ descends to a linear map $N_x\to\mathbb C$.
+> Normal degree. For $x\in D$ let $N_x=\mathbb C^2/\operatorname{im}d\iota(x)$, the normal space. For $x\in U_i$, $df_i(x)$ induces a linear map $\nu_i^x:N_x\to\mathbb C$. The "normal degree" of $P$ is the integer infimum, with the same convention as above, of the set of all $n$ for which there exist:
+> - an arbitrary choice $\nu(x)\in N_x$ for each $x\in D$ (no regularity is required);
+> - a smooth section $s$ of the line bundle with $s_i(x)=\nu_i^x(\nu(x))$ for all $i$ and $x\in U_i$,
 > 
-> The normal degree of $P$ is the infimum over all integers $n$ for which the following exist:
-> - an arbitrary choice of normal vectors $\nu(x)\in N_x$, with no regularity required of $\nu$ itself;
-> - a smooth section $s$ of $L_P$ with $s_i(x)=df_i(x)(\nu(x))$ for all $i$ and $x\in U_i\cap D$, having zero count $n$.
+> such that $s$ has signed zero count $n$.
 > 
-> The self-intersection of $P$ is the infimum over all integers $n$ for which the following exist:
-> - a continuous map $f:D\to A$ that is homotopic, through continuous maps, to the inclusion and is real-$C^\infty$;
-> - a finite set $F\subset D$ with $F=\{x: f(x)\in D\}$;
-> - signs $\varepsilon$ such that for every $x\in F$ and every $i$ with $f(x)\in U_i$, the real Jacobian determinant of $f_i\circ f$ at $x$ is nonzero with sign $\varepsilon(x)$;
-> - the equality $n=\sum_{x\in F}\varepsilon(x)$.
+> Self-intersection. The "self-intersection" of $P$ is the integer infimum of the set of all $n$ for which there exist:
+> - a continuous map $f:D\to A$, homotopic to $\iota$ and real-smooth;
+> - a finite set $F\subset D$ with $x\in F\iff f(x)\in D$;
+> - signs $\varepsilon$ such that, for every $x\in F$ and every $i$ with $f(x)\in W_i$, the real Jacobian determinant of $f_i\circ f$ at $x$ is positive with $\varepsilon(x)=1$, or negative with $\varepsilon(x)=-1$;
+> - $n=\sum_{x\in F}\varepsilon(x)$.
 > 
-> **Axiom 2.** For every such $P$: $\deg L_P$ equals the normal degree of $P$.
+> Axiom 2. In the setting above, the degree of the line bundle of $P$ (as defined above) equals the normal degree of $P$.
 > 
-> **Axiom 3.** For every such $P$: the normal degree of $P$ equals its self-intersection.
+> Axiom 3. In the same setting, the normal degree of $P$ equals the self-intersection of $P$.
+> 
+> The declaration listed as having no definition, QPCompactification.normalTubes, does not appear in any of the three statements.
 
 ### theorem: Lifting holomorphic arcs through proper modifications
 
@@ -9641,58 +9727,65 @@ axiom exists_deligneMumford_compactification (g : ℕ) (hg : 2 ≤ g) :
 
 Independent reading of the Lean statement:
 
-> The block contains two axioms. The main one says: for every $g \ge 2$ there is one "Deligne–Mumford compactification" object $D$ of genus $g$, plus a choice of smooth quasi-projective algebraic structure on each quotient $\mathcal T_g/H$ ($H$ torsion-free, finite index), such that every such quotient has a normalized cover of $D$. The second just says such an object $D$ exists.
+> Throughout, $g$ is a natural number with $g\ge 2$. The statement uses the following objects.
 > 
-> **Unspecified and unread ingredients.** Throughout, $\mathcal T_g$ is the project's Teichmüller space of genus $g$ and $\Gamma_g$ its mapping class group, acting on it. I was not given the definitions of these two objects or of the action. The complex charts on $\mathcal T_g$ come from teichmullerComplexStructure, which has no definition. So the holomorphic structure on $\mathcal T_g$, and the induced complex-manifold structure on each quotient $\mathcal T_g/H$ by a torsion-free subgroup $H \le \Gamma_g$, are unspecified. All that is known is that these charts are modelled on $\mathbb C^{3g-3}$, satisfy the fields of that structure, and give a smooth complex manifold. Each orbit space $\mathcal T_g/H$ carries the quotient topology. For $K \le H$, let $q_{K,H}\colon \mathcal T_g/K \to \mathcal T_g/H$ be the natural map on orbits. The coarse quotient is $\mathcal T_g/\Gamma_g$.
+> **Teichmüller space and the mapping class group.** $\mathcal T_g$ is the project's Teichmüller space of genus $g$ and $\mathrm{Mod}_g$ its mapping class group, which acts on $\mathcal T_g$.
 > 
-> **Notation used below.**
-> - For a $\mathbb C$-scheme $X$, "$\mathbb C$-points" means sections $\operatorname{Spec}\mathbb C \to X$ of the structure map.
-> - The analytification $X^{an}$ is this set of $\mathbb C$-points with a topology defined in the library; I did not read that topology.
-> - For a $\mathbb C$-morphism $\varphi$, $\varphi^{an}$ is the induced map on $\mathbb C$-points, i.e. composition with $\varphi$.
+> - The complex-manifold structure on $\mathcal T_g$ comes from the declaration `teichmullerComplexStructure`. It has no definition (its body is `sorry`), so it is unspecified. All that is known about it is what its structure fields require:
+>   - a homeomorphism to a space of marked Riemann surfaces, compatible with uniformization;
+>   - global "Bers charts" into $\mathbb C^{3g-3}$ described by Schwarzian derivatives;
+>   - an atlas made of these charts, giving a smooth complex manifold structure modelled on $\mathbb C^{3g-3}$.
+> - For a subgroup $H\le \mathrm{Mod}_g$, $\mathcal T_g/H$ is the orbit space with the quotient topology. When $H$ is torsion-free, $\mathcal T_g/H$ gets the quotient complex-manifold structure. It is connected.
+> - $\mathcal M_g:=\mathcal T_g/\mathrm{Mod}_g$.
+> - For $H\le \mathrm{Mod}_g$, $q_H:\mathcal T_g/H\to\mathcal M_g$ is the natural projection.
 > 
-> **What a "Deligne–Mumford compactification" $D$ of genus $g$ consists of.**
-> 1. An algebraic model of $\mathcal T_g/\Gamma_g$: a reduced, quasi-compact $\mathbb C$-scheme $M^\circ$, locally of finite type, with a bijection $\iota$ from $\mathcal T_g/\Gamma_g$ to the $\mathbb C$-points of $M^\circ$. This bijection is required to be a homeomorphism onto $(M^\circ)^{an}$.
-> 2. A $\mathbb C$-scheme $\overline M$ that is integral, normal, projective over $\mathbb C$ and locally of finite type.
-> 3. An open immersion $i\colon M^\circ \to \overline M$ over $\mathbb C$ with dense image.
-> 4. A presheaf of sets $P$ on schemes, with a morphism $c$ from the presheaf of isomorphism classes of the stack of stable genus-$g$ curves with no marked points to $P$. Stability here is the library's definition: over every geometric point, the fibre has $h^1(\mathcal O) = g$ and finitely many automorphisms. The pair $(P, c)$ satisfies the library's predicate "coarse moduli algebraic space"; I did not read that predicate's definition.
-> 5. An isomorphism $h_{\overline M} \cong P \times h_{\operatorname{Spec}\mathbb C}$ of presheaves, where $h$ denotes the functor of points. Its second component is required to be the functor of points of the structure map $\overline M \to \operatorname{Spec}\mathbb C$.
-> 6. A boundary condition. Take any stable genus-$g$ curve $C$ over $\operatorname{Spec}\mathbb C$ and any $x \in \overline M^{an}$ whose image in $P(\operatorname{Spec}\mathbb C)$ (via the first component of item 5) equals $c([C])$. Then $x$ is outside the image of $i^{an}$ if and only if the total space of $C$ has a point at which $C \to \operatorname{Spec}\mathbb C$ is not smooth.
+> **Complex points.** For a scheme $X$ over $\mathbb C$, $X(\mathbb C)$ denotes the sections of the structure map $X\to\operatorname{Spec}\mathbb C$. The library equips $X(\mathbb C)$ with a topology it calls the analytification, written $X^{an}$; I did not read that definition. A morphism over $\mathbb C$ induces a map on complex points.
 > 
-> **Main axiom.** Let $g \ge 2$. Then there exist:
-> - one such $D$, and
-> - for every finite-index, torsion-free subgroup $H \le \Gamma_g$, a smooth quasi-projective structure $Q_H$ on the complex manifold $\mathcal T_g/H$,
+> **Smooth quasi-projective structure.** For a connected complex manifold $M$, such a structure is:
+> - a smooth, integral, quasi-projective $\mathbb C$-scheme $X$;
+> - a bijection $\iota:M\to X(\mathbb C)$ such that:
+>   - preimages of Zariski-open sets are open;
+>   - regular functions pulled back by $\iota$ are holomorphic;
+>   - around every point of $M$ there are regular functions on an affine open subset of $X$ that give a biholomorphic chart onto an open subset of $\mathbb C^{\dim M}$.
 > 
-> such that, for every such $H$, all of the following hold.
+> **Deligne–Mumford compactification.** A Deligne–Mumford compactification $D$ of genus $g$ consists of the following data.
 > 
-> The smooth quasi-projective structure $Q_H$ means:
-> - an integral $\mathbb C$-scheme $X_H$ that is smooth and quasi-projective over $\mathbb C$;
-> - a bijection $\iota_H$ from $\mathcal T_g/H$ to the $\mathbb C$-points of $X_H$;
-> - preimages of Zariski-open sets are open;
-> - regular functions pull back to holomorphic functions;
-> - near every point, some regular functions on an affine open subset form a holomorphic coordinate chart onto an open subset of $\mathbb C^{3g-3}$.
+> 1. A reduced scheme $M$ that is locally of finite type and quasi-compact over $\mathbb C$, with a bijection $\iota:\mathcal M_g\to M(\mathbb C)$. There is a homeomorphism $\sigma:\mathcal M_g\to M^{an}$ whose underlying bijection is $\iota$.
+> 2. A $\mathbb C$-scheme $\overline M$ that is integral, normal, projective over $\mathbb C$, and locally of finite type over $\mathbb C$.
+> 3. An open immersion $i:M\to\overline M$ over $\mathbb C$ whose image is topologically dense.
+> 4. A presheaf of sets $M_c$ on schemes, together with a natural transformation $\varphi$. Its source is the presheaf sending $T$ to the set of isomorphism classes of stable curves of genus $g$ over $T$ with $0$ marked points, taken from the library's stack $\overline{\mathcal M}_{g,0}$. Its target is $M_c$. The pair is a coarse moduli algebraic space:
+>    - $M_c$ is an algebraic space;
+>    - $\varphi$ is initial among natural transformations from this presheaf to algebraic spaces;
+>    - $\varphi$ is bijective on $\operatorname{Spec}\Omega$-points for every algebraically closed field $\Omega$.
+> 5. An isomorphism of functors of points $\theta:h_{\overline M}\cong M_c\times h_{\operatorname{Spec}\mathbb C}$ whose second component is the structure morphism of $\overline M$.
+> 6. A boundary condition. Take any stable genus-$g$ curve $C$ over $\operatorname{Spec}\mathbb C$ (no marked points) and any $x\in\overline M(\mathbb C)$ whose first $\theta$-component equals $\varphi([C])$. Then $x$ is not in the image of $i$ on complex points if and only if the total space of $C$ has a point outside the smooth locus of $C\to\operatorname{Spec}\mathbb C$.
 > 
-> (a) Consider $q = q_{H,\Gamma_g}$. There is a $\mathbb C$-morphism $X_H \to M^\circ$ that agrees with $q$ on $\mathbb C$-points via $\iota_H$ and $\iota$, and the chosen such morphism is finite. Call the chosen morphism $f_q$ (it is fixed by choice). Put $f = i \circ f_q\colon X_H \to \overline M$.
+> **Normalized cover.** Let $H\le\mathrm{Mod}_g$ (with the manifold structure on $\mathcal T_g/H$) and let $S=(X,\iota_S)$ be a smooth quasi-projective structure on $\mathcal T_g/H$. "$D$ has a normalized cover for $H$ and $S$" means the following.
 > 
-> (b) $f$ is dominant, and the induced extension of function fields $\mathbb C(\overline M) \subset \mathbb C(X_H)$ is finite.
+> 1. The projection $q_H$ is a finite map between the algebraic models. That is, there is a morphism $X\to M$ over $\mathbb C$ that is finite and satisfies $f_q(\iota_S(y))=\iota(q_H(y))$ on complex points. Here $f_q$ denotes one such morphism, fixed by a choice.
+> 2. The composite $f=i\circ f_q:X\to\overline M$ is dominant.
+> 3. The induced extension of function fields $\mathbb C(\overline M)\subseteq\mathbb C(X)$ is finite.
+> 4. Let $\nu:\overline M'\to\overline M$ be the normalization of $\overline M$ in $\mathbb C(X)$, taken relative to the composite $\operatorname{Spec}\mathbb C(X)\to\overline M$.
+> 5. There exists a projective compactification $C$ of $S$ in the library's sense. This consists of:
+>    - an open immersion $j:X\to\overline X$ with dense image, where $\overline X$ is reduced and projective over $\mathbb C$;
+>    - a closed embedding $\overline X\hookrightarrow\mathbb P^N_{\mathbb C}$ over $\mathbb C$, cut out by finitely many homogeneous polynomials that generate the ideal of the image;
+>    - a bijection of $\overline X(\mathbb C)$ with the complex projective zero locus of these polynomials, compatible with homogeneous coordinates;
+>    - the requirement that the induced map $\mathcal T_g/H\to$ zero locus is an open, dense, holomorphic topological embedding, and that a map from a complex manifold into $\mathcal T_g/H$ is holomorphic if and only if its composite into $\mathbb P^N$ is holomorphic.
+> 6. There exist an isomorphism $e:\overline X\cong\overline M'$ and a morphism $\bar q:\overline X\to\overline M$ over $\mathbb C$ such that:
+>    - $\nu\circ e=\bar q$;
+>    - $\bar q$ is finite;
+>    - $\overline X$ is normal;
+>    - the square $\bar q\circ j=i\circ f_q$ is a pullback square;
+>    - for every $y\in\mathcal T_g/H$, the point $\bar q(j(\iota_S(y)))$ equals $i(\sigma(q_H(y)))$ in $\overline M(\mathbb C)$;
+>    - the preimage under $\bar q$ of the set $i(M(\mathbb C))$ is exactly $j(X(\mathbb C))$.
 > 
-> (c) Let $\nu\colon N \to \overline M$ be the normalization of $\overline M$ in the field $\mathbb C(X_H)$. Here $N$ is formed from $\operatorname{Spec}\mathbb C(X_H) \to \operatorname{Spec}\mathbb C(\overline M) \to \overline M$, with the second map coming from the generic point. The map $\nu$ is finite, and $N$ is regarded as a projective $\mathbb C$-scheme via $\nu$.
+> **The two axioms.**
 > 
-> (d) There exists a projective compactification $C$ of $Q_H$. That is: a dense open immersion $j\colon X_H \to \overline X$ over $\mathbb C$ into a reduced $\overline X$ projective over $\mathbb C$, together with the following data and conditions:
-> - a closed immersion over $\mathbb C$ of $\overline X$ into $\mathbb P^N_{\mathbb C}$;
-> - finitely many homogeneous polynomials generating the ideal of the image;
-> - a bijection $\kappa$ from the $\mathbb C$-points of $\overline X$ onto their common zero locus in $\mathbb P^N(\mathbb C)$, compatible with homogeneous coordinates;
-> - the map $\kappa \circ j \circ \iota_H$ from $\mathcal T_g/H$ is an open, dense topological embedding and is holomorphic;
-> - a map from any complex manifold into $\mathcal T_g/H$ is holomorphic if and only if its composite with $\kappa \circ j \circ \iota_H$ is holomorphic.
+> The first axiom says: for every $g\ge 2$ there exist a Deligne–Mumford compactification $D$ of genus $g$ and, for every finite-index torsion-free subgroup $H\le\mathrm{Mod}_g$, a smooth quasi-projective structure $Q_H$ on $\mathcal T_g/H$, such that $D$ has a normalized cover for $H$ and $Q_H$ for every such $H$. No compatibility between the structures $Q_H$ for different $H$ is required.
 > 
-> (e) For this $C$ there are an isomorphism $e\colon \overline X \cong N$ and a $\mathbb C$-morphism $\bar q\colon \overline X \to \overline M$ with the following properties:
-> - $\bar q = \nu \circ e$;
-> - $\bar q$ is finite;
-> - $\overline X$ is normal;
-> - the square formed by $j$, $f_q$, $\bar q$ and $i$ is cartesian, i.e. $X_H \cong \overline X \times_{\overline M} M^\circ$;
-> - for every $x \in \mathcal T_g/H$, $\bar q^{an}(j^{an}(\iota_H(x))) = i^{an}(\iota(q(x)))$;
-> - $(\bar q^{an})^{-1}(\operatorname{im} i^{an}) = \operatorname{im} j^{an}$.
+> The second axiom says: for every $g\ge 2$, at least one Deligne–Mumford compactification of genus $g$ exists.
 > 
-> **Second axiom.** For every $g \ge 2$, at least one Deligne–Mumford compactification of genus $g$ in the sense above exists.
+> Both axioms depend on the unspecified `teichmullerComplexStructure`, through the complex structures on $\mathcal T_g$ and its quotients.
 
 ### definition: Stable families of genus-g curves over a disk and their monodromy
 
@@ -10023,72 +10116,51 @@ axiom stable_reduction_analytic {g : ℕ} (hg : 2 ≤ g) (D : DeligneMumfordComp
 
 Independent reading of the Lean statement:
 
-> Notation used throughout. $R_{\mathrm{an}}$ is the ring of germs at $0\in\mathbb C$ of holomorphic functions (convergent power series), with uniformizer $z$. $R_{\mathrm{for}}=\mathbb C[[X]]$, with parameter $X$. A Boolean flag selects which ring is meant, and in either case $R$ is that ring, $t\in R$ its parameter and $K=\operatorname{Frac}R$. A field extension $L/K$ is a "root extension of order $N$" if $L=K(s)$ for some $s\in L$ with $s^N=t$. For $r\in\mathbb R$, $\Delta_r$ is the open disc $\{|z|<r\}$ viewed as a complex analytic space, $\Delta_r^*\subset\Delta_r$ is the open subspace $z\neq 0$, and $\iota_r:\Delta_r^*\to\Delta_r$ is the inclusion.
+> The statement contains five axioms. The last one, the analytic stable-reduction statement, is the main one and is translated in the most detail. Throughout, $R_{\mathrm{formal}}$ is one of two rings. For formal $=$ false it is the ring of germs of holomorphic functions at $0\in\mathbb C$ (convergent power series), with distinguished parameter the uniformizer $z$. For formal $=$ true it is $\mathbb C[[X]]$, with parameter $X$. Write $t$ for the parameter and $K=\operatorname{Frac}(R)$. A field extension $L/K$ is a "disk root extension of order $N$" if $L=K(s)$ for some $s\in L$ with $s^N=t$.
 > 
-> The block contains five axioms. The last one, the analytic stable-reduction axiom, uses the definitions just before it, so it is treated in the most detail.
+> First axiom. Fix either choice of $R$, and let $E/K$ be any finite field extension. Then there are an integer $N\ge 1$, a field extension $L/K$ that is a disk root extension of order $N$, and a $K$-algebra embedding $E\hookrightarrow L$.
 > 
-> **Axiom 1 (finite extensions embed into root extensions).** Take either choice of $R$. For every finite-dimensional field extension $E/K$ there exist:
-> - an integer $N\ge 1$,
-> - a field extension $L/K$ that is a root extension of order $N$,
-> - a $K$-algebra embedding $E\hookrightarrow L$.
-> 
-> **Axiom 2 (algebraic stable reduction).** Let $g\ge 2$, take either choice of $R$, and let $p:X\to\operatorname{Spec}K$ be a morphism of schemes with these properties:
+> Second axiom (algebraic stable reduction). Let $g\ge 2$, fix either choice of $R$, and let $p\colon X\to\operatorname{Spec}K$ be a morphism of schemes with these properties:
 > - $p$ is smooth, proper and geometrically irreducible;
-> - the underlying space of $X$ has Krull dimension $1$;
-> - $H^1(X,\mathcal O_X)$ is finite-dimensional over $K$, and the project's genus of $X$ equals $g$ (I did not check how the project defines "genus").
+> - $X$ has topological Krull dimension $1$;
+> - $H^1(X,\mathcal O_X)$ is a finite-dimensional $K$-vector space and the scheme-genus of $X$ over $K$ is $g$ (in this library that is presumably $\dim_K H^1(X,\mathcal O_X)$).
 > 
-> Then there exist an integer $N\ge1$, a finite extension $L/K$ that is a root extension of order $N$, and, with $A$ the integral closure of $R$ in $L$, a stable genus-$g$ curve $Y\to\operatorname{Spec}A$ with no marked points, such that the following two schemes over $\operatorname{Spec}L$ are isomorphic:
-> - the base change of $X\to\operatorname{Spec}K$ along $\operatorname{Spec}L\to\operatorname{Spec}K$;
-> - the base change of $Y\to\operatorname{Spec}A$ along $\operatorname{Spec}L\to\operatorname{Spec}A$.
+> Then there exist $N\ge1$ and a finite extension $L/K$ that is a disk root extension of order $N$. Let $A$ be the integral closure of $R$ in $L$. There also exists a family $Y$ over $\operatorname{Spec}A$ in the project's category of stable $0$-pointed curves of genus $g$. Here "stable of genus $g$" means: for every algebraically closed field $k$ and every $k$-point of the base, the fibre has finite-dimensional $H^1(\mathcal O)$ of dimension $g$ and a finite automorphism group. Finally, the base change of $X$ to $\operatorname{Spec}L$ along $K\to L$ is isomorphic, as a scheme over $\operatorname{Spec}L$, to the base change of $Y$ along $\operatorname{Spec}L\to\operatorname{Spec}A$.
 > 
-> **Axiom 3 (Isom schemes are unramified).** Let $g,n$ satisfy $2<2g+n$, let $S$ be a scheme, and let $x,y$ be objects of the project's stack of stable $n$-pointed genus-$g$ curves over $S$. The project's finite-diagonal result supplies, by choice, a scheme representing the functor of isomorphisms between $x$ and $y$. The axiom says the morphism from that scheme to $S$ is unramified. This morphism is the one that corresponds, under Yoneda, to the representing isomorphism followed by the projection to $S$.
+> Third axiom. Let $g,n$ satisfy $2g+n>2$, let $S$ be a scheme, and let $x,y$ be objects of the stack $\overline{\mathcal M}_{g,n}$ over $S$, i.e. stable $n$-pointed genus-$g$ families over $S$. The finite-diagonal property of this stack supplies a scheme $G$ together with an isomorphism $e$ between the functor represented by $G$ and the functor of isomorphisms between $x$ and $y$; the axiom uses one specific such choice. Composing $e$ with the projection to $S$ gives a morphism $G\to S$, and the axiom says this morphism is unramified, in the sense of the library's notion of unramified.
 > 
-> **Axiom 4 (isomorphisms extend uniquely from the generic fibre).** Take either choice of $R$ and let $X,Y$ be stable genus-$g$ curves with no marked points over $\operatorname{Spec}R$. Pulling back along $\operatorname{Spec}K\to\operatorname{Spec}R$, every isomorphism $X_K\cong Y_K$ is the pullback of exactly one isomorphism $X\cong Y$ over $\operatorname{Spec}R$. No condition is placed on $g$.
+> Fourth axiom. Fix either choice of $R$, and let $X,Y$ be stable $0$-pointed genus-$g$ families over $\operatorname{Spec}R$. Let $j\colon\operatorname{Spec}K\to\operatorname{Spec}R$ be the generic point. Then every isomorphism between the pullbacks $j^*X\cong j^*Y$ is the pullback of exactly one isomorphism $X\cong Y$. No bound on $g$ is assumed here.
 > 
-> **Axiom 5 (analytic stable reduction).** The data are:
-> 1. an integer $g\ge2$;
-> 2. $D$, an arbitrary instance of the structure `DeligneMumfordCompactification g` (a structure, not an unspecified constant). Its fields give:
->    - an integral, normal, projective $\mathbb C$-scheme $\overline M$ of finite type;
->    - an open dense immersion into $\overline M$ from an algebraic model of $\mathrm{Teich}_g/\mathrm{Mod}_g$;
->    - a coarse moduli space for stable genus-$g$ curves, with a classifying map and an identification of $\overline M$ with that space over $\mathbb C$;
->    - the property that a complex point lies outside the open part exactly when the stable curve it classifies has a non-smooth point;
-> 3. a Hausdorff complex analytic space $X$ with a holomorphic map $p:X\to\Delta_1^*$;
-> 4. $p$ is proper on underlying spaces;
-> 5. $\iota_1\circ p$ is smooth at every point of $X$ in the project's sense: near each point, $X$ is isomorphic to a local model in $\mathbb C^2$ with no defining equations, and the last coordinate is $\iota_1\circ p$;
-> 6. a holomorphic map $b:\Delta_1\to\overline M^{\mathrm{an}}$;
-> 7. a mapping class $\gamma\in\mathrm{Mod}_g$ that is a monodromy of $p$. That is, for some $t\in\Delta_1^*$ there are:
->    - a homeomorphism $T$ from $[0,1]\times\Sigma$ onto $\{(s,x)\in[0,1]\times X: p(x)=t e^{2\pi i s}\}$ that commutes with the projection to $[0,1]$, where $\Sigma=\Gamma\backslash\mathbb H$ is the reference genus-$g$ surface;
->    - a self-map $m$ of $\Sigma$ with $T(1,x)=T(0,m(x))$ for all $x$;
->    - an orientation-preserving homeomorphism of $\mathbb H$ inducing $m$, equivariant with respect to an automorphism of the surface group whose outer class is $\gamma$.
+> Fifth axiom (analytic stable reduction). Write $\Delta_r$ for the complex analytic disk $\{|z|<r\}$ and $\Delta_r^*$ for its open subspace $z\neq0$. The data are:
+> - an integer $g\ge2$;
+> - a structure $D$ of type "Deligne–Mumford compactification". It consists of a projective, normal, integral $\mathbb C$-scheme $\overline M$ containing a model of the coarse moduli space as a dense open subscheme, a coarse moduli space for the stack $\overline{\mathcal M}_{g,0}$ with classifying map, and the boundary property that a $\mathbb C$-point lies outside the open part exactly when the stable curve it classifies has a non-smooth point;
+> - a Hausdorff complex analytic space $X$ with a morphism $p\colon X\to\Delta_1^*$ whose underlying map is proper, such that at every point the composite $X\to\Delta_1$ is locally isomorphic to a $2$-dimensional chart with no equations whose last coordinate is the map to the disk (smooth of relative dimension one);
+> - a morphism of analytic spaces $b\colon\Delta_1\to\overline M^{\mathrm{an}}$, and an element $\gamma$ of the mapping class group of genus $g$.
 > 
-> Write $e$ for the canonical homeomorphism from $\overline M^{\mathrm{an}}$ to the complex points of $\overline M$, and set $b_0=e(b(0))$.
+> The axiom assumes the following hypotheses.
 > 
-> Say that a point $c$ "classifies the fibre of a map $\pi$ over $u$" if there is a stable genus-$g$ curve $C$ over $\mathbb C$ with no marked points such that:
-> - the fibre of $\pi$ over $u$, taken as an analytic pullback along a constant map from a point, is the analytification of the total space of $C$;
-> - the image of $c$ in the coarse space equals the class of $C$ under the classifying map.
+> (i) Monodromy hypothesis. There are a point $t\in\Delta_1^*$ and a homeomorphism $T$ from $[0,1]\times\Sigma$ onto $\{(s,x)\in[0,1]\times X : p(x)=t\,e^{2\pi i s}\}$ that commutes with the projections to $[0,1]$. Here $\Sigma=\mathbb H/\Gamma$ is the fixed reference surface. There is also a map $m\colon\Sigma\to\Sigma$ representing $\gamma$, meaning: there exist an automorphism $\psi$ of the surface group whose mapping class is $\gamma$, and an orientation-preserving homeomorphism $F$ of $\mathbb H$ that is $\psi$-equivariant, with $m([z])=[F(z)]$. Finally, $T(1,x)$ and $T(0,m(x))$ have the same $X$-component for all $x$.
 > 
-> The axiom asserts: if, for every $t\in\Delta_1^*$, the point $e(b(t))$ classifies the fibre of $p$ over $t$, and $b_0$ is not in the image of the open part (it is a boundary point), then there exist:
-> - an integer $N\ge1$, a real number $r$, and a stable family $F$ of genus $g$ over $\Delta_r$ (see below);
-> - with $U\subset F$ the preimage of $\Delta_r^*$, holomorphic maps $a:\Delta_r^*\to\Delta_1^*$, $i:U\to X$ and $q:U\to\Delta_r^*$;
+> (ii) Fibre hypothesis. Let $e$ be the chosen homeomorphism from $\overline M^{\mathrm{an}}$ to the space of $\mathbb C$-points of $\overline M$. For every $t\in\Delta_1^*$, the point $e(b(t))$ is a "fibre class" of $p$ at $t$. Here "$c$ is a fibre class of a map $q\colon Z\to B$ at $u$" means: there are a stable genus-$g$ curve $C$ over $\mathbb C$ and an analytic space $A$ such that $A$ is the fibre of $q$ over $u$ (a pullback over a point mapping to $u$), the coarse-moduli image of $c$ equals the class of $C$, and $A$ is an analytification of $C$.
 > 
-> such that:
-> 1. $a(s)=s^N$ for all $s$;
-> 2. $\iota_r\circ q$ equals the restriction to $U$ of the projection of $F$;
-> 3. the square formed by $i,q,p,a$ is a pullback, so $F$ over $\Delta_r^*$ is the base change of $X$ along $s\mapsto s^N$;
-> 4. the monodromy conjugacy class recorded in $F$ is the conjugacy class of $\gamma^N$;
-> 5. $b_0$ classifies the central fibre $F_0$;
-> 6. $F$ has at least one node.
+> (iii) Boundary hypothesis. The point $b_0:=e(b(0))$ is not in the image of the open part of $\overline M$.
 > 
-> A stable family $F$ of genus $g$ over $\Delta_r$ is an instance of the project's `StableFamily` structure. It consists of:
-> - a radius $r>0$ and a Hausdorff analytic space with a proper, flat map to $\Delta_r$;
-> - every fibre is the analytification of a stable genus-$g$ curve over $\mathbb C$;
-> - the map is smooth away from $0$;
-> - the set of nodes is the non-smooth points of the central fibre; it is finite, and each node has a chart $xy=t^k u(t)$ with $k\ge1$ and $u(0)\neq0$;
-> - a meridian trivialization over a circle around $0$;
-> - a monodromy automorphism whose outer class gives the monodromy class;
-> - vanishing cycles at the nodes.
+> Under these hypotheses there exist an integer $N\ge1$, a real number $r$, and a "stable family" $F\to\Delta_r$. As the structure defines it, a stable family has these properties:
+> - $r>0$, and the total space is Hausdorff;
+> - the projection is proper and flat, and every fibre is a stable genus-$g$ curve in the above sense;
+> - the projection is smooth over $\Delta_r^*$;
+> - the set of non-smooth points over $0$ is finite and nonempty-able, and each such point has a node chart $xy=z^k u(z)$ with $k\ge1$ and $u(0)\ne0$;
+> - it comes with a meridian trivialization with monodromy class, and vanishing-cycle data.
 > 
-> Nothing in this axiom forces $r\le1$, but condition 1 can only hold if $|s|^N<1$ for every $s\in\Delta_r^*$.
+> Let $U$ be the preimage of $\Delta_r^*$ in $F$. Then there also exist morphisms $a\colon\Delta_r^*\to\Delta_1^*$, $i\colon U\to X$ and $q\colon U\to\Delta_r^*$ such that:
+> - $a(s)=s^N$;
+> - $q$ followed by $\Delta_r^*\hookrightarrow\Delta_r$ equals the restriction of the projection of $F$;
+> - the square formed by $i,q,p,a$ is a pullback, i.e. $F|_{\Delta_r^*}\cong X\times_{\Delta_1^*,\,s\mapsto s^N}\Delta_r^*$;
+> - the monodromy class of $F$ is the conjugacy class of $\gamma^N$;
+> - $b_0$ is a fibre class of $F$ at $0$;
+> - $F$ has at least one node.
+> 
+> Nothing in the statement forces $r\le1$ directly; it only follows implicitly from the existence of $a$.
 
 ### theorem: Picard–Lefschetz formula for nodal degenerations
 
@@ -13474,68 +13546,54 @@ axiom exists_moduliCoverFamily (g : ℕ) (hg : 2 ≤ g) :
 
 Independent reading of the Lean statement:
 
-> Throughout, $g\ge 2$. Below I first describe the objects the axiom uses, then state what it asserts.
+> Throughout, fix $g\ge 2$. All objects are built from the following data.
 > 
-> **Underlying objects.**
+> Groups and spaces. $\pi=\mathrm{Orientable}(g,0)$ is the presented genus-$g$ surface group. A marked closed surface $S$ consists of:
+> - a closed Fuchsian group $\Gamma_S\subset \mathrm{PSL}_2(\mathbb R)$ of genus $g$;
+> - a group isomorphism $\phi_S:\pi\to\Gamma_S$;
+> - an orientation condition: $\phi_S$ is induced, up to twisted equivariance, by an orientation-preserving self-homeomorphism of $\mathbb H$ from a fixed reference Fuchsian group $\Gamma_0$ (with its fixed isomorphism $e:\Gamma_0\cong\pi$).
 > 
-> - Let $\pi=\langle a_1,b_1,\dots,a_g,b_g\mid \prod[a_i,b_i]\rangle$ be the closed orientable surface group.
-> - A marked closed surface $S$ consists of:
->   - a closed Fuchsian surface group $\Gamma_S\subset \mathrm{PSL}_2(\mathbb R)$ of genus $g$;
->   - an isomorphism $m_S:\pi\to\Gamma_S$ that is orientation-preserving, in the sense that it is induced by an orientation-preserving homeomorphism of $\mathbb H$ from a fixed reference group.
-> - The fixed reference group is a hyperbolic surface group $\Gamma_0\subset\mathrm{PSL}_2(\mathbb R)$ with a fixed isomorphism $e:\Gamma_0\to\pi$.
-> - $\mathcal T_g$ is the set of marked surfaces modulo simultaneous $\mathrm{PSL}_2(\mathbb R)$-conjugation. It carries the topology induced from characters (the Fricke topology). We write $[S]$ for the class of $S$.
-> - $\mathrm{Mod}_g=\mathrm{Aut}^+(\pi)/\mathrm{Inn}(\pi)$, where $\mathrm{Aut}^+(\pi)$ is the group of automorphisms of $\pi$ realised by orientation-preserving homeomorphisms of $\mathbb H$.
-> - For $\psi\in\mathrm{Aut}^+(\pi)$, the surface $\psi\cdot S$ is $(\Gamma_S,\ m_S\circ\psi^{-1})$. This induces the action of $\mathrm{Mod}_g$ on $\mathcal T_g$.
-> - $\mathcal T_g$ is regarded as a complex manifold modelled on $\mathbb C^{3g-3}$. This structure comes from a construction that has no definition in the source (it is unspecified). All that is known is the list of properties its type requires: the atlas is given by Bers-type charts defined on all of $\mathcal T_g$, compatible with uniformisations and Schwarzian derivatives.
-> - The action of $\mathrm{Mod}_g$ on $\mathcal T_g$ is assumed (as unproved facts) to be properly discontinuous, and $\mathcal T_g$ is assumed homeomorphic to $\mathbb R^{6g-6}$.
-> - Let $H\le\mathrm{Mod}_g$ be torsion-free of finite index. Then $M_H=\mathcal T_g/H$ is a connected complex manifold with the quotient structure. The projection $q_H:\mathcal T_g\to M_H$ is a covering whose group of deck transformations is $H$.
-> - For $K\le H$, $q_{K,H}:M_K\to M_H$ is the natural map.
-> - $\Sigma_0=\mathbb H/\Gamma_0$, and $[z]\in\Sigma_0$ denotes the class of $z\in\mathbb H$.
+> Teichmüller space $\mathcal T_g$ is the set of marked surfaces modulo simultaneous conjugation by $\mathrm{PSL}_2(\mathbb R)$. It carries the topology induced from characters modulo conjugation, and $[S]$ denotes the class of $S$. The mapping class group $\mathrm{Mod}_g$ is the group of "orientation-preserving" automorphisms of $\pi$ (those realized by such a homeomorphism of $\mathbb H$), modulo inner automorphisms. It acts on $\mathcal T_g$ by $[\psi]\cdot[S]=[(\Gamma_S,\phi_S\circ\psi^{-1})]$.
 > 
-> **Universal Teichmüller curve.** A universal Teichmüller curve $U$ consists of the following data.
+> The complex structure. $\mathcal T_g$ is given the charts of $\mathbb C^{3g-3}$ coming from `teichmullerComplexStructure`. This is unspecified: it is some structure whose fields say that the atlas consists of a uniformization homeomorphism composed with global Bers-type charts, with the properties stated in those fields. It is not proved to be the standard Bers structure. With these charts $\mathcal T_g$ is a complex manifold.
 > 
-> 1. A Hausdorff complex manifold $\mathcal C$ modelled on $\mathbb C^{3g-3}\times\mathbb C$, with an action of $\mathrm{Mod}_g$ by holomorphic maps.
-> 2. A continuous, equivariant holomorphic submersion $P:\mathcal C\to\mathcal T_g$.
-> 3. A map $\mathrm{pt}:\{\text{marked surfaces}\}\times\mathbb H\to\mathcal C$ with the following properties:
->    - $P(\mathrm{pt}(S,z))=[S]$;
->    - $\mathrm{pt}$ is surjective;
->    - $\mathrm{pt}(S,z)=\mathrm{pt}(T,w)$ if and only if there are $\sigma\in\mathrm{PSL}_2(\mathbb R)$ and $\delta\in\Gamma_T$ such that $m_T(a)=\sigma m_S(a)\sigma^{-1}$ for all $a\in\pi$ and $w=\delta\sigma z$;
->    - each map $z\mapsto \mathrm{pt}(S,z)$ is a holomorphic immersion;
->    - $[\psi]\cdot\mathrm{pt}(S,z)=\mathrm{pt}(\psi\cdot S,z)$.
-> 4. A homeomorphism $\tau:\mathcal C\to\mathcal T_g\times\Sigma_0$ whose first component is $P$. For every $S$ there is an orientation-preserving homeomorphism $F$ of $\mathbb H$ such that:
->    - $F(\delta z)=m_S(e(\delta))F(z)$ for all $\delta\in\Gamma_0$;
->    - $\tau(\mathrm{pt}(S,F(z)))_2=[z]$ for all $z\in\mathbb H$.
+> Quotients by subgroups. For a subgroup $H\subset\mathrm{Mod}_g$ of finite index that is torsion-free, $B_H=\mathcal T_g/H$ carries the quotient complex-manifold structure and is connected. It is used together with the covering $q_H:\mathcal T_g\to B_H$. The reference surface is $\Sigma_0=\Gamma_0\backslash\mathbb H$, with projection $z\mapsto[z]$.
 > 
-> **Two auxiliary notions.**
+> The axiom asserts that there exist:
 > 
-> - *Transport class.* For a self-map $t$ of $\Sigma_0$ and $\gamma\in\mathrm{Mod}_g$, say "$t$ is a transport class for $\gamma$" if there are $\psi\in\mathrm{Aut}^+(\pi)$ with $[\psi]=\gamma$ and an orientation-preserving homeomorphism $F$ of $\mathbb H$ such that:
->   - $F(\delta z)=e^{-1}(\psi(e(\delta)))F(z)$ for all $\delta\in\Gamma_0$;
->   - $t([z])=[F(z)]$ for all $z$.
-> - *Endpoint transport.* $T^U_{x,\gamma}:\Sigma_0\to\Sigma_0$ is the map $z\mapsto \tau(\gamma\cdot\tau^{-1}(x,z))_2$.
+> (a) For every finite-index torsion-free $H$, a "smooth quasi-projective structure" $Q(H)$ on $B_H$. This consists of:
+> - an integral, smooth, quasi-projective $\mathbb C$-scheme $X_H$;
+> - a bijection $\iota_H$ from $B_H$ onto the $\mathbb C$-points of $X_H$;
+> - the conditions that preimages of Zariski-open sets are open, that regular functions on Zariski-open sets are holomorphic, and that near each point some $3g-3$ regular functions on an affine open form a holomorphic coordinate chart (a diffeomorphism onto an open set of $\mathbb C^{3g-3}$).
 > 
-> **The axiom asserts** that there exist an assignment $Q$ and a universal Teichmüller curve $U$ with the properties (A) and (B) below.
+> (b) A "universal Teichmüller curve" $U$. Its data are as follows.
+> - A Hausdorff complex manifold $E$ modelled on $\mathbb C^{3g-3}\times\mathbb C$, with an action of $\mathrm{Mod}_g$ by holomorphic maps.
+> - A continuous map $P:E\to\mathcal T_g$ that is a holomorphic submersion and is $\mathrm{Mod}_g$-equivariant.
+> - A map $\mathrm{pt}$ from (marked surfaces)$\times\mathbb H$ to $E$ with these properties:
+>   - $P(\mathrm{pt}(S,z))=[S]$;
+>   - $\mathrm{pt}$ is surjective;
+>   - $\mathrm{pt}(S,z)=\mathrm{pt}(T,w)$ if and only if there is $\sigma\in\mathrm{PSL}_2(\mathbb R)$ with $\phi_T(a)=\sigma\phi_S(a)\sigma^{-1}$ for all $a\in\pi$ and $w=\delta\sigma z$ for some $\delta\in\Gamma_T$;
+>   - each $z\mapsto\mathrm{pt}(S,z)$ is a holomorphic immersion;
+>   - $[\psi]\cdot\mathrm{pt}(S,z)=\mathrm{pt}(\psi\cdot S,z)$.
+> - A homeomorphism $\tau:E\to\mathcal T_g\times\Sigma_0$ whose first component is $P$. For each $S$ there is an orientation-preserving homeomorphism $F$ of $\mathbb H$ with $F(\delta z)=\phi_S(e(\delta))F(z)$ for $\delta\in\Gamma_0$, and with second component of $\tau(\mathrm{pt}(S,F(z)))$ equal to $[z]$.
 > 
-> The assignment $Q$ gives, for every torsion-free finite-index $H$, a smooth quasi-projective structure on $M_H$. This consists of:
-> - an integral scheme $X_H$, smooth and quasi-projective over $\mathbb C$;
-> - a bijection $\iota_H$ from $M_H$ onto the $\mathbb C$-points of $X_H$, such that:
->   - preimages of Zariski-open sets are open;
->   - regular functions pull back to holomorphic functions;
->   - every point of $M_H$ has holomorphic local coordinates given by $3g-3$ regular functions on an affine open set.
+> These data satisfy two further conditions.
 > 
-> **(A)** For all torsion-free finite-index $K\le H$, the map $q_{K,H}$ is a topological covering map. Moreover, it is induced on $\mathbb C$-points by a $\mathbb C$-morphism $X_K\to X_H$, and the morphism chosen by the definitions is finite and étale.
+> First condition. For all finite-index torsion-free $K\le H$, the natural map $B_K\to B_H$:
+> - is a topological covering map;
+> - is algebraic: some $\mathbb C$-morphism $X_K\to X_H$ induces it on $\mathbb C$-points;
+> - is finite and étale, in the sense that the algebraic lift picked by choice is a finite morphism and is étale.
 > 
-> **(B)** For every torsion-free finite-index $H$, the following hold.
-> 
-> - The action of $H$ on $\mathcal C$ is by homeomorphisms, properly discontinuous and free. Let $Y=\mathcal C/H$, with its quotient complex manifold structure.
-> - Let $p:Y\to M_H$ be induced by $P$. Then $p$ is holomorphic.
-> - There exist a scheme $C$ locally of finite type over $\mathbb C$ and a $\mathbb C$-morphism $\varpi:C\to X_H$ satisfying the following:
->   1. $\varpi$ is smooth and projective.
->   2. There are isomorphisms of complex analytic spaces $i:Y\cong C^{an}$ and $j:M_H\cong X_H^{an}$ such that:
->      - for each $b\in M_H$, the canonical comparison map $X_H^{an}\to X_H$ sends $j(b)$ to the point $\iota_H(b)$;
->      - $\varpi^{an}\circ i=j\circ p$.
->   3. For every marked surface $S$, the image of $z\mapsto[\mathrm{pt}(S,z)]\in Y$ is exactly the fibre $p^{-1}(q_H[S])$.
->   4. Let $b\in M_H$, let $x\in q_H^{-1}(b)$, and let $L\in\pi_1(M_H,b)$. Let $h_L\in H$ be the element with $h_L\cdot x$ equal to the endpoint of the lift of $L$ starting at $x$. (This comes from the isomorphism $\pi_1(M_H,b)\cong H^{op}$ of the covering $q_H$.) Then $T^U_{x,h_L}$ is a transport class for $h_L$.
->   5. Let $r>0$ and let $a:\{0<|z|<r\}\to M_H$ be continuous and holomorphic. Let $x\in q_H^{-1}(a(r/2))$. Let $h\in H$ be the local monodromy, i.e. $h\cdot x$ is the endpoint of the lift starting at $x$ of the image under $a$ of the positively oriented circle $t\mapsto \tfrac r2e^{2\pi i t}$. Then $T^U_{x,h}$ is a transport class for $h$.
+> Second condition. For every finite-index torsion-free $H$:
+> - $H$ acts on $E$ continuously, properly discontinuously and freely (if $h x=h'x$ then $h=h'$).
+> - Let $Y=E/H$ with its quotient manifold structure, and let $p:Y\to B_H$ be induced by $P$.
+> - There exist a $\mathbb C$-scheme $C$ locally of finite type and a $\mathbb C$-morphism $\pi_H:C\to X_H$ such that $p$ is holomorphic, $\pi_H$ is smooth and projective, and the following hold:
+>   1. Analytic comparison. There are isomorphisms of complex analytic spaces $i$, from the analytic space of $Y$ to the analytification of $C$, and $j$, from the analytic space of $B_H$ to the analytification of $X_H$. On underlying points, $j$ followed by the canonical map from the analytification to $X_H$ sends $b$ to the point $\iota_H(b)$. Moreover $\pi_H^{an}\circ i=j\circ p$. I could not read the library source for the "analytic space of a manifold" and "analytification" constructions, so I am taking these names at face value.
+>   2. Fibres. For every marked $S$, the image of $z\mapsto[\mathrm{pt}(S,z)]_H$ is exactly $p^{-1}(q_H([S]))$.
+>   3. Monodromy. Take $b\in B_H$, a lift $x\in\mathcal T_g$ of $b$, and $L\in\pi_1(B_H,b)$. Let $\gamma\in H\subset\mathrm{Mod}_g$ be the element assigned to $L$ by the covering's fundamental-group isomorphism at basepoint $x$; this isomorphism goes to the opposite group of $H$, and $\gamma$ is read back in $H$. Define the endpoint transport $t$ on $\Sigma_0$ by setting $t(z)$ equal to the second component of $\tau(\gamma\cdot\tau^{-1}(x,z))$. Then $t$ is a transport class for $\gamma$: there exist $\psi$ representing $\gamma$ and an orientation-preserving homeomorphism $F$ of $\mathbb H$ such that
+>      - $F(\delta z)=e^{-1}(\psi(e(\delta)))\,F(z)$ for all $\delta\in\Gamma_0$ and $z\in\mathbb H$;
+>      - $t([z])=[F(z)]$ for all $z$.
+>   4. Local monodromy. Take $r>0$ and a continuous map $a$ from the punctured disc $\{0<|z|<r\}$ to $B_H$ that is holomorphic. Take a lift $x$ of $a(r/2)$, and let $\delta\in H$ be the local monodromy at $x$ of the positively oriented circle $|z|=r/2$, obtained by lifting the loop through $q_H$. Then the endpoint transport $z\mapsto$ (second component of $\tau(\delta\cdot\tau^{-1}(x,z))$) is a transport class for $\delta$ in the same sense.
 
 ### definition: Dimension and global irreducible components of an analytic subset
 
