@@ -28,3 +28,7 @@ each, and a single `report.tex`.
 ## Libraries
 
 This project uses Tau Ceti, CSLib, PaperLib beside Mathlib. `lake build` fetches them at the commits in `lean_env.json`, and building them runs their code on your machine. `lean/<doc>_solve_report.json` is the solve report, including which library declarations the checked proofs used (an unavailable query says so; it does not mean none were used).
+
+## Draft in progress
+
+The blueprint of `main` is still being drafted: some statements are not final yet, and the file may not build. No proofs are published until the draft is complete; the report says which statements are still in progress.
