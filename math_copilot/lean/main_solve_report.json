@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 50
   },
-  "closed": 12,
+  "closed": 14,
   "goal_denominator": 22,
-  "percent_closed": 54.5,
+  "percent_closed": 63.6,
   "gradable": 22,
-  "percent_of_gradable": 54.5,
+  "percent_of_gradable": 63.6,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 28,
@@ -79,14 +79,14 @@
     },
     {
       "source_id": "lemma_exhaustion",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "b9a429773735c87b"
     },
     {
       "source_id": "lemma_flat_torus",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "db6d3b536636792d"
@@ -372,12 +372,12 @@
       "statement_sha": "b2591f32520100f6"
     }
   ],
-  "store_read_at": 1797631257.0827038,
+  "store_read_at": 1797635187.6007335,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4087 declaration(s) replayed through the kernel in 87s",
+  "final_assembly_kernel": "4279 declaration(s) replayed through the kernel in 81s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 3722,
+    "declarations": 3914,
     "count": 361,
     "beyond_standard": [
       {
@@ -392,6 +392,7 @@
         "module": "ChallengeDeps",
         "used_by": [
           "DiskSection.circleEnergy_mul_log_le_energy",
+          "diskExhaustion_outerEnergy",
           "exists_diskSection_prototype"
         ]
       },
@@ -428,9 +429,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "ksEnergyDensity_restrict",
+          "diskExhaustion_energyLocal",
+          "diskExhaustion_gapNearBottom",
           "HasLocallyFiniteKSEnergy.restrict",
-          "diskProto_energy_restrict",
-          "exists_diskSection_prototype"
+          "diskExhaustion_extendComparison"
         ]
       },
       {
@@ -479,15 +481,22 @@
         "name": "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean",
         "module": "ChallengeDeps",
         "used_by": [
+          "diskExhaustion_gapNearBottom",
+          "diskExhaustion_limit_from_reference",
+          "diskExhaustion_compareMaps",
           "IsKSHarmonicOn.subharmonic_dist_euclidean",
-          "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean"
+          "diskSection_harmonic_exhaustion"
         ]
       },
       {
         "name": "IsKSHarmonicOn.locallyLipschitzOn",
         "module": "ChallengeDeps",
         "used_by": [
-          "IsKSHarmonicOn.locallyLipschitzOn"
+          "IsKSHarmonicOn.locallyLipschitzOn",
+          "diskExhaustion_gapNearBottom",
+          "diskExhaustion_outerEnergy",
+          "diskExhaustion_limit_from_reference",
+          "diskExhaustion_cutoffComparison"
         ]
       },
       {

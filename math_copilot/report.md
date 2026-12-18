@@ -6,7 +6,7 @@ The formalization covers **255** statements: 97 from your document and 158 suppo
 
 **179** of the 255 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-**Proofs: 12/22 goal statements fully proved (54.5%).**
+**Proofs: 14/22 goal statements fully proved (63.6%).**
 
 *Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
 
@@ -19,12 +19,12 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Existence and uniqueness of equivariant pluriharmonic maps into 𝒯** (`introtheorem_pluriharmonic`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **proved: every obligation closed and verified**
 - **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **proved: every obligation closed and verified**
 - **Logarithmic energy growth of equivariant maps on quasiprojective varieties** (`definition_growth_general`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Holomorphic disks lift through boundary blow-ups; morphisms preserve non-essenti** (`lemma_disk_lifting`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Prototype section on the punctured disk** (`lemma_disk_prototype`) — lemma, from your paper. **proved: every obligation closed and verified**
-- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **proved: every obligation closed and verified**
 - **Dirichlet problem on the punctured disk with energy and growth estimates** (`theorem_disk_dirichlet`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Growth conditions for sections over a punctured Riemann surface** (`definition_curve_growth`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Existence of harmonic sections with logarithmic energy growth on curves** (`theorem_curve_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
