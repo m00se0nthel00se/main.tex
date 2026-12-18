@@ -1,0 +1,531 @@
+{
+  "mode": "state",
+  "solver": "state",
+  "implementation": "state",
+  "publish_only": true,
+  "summary": {
+    "goal_nodes": 50
+  },
+  "closed": 12,
+  "goal_denominator": 22,
+  "percent_closed": 54.5,
+  "gradable": 22,
+  "percent_of_gradable": 54.5,
+  "blocked": 0,
+  "ungradeable": {},
+  "author_blocked": 28,
+  "author_blocked_nodes": [],
+  "unsettled": 28,
+  "pipeline_blocked": 22,
+  "incomplete_proof": 0,
+  "incomplete_proof_nodes": [],
+  "review_flagged": [],
+  "nodes": [
+    {
+      "source_id": "def_disk_section_model",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "486bc19cc1dd8c51"
+    },
+    {
+      "source_id": "def_section_energy",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "71102bc482dd4a79"
+    },
+    {
+      "source_id": "lemma_prose_e81e27b157",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "2fdedd513d5a9726"
+    },
+    {
+      "source_id": "lemma_prose_b95425835d",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "ca87b61ada3161eb"
+    },
+    {
+      "source_id": "def_section_energy_open",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "0f673616693fada9"
+    },
+    {
+      "source_id": "definition_disk_growth",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "b234befc62abc26d"
+    },
+    {
+      "source_id": "lemma_disk_prototype",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "652f854fbd18d396"
+    },
+    {
+      "source_id": "definition_poincare_kahler",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "3706f942e24bdfb9"
+    },
+    {
+      "source_id": "lemma_exhaustion",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "b9a429773735c87b"
+    },
+    {
+      "source_id": "lemma_flat_torus",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "db6d3b536636792d"
+    },
+    {
+      "source_id": "theorem_disk_dirichlet",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "b18897f5b64ad19c"
+    },
+    {
+      "source_id": "definition_prose_09129439dc",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "af2ded7ae458ebaf"
+    },
+    {
+      "source_id": "definition_prose_d66fe329bb",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "384e5cf474c940dd"
+    },
+    {
+      "source_id": "lemma_smooth_density",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "3df1bb4d01f21923"
+    },
+    {
+      "source_id": "lemma_prose_c775244cea",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "f098cb6d51bdecd9"
+    },
+    {
+      "source_id": "lemma_shell_crossing",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "bf443d58bea49989"
+    },
+    {
+      "source_id": "lemma_shell_annulus",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "8022bb0591b0d15a"
+    },
+    {
+      "source_id": "proposition_shell",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "ba13421c094fd34a"
+    },
+    {
+      "source_id": "theorem_surface_existence",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "e04b5b69eabb5665"
+    },
+    {
+      "source_id": "lemma_uv_shell",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "bd4796a9a11f6227"
+    },
+    {
+      "source_id": "lemma_prose_442f69e0ad",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "5971ba48958fa9e3"
+    },
+    {
+      "source_id": "theorem_modified_bochner",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "99431bfe9dc40198"
+    },
+    {
+      "source_id": "lemma_prose_bd959cfd21",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "d590b2829ffd0ac5"
+    },
+    {
+      "source_id": "theorem_smooth_points",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "f0a696d8bdf245cb"
+    },
+    {
+      "source_id": "theorem_crossings",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "ada35851f0397287"
+    },
+    {
+      "source_id": "lemma_curve_growth_core",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "f9769cb548139e70"
+    },
+    {
+      "source_id": "lemma_prose_609c1e573e",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "1b4c43f9cda05312"
+    },
+    {
+      "source_id": "lemma_prose_9ae0464f73",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "a11cd19553e52a31"
+    },
+    {
+      "source_id": "theorem_curve_existence",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "a08f402433edaabc"
+    },
+    {
+      "source_id": "theorem_comparison",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "54396a8ba761415e"
+    },
+    {
+      "source_id": "lemma_prose_1bbe43ac30",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "b49a3a1b57b509d8"
+    },
+    {
+      "source_id": "lemma_evaluation",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "dfca82d5eeefea42"
+    },
+    {
+      "source_id": "lemma_surface_through_curves",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "7789fb4d61fb4ca3"
+    },
+    {
+      "source_id": "def_local_monodromy",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "6cc3842762e9321c"
+    },
+    {
+      "source_id": "def_boundary_blowup",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "db3c030d483226d8"
+    },
+    {
+      "source_id": "lemma_prose_a1d7756e32",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "a1b518c913c6f554"
+    },
+    {
+      "source_id": "definition_growth_general",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "f682b1a56099d129"
+    },
+    {
+      "source_id": "lemma_disk_lifting",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "3b1770230095edbe"
+    },
+    {
+      "source_id": "lemma_prose_3bf9acde7c",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "fe42aa738a7e0733"
+    },
+    {
+      "source_id": "def_level3_subgroup",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "12748e6ab1b1609d"
+    },
+    {
+      "source_id": "lemma_prose_6c116ae380",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "5ae9e270b3b56eb1"
+    },
+    {
+      "source_id": "definition_prose_855e7ba4a5",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "19d659921de06b40"
+    },
+    {
+      "source_id": "lemma_highrank",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "e93451c4b8b21106"
+    },
+    {
+      "source_id": "lemma_hol_local_cohomology",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "06f8f074b2a92c60"
+    },
+    {
+      "source_id": "definition_maximality",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "e7a7f421c294706f"
+    },
+    {
+      "source_id": "lemma_rank_three",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "06ce9a019a507684"
+    },
+    {
+      "source_id": "lemma_maxproper",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "55d8f1cfe6aaf216"
+    },
+    {
+      "source_id": "def_morphism_quasi_finite",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "f9d2c30f3965a460"
+    },
+    {
+      "source_id": "lemma_moduli_maximal",
+      "status": "unsettled_context",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "6f14266d7aaee5f0"
+    },
+    {
+      "source_id": "lemma_dimensions",
+      "status": "not_attempted",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "b2591f32520100f6"
+    }
+  ],
+  "store_read_at": 1797631257.0827038,
+  "final_assembly": "pass",
+  "final_assembly_kernel": "4087 declaration(s) replayed through the kernel in 87s",
+  "final_assembly_axioms": {
+    "status": "axioms",
+    "declarations": 3722,
+    "count": 361,
+    "beyond_standard": [
+      {
+        "name": "Curve.disjoint_symm",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "Curve.disjoint_symm"
+        ]
+      },
+      {
+        "name": "DiskSection.circleEnergy_mul_log_le_energy",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "DiskSection.circleEnergy_mul_log_le_energy",
+          "exists_diskSection_prototype"
+        ]
+      },
+      {
+        "name": "DiskSection.dirichlet_converse",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "DiskSection.dirichlet_converse"
+        ]
+      },
+      {
+        "name": "DiskSection.dirichlet_converse_smaller",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "DiskSection.dirichlet_converse_smaller"
+        ]
+      },
+      {
+        "name": "DiskSection.radial_energy_estimate",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "DiskSection.radial_energy_estimate"
+        ]
+      },
+      {
+        "name": "DiskSection.radial_energy_vanishes",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "DiskSection.radial_energy_vanishes"
+        ]
+      },
+      {
+        "name": "HasLocallyFiniteKSEnergy.restrict",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "ksEnergyDensity_restrict",
+          "HasLocallyFiniteKSEnergy.restrict",
+          "diskProto_energy_restrict",
+          "exists_diskSection_prototype"
+        ]
+      },
+      {
+        "name": "IsAlgebraicMap.isProper_of_analytification",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsAlgebraicMap.isProper_of_analytification"
+        ]
+      },
+      {
+        "name": "IsBorelHyperbolic.of_quasiFiniteMap",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsBorelHyperbolic.of_quasiFiniteMap"
+        ]
+      },
+      {
+        "name": "IsBorelHyperbolic.of_surjective_finite_etale",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsBorelHyperbolic.of_surjective_finite_etale"
+        ]
+      },
+      {
+        "name": "IsClosedSubvariety.fundamentalGroup_fg",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsClosedSubvariety.fundamentalGroup_fg"
+        ]
+      },
+      {
+        "name": "IsClosedSubvariety.fundamentalGroup_finitelyPresented",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsClosedSubvariety.fundamentalGroup_finitelyPresented"
+        ]
+      },
+      {
+        "name": "IsHarmonicSection.subharmonic_dist",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsHarmonicSection.subharmonic_dist"
+        ]
+      },
+      {
+        "name": "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsKSHarmonicOn.subharmonic_dist_euclidean",
+          "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean"
+        ]
+      },
+      {
+        "name": "IsKSHarmonicOn.locallyLipschitzOn",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsKSHarmonicOn.locallyLipschitzOn"
+        ]
+      },
+      {
+        "name": "IsKSHarmonicOn.subharmonic_dist",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsKSHarmonicOn.subharmonic_dist"
+        ]
+      },
+      {
+        "name": "IsPseudoAnosov.ncard_fixedBy",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsPseudoAnosov.ncard_fixedBy"
+        ]
+      },
+      {
+        "name": "IsPseudoAnosov.pow",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsPseudoAnosov.pow"
+        ]
+      },
+      {
+        "name": "IsPseudoAnosov.smul_multicurve_ne",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "IsPseudoAnosov.smul_multicurve_ne"
+        ]
+      },
+      {
+        "name": "QPCompactification.NormalTubes.crossingChart_radialDisks",
+        "module": "ChallengeDeps",
+        "used_by": [
+          "QPCompactification.NormalTubes.crossingChart_radialDisks"
+        ]
+      }
+    ]
+  },
+  "solved_file_form": "contract"
+}

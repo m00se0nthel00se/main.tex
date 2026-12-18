@@ -6,7 +6,9 @@ The formalization covers **255** statements: 97 from your document and 158 suppo
 
 **179** of the 255 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-Proofs have not been attempted for this draft yet.
+**Proofs: 12/22 goal statements fully proved (54.5%).**
+
+*Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
 
 ## Formalized statements
 
@@ -15,28 +17,28 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Holomorphic rigidity of Teichmüller space** (`introtheorem_hr`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Characterization of Teichmüller space by maximality** (`introcorollary_characterization`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Existence and uniqueness of equivariant pluriharmonic maps into 𝒯** (`introtheorem_pluriharmonic`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formal statement drafted and verified**
-- **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formal statement drafted and verified**
-- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **formal statement drafted and verified**
-- **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **formal statement drafted and verified**
+- **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **proved: every obligation closed and verified**
 - **Logarithmic energy growth of equivariant maps on quasiprojective varieties** (`definition_growth_general`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Holomorphic disks lift through boundary blow-ups; morphisms preserve non-essenti** (`lemma_disk_lifting`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Prototype section on the punctured disk** (`lemma_disk_prototype`) — lemma, from your paper. **formal statement drafted and verified**
-- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **formal statement drafted and verified**
+- **Prototype section on the punctured disk** (`lemma_disk_prototype`) — lemma, from your paper. **proved: every obligation closed and verified**
+- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Dirichlet problem on the punctured disk with energy and growth estimates** (`theorem_disk_dirichlet`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Growth conditions for sections over a punctured Riemann surface** (`definition_curve_growth`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Existence of harmonic sections with logarithmic energy growth on curves** (`theorem_curve_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Comparison of harmonic sections with logarithmic energy growth** (`theorem_comparison`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Evaluation at a point identifies the space of harmonic sections** (`lemma_evaluation`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Poincaré-type Kähler metric on the complement of an SNC divisor** (`definition_poincare_kahler`) — definition, from your paper. **formal statement drafted and verified**
+- **Poincaré-type Kähler metric on the complement of an SNC divisor** (`definition_poincare_kahler`) — definition, from your paper. **proved: every obligation closed and verified**
 - **Shell comparison (corrected energy expansion)** (`proposition_shell`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Existence of harmonic sections on quasiprojective surfaces** (`theorem_surface_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **The harmonic section has the prototype energy on shells** (`lemma_uv_shell`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Energy estimates near smooth points of the divisor** (`theorem_smooth_points`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Energy estimates at crossings of the divisor** (`theorem_crossings`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **The harmonic section lies smoothly in one invariant stratum** (`lemma_surface_stratum`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Strongly nonpositive / strongly negative curvature in the sense of Siu** (`definition_siu`) — definition, from your paper. **formal statement drafted and verified**
-- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **formal statement drafted and verified**
+- **Strongly nonpositive / strongly negative curvature in the sense of Siu** (`definition_siu`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Cutoff estimate for the Bochner boundary term** (`lemma_cutoff`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Pluriharmonicity on quasiprojective surfaces** (`proposition_surface_pluri`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Energy estimate on disks transverse to the divisor** (`lemma_transverse_disk`) — lemma, from your paper. **formal statement drafted; not yet verified**
@@ -50,76 +52,76 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Existence of an equivariant pluriharmonic map into 𝒯 of logarithmic energy growt** (`proposition_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Uniqueness on curves** (`proposition_unique_curve`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Uniqueness of equivariant pluriharmonic maps into 𝒯** (`theorem_unique`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Maximality at infinity** (`definition_maximality`) — definition, from your paper. **formal statement drafted and verified**
+- **Maximality at infinity** (`definition_maximality`) — definition, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Finite covers of moduli space are maximal** (`lemma_moduli_maximal`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The pluriharmonic homotopy equivalence is holomorphic or conjugate holomorphic** (`proposition_hol`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Nonvanishing local-coefficient cohomology forces high rank** (`lemma_highrank`) — lemma, from your paper. **formal statement drafted and verified**
-- **Top cohomology of 𝓜' with regular-representation coefficients is nonzero** (`lemma_hol_local_cohomology`) — lemma, from your paper. **formal statement drafted and verified**
+- **Nonvanishing local-coefficient cohomology forces high rank** (`lemma_highrank`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Top cohomology of 𝓜' with regular-representation coefficients is nonzero** (`lemma_hol_local_cohomology`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The standing map has real rank at least 4g-5 somewhere** (`lemma_u_is_high_rank`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **formal statement drafted and verified**
+- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The holomorphic homotopy equivalence is proper** (`proposition_proper`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Maximality plus Kobayashi hyperbolicity gives properness** (`lemma_maxproper`) — lemma, from your paper. **formal statement drafted and verified**
+- **Maximality plus Kobayashi hyperbolicity gives properness** (`lemma_maxproper`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The standing map is an algebraic isomorphism** (`proposition_algebraicmorphism`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Finite fibers** (`lemma_fiber`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Surjectivity** (`lemma_fullrank`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Holomorphic maps into 𝓜' are algebraic** (`lemma_borel`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The standing map is a finite surjective algebraic morphism** (`proposition_fsa`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Maximality is necessary** (`proposition_necessary`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Hypothesis (iii) follows from (i)** (`lemma_dimensions`) — lemma, from your paper. **formal statement drafted and verified**
-- **Energy density near a smooth point of the divisor** (`lemma_smooth_density`) — lemma, from your paper. **formal statement drafted and verified**
+- **Hypothesis (iii) follows from (i)** (`lemma_dimensions`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Energy density near a smooth point of the divisor** (`lemma_smooth_density`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Shell bounds on normal annuli** (`lemma_shell_annulus`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Shell bounds at a crossing** (`lemma_shell_crossing`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Isometric action of Γ on 𝒯̄** (`def_mcg_completion_action`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Multicurves** (`def_multicurve`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Level-3 congruence subgroup Γ(3)** (`def_level3_subgroup`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Finite-index subgroups of sufficiently large subgroups are sufficiently large** (`lemma_prose_6c116ae380`) — lemma, from your paper. **formal statement drafted and verified**
-- **Energy density and energy** (`def_ks_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Harmonic maps into NPC spaces (locally energy minimizing)** (`def_harmonic_npc`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Local monodromy of a punctured holomorphic disk** (`def_local_monodromy`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Energy of a section over a region of the base** (`def_section_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Sections over punctured disks with holonomy I** (`def_disk_section_model`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Circle energy of a semisimple holonomy** (`definition_prose_7443efc657`) — definition, from your paper. **formal statement drafted and verified**
-- **Minimal energy over a circle** (`lemma_prose_e81e27b157`) — lemma, from your paper. **formal statement drafted and verified**
+- **Isometric action of Γ on 𝒯̄** (`def_mcg_completion_action`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Multicurves** (`def_multicurve`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Level-3 congruence subgroup Γ(3)** (`def_level3_subgroup`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Finite-index subgroups of sufficiently large subgroups are sufficiently large** (`lemma_prose_6c116ae380`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Energy density and energy** (`def_ks_energy`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Harmonic maps into NPC spaces (locally energy minimizing)** (`def_harmonic_npc`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Local monodromy of a punctured holomorphic disk** (`def_local_monodromy`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Energy of a section over a region of the base** (`def_section_energy`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Sections over punctured disks with holonomy I** (`def_disk_section_model`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Circle energy of a semisimple holonomy** (`definition_prose_7443efc657`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Minimal energy over a circle** (`lemma_prose_e81e27b157`) — lemma, from your paper. **proved: every obligation closed and verified**
 - **Punctured curve setup: disks, cores, peripheral circle energies** (`definition_prose_a7b464b829`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Space of harmonic sections of logarithmic energy growth** (`definition_prose_df33b6c81d`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **Normal tubes, cores and shells** (`definition_prose_965a96a31d`) — definition, from your paper. **formal statement drafted and verified**
-- **Normal and tangential energy densities, circle defect F** (`definition_prose_72f392f8cd`) — definition, from your paper. **formal statement drafted and verified**
+- **Normal tubes, cores and shells** (`definition_prose_965a96a31d`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Normal and tangential energy densities, circle defect F** (`definition_prose_72f392f8cd`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **The prototype section** (`definition_prose_d66fe329bb`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Prototype bounds near smooth points** (`lemma_prose_c775244cea`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Coordinates and functions near a smooth point of Σ** (`definition_prose_09129439dc`) — definition, from your paper. **formal statement drafted and verified**
-- **Model integral of a normal annulus** (`definition_prose_e8722169ae`) — definition, from your paper. **formal statement drafted and verified**
-- **Crossing coordinates and model integral** (`definition_prose_96d5db74ae`) — definition, from your paper. **formal statement drafted and verified**
+- **Coordinates and functions near a smooth point of Σ** (`definition_prose_09129439dc`) — definition, from your paper. **proved: every obligation closed and verified**
+- **Model integral of a normal annulus** (`definition_prose_e8722169ae`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Crossing coordinates and model integral** (`definition_prose_96d5db74ae`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **Local upper bound on shell pieces** (`lemma_prose_442f69e0ad`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Bochner forms on the surface and their bounds** (`lemma_prose_006eb180b3`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Cutoff functions χ\_N** (`definition_prose_6cf8ac478a`) — definition, from your paper. **formal statement drafted and verified**
-- **Restriction of the flat bundle to subvarieties** (`lemma_prose_1bbe43ac30`) — lemma, from your paper. **formal statement drafted and verified**
-- **The family 𝒞 of π\_1-surjective curves** (`definition_prose_ff15d3a2db`) — definition, from your paper. **formal statement drafted and verified**
+- **Cutoff functions χ\_N** (`definition_prose_6cf8ac478a`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Restriction of the flat bundle to subvarieties** (`lemma_prose_1bbe43ac30`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **The family 𝒞 of π\_1-surjective curves** (`definition_prose_ff15d3a2db`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **Curves of 𝒞 through every point** (`lemma_prose_a1d7756e32`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Spaces ℋ\_C for C ∈ 𝒞** (`definition_prose_8ff3f412e2`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Ultrafilter on finite subfamilies and the limit functional** (`definition_prose_8e73408c32`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **The ultrafilter minimizer exists, is unique, and evaluates to the pointwise mini** (`lemma_prose_083b0547b6`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The global section u** (`definition_prose_246ccb3a97`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **Pluriharmonic maps (and the E'-valued calculus)** (`definition_prose_c6c96a0b6e`) — definition, from your paper. **formal statement drafted and verified**
+- **Pluriharmonic maps (and the E'-valued calculus)** (`definition_prose_c6c96a0b6e`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **The standing pluriharmonic map u : M → 𝓜'** (`definition_prose_e6be7f1618`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **The standing map is a homotopy equivalence** (`lemma_prose_3d8145da4a`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **The regular local system 𝓡 on 𝓜'** (`definition_prose_855e7ba4a5`) — definition, from your paper. **formal statement drafted and verified**
-- **Smooth quasiprojective structure on a complex manifold** (`def_qp_structure`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Blow-ups with centers in the boundary** (`def_boundary_blowup`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Algebraic morphisms between quasiprojective varieties** (`def_algebraic_morphism`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Closed subvarieties and curves of a quasiprojective variety** (`def_projective_subvariety`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Borel hyperbolicity** (`def_borel_hyperbolic`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Quasi-finite morphisms** (`def_morphism_quasi_finite`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Finite morphisms** (`def_morphism_finite`) — definition, added to support the formalization. **formal statement drafted and verified**
-- **Étale morphisms** (`def_morphism_etale`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **The regular local system 𝓡 on 𝓜'** (`definition_prose_855e7ba4a5`) — definition, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Smooth quasiprojective structure on a complex manifold** (`def_qp_structure`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Blow-ups with centers in the boundary** (`def_boundary_blowup`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Algebraic morphisms between quasiprojective varieties** (`def_algebraic_morphism`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Closed subvarieties and curves of a quasiprojective variety** (`def_projective_subvariety`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Borel hyperbolicity** (`def_borel_hyperbolic`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Quasi-finite morphisms** (`def_morphism_quasi_finite`) — definition, added to support the formalization. **proved: every obligation closed and verified**
+- **Finite morphisms** (`def_morphism_finite`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
+- **Étale morphisms** (`def_morphism_etale`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
 - **Renormalized energy J\_0 at the punctures** (`def_renormalized_energy`) — definition, added to support the formalization. **formal statement drafted; not yet verified**
-- **Harmonic sections of flat bundles** (`definition_prose_685e20bc70`) — definition, from your paper. **formal statement drafted and verified**
+- **Harmonic sections of flat bundles** (`definition_prose_685e20bc70`) — definition, from your paper. **formalized; no proof obligations remain open**
 - **Curve growth agrees with the all-disks growth condition** (`lemma_prose_3bf9acde7c`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Logarithmic energy growth iff sub-logarithmic growth for harmonic sections** (`lemma_prose_9ae0464f73`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Logarithmic energy growth of a curve section via its truncated cores** (`lemma_curve_growth_core`) — lemma, added to support the formalization. **formal statement drafted; not yet verified**
 - **The truncated energy excess is nondecreasing and converges to J\_0** (`lemma_prose_609c1e573e`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Support and convergence of the cutoffs χ\_N** (`lemma_prose_bd959cfd21`) — lemma, from your paper. **formal statement drafted and verified**
-- **Distance between two sections descends** (`lemma_prose_b95425835d`) — lemma, from your paper. **formal statement drafted and verified**
-- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Support and convergence of the cutoffs χ\_N** (`lemma_prose_bd959cfd21`) — lemma, from your paper. **proved: every obligation closed and verified**
+- **Distance between two sections descends** (`lemma_prose_b95425835d`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Reduction of the antiholomorphic case to the holomorphic one** (`remark_d6dc6eb3c7`) — lemma, from your paper. **formal statement drafted; not yet verified**
 
 ## Added nodes assumed as background
