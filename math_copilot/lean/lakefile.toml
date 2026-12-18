@@ -1,6 +1,6 @@
 name = "formalization_project"
 version = "0.1.0"
-defaultTargets = ["main_blueprint", "main_solved"]
+defaultTargets = ["main_blueprint"]
 
 [[require]]
 name = "FormalPapers"
@@ -9,6 +9,3 @@ rev = "e40841e338ca701766205118b02a9f4339ceef94"
 
 [[lean_lib]]
 name = "main_blueprint"
-
-[[lean_lib]]
-name = "main_solved"

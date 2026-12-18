@@ -2,13 +2,11 @@
 
 ## Status
 
-The formalization covers **256** statements: 97 from your document and 159 supporting background statements added alongside them; 147 of the 256 are assumed as background rather than proved here.
+The formalization covers **255** statements: 97 from your document and 158 supporting background statements added alongside them; 146 of the 255 are assumed as background rather than proved here.
 
-**196** of the 256 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
+**221** of the 255 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-**Proofs: 15/15 goal statements fully proved (100.0%).**
-
-*Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
+Proofs have not been attempted for this draft yet.
 
 ## Formalized statements
 
@@ -17,33 +15,33 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Holomorphic rigidity of Teichmüller space** (`introtheorem_hr`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Characterization of Teichmüller space by maximality** (`introcorollary_characterization`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Existence and uniqueness of equivariant pluriharmonic maps into 𝒯** (`introtheorem_pluriharmonic`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **proved: every obligation closed and verified**
-- **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **proved: every obligation closed and verified**
-- **Logarithmic energy growth of equivariant maps on quasiprojective varieties** (`definition_growth_general`) — definition, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Holomorphic disks lift through boundary blow-ups; morphisms preserve non-essenti** (`lemma_disk_lifting`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Prototype section on the punctured disk** (`lemma_disk_prototype`) — lemma, from your paper. **proved: every obligation closed and verified**
-- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **proved: every obligation closed and verified**
-- **Dirichlet problem on the punctured disk with energy and growth estimates** (`theorem_disk_dirichlet`) — theorem, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Growth conditions for sections over a punctured Riemann surface** (`definition_curve_growth`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **Existence of harmonic sections with logarithmic energy growth on curves** (`theorem_curve_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Comparison of harmonic sections with logarithmic energy growth** (`theorem_comparison`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Evaluation at a point identifies the space of harmonic sections** (`lemma_evaluation`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Poincaré-type Kähler metric on the complement of an SNC divisor** (`definition_poincare_kahler`) — definition, from your paper. **proved: every obligation closed and verified**
-- **Shell comparison (corrected energy expansion)** (`proposition_shell`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Existence of harmonic sections on quasiprojective surfaces** (`theorem_surface_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **The harmonic section has the prototype energy on shells** (`lemma_uv_shell`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Energy estimates near smooth points of the divisor** (`theorem_smooth_points`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Energy estimates at crossings of the divisor** (`theorem_crossings`) — theorem, from your paper. **formal statement drafted; not yet verified**
+- **Independent pseudo-Anosov classes; sufficiently large subgroups and homomorphism** (`definition_large`) — definition, from your paper. **formal statement drafted and verified**
+- **Proper homomorphism into Isom(Z)** (`definition_proper_npc`) — definition, from your paper. **formal statement drafted and verified**
+- **Totally geodesic equivariant flat model at a crossing** (`lemma_flat_torus`) — lemma, from your paper. **formal statement drafted and verified**
+- **Sub-logarithmic growth and logarithmic energy growth on a punctured disk** (`definition_disk_growth`) — definition, from your paper. **formal statement drafted and verified**
+- **Logarithmic energy growth of equivariant maps on quasiprojective varieties** (`definition_growth_general`) — definition, from your paper. **formal statement drafted and verified**
+- **Holomorphic disks lift through boundary blow-ups; morphisms preserve non-essenti** (`lemma_disk_lifting`) — lemma, from your paper. **formal statement drafted and verified**
+- **Prototype section on the punctured disk** (`lemma_disk_prototype`) — lemma, from your paper. **formal statement drafted and verified**
+- **Limit of Dirichlet solutions on exhausting annuli** (`lemma_exhaustion`) — lemma, from your paper. **formal statement drafted and verified**
+- **Dirichlet problem on the punctured disk with energy and growth estimates** (`theorem_disk_dirichlet`) — theorem, from your paper. **formal statement drafted and verified**
+- **Growth conditions for sections over a punctured Riemann surface** (`definition_curve_growth`) — definition, from your paper. **formal statement drafted and verified**
+- **Existence of harmonic sections with logarithmic energy growth on curves** (`theorem_curve_existence`) — theorem, from your paper. **formal statement drafted and verified**
+- **Comparison of harmonic sections with logarithmic energy growth** (`theorem_comparison`) — theorem, from your paper. **formal statement drafted and verified**
+- **Evaluation at a point identifies the space of harmonic sections** (`lemma_evaluation`) — lemma, from your paper. **formal statement drafted and verified**
+- **Poincaré-type Kähler metric on the complement of an SNC divisor** (`definition_poincare_kahler`) — definition, from your paper. **formal statement drafted and verified**
+- **Shell comparison (corrected energy expansion)** (`proposition_shell`) — theorem, from your paper. **formal statement drafted and verified**
+- **Existence of harmonic sections on quasiprojective surfaces** (`theorem_surface_existence`) — theorem, from your paper. **formal statement drafted and verified**
+- **The harmonic section has the prototype energy on shells** (`lemma_uv_shell`) — lemma, from your paper. **formal statement drafted and verified**
+- **Energy estimates near smooth points of the divisor** (`theorem_smooth_points`) — theorem, from your paper. **formal statement drafted and verified**
+- **Energy estimates at crossings of the divisor** (`theorem_crossings`) — theorem, from your paper. **formal statement drafted and verified**
 - **The harmonic section lies smoothly in one invariant stratum** (`lemma_surface_stratum`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Strongly nonpositive / strongly negative curvature in the sense of Siu** (`definition_siu`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **proved: every obligation closed and verified**
+- **Strongly nonpositive / strongly negative curvature in the sense of Siu** (`definition_siu`) — definition, from your paper. **formal statement drafted and verified**
+- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **formal statement drafted and verified**
 - **Cutoff estimate for the Bochner boundary term** (`lemma_cutoff`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Pluriharmonicity on quasiprojective surfaces** (`proposition_surface_pluri`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Energy estimate on disks transverse to the divisor** (`lemma_transverse_disk`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Pluriharmonic sections on quasiprojective surfaces** (`theorem_surface`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **A normal projective surface through finitely many curves** (`lemma_surface_through_curves`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **A normal projective surface through finitely many curves** (`lemma_surface_through_curves`) — lemma, from your paper. **formal statement drafted and verified**
 - **Compatible harmonic sections on finitely many curves** (`lemma_finite_compat`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The ultrafilter sections agree at intersection points** (`lemma_compatible_family`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Regularity and pluriharmonicity of the glued section** (`proposition_global_regularity`) — theorem, from your paper. **formal statement drafted; not yet verified**
@@ -52,76 +50,76 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Existence of an equivariant pluriharmonic map into 𝒯 of logarithmic energy growt** (`proposition_existence`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Uniqueness on curves** (`proposition_unique_curve`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Uniqueness of equivariant pluriharmonic maps into 𝒯** (`theorem_unique`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Maximality at infinity** (`definition_maximality`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Finite covers of moduli space are maximal** (`lemma_moduli_maximal`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Maximality at infinity** (`definition_maximality`) — definition, from your paper. **formal statement drafted and verified**
+- **Finite covers of moduli space are maximal** (`lemma_moduli_maximal`) — lemma, from your paper. **formal statement drafted and verified**
 - **The pluriharmonic homotopy equivalence is holomorphic or conjugate holomorphic** (`proposition_hol`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Nonvanishing local-coefficient cohomology forces high rank** (`lemma_highrank`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Top cohomology of 𝓜' with regular-representation coefficients is nonzero** (`lemma_hol_local_cohomology`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Nonvanishing local-coefficient cohomology forces high rank** (`lemma_highrank`) — lemma, from your paper. **formal statement drafted and verified**
+- **Top cohomology of 𝓜' with regular-representation coefficients is nonzero** (`lemma_hol_local_cohomology`) — lemma, from your paper. **formal statement drafted and verified**
 - **The standing map has real rank at least 4g-5 somewhere** (`lemma_u_is_high_rank`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **proved: every obligation closed and verified**
+- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **formal statement drafted and verified**
 - **The holomorphic homotopy equivalence is proper** (`proposition_proper`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Maximality plus Kobayashi hyperbolicity gives properness** (`lemma_maxproper`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Maximality plus Kobayashi hyperbolicity gives properness** (`lemma_maxproper`) — lemma, from your paper. **formal statement drafted and verified**
 - **The standing map is an algebraic isomorphism** (`proposition_algebraicmorphism`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Finite fibers** (`lemma_fiber`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Surjectivity** (`lemma_fullrank`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Holomorphic maps into 𝓜' are algebraic** (`lemma_borel`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The standing map is a finite surjective algebraic morphism** (`proposition_fsa`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Maximality is necessary** (`proposition_necessary`) — theorem, from your paper. **formal statement drafted; not yet verified**
-- **Hypothesis (iii) follows from (i)** (`lemma_dimensions`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Energy density near a smooth point of the divisor** (`lemma_smooth_density`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Shell bounds on normal annuli** (`lemma_shell_annulus`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Shell bounds at a crossing** (`lemma_shell_crossing`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Isometric action of Γ on 𝒯̄** (`def_mcg_completion_action`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Multicurves** (`def_multicurve`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Level-3 congruence subgroup Γ(3)** (`def_level3_subgroup`) — definition, added to support the formalization. **proved: every obligation closed and verified**
-- **Finite-index subgroups of sufficiently large subgroups are sufficiently large** (`lemma_prose_6c116ae380`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Energy density and energy** (`def_ks_energy`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Harmonic maps into NPC spaces (locally energy minimizing)** (`def_harmonic_npc`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Local monodromy of a punctured holomorphic disk** (`def_local_monodromy`) — definition, added to support the formalization. **proved: every obligation closed and verified**
-- **Energy of a section over a region of the base** (`def_section_energy`) — definition, added to support the formalization. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Sections over punctured disks with holonomy I** (`def_disk_section_model`) — definition, added to support the formalization. **proved: every obligation closed and verified**
-- **Circle energy of a semisimple holonomy** (`definition_prose_7443efc657`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Minimal energy over a circle** (`lemma_prose_e81e27b157`) — lemma, from your paper. **proved: every obligation closed and verified**
-- **Punctured curve setup: disks, cores, peripheral circle energies** (`definition_prose_a7b464b829`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Space of harmonic sections of logarithmic energy growth** (`definition_prose_df33b6c81d`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **Normal tubes, cores and shells** (`definition_prose_965a96a31d`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Normal and tangential energy densities, circle defect F** (`definition_prose_72f392f8cd`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **The prototype section** (`definition_prose_d66fe329bb`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **Prototype bounds near smooth points** (`lemma_prose_c775244cea`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Coordinates and functions near a smooth point of Σ** (`definition_prose_09129439dc`) — definition, from your paper. **proved: every obligation closed and verified**
-- **Model integral of a normal annulus** (`definition_prose_e8722169ae`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Crossing coordinates and model integral** (`definition_prose_96d5db74ae`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Local upper bound on shell pieces** (`lemma_prose_442f69e0ad`) — lemma, from your paper. **formal statement drafted; not yet verified**
+- **Hypothesis (iii) follows from (i)** (`lemma_dimensions`) — lemma, from your paper. **formal statement drafted and verified**
+- **Energy density near a smooth point of the divisor** (`lemma_smooth_density`) — lemma, from your paper. **formal statement drafted and verified**
+- **Shell bounds on normal annuli** (`lemma_shell_annulus`) — lemma, from your paper. **formal statement drafted and verified**
+- **Shell bounds at a crossing** (`lemma_shell_crossing`) — lemma, from your paper. **formal statement drafted and verified**
+- **Isometric action of Γ on 𝒯̄** (`def_mcg_completion_action`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Multicurves** (`def_multicurve`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Level-3 congruence subgroup Γ(3)** (`def_level3_subgroup`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Finite-index subgroups of sufficiently large subgroups are sufficiently large** (`lemma_prose_6c116ae380`) — lemma, from your paper. **formal statement drafted and verified**
+- **Energy density and energy** (`def_ks_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Harmonic maps into NPC spaces (locally energy minimizing)** (`def_harmonic_npc`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Local monodromy of a punctured holomorphic disk** (`def_local_monodromy`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Energy of a section over a region of the base** (`def_section_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Sections over punctured disks with holonomy I** (`def_disk_section_model`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Circle energy of a semisimple holonomy** (`definition_prose_7443efc657`) — definition, from your paper. **formal statement drafted and verified**
+- **Minimal energy over a circle** (`lemma_prose_e81e27b157`) — lemma, from your paper. **formal statement drafted and verified**
+- **Punctured curve setup: disks, cores, peripheral circle energies** (`definition_prose_a7b464b829`) — definition, from your paper. **formal statement drafted and verified**
+- **Space of harmonic sections of logarithmic energy growth** (`definition_prose_df33b6c81d`) — definition, from your paper. **formal statement drafted and verified**
+- **Normal tubes, cores and shells** (`definition_prose_965a96a31d`) — definition, from your paper. **formal statement drafted and verified**
+- **Normal and tangential energy densities, circle defect F** (`definition_prose_72f392f8cd`) — definition, from your paper. **formal statement drafted and verified**
+- **The prototype section** (`definition_prose_d66fe329bb`) — definition, from your paper. **formal statement drafted and verified**
+- **Prototype bounds near smooth points** (`lemma_prose_c775244cea`) — lemma, from your paper. **formal statement drafted and verified**
+- **Coordinates and functions near a smooth point of Σ** (`definition_prose_09129439dc`) — definition, from your paper. **formal statement drafted and verified**
+- **Model integral of a normal annulus** (`definition_prose_e8722169ae`) — definition, from your paper. **formal statement drafted and verified**
+- **Crossing coordinates and model integral** (`definition_prose_96d5db74ae`) — definition, from your paper. **formal statement drafted and verified**
+- **Local upper bound on shell pieces** (`lemma_prose_442f69e0ad`) — lemma, from your paper. **formal statement drafted and verified**
 - **Bochner forms on the surface and their bounds** (`lemma_prose_006eb180b3`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Cutoff functions χ\_N** (`definition_prose_6cf8ac478a`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Restriction of the flat bundle to subvarieties** (`lemma_prose_1bbe43ac30`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **The family 𝒞 of π\_1-surjective curves** (`definition_prose_ff15d3a2db`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Curves of 𝒞 through every point** (`lemma_prose_a1d7756e32`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Cutoff functions χ\_N** (`definition_prose_6cf8ac478a`) — definition, from your paper. **formal statement drafted and verified**
+- **Restriction of the flat bundle to subvarieties** (`lemma_prose_1bbe43ac30`) — lemma, from your paper. **formal statement drafted and verified**
+- **The family 𝒞 of π\_1-surjective curves** (`definition_prose_ff15d3a2db`) — definition, from your paper. **formal statement drafted and verified**
+- **Curves of 𝒞 through every point** (`lemma_prose_a1d7756e32`) — lemma, from your paper. **formal statement drafted and verified**
 - **Spaces ℋ\_C for C ∈ 𝒞** (`definition_prose_8ff3f412e2`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **Ultrafilter on finite subfamilies and the limit functional** (`definition_prose_8e73408c32`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **The ultrafilter minimizer exists, is unique, and evaluates to the pointwise mini** (`lemma_prose_083b0547b6`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **The global section u** (`definition_prose_246ccb3a97`) — definition, from your paper. **formal statement drafted; not yet verified**
-- **Pluriharmonic maps (and the E'-valued calculus)** (`definition_prose_c6c96a0b6e`) — definition, from your paper. **formalized; no proof obligations remain open**
+- **Pluriharmonic maps (and the E'-valued calculus)** (`definition_prose_c6c96a0b6e`) — definition, from your paper. **formal statement drafted and verified**
 - **The standing pluriharmonic map u : M → 𝓜'** (`definition_prose_e6be7f1618`) — definition, from your paper. **formal statement drafted; not yet verified**
 - **The standing map is a homotopy equivalence** (`lemma_prose_3d8145da4a`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **The regular local system 𝓡 on 𝓜'** (`definition_prose_855e7ba4a5`) — definition, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Smooth quasiprojective structure on a complex manifold** (`def_qp_structure`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Blow-ups with centers in the boundary** (`def_boundary_blowup`) — definition, added to support the formalization. **proved: every obligation closed and verified**
-- **Algebraic morphisms between quasiprojective varieties** (`def_algebraic_morphism`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Closed subvarieties and curves of a quasiprojective variety** (`def_projective_subvariety`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Borel hyperbolicity** (`def_borel_hyperbolic`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Quasi-finite morphisms** (`def_morphism_quasi_finite`) — definition, added to support the formalization. **proved: every obligation closed and verified**
-- **Finite morphisms** (`def_morphism_finite`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Étale morphisms** (`def_morphism_etale`) — definition, added to support the formalization. **formalized; no proof obligations remain open**
-- **Renormalized energy J\_0 at the punctures** (`def_renormalized_energy`) — definition, added to support the formalization. **formal statement drafted; not yet verified**
-- **Harmonic sections of flat bundles** (`definition_prose_685e20bc70`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Curve growth agrees with the all-disks growth condition** (`lemma_prose_3bf9acde7c`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Logarithmic energy growth iff sub-logarithmic growth for harmonic sections** (`lemma_prose_9ae0464f73`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Logarithmic energy growth of a curve section via its truncated cores** (`lemma_curve_growth_core`) — lemma, added to support the formalization. **formal statement drafted; not yet verified**
-- **The truncated energy excess is nondecreasing and converges to J\_0** (`lemma_prose_609c1e573e`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Support and convergence of the cutoffs χ\_N** (`lemma_prose_bd959cfd21`) — lemma, from your paper. **proved: every obligation closed and verified**
-- **Distance between two sections descends** (`lemma_prose_b95425835d`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **The regular local system 𝓡 on 𝓜'** (`definition_prose_855e7ba4a5`) — definition, from your paper. **formal statement drafted and verified**
+- **Smooth quasiprojective structure on a complex manifold** (`def_qp_structure`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Blow-ups with centers in the boundary** (`def_boundary_blowup`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Algebraic morphisms between quasiprojective varieties** (`def_algebraic_morphism`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Closed subvarieties and curves of a quasiprojective variety** (`def_projective_subvariety`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Borel hyperbolicity** (`def_borel_hyperbolic`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Quasi-finite morphisms** (`def_morphism_quasi_finite`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Finite morphisms** (`def_morphism_finite`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Étale morphisms** (`def_morphism_etale`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Renormalized energy J\_0 at the punctures** (`def_renormalized_energy`) — definition, added to support the formalization. **formal statement drafted and verified**
+- **Harmonic sections of flat bundles** (`definition_prose_685e20bc70`) — definition, from your paper. **formal statement drafted and verified**
+- **Curve growth agrees with the all-disks growth condition** (`lemma_prose_3bf9acde7c`) — lemma, from your paper. **formal statement drafted and verified**
+- **Logarithmic energy growth iff sub-logarithmic growth for harmonic sections** (`lemma_prose_9ae0464f73`) — lemma, from your paper. **formal statement drafted and verified**
+- **Logarithmic energy growth of a curve section via its truncated cores** (`lemma_curve_growth_core`) — lemma, added to support the formalization. **formal statement drafted and verified**
+- **The truncated energy excess is nondecreasing and converges to J\_0** (`lemma_prose_609c1e573e`) — lemma, from your paper. **formal statement drafted and verified**
+- **Support and convergence of the cutoffs χ\_N** (`lemma_prose_bd959cfd21`) — lemma, from your paper. **formal statement drafted and verified**
+- **Distance between two sections descends** (`lemma_prose_b95425835d`) — lemma, from your paper. **formal statement drafted and verified**
+- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **formal statement drafted and verified**
 - **Reduction of the antiholomorphic case to the holomorphic one** (`remark_d6dc6eb3c7`) — lemma, from your paper. **formal statement drafted; not yet verified**
 
 ## Added nodes assumed as background
@@ -157,40 +155,27 @@ axiom wp_harmonic_range_subset_stratum {g m : ℕ} [Fact (2 ≤ g)]
 
 Independent reading of the Lean statement:
 
-> Fix natural numbers $g$ and $m$ with $g \ge 2$.
+> Let $g \ge 2$ and $m \ge 0$ be natural numbers. Let $M$ be a connected, second-countable topological manifold modelled on $\mathbb{R}^m$, with no boundary and a $C^1$ atlas. It carries a Riemannian metric on its tangent bundle that varies continuously, and an extended metric that equals the Riemannian distance (the infimum of lengths of curves). Give $M$ its Borel $\sigma$-algebra and its Riemannian volume measure $\mu$.
 > 
-> **The domain.** Let $M$ be a connected, second-countable $C^1$ manifold without boundary, modelled on $\mathbb{R}^m$. It carries a continuous Riemannian metric on its tangent bundle, its Borel $\sigma$-algebra, and an extended metric equal to the Riemannian distance of that metric. All measure-theoretic statements below use the Riemannian volume measure $\mu$.
+> The target is $\overline{\mathcal T_g}$, the metric completion of the Teichmüller space $\mathcal T_g$ of closed genus-$g$ surfaces. The distance on $\mathcal T_g$ is the Riemannian distance of a smooth metric that the development calls the Weil–Petersson metric. That metric is taken from an unspecified data package. All that is known about it is listed in the fields of that package: it is Hermitian, its cotangent spaces are identified with holomorphic quadratic differentials, a Kodaira–Serre duality holds, and its dual metric is given by the Weil–Petersson pairing. The complex-manifold structure on $\mathcal T_g$ is also unspecified data, constrained only by its own fields (uniformization and Bers charts). The completion is treated as a CAT(0) space. That fact is assumed, not proved, and is used only to make sense of the harmonicity notion below.
 > 
-> **The target.** $\mathcal{T}_g$ denotes the project's Teichmüller space of genus $g$. Its metric is the Riemannian distance of a "Weil–Petersson" metric, and that metric is not defined. It is taken from an unspecified data package (weilPeterssonMetricData), and the manifold structure it lives on also comes from an unspecified complex structure (teichmullerComplexStructure). All that is known is what those structures' fields require:
-> - the metric is a smooth Riemannian metric, invariant under multiplication by $i$;
-> - its dual pairing on cotangent vectors equals the real part of the Weil–Petersson pairing of the corresponding holomorphic quadratic differentials.
+> Let $u : M \to \overline{\mathcal T_g}$ be "harmonic" on all of $M$ in the following sense:
 > 
-> Let $\overline{\mathcal{T}_g}$ be the metric completion of $\mathcal{T}_g$. A separate result of the project, stated without proof, says it is a CAT(0) space, and that CAT(0) structure is the one used here.
+> (i) $u$ is continuous.
 > 
-> **The map $u$.** Let $u : M \to \overline{\mathcal{T}_g}$ be harmonic on all of $M$ in the following Korevaar–Schoen sense:
-> 1. $u$ is continuous.
-> 2. $u$ has locally finite energy on $M$. That is, $u$ is $\mu$-a.e. strongly measurable, and for every compact $K \subseteq M$ two things hold. First, $\int_K d(u(x),q)^2\,d\mu(x) < \infty$ for every point $q$. Second, there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$
-> $$\int_K \frac{\int_{B_r(x)} d(u(x),u(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C .$$
-> 3. Every point $x$ has an open neighbourhood $B$ with compact closure on which $u$ minimises energy. Precisely, $E_u(B) \le E_w(B)$ for every map $w$ with locally finite energy that agrees with $u$ outside some compact subset of $B$.
+> (ii) $u$ has locally finite energy. This means $u$ is a.e. strongly measurable. Also, for every compact $K \subseteq M$ and every point $q$, the integral $\int_K d(u(x),q)^2\,d\mu$ is finite. Finally, the averaged quantity $\int_K \frac{1}{r^2\mu(B_r(x))}\int_{B_r(x)} d(u(x),u(y))^2\,d\mu(y)\,d\mu(x)$ stays bounded for all sufficiently small $r>0$.
 > 
-> Here the energy of a map with locally finite energy is
-> $$E_w(B) = \int_B \max(0, e_w)\,d\mu, \qquad e_w(x) = \sum_i \pi_w(x)(b_i,b_i),$$
-> where $(b_i)$ is an orthonormal basis of $T_xM$. The form $\pi_w$ is not defined: it comes from the unspecified construction ksPullbackTensor. All that is known about it is the following:
-> - $\pi_w$ assigns to each $x$ a continuous bilinear form on $T_xM$;
-> - for $\mu$-a.e. $x$ this form is symmetric and positive semidefinite;
-> - for every chart $e$, every vector $v\in\mathbb{R}^m$ and every compact set $K$ inside the chart's source (and mapped into the interior of the chart's target),
-> $$\int_K \Bigl|\tfrac{d(w(e^{-1}(e(x)+tv)),\,w(x))^2}{t^2} - \pi_w(x)(V_x,V_x)\Bigr|\,d\mu(x) \to 0 \quad\text{as } t\to 0^+,$$
-> where $V_x$ is the image of $v$ under the derivative of $e^{-1}$ at $e(x)$.
+> (iii) $u$ minimizes energy locally. For every $x \in M$ there is an open set $B \ni x$ with compact closure such that $E_B(u) \le E_B(w)$ for every map $w$ with locally finite energy that agrees with $u$ outside some compact subset of $B$.
 > 
-> Assume further that $u$ is non-constant, i.e. $u(x)\ne u(y)$ for some $x,y\in M$.
+> Here the energy is $E_B(f) = \int_B \max(\operatorname{tr} \pi_f(x), 0)\,d\mu(x)$. The trace is the metric trace with respect to the inner product on $T_xM$. The tensor $\pi_f$ is an unspecified field of bilinear forms on the tangent spaces. All that is known about it is that it is a.e. symmetric and nonnegative semidefinite. It also satisfies a directional-limit property in charts: $\int_K \bigl| d(f(e^{-1}(e(x)+tv)),f(x))^2/t^2 - \pi_f(x)(V,V) \bigr|\,d\mu \to 0$ as $t \to 0^+$, where $e$ is a chart and $V$ is the tangent vector at $x$ corresponding to the fixed vector $v \in \mathbb{R}^m$ under the chart. So it is not definitionally the Korevaar–Schoen pullback tensor.
 > 
-> **Curves and multicurves.** A curve is a primitive essential curve on the closed genus-$g$ surface (no punctures) that is simple. A multicurve $\sigma$ is a finite set of curves whose distinct members are pairwise disjoint.
+> Suppose further that $u$ is not constant, so $u(x) \neq u(y)$ for some $x, y \in M$.
 > 
-> For a curve $a$ and a point $p\in\overline{\mathcal{T}_g}$, say $a$ is pinched at $p$ if the following holds for every $\varepsilon>0$. Consider the set of points of $\mathcal{T}_g$ represented by some marked closed surface $S$ in which the length of $a$ is less than $\varepsilon$. The length is computed by the library's essentialLengthOfHom from $S$'s marking. Then $p$ lies in the closure, in $\overline{\mathcal{T}_g}$, of the image of that set.
+> Let $\sigma$ be a multicurve: a finite set of pairwise disjoint simple essential (primitive) curve classes on the genus-$g$ surface. Define the stratum $S_\sigma$ as the set of all $p \in \overline{\mathcal T_g}$ such that, for every such curve $a$, $a$ is pinched at $p$ if and only if $a \in \sigma$. A curve $a$ is pinched at $p$ if, for every $\varepsilon > 0$, $p$ lies in the closure of the image in $\overline{\mathcal T_g}$ of the points of $\mathcal T_g$ represented by a marked surface on which $a$ has length less than $\varepsilon$.
 > 
-> **The stratum.** The stratum $\mathcal{S}(\sigma)$ is drawn from unspecified data (wpStratumData). However, one field of that data, mem_iff, fixes it completely: a point $p$ lies in $\mathcal{S}(\sigma)$ exactly when the set of curves pinched at $p$ is $\sigma$.
+> The stratum family is formally unspecified data, but its defining membership condition pins down each $S_\sigma$ exactly as described. A second listed property (that $S_\emptyset$ is the image of $\mathcal T_g$ in its completion) is not needed here.
 > 
-> **The assertion.** Under all these hypotheses, if the image $u(M)$ meets $\mathcal{S}(\sigma)$, then $u(M)\subseteq\mathcal{S}(\sigma)$. In words: the image of a non-constant harmonic map from a connected Riemannian manifold into the completed Teichmüller space lies entirely in any stratum it touches.
+> The axiom asserts: if the image $u(M)$ meets $S_\sigma$, then $u(M) \subseteq S_\sigma$.
 
 ### lemma: Puncture barrier for subharmonic functions; circle lower bound
 
@@ -239,45 +224,34 @@ axiom DiskSection.circleEnergy_mul_log_le_energy {Z : Type*}
 
 Independent reading of the Lean statement:
 
-> The block contains two axioms. Both are stated below; the second is the main one.
+> The block contains two axioms. Both are stated below.
 > 
-> **First axiom.** Let $R>0$ and let $\nu:\mathbb C\to\mathbb R$ satisfy three conditions:
+> **First axiom.** Let $R>0$ and $\nu:\mathbb C\to\mathbb R$. Here "subharmonic on a set $U$" is the project's notion: $\nu$ is continuous on $U$, and for every $x\in U$ there are arbitrarily small radii $\rho>0$ with $\nu(x)\le$ the average of $\nu$ over the open ball $B(x,\rho)$. Assume:
 > 
-> - $\nu$ is subharmonic on the punctured disc $D^*=\{0<|z|<R\}$, in the sense of the predicate `SubharmonicOn`. I could not locate this predicate's source in the libraries.
-> - $\nu$ is continuous on the closed punctured disc $\{0<|z|\le R\}$.
-> - For every $\varepsilon>0$, $\nu(z)+\varepsilon\log|z|\to-\infty$ as $z\to 0$ with $z\neq 0$.
+> - $\nu$ is subharmonic in this sense on the punctured open disc $\{0<|z|<R\}$;
+> - $\nu$ is continuous on the punctured closed disc $\{0<|z|\le R\}$;
+> - for every $\varepsilon>0$, $\nu(z)+\varepsilon\log|z|\to-\infty$ as $z\to 0$ with $z\neq 0$.
 > 
-> Then there is a real number $m$ such that $m$ is the largest value of $\nu$ on the circle $|z|=R$ (attained there), and $\nu(z)\le m$ for every $z\in D^*$.
+> Then there is a real number $m$ that is the maximum of $\nu$ on the circle $|z|=R$: it is a value $\nu(z_0)$ with $|z_0|=R$, and $\nu\le m$ on that circle. Moreover $\nu(z)\le m$ for every $z$ with $0<|z|<R$.
 > 
-> **Second (main) axiom.** The objects involved are as follows.
+> **Second axiom.** Let $Z$ be a complete CAT(0) metric space and $I$ an isometry of $Z$ onto itself. Assume $I$ is semisimple, meaning its displacement $x\mapsto d(x,Ix)$ attains its infimum on $Z$. That infimum is the translation length $\tau(I)=\inf_{x\in Z} d(x,Ix)$. Let $0<r<R$ and write $a=\log(1/R)$ and $b=\log(1/r)$, so $a<b$.
 > 
-> - Set $\lambda(s)=\log(1/s)$. The half-plane for radius $R$ is $H_R=\{p\in\mathbb C:\operatorname{Re}p>\lambda(R)\}$.
-> - A "disc section" $f$ over $R$ for an isometry $I$ of a metric space $Z$ is a map $f:H_R\to Z$ with $f(p+2\pi i)=I(f(p))$ for all $p\in H_R$.
-> - The "ambient" extension $\tilde f:\mathbb C\to Z$ equals $f$ on $H_R$. Off $H_R$ it is constant, equal to $f(\lambda(R)+1)$.
-> - For $0<r<R$, the strip is $S=\{p:\lambda(R)<\operatorname{Re}p<\lambda(r)\}$. It is unbounded in the imaginary direction.
-> - The rectangle is $Q=\{p:\lambda(R)<\operatorname{Re}p<\lambda(r),\ 0<\operatorname{Im}p<2\pi\}$. It lies in $S$ and in $H_R$.
+> - **The section $f$.** Let $H_R=\{p\in\mathbb C:\operatorname{Re}p>a\}$ be the half-cylinder. Let $f:H_R\to Z$ be any map with $f(p+2\pi i)=I(f(p))$ for all $p\in H_R$. Extend $f$ to all of $\mathbb C$, calling the result $\tilde f$, by giving it the constant value $f(a+1)$ off $H_R$.
+> - **First hypothesis.** $\tilde f$ has "locally finite Korevaar–Schoen energy" on the open strip $L=\{a<\operatorname{Re}p<b\}$, with respect to the flat Euclidean structure on $\mathbb C=\mathbb R^2$ and its Lebesgue measure. Explicitly, $L$ is open, $\tilde f$ is a.e. strongly measurable on $L$, and for every compact $K\subseteq L$:
+>   - for every $q\in Z$, $\int_K d(\tilde f(x),q)^2\,dx<\infty$;
+>   - there are $C<\infty$ and $\delta>0$ such that for all $0<\rho<\delta$, with $B_x=B(x,\rho)\cap L$,
+>     $$\int_K \frac{\int_{B_x} d(\tilde f(x),\tilde f(y))^2\,dy}{\rho^2\,|B_x|}\,dx\le C.$$
+> - **The energy.** Let $Q=(a,b)\times(0,2\pi)$, the open rectangle $\{a<\operatorname{Re}p<b,\ 0<\operatorname{Im}p<2\pi\}$. The energy of $f$ on $Q$ is $E=\int_Q \max(\operatorname{tr}\pi_x,0)\,dx\in[0,\infty]$. Here $\operatorname{tr}$ is the metric trace of a bilinear form on $\mathbb R^2$, and $\pi_x$ is the value at $x$ of the "pullback tensor" assigned to $\tilde f$ by the hypothesis above.
+> - **The pullback tensor is unspecified.** It is a declaration with no definition. All that is known about $\pi$ is what its structure type requires:
+>   - $\pi_x$ is a real bilinear form on the tangent plane;
+>   - for a.e. $x\in L$, $\pi_x$ is symmetric and positive semidefinite;
+>   - for every chart, every direction $v$ and every compact $K$ inside $L$ and inside the interior of the chart, $\int_K\big|\,d(\tilde f(x+tv),\tilde f(x))^2/t^2-\pi_x(v,v)\big|\,dx\to0$ as $t\to0^+$, with $x+tv$ read in the chart.
 > 
-> The hypothesis "locally finite Korevaar–Schoen energy" for $\tilde f$ on $S$, with $\mathbb C$ viewed as the flat Riemannian manifold $\mathbb R^2$ with its Riemannian volume, means four things:
+>   So $E$ is defined through this otherwise unspecified object, not through a concrete formula.
+> - **Second hypothesis.** $E<\infty$.
 > 
-> - $S$ is open.
-> - $\tilde f$ is a.e. strongly measurable on $S$.
-> - For every compact $K\subseteq S$ and every $q\in Z$, $\int_K d(\tilde f(x),q)^2\,dx<\infty$.
-> - For every such $K$ there are $C<\infty$ and $\delta>0$ such that, for all $0<\rho<\delta$, writing $B_\rho(x)$ for the open ball of radius $\rho$ about $x$,
-> $$\int_K \frac{\int_{B_\rho(x)\cap S} d(\tilde f(x),\tilde f(y))^2\,dy}{\rho^2\,|B_\rho(x)\cap S|}\,dx\le C.$$
-> 
-> The energy of $f$ is $E=\int_Q \max(e(x),0)\,dx\in[0,\infty]$, where $e(x)=\pi_x(e_1,e_1)+\pi_x(e_2,e_2)$ is the trace of a bilinear form $\pi_x$ in a standard orthonormal basis.
-> 
-> The tensor field $\pi$ comes from a declaration that has no definition, so it is unspecified except for the fields of its structure type:
-> 
-> - For a.e. $x\in S$, $\pi_x$ is symmetric and positive semidefinite.
-> - For every vector $v$ and every compact $K\subseteq S$, as $t\to0^+$,
-> $$\int_K\Big|\frac{d(\tilde f(x+tv),\tilde f(x))^2}{t^2}-\pi_x(v,v)\Big|\,dx\to0.$$
-> 
-> These conditions in fact pin down $\pi$, and hence $E$, almost everywhere. Nothing else about $\pi$ is assumed.
-> 
-> The statement is then as follows. Let $Z$ be a complete CAT(0) space and let $I$ be an isometry of $Z$ that is semisimple, meaning its translation length $\ell(I)=\inf_{x}d(x,I x)$ is attained at some point. Let $0<r<R$, and let $f$ be a disc section over $R$ for $I$ such that $\tilde f$ has locally finite energy on $S$ in the above sense, with $E<\infty$. Then
-> $$\frac{\ell(I)^2}{2\pi}\,\log\frac{R}{r}\;\le\;E.$$
-> More precisely, the left-hand side is first truncated at $0$, but it is already nonnegative since $\log(R/r)>0$.
+> The conclusion is
+> $$\max\Big(\frac{\tau(I)^2}{2\pi}\,\log\frac{R}{r},\;0\Big)\le E.$$
 
 ### theorem: Sub-logarithmic growth implies the disk estimates
 
@@ -393,38 +367,37 @@ axiom siu_curvatureDensity_nonneg {M Y E F : Type*} {d m : ℕ}
 
 Independent reading of the Lean statement:
 
-> Let $E$ and $F$ be finite-dimensional complex normed spaces. Let $M$ be a smooth ($C^\infty$) complex manifold modelled on $E$, and let $Y$ be a smooth complex manifold modelled on $F$. The same atlases also make $M$ and $Y$ real smooth manifolds with tangent spaces $E$ and $F$. Fix natural numbers $d,m$, a complex-linear topological isomorphism $e:E\to\mathbb C^{d+2}$ and a complex-linear topological isomorphism $b:F\to\mathbb C^m$. So $\dim_{\mathbb C}M=n:=d+2\ge 2$ and $\dim_{\mathbb C}Y=m$.
+> Let $M$ be a complex manifold modelled on a finite-dimensional complex normed space $E$, smooth in the complex sense. Let $Y$ be a complex manifold modelled on a finite-dimensional complex normed space $F$, also smooth in the complex sense. Fix natural numbers $d$ and $m$ and the following data.
 > 
-> The data and hypotheses are:
+> 1. A smooth real 2-form $\omega$ on $M$, viewed as a real manifold. It is Kähler for the almost complex structure $J$ that comes from the complex structure of $M$. In the library's sense this means three things: $\omega$ is closed, $\omega$ is compatible with $J$ (in the library's sense; it at least implies that $\omega$ tames $J$ and is nondegenerate), and $J$ has vanishing Nijenhuis tensor.
+> 2. A Riemannian metric $h$ on the real tangent bundle of $Y$, and a smooth real 2-form $\eta$ on $Y$. The 2-form $\eta$ is Kähler for the complex structure of $Y$ in the same sense, and $h_y(v,w)=\eta_y(v,iw)$ for all $y\in Y$ and $v,w\in F$.
+> 3. A map $u:M\to Y$ that is $C^\infty$ when $M$ and $Y$ are viewed as real manifolds.
+> 4. A complex-linear topological isomorphism $e:E\to\mathbb C^{d+2}$, so $\dim_{\mathbb C}M=d+2$. Also a complex-linear topological isomorphism $b:F\to\mathbb C^m$.
 > 
-> (i) $\omega$ is a smooth real 2-form on $M$. It is Kähler with respect to the almost complex structure $J$ of $M$, which is multiplication by $i$ on each tangent space $E$. "Kähler" here is the project's predicate IsKahler; its source definition could not be found, so its exact content (presumably closed, $J$-compatible and positive) is not confirmed.
+> **Curvature coefficients.** Fix $y\in Y$. Let $\phi_y$ be the preferred chart of $Y$ at $y$, and set $\psi(z)=\phi_y^{-1}(b^{-1}z)$ for $z\in\mathbb C^m$. Define the matrix-valued function
+> $$H_{kl}(z)=\tfrac12\big(h(\psi'(z)\epsilon_k,\psi'(z)\epsilon_l)+i\,h(\psi'(z)\epsilon_k,\,i\,\psi'(z)\epsilon_l)\big),$$
+> where $\psi'$ is the complex manifold derivative of $\psi$ and $\epsilon_k$ is the $k$-th standard basis vector. Write $\partial_i f=\tfrac12(D_{\epsilon_i}f-iD_{i\epsilon_i}f)$ and $\bar\partial_j f=\tfrac12(D_{\epsilon_j}f+iD_{i\epsilon_j}f)$, with $D$ the real Fréchet derivative. Let $z_0=b(\phi_y(y))$. The curvature tensor at $y$ is
+> $$R^{(y)}_{ijkl}=-\partial_i\bar\partial_j H_{kl}(z_0)+\sum_{p,q}(H(z_0)^{-1})_{qp}\,\partial_iH_{kq}(z_0)\,\bar\partial_jH_{pl}(z_0).$$
+> Here $H(z_0)^{-1}$ is the library's matrix inverse, which is $0$ if the matrix is singular.
 > 
-> (ii) $h$ is a Riemannian metric on the real tangent bundle of $Y$. $\eta$ is a smooth real 2-form on $Y$ that is Kähler (in the same sense) for multiplication by $i$, and $h_y(v,w)=\eta_y(v,iw)$ for all $y\in Y$ and $v,w\in F$.
+> **Hypothesis on $Y$.** The axiom assumes that at every $y\in Y$ the tensor $R^{(y)}$ is strongly nonpositive in the following sense. For all $A,B,C,D\in\mathbb C^m$, put $Z=AB^*-CD^*$, that is, $Z_{ij}=A_i\overline{B_j}-C_i\overline{D_j}$. Then
+> $$\operatorname{Re}\sum_{i,j,k,l}R^{(y)}_{ijkl}\,Z_{ij}\,\overline{Z_{lk}}\le0.$$
 > 
-> (iii) $u:M\to Y$ is $C^\infty$ as a map of real manifolds. No holomorphy, harmonicity or compactness is assumed.
+> **Conclusion.** The axiom asserts that for every $x\in M$ the following real number is $\ge0$.
 > 
-> (iv) The curvature hypothesis holds at every point $y\in Y$. It uses the curvature coefficients $R(y)$, defined as follows. Let $\psi_y$ be the preferred chart of $Y$ at $y$, so $b\circ\psi_y$ is a coordinate map into $\mathbb C^m$. For $z\in\mathbb C^m$, let $v_i(z)$ be the complex derivative at $z$ of the inverse coordinate map, applied to the $i$-th standard basis vector. Set
-> $$H_{ij}(z)=\tfrac12\big(h(v_i,v_j)+i\,h(v_i,iv_j)\big),$$
-> with $h$ taken at the point corresponding to $z$. Then, at $z_0=b(\psi_y(y))$,
-> $$R_{ijkl}(y)=-\partial_i\bar\partial_j H_{kl}+\sum_{p,q}(H^{-1})_{qp}\,\partial_i H_{kq}\,\bar\partial_j H_{pl}.$$
-> Here $\partial_j f=\tfrac12(Df(e_j)-i\,Df(ie_j))$ and $\bar\partial_j f=\tfrac12(Df(e_j)+i\,Df(ie_j))$ are Wirtinger derivatives built from the real derivative $Df$. $H^{-1}$ is the matrix inverse, which by convention is $0$ if $H$ is singular. The hypothesis is that $R(y)$ is strongly nonpositive in Siu's sense: for all $A,B,C,D\in\mathbb C^m$, with $Z_{ij}=A_i\bar B_j-C_i\bar D_j$,
-> $$\operatorname{Re}\sum_{i,j,k,l}R_{ijkl}(y)\,Z_{ij}\,\overline{Z_{lk}}\le 0 .$$
+> Let $L:E\to\mathbb C^m$ be the real derivative at $x$ of $z\mapsto b(\phi_{u(x)}(u(z)))$. It is taken to be $0$ if this map is not differentiable at $x$. Split it into its complex-linear part $A(v)=\tfrac12(L v-iL(iv))$ and its antilinear part $B(v)=\tfrac12(Lv+iL(iv))$. Let $R=R^{(u(x))}$ and $w(v,t)=\omega_x(v,t)$.
 > 
-> The quantity in the conclusion uses the following wedge-type expression. For complex-valued functions $a_1,\dots,a_k$ on a space $V$, a real function $w$ on $V\times V$, and vectors $v_1,\dots,v_{k+2r}$, set
-> $$W_r(a_1,\dots,a_k;w)(v)=\frac{1}{2^r\,r!}\sum_{\sigma\in S_{k+2r}}\operatorname{sgn}\sigma\prod_{j=1}^k a_j(v_{\sigma(j)})\prod_{j=0}^{r-1}w\big(v_{\sigma(k+2j+1)},v_{\sigma(k+2j+2)}\big).$$
+> Take the real basis $v_0,\dots,v_{2d+3}$ of $E$ given by $v_{2p}=e^{-1}(\epsilon_p)$ and $v_{2p+1}=e^{-1}(i\epsilon_p)$.
 > 
-> Fix $x\in M$ and define:
+> For $k$ complex-valued functions $a_1,\dots,a_k$ on $E$ and an integer $r$, define $W_{k,r}(a_1,\dots,a_k)$ by
+> $$W_{k,r}(a_1,\dots,a_k)=\frac{1}{2^r r!}\sum_{\sigma\in S_{k+2r}}\operatorname{sgn}\sigma\prod_{j=1}^{k}a_j(v_{\sigma(j-1)})\prod_{j=0}^{r-1}w\big(v_{\sigma(k+2j)},v_{\sigma(k+2j+1)}\big).$$
+> This is the value of $a_1\wedge\dots\wedge a_k\wedge\omega^r/r!$ on $(v_0,\dots,v_{k+2r-1})$.
 > 
-> - $L:E\to\mathbb C^m$ is the real derivative at $x$ of $z\mapsto b(\psi_{u(x)}(u(z)))$.
-> - $A(t)_j=\tfrac12(L(t)_j-i\,L(it)_j)$ and $B(t)_j=\tfrac12(L(t)_j+i\,L(it)_j)$ for $t\in E$.
-> - $R=R(u(x))$ and $w(s,t)=\omega_x(s,t)$.
-> - The real frame $v_0,\dots,v_{2n-1}$ of $E$ is given by $v_{2p}=e^{-1}(e_p)$ and $v_{2p+1}=e^{-1}(i e_p)$ for $p=0,\dots,n-1$.
-> - $\mathrm{vol}=W_{n}(\,;w)(v_0,\dots,v_{2n-1})$, with no 1-forms.
-> - $\mathrm{num}=-\sum_{i,j,l,k=1}^m R_{ijlk}\,W_d\big(A_l,\overline{A_k},B_i,\overline{B_j};w\big)(v_0,\dots,v_{2n-1})$, where $A_l(t)=A(t)_l$ and $\overline{A_k}(t)=\overline{A(t)_k}$, and similarly for $B$.
+> Let $\mathrm{vol}=W_{0,d+2}()$ and
+> $$\mathrm{num}=-\sum_{i,j,l,k=1}^{m}R_{ijlk}\,W_{4,d}\big(A(\cdot)_l,\ \overline{A(\cdot)_k},\ B(\cdot)_i,\ \overline{B(\cdot)_j}\big).$$
+> The density is $\operatorname{Re}(\mathrm{num}/\mathrm{vol})$, where division by $0$ is taken to give $0$.
 > 
-> The curvature density at $x$ is $\operatorname{Re}(\mathrm{num}/\mathrm{vol})$, where by Lean's convention division by $0$ gives $0$.
-> 
-> The axiom asserts: under hypotheses (i)–(iv), this curvature density is $\ge 0$ at every point $x\in M$.
+> Two of the hypotheses are never used inside the definitions of the quantities above. The first is that $\omega$ is Kähler. The second is the requirement that $\eta$ is Kähler and that $h$ comes from $\eta$ via $h_y(v,w)=\eta_y(v,iw)$; this hypothesis is the only place $\eta$ appears. Both are simply extra assumptions of the axiom.
 
 ### lemma: Lefschetz theorem for a smooth pair
 
@@ -468,34 +441,32 @@ axiom QPCompactification.fundamentalGroup_map_openDivisor_surjective
 
 Independent reading of the Lean statement:
 
-> Throughout, $M$ is a connected complex manifold modelled on a finite-dimensional complex vector space $E$, with $n=\dim_{\mathbb C}E$. It comes with a smooth quasi-projective structure $S$. This consists of an integral scheme $X$ that is smooth and quasi-projective over $\mathbb C$, together with a bijection $\iota$ from $M$ to the set $X(\mathbb C)$ of $\mathbb C$-points of $X$. Zariski-open sets pull back to open sets of $M$, regular functions pull back to holomorphic functions, and $M$ has local holomorphic coordinates given by regular functions on affine opens.
+> Throughout, $M$ is a connected complex manifold of complex dimension $n=\dim_{\mathbb C}E$, modelled on the finite-dimensional complex normed space $E$. It carries a smooth quasi-projective structure $S$. This structure consists of an integral scheme $X$ that is smooth and quasi-projective over $\operatorname{Spec}\mathbb C$, together with a bijection $\iota$ from $M$ to the set of $\mathbb C$-points of $X$ (sections of $X\to\operatorname{Spec}\mathbb C$). Under $\iota$, Zariski-open sets pull back to open sets, regular functions pull back to holomorphic functions, and around every point some regular functions on an affine open give holomorphic coordinates.
 > 
-> Fix a compactification datum $C$ for $S$. It consists of:
-> - a reduced scheme $\bar X$, projective over $\mathbb C$, with a dense open immersion $j\colon X\to\bar X$ over $\mathbb C$;
-> - a closed embedding of $\bar X$ into $\mathbb P^N_{\mathbb C}$, cut out by homogeneous polynomials $f_1,\dots,f_r$ that generate its homogeneous ideal;
-> - a bijection $\kappa$ from $\bar X(\mathbb C)$ onto the classical zero locus $\bar X^{an}=\{f_1=\dots=f_r=0\}\subset\mathbb P^N(\mathbb C)$, compatible with coordinates.
+> $C$ is a projective compactification of $S$, given by the following data:
+> - a dense compactification of $X$, that is, an open immersion $j\colon X\to\bar X$ over $\mathbb C$, where $\bar X$ is reduced and projective over $\mathbb C$;
+> - a closed immersion $\bar X\hookrightarrow\mathbb P^N_{\mathbb C}$ over $\mathbb C$;
+> - finitely many homogeneous polynomials in $N+1$ variables that generate the ideal of the embedded $\bar X$;
+> - a bijection $\kappa$ from the $\mathbb C$-points of $\bar X$ to the common zero set $Z\subset\mathbb P^N(\mathbb C)$ of these polynomials, compatible with homogeneous coordinates.
 > 
-> The map $\mathrm{inc}\colon M\to\bar X^{an}$, $x\mapsto\kappa(j(\iota x))$, is required to be an open, dense, holomorphic topological embedding. Here $\bar X^{an}$ is a compact subspace of $\mathbb P^N(\mathbb C)$. The boundary is $\partial=\bar X^{an}\setminus\mathrm{inc}(M)$.
+> $Z$ carries the subspace topology. The map $\mathrm{inc}\colon M\to Z$, $x\mapsto\kappa(j(\iota x))$, is a holomorphic topological embedding with open dense image. The boundary is $Z\setminus\mathrm{inc}(M)$.
 > 
-> Let $D$ be a simple-normal-crossings boundary structure for $C$. This consists of:
-> - the fact that $\bar X$ is smooth over $\mathbb C$;
-> - closed, connected subsets $D_1,\dots,D_k$ of $\bar X^{an}$ whose union is $\partial$;
-> - for each boundary point $x$, a chart of the following kind for the family $(D_1,\dots,D_k)$ at $x$, called an SNC chart.
+> For any closed subscheme $W\subset\bar X$ (given by an ideal sheaf), write $W^{an}\subset Z$ for the set of $\kappa$-images of the $\mathbb C$-points of $\bar X$ that factor through $W\hookrightarrow\bar X$.
 > 
-> An SNC chart for a finite family of subsets $(A_i)$ at a point $x$ is a local homeomorphism $\phi$ from an open subset of $\bar X^{an}$ onto an open subset of $\mathbb C^d$. It is subordinate to a holomorphic submanifold chart of $\bar X^{an}$ inside $\mathbb P^N$ (this chart has intrinsic dimension $d$), and it is biholomorphic in the appropriate sense. It satisfies $\phi(x)=0$. To each $A_i$ that contains $x$ it assigns a coordinate index, with distinct sets getting distinct indices, such that on the domain of $\phi$, $A_i$ is exactly the vanishing locus of that coordinate. Every $A_i$ not containing $x$ is disjoint from the domain of $\phi$.
+> Given a family of subsets $A_1,\dots,A_k$ of $Z$, an SNC chart at a point $x\in Z$ consists of:
+> - a homeomorphism $\varphi$ from an open neighbourhood of $x$ in $Z$ onto an open subset of $\mathbb C^d$, with $\varphi(x)=0$, which is biholomorphic with respect to a holomorphic submanifold chart of $Z\subset\mathbb P^N$;
+> - an injective assignment, to each $A_i$ containing $x$, of a coordinate index $c(i)$, such that near $x$ the set $A_i$ is exactly the locus $\{\varphi_{c(i)}=0\}$;
+> - for each $A_i$ not containing $x$, the requirement that $A_i$ is disjoint from the chart domain.
 > 
-> The axiom asserts the following. Suppose:
+> The axiom asserts the following. Let $D$ be an SNC boundary structure for $C$. This means that $\bar X$ is smooth over $\mathbb C$, and the boundary is a finite union of closed connected subsets $D_1,\dots,D_m$ of $Z$ such that every boundary point has an SNC chart for $(D_1,\dots,D_m)$. Assume all of the following:
 > 1. $n\ge 2$.
-> 2. $L$ is an invertible sheaf on $\bar X$ that is very ample relative to $\mathbb C$. I could not find the definition of this very-ampleness predicate in the library sources I could read, so I take it to be what the name says.
-> 3. $s$ is a global section of $L$. Let $H\subset\bar X$ be the closed subscheme given by the ideal sheaf of the zero locus of $s$. The definition of this ideal sheaf was also unavailable; the name indicates the subscheme $\{s=0\}$.
-> 4. $H\to\operatorname{Spec}\mathbb C$ is smooth.
-> 5. Let $H^{an}=\kappa(H(\mathbb C))\subset\bar X^{an}$, the set of images of the $\mathbb C$-points of $H$. For every $x\in H^{an}$ there is an SNC chart at $x$ for the enlarged family $(H^{an},D_1,\dots,D_k)$. That is, $H$ meets the boundary transversally, so that $H^{an}$ together with the boundary components still has simple normal crossings at every point of $H^{an}$.
+> 2. $L$ is an invertible sheaf on $\bar X$ that is very ample over $\mathbb C$: there are some $n'$ and an immersion $i\colon\bar X\to\mathbb P^{n'}_{\mathbb C}$ over $\mathbb C$ with $L\cong i^*\mathcal O(1)$.
+> 3. $s$ is an arbitrary global section of $L$. Let $H\subset\bar X$ be its zero scheme, the closed subscheme cut out by the image of $s^\vee\colon L^\vee\to\mathcal O_{\bar X}$, and assume $H\to\operatorname{Spec}\mathbb C$ is a smooth morphism.
+> 4. Transversality: every point $x\in H^{an}$ admits an SNC chart for the family $(H^{an},D_1,\dots,D_m)$.
 > 
-> Let $M_H=\mathrm{inc}^{-1}(H^{an})\subset M$, the "open part" of the hypersurface section, with the subspace topology. Then for every point $y\in M_H$, the map on fundamental groups
-> $$\pi_1(M_H,y)\to\pi_1(M,y)$$
-> induced by the inclusion $M_H\hookrightarrow M$ is surjective.
+> Let $U=\mathrm{inc}^{-1}(H^{an})\subset M$, with the subspace topology. Then for every base point $y\in U$, the homomorphism of fundamental groups $\pi_1(U,y)\to\pi_1(M,y)$ induced by the inclusion $U\hookrightarrow M$ is surjective.
 > 
-> This is a Lefschetz-type statement for a smooth hyperplane section that is transverse to an SNC boundary. Note that the axiom asserts only surjectivity, with no injectivity even when $n\ge3$. Its hypotheses are exactly the ones listed above: no positivity is assumed beyond very ampleness of $L$, and $s$ is allowed to be any global section.
+> The statement is vacuous if $U$ is empty. No regularity of $s$ is assumed, and no transversality is required at boundary points outside $H^{an}$ beyond the existing structure $D$.
 
 ### definition: Complex manifold structure on Teichmüller space
 
@@ -969,44 +940,44 @@ axiom wp_sectionalCurvature_neg (g : ℕ) [Fact (2 ≤ g)] :
 
 Independent reading of the Lean statement:
 
-> The three axioms below concern the same setting, and two ingredients in it have no definition. Fix $g\ge 2$ and put $n=3g-3$.
+> The development makes three separate assumptions, all for a fixed integer $g \ge 2$. First, the objects they share.
 > 
-> **The space $\mathcal T_g$.** Let $\mathcal T_g$ be the set of marked closed Fuchsian surfaces of genus $g$ modulo simultaneous conjugation by an element of $\mathrm{PSL}(2,\mathbb R)$. Such a surface is a closed Fuchsian subgroup $\Gamma\subset\mathrm{PSL}(2,\mathbb R)$ together with an orientation‑preserving isomorphism from the genus‑$g$ surface group onto $\Gamma$. $\mathcal T_g$ carries the topology induced from the Fricke representation space. The model space is $\mathbb C^{n}$, viewed as the Euclidean space $\mathbb C^{3g-3}$.
+> $\mathcal T_g$ is the Teichmüller space of genus $g$. Its points are equivalence classes of marked closed Fuchsian surface groups $S$. Each $S$ is a closed Fuchsian subgroup of $\mathrm{PSL}(2,\mathbb R)$ together with an orientation-preserving isomorphism from the closed orientable genus-$g$ surface group onto it. Two such are equivalent when they differ by conjugation in $\mathrm{PSL}(2,\mathbb R)$. The topology on $\mathcal T_g$ is pulled back from the Fricke (representation) space. The model space is $V = \mathbb C^{3g-3}$ with its Euclidean norm.
 > 
-> **First unspecified object: the complex structure.** The atlas on $\mathcal T_g$ comes from a "Teichmüller complex structure" whose value is unspecified. All that is known about it is what its structure fields require:
-> - a homeomorphism to a space of marked Riemann surface structures, compatible with uniformization;
-> - charts $\mathcal T_g\to\mathbb C^n$, each defined on all of $\mathcal T_g$, whose coordinates arise through an injective $\mathbb C$‑linear identification with the Bers holomorphic quadratic differentials on the lower half‑plane, in the sense that a chart value at $Y$ is a Schwarzian of a quasiconformal map;
-> - the atlas is exactly these transported charts, and it makes $\mathcal T_g$ a smooth complex manifold.
+> The complex atlas on $\mathcal T_g$ is taken from an object $\mathcal C$ that has no definition. Nothing is known about it except the fields of its structure type, which say:
+> - $\mathcal T_g$ is homeomorphic to a space of marked Riemann surfaces, compatibly with uniformization.
+> - For each point there is a chart defined on all of that space and valued in $V$. It is a "Bers chart": an injective $\mathbb C$-linear map from $V$ onto the space of Bers-type holomorphic quadratic differentials on the lower half-plane sends each chart value to the Schwarzian derivative of a suitable quasiconformal map.
+> - The atlas of $\mathcal T_g$ is exactly these charts transported along that homeomorphism.
+> - With this atlas, $\mathcal T_g$ is a smooth complex manifold modelled on $V$.
 > 
-> Restricting scalars gives the corresponding smooth real manifold.
+> The real smooth manifold structure is the same atlas with scalars restricted to $\mathbb R$.
 > 
-> **Second unspecified object: the metric.** The "Weil–Petersson metric" $\langle\cdot,\cdot\rangle$ is the metric field of unspecified data. All that is known about it is what that data requires:
-> - it is a smooth Riemannian metric on the real tangent bundle, with every tangent space identified with $\mathbb C^n$;
-> - it is $i$‑invariant: $\langle iv,iw\rangle_x=\langle v,w\rangle_x$;
-> - at each marked surface $S$ there is an injective $\mathbb C$‑linear map from the complex cotangent space onto the holomorphic quadratic differentials of the group $\Gamma_S$ (holomorphic on the upper half‑plane, automorphic of weight 4);
-> - every tangent vector is the velocity of a deformation whose Beltrami coefficient is $t$ times the harmonic Beltrami differential of some such differential $q$;
-> - the cotangent pairing with such a velocity is the Kodaira–Serre pairing over any fundamental domain;
-> - the inner product of the metric duals of covectors $a,b$ equals the real part of the Weil–Petersson pairing of their quadratic differentials over a fundamental domain.
+> The Weil–Petersson data $\mathcal W$ also has no definition. It is only known to be some object with the following properties:
+> - It carries a smooth ($C^\infty$) Riemannian metric $\langle\cdot,\cdot\rangle_x$ on the real tangent bundle of $\mathcal T_g$; each tangent space is identified with $V$.
+> - The metric is $i$-invariant: $\langle iu, iw\rangle_x = \langle u,w\rangle_x$.
+> - For every marked surface $S$ there is an injective $\mathbb C$-linear map from the complex cotangent space at $[S]$ onto the holomorphic $S$-automorphic quadratic differentials on the upper half-plane.
+> - Every real tangent vector is the Beltrami velocity of the harmonic Beltrami differential of some such quadratic differential.
+> - Covectors evaluate on these velocities through the Kodaira–Serre pairing over any fundamental domain.
+> - If $v$ and $w$ are the metric duals of the real parts of covectors $a$ and $b$, then $\langle v,w\rangle$ is the real part of the Weil–Petersson pairing of the quadratic differentials attached to $a$ and $b$.
 > 
-> Whether these fields are jointly satisfiable is not established.
+> **First assumption (Kähler).** There is a smooth real 2-form $\omega$ on $\mathcal T_g$ with two properties.
+> - $\omega$ is Kähler with respect to the almost complex structure "multiply by $i$" coming from the complex atlas. The library describes this condition as closedness of $\omega$, compatibility of $\omega$ with that structure, and integrability of the structure; I did not open its definition.
+> - For every $x \in \mathcal T_g$ and all $u, v \in V$, $\langle u, v\rangle_x = \omega_x(u, iv)$.
 > 
-> **Axiom 1 (Kähler).** There exists a smooth real 2‑form $\omega$ on $\mathcal T_g$ with two properties.
-> - $\omega$ satisfies the library's Kähler condition, the predicate "IsKähler", with respect to the almost complex structure $J$ induced by the complex atlas, where $J$ is multiplication by $i$ on each tangent space. I could not locate the definition of "IsKähler"; presumably it says $\omega$ is closed, nondegenerate and $J$‑compatible.
-> - For every $x\in\mathcal T_g$ and all $u,v\in\mathbb C^n$: $\langle u,v\rangle_x=\omega_x(u,\,iv)$.
+> **Second assumption (strong negativity in the sense of Siu).** Fix a point $x \in \mathcal T_g$. Take the chart of the unspecified atlas at $x$ and the standard identification $V \cong \mathbb C^n$ with $n = 3g-3$. Let $\partial_k$ be the image of the $k$-th standard basis vector under the differential of the inverse chart at $z$. Define the matrix
+> $$h_{kl}(z) = \tfrac12\big(\langle \partial_k, \partial_l\rangle + i\,\langle \partial_k, i\,\partial_l\rangle\big),$$
+> with the metric taken at the point with coordinate $z$. Let $\partial_i$ and $\bar\partial_j$ denote the Wirtinger derivatives $\tfrac12(D_{e_i} \mp i\,D_{ie_i})$. At the coordinate $z_0$ of $x$, set
+> $$R_{ijkl} = -\partial_i\bar\partial_j h_{kl} + \sum_{p,q} (h^{-1})_{qp}\,\partial_i h_{kq}\,\bar\partial_j h_{pl}.$$
+> Here $h^{-1}$ is the matrix inverse (Lean's convention returns $0$ for a singular matrix).
 > 
-> **Axiom 2 (Siu strong negativity).** Fix a point $x\in\mathcal T_g$ and use the chart of the given atlas at $x$, with $\mathbb C^n$ identified with $(\mathbb C)^{\{1,\dots,n\}}$. For $z$ in coordinates:
-> - let $v_k$ be the image of the $k$‑th standard basis vector under the derivative at $z$ of the inverse chart;
-> - set $h_{k l}(z)=\tfrac12\big(\langle v_k,v_l\rangle+i\,\langle v_k,i v_l\rangle\big)$, evaluated at the point with coordinate $z$;
-> - set
-> $$R_{ijkl}=-\partial_{z_i}\partial_{\bar z_j}h_{kl}+\sum_{p,q}(h^{-1})_{qp}\,\partial_{z_i}h_{kq}\,\partial_{\bar z_j}h_{pl},$$
-> all evaluated at the coordinate $z_0$ of $x$. Here $\partial,\bar\partial$ are the Wirtinger derivatives of the real derivative, and $h^{-1}$ is the matrix inverse, taken to be $0$ if $h$ is singular.
+> The assumption is: for every $x$ and all $A, B, C, D \in \mathbb C^n$, put $Z_{ij} = A_i \bar B_j - C_i \bar D_j$. If $Z \ne 0$, then
+> $$\operatorname{Re}\sum_{i,j,k,l} R_{ijkl}\, Z_{ij}\, \overline{Z_{lk}} < 0.$$
 > 
-> The axiom asserts that for every $x$ and all $A,B,C,D\in\mathbb C^n$, if the matrix $Z_{ij}=A_i\bar B_j-C_i\bar D_j$ is nonzero, then
-> $$\operatorname{Re}\sum_{i,j,k,l}R_{ijkl}\,Z_{ij}\,\overline{Z_{lk}}<0.$$
+> **Third assumption (negative sectional curvature).** View $\mathcal T_g$ as a real smooth Riemannian manifold with the metric $\langle\cdot,\cdot\rangle$. For every $x$ and every pair of $\mathbb R$-linearly independent tangent vectors $u, v$ at $x$, the sectional curvature of the Levi-Civita connection is strictly negative:
+> $$\frac{\langle R(u,v)v,\, u\rangle}{\langle u,u\rangle\langle v,v\rangle - \langle u,v\rangle^2} < 0.$$
+> Here $R$ is the library's curvature tensor; I did not check its sign convention.
 > 
-> **Axiom 3 (negative sectional curvature).** Regard $\mathcal T_g$ as a smooth real manifold with the Riemannian metric above. Its Hausdorff property is taken from the metric space structure given by the Riemannian distance, which affects nothing else. Let $\nabla$ be the Levi‑Civita connection with curvature $R$. The axiom asserts that for every $x$ and every pair of $\mathbb R$‑linearly independent tangent vectors $u,v$ at $x$:
-> $$\frac{\langle R(u,v)v,\,u\rangle}{\langle u,u\rangle\langle v,v\rangle-\langle u,v\rangle^2}<0,$$
-> with $R$ in the library's curvature sign convention.
+> The Hausdorff property used in the formal statement comes from the metric-space structure induced by the Riemannian distance; it has no extra mathematical content.
 
 ### theorem: Mapping classes are WP isometries
 
@@ -1826,45 +1797,51 @@ axiom wpStratum_siuStronglyNonpositive {g : ℕ} [Fact (2 ≤ g)] (σ : Multicur
 
 Independent reading of the Lean statement:
 
-> Throughout, fix the following conventions. For a function $f$ on $\mathbb C^n$, the Wirtinger derivatives are computed from the real Fréchet derivative $Df(z)$:
-> $$\partial_i f(z)=\tfrac12\big(Df(z)e_i-i\,Df(z)(ie_i)\big),\qquad \bar\partial_j f(z)=\tfrac12\big(Df(z)e_j+i\,Df(z)(ie_j)\big).$$
+> Throughout, the following notions are fixed by the given definitions.
 > 
-> Let $M$ be a manifold modelled on a complex normed space $E$. Let $k$ be a Riemannian metric on its real tangent bundle, $x\in M$, and $e:E\to\mathbb C^n$ a continuous $\mathbb C$-linear isomorphism. Let $c$ be the preferred extended chart at $x$. Put $\iota(w)=c^{-1}(e^{-1}w)$ and $L_w=d\iota(w)$ (the complex manifold derivative). The coefficient matrix is
-> $$h_{ij}(w)=\tfrac12\Big(k_{\iota(w)}(L_we_i,L_we_j)+i\,k_{\iota(w)}(L_we_i,\,iL_we_j)\Big).$$
-> At $z=e(c(x))$ the curvature coefficients are
-> $$R_{ijkl}=-\partial_i\bar\partial_j h_{kl}(z)+\sum_{p,q}(h(z)^{-1})_{qp}\,\partial_i h_{kq}(z)\,\bar\partial_j h_{pl}(z).$$
-> Here $h(z)^{-1}$ is the library's matrix inverse, which is the zero matrix if $h(z)$ is singular.
+> Let $M$ be a manifold with charts modelled on a complex normed space $E$. Let $h$ be a Riemannian metric on its real tangent bundle, meaning a family of real inner products $h_y$ on $E$. Let $e : E \to \mathbb C^n$ be a $\mathbb C$-linear isomorphism and $x \in M$. Let $c$ be the preferred chart of $M$ at $x$, and put $\phi(z) = c^{-1}(e^{-1}z)$ for $z \in \mathbb C^n$. The metric coefficient matrix is
+> $$H(z)_{ij} = \tfrac12\big(h_{\phi(z)}(v_i,v_j) + i\,h_{\phi(z)}(v_i, i v_j)\big),$$
+> where $v_i$ is the image of the $i$-th standard basis vector under the complex derivative of $\phi$ at $z$. So $H$ is the Hermitian matrix of $h$ in the single chart centred at $x$, viewed as a function of $z$.
 > 
-> For $A,B,C,D\in\mathbb C^n$ let $Z_{ij}=A_i\bar B_j-C_i\bar D_j$, and set
-> $$\mathcal R(Z)=\operatorname{Re}\sum_{i,j,k,l}R_{ijkl}Z_{ij}\overline{Z_{lk}}.$$
-> - $R$ is "strongly nonpositive" if $\mathcal R(Z)\le 0$ for all $A,B,C,D$.
-> - $R$ is "strongly negative" if $\mathcal R(Z)<0$ whenever $Z\neq0$.
-> - "Strongly nonpositive (negative) at $x$ with respect to $e$" means this holds for the $R$ built from $k$, $x$, $e$ as above.
+> For a matrix-valued function $H$ on $\mathbb C^n$ and a point $z$, the curvature coefficients are
+> $$R_{ijkl}(z) = -\partial_i \bar\partial_j H_{kl}(z) + \sum_{p,q} (H(z)^{-1})_{qp}\, \partial_i H_{kq}(z)\, \bar\partial_j H_{pl}(z).$$
+> Here $\partial_j = \tfrac12(D_{e_j} - i D_{ie_j})$ and $\bar\partial_j = \tfrac12(D_{e_j} + i D_{ie_j})$ are Wirtinger derivatives built from real Fréchet derivatives. The inverse is the matrix inverse, taken as $0$ if $H(z)$ is singular.
 > 
-> The main axiom (wpStratum_siuStronglyNonpositive) is as follows. Let $g\ge 2$ and let $\sigma$ be a multicurve, i.e. a finite set of pairwise disjoint simple essential curves on the closed genus-$g$ surface.
+> The curvature of $h$ at $x$ (relative to $e$) is $R$ evaluated at $z = e(c(x))$. For $A,B,C,D \in \mathbb C^n$ the test tensor is $Z_{ij} = A_i\bar B_j - C_i\bar D_j$, and the value is $\mathcal R(Z) = \operatorname{Re}\sum_{i,j,k,l} R_{ijkl} Z_{ij}\overline{Z_{lk}}$.
+> - $R$ is strongly nonpositive if $\mathcal R(Z) \le 0$ for every test tensor $Z$.
+> - $R$ is strongly negative if $\mathcal R(Z) < 0$ for every test tensor $Z \ne 0$.
+> - A metric is strongly nonpositive (resp. negative) at $x$ relative to $e$ if its curvature at $x$ relative to $e$ is.
 > 
-> The stratum $\mathrm{Str}(\sigma)$ is a subset of the metric completion of Teichmüller space. Its object is formally unspecified, but its required property determines it: it is the set of points $x$ at which the pinched curves are exactly the curves in $\sigma$. A curve $a$ is pinched at $x$ if, for every $\varepsilon>0$, $x$ lies in the closure of the image of the set of points where $a$ has length $<\varepsilon$.
+> The statement consists of three axioms.
 > 
-> The stratum comes with a dimension $n$, a charted-space structure modelled on $\mathbb C^n$ and a Riemannian metric $k$. These are not concretely defined:
-> - **If $\sigma=\emptyset$:** $n=3g-3$. The charts are transported from Teichmüller space and $k$ from the "Weil–Petersson metric data". Both come from unspecified objects (teichmullerComplexStructure, weilPeterssonMetricData), constrained only by the fields of their structure types.
-> - **If $\sigma\neq\emptyset$:** $n$, the charts and $k$ come from the unspecified object wpNonemptyStratumKahlerData. They are constrained only by its fields, for example that $k$ is a sum of pullbacks of metrics on punctured-surface factors under a biholomorphism of the stratum onto their product.
+> **First axiom.** Let $h, n$ be natural numbers with $3 < 3h + n$, and let $R$ be any marked bordered surface of genus $h$ with $n$ punctures and no boundary. The space $T$ is the set of points of the bordered Teichmüller space represented by a marked surface $S$ for which some orientation-preserving homeomorphism of the upper half plane conjugates the marking representation of $R$ to that of $S$.
 > 
-> In both cases the structure types require that the charts form a complex manifold and that $k$ is smooth. They also require a Kähler 2-form $\omega$ with $k(v,w)=\omega(v,iw)$.
+> Let $F$ be any structure of the following kind:
+> - an atlas on $T$ modelled on $\mathbb C^{N}$, where $N = \mathrm{fnDim}(h,n)$ is a natural number whose definition is not shown;
+> - for which $T$ is a smooth complex manifold;
+> - with a Riemannian metric on $T$;
+> - satisfying the recorded conditions: a global Bers chart in the atlas, existence of harmonic Beltrami representatives for every tangent vector, agreement of the metric with the real part of the Weil–Petersson pairing on such representatives, and $T$ being a point when $N = 0$.
 > 
-> The axiom asserts: for every point $x$ of the stratum and every continuous $\mathbb C$-linear isomorphism $e$ from $\mathbb C^n$ (with its Euclidean norm) to $\mathbb C^n$, the curvature tensor of $k$ at $x$ computed with respect to $e$ is strongly nonpositive. That is, $\mathcal R(Z)\le0$ for every $Z$ of the form $Z_{ij}=A_i\bar B_j-C_i\bar D_j$.
+> The axiom asserts: for every such $F$, every point $x \in T$ and every $\mathbb C$-linear isomorphism $e : \mathbb C^N \to \mathbb C^N$, the metric of $F$ is Siu strongly negative at $x$ relative to $e$. Note that this is claimed for every structure $F$ satisfying these fields, not for one particular metric.
 > 
-> The same block also contains two further axioms.
+> **Second axiom.** Take finitely many indices $i = 1,\dots,m$. For each $i$ let $M_i$ be a smooth complex manifold modelled on a finite-dimensional complex normed space $E_i$. Equip $M_i$ with a smooth real 2-form $\omega_i$ that is Kähler for the complex structure of $M_i$, and a smooth Riemannian metric $k_i$ with $k_i(v,w) = \omega_i(v, i w)$. Fix:
+> - a point $x = (x_i)$;
+> - $\mathbb C$-linear isomorphisms $e_i : E_i \to \mathbb C^{d_i}$;
+> - a bijection $b : \{1,\dots,N\} \to \bigsqcup_i \{1,\dots,d_i\}$.
 > 
-> wpPunctured_siuStronglyNegative concerns natural numbers $h,n$ with $3<3h+n$ and any marked surface $R$ of genus $h$ with $n$ punctures and no boundary. Let $F$ be any structure of the type "punctured factor metric" on the corresponding Teichmüller space: charts modelled on $\mathbb C^{\mathrm{fnDim}(h,n)}$, a complex-manifold structure, and a Riemannian metric, satisfying that type's Bers-chart, harmonic-Beltrami and Weil–Petersson-pairing conditions. The definition of fnDim was not provided. The axiom asserts that the metric of every such $F$ is strongly negative at every point $x$, with respect to every isomorphism $e$.
+> Let $H_i$ be the coefficient function of $k_i$ at $x_i$ relative to $e_i$, and put $p_i = e_i(c_i(x_i))$. Define $z \in \mathbb C^N$ by $z_j = (p_{i})_a$, where $b(j) = (i,a)$. Let $\mathbf H(w)$ be the $N\times N$ matrix whose $(j,k)$ entry is the $(b(j),b(k))$ entry of the block-diagonal matrix with blocks $H_i(w|_i)$, where $w|_i$ is the $i$-th block of coordinates of $w$. Let $R$ be the curvature coefficients of $\mathbf H$ at $z$. For $V \in \mathbb C^N$ write $V|_i \in \mathbb C^{d_i}$ for its $i$-th block.
 > 
-> siuCurvatureValue_product concerns finitely many complex manifolds $M_1,\dots,M_m$, each modelled on a finite-dimensional complex space $E_i$. Each carries a smooth real 2-form $\omega_i$ that is Kähler for the induced almost complex structure, and a smooth metric $k_i$ with $k_i(v,w)=\omega_i(v,iw)$. Fix:
-> - a point $x=(x_i)$;
-> - isomorphisms $e_i:E_i\to\mathbb C^{d_i}$;
-> - a bijection $b$ from $\{1,\dots,N\}$ onto $\bigsqcup_i\{1,\dots,d_i\}$.
+> The axiom asserts two things:
+> 1. For all $A,B,C,D \in \mathbb C^N$, the value of $R$ on the test tensor of $(A,B,C,D)$ equals $\sum_i$ of the value of the curvature of $k_i$ at $x_i$ (relative to $e_i$) on the test tensor of $(A|_i,B|_i,C|_i,D|_i)$.
+> 2. If every $k_i$ is Siu strongly nonpositive at $x_i$ relative to $e_i$, then $R$ is strongly nonpositive.
 > 
-> Let $H_i$ be the coefficient matrix function of $k_i$ and put $z_j=e_{b(j)_1}(c(x_{b(j)_1}))_{b(j)_2}$. Let $R$ be the curvature coefficients, at $z$, of the $N\times N$ matrix function obtained by reindexing through $b$ the block-diagonal matrix whose $i$-th block is $H_i$ evaluated on the $i$-th block of coordinates. The axiom asserts two things:
-> 1. For all $A,B,C,D\in\mathbb C^N$, $\mathcal R(Z)$ equals the sum over $i$ of the curvature value of $k_i$ at $x_i$ on the test tensor built from the $i$-th block components of $A,B,C,D$.
-> 2. If every $k_i$ is strongly nonpositive at $x_i$ with respect to $e_i$, then $R$ is strongly nonpositive.
+> **Third axiom.** Let $g \ge 2$ and let $\sigma$ be a multicurve, that is, a finite set of pairwise disjoint simple essential curves on the closed genus-$g$ surface. Let $(n, K)$ be the Kähler data assigned to the stratum of $\sigma$. The stratum itself is a subset of the completion of Teichmüller space, given by the unspecified object `wpStratumData`; it is only required to consist exactly of the points whose pinched curves are those of $\sigma$, with the empty multicurve giving the image of Teichmüller space.
+> 
+> The data $K$ consists of an atlas modelled on $\mathbb C^n$, a Riemannian metric, and properties: a complex manifold structure, smoothness of the metric, a Kähler form, and the metric equal to $\omega(v, iw)$.
+> - If $\sigma = \emptyset$, then $n = 3g-3$. The charts are transported from those of Teichmüller space, which come from the unspecified `teichmullerComplexStructure`. The metric is transported from the metric field of the unspecified `weilPeterssonMetricData`. The Kähler properties are themselves unspecified.
+> - If $\sigma \ne \emptyset$, then $(n,K)$ is the dimension and data field of the unspecified `wpNonemptyStratumKahlerData` $\sigma$. That object is constrained only by its structure fields, including a biholomorphic product decomposition of the stratum into punctured Teichmüller factors, with the metric equal to the sum of the pulled-back factor metrics.
+> 
+> The axiom asserts: for every point $x$ of the stratum and every $\mathbb C$-linear isomorphism $e : \mathbb C^n \to \mathbb C^n$, the metric of $K$ is Siu strongly nonpositive at $x$ relative to $e$, using the atlas of $K$.
 
 ### theorem: Mapping classes act on strata by holomorphic isometries
 
@@ -2653,7 +2630,7 @@ structure KSPullbackTensor
     [IsRiemannianManifold I M]
     {Z : Type z} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
     (U : Set M) (f : M → Z) where
-  form : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ
+  form : (x : M) → LinearMap.BilinForm ℝ (TangentSpace I x)
   ae_symm_nonneg : ∀ᵐ x ∂(riemannianVolume I M).restrict U,
     (∀ v w, form x v w = form x w v) ∧ (∀ v, 0 ≤ form x v v)
   directional_limit : ∀ (a : M) (v : E) (K : Set M), IsCompact K →
@@ -2682,42 +2659,45 @@ noncomputable def ksPullbackTensor
 
 /-- Squared directional energy, the diagonal of the real KS form. -/
 def ksDirectionalEnergy {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (p : V →L[ℝ] V →L[ℝ] ℝ) (v : V) : ℝ := p v v
+    (p : LinearMap.BilinForm ℝ V) (v : V) : ℝ := p v v
 
 /-- Complex-bilinear extension of a real fiber form by scalar extension to the
 complexified tangent fiber. -/
 noncomputable def ksComplexBilinearExtension {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (p : V →L[ℝ] V →L[ℝ] ℝ) : LinearMap.BilinForm ℂ (ℂ ⊗[ℝ] V) :=
-  LinearMap.BilinForm.baseChange ℂ p.toBilinForm
+    (p : LinearMap.BilinForm ℝ V) : LinearMap.BilinForm ℂ (ℂ ⊗[ℝ] V) :=
+  LinearMap.BilinForm.baseChange ℂ p
 ```
 
 Independent reading of the Lean statement:
 
-> The axiom is the declaration $\texttt{ksPullbackTensor}$, which has no definition (its body is $\texttt{sorry}$). It is an existence claim. Whenever a map has locally finite Korevaar–Schoen-type energy on an open set, there is an object of the structure type $\texttt{KSPullbackTensor}$ for that map and that set. The object itself is unspecified: nothing is known about it except that it satisfies the fields of the structure described below.
+> Setting. Let $E$ be a finite-dimensional real normed space and $I$ a model with corners from $E$ to a topological space $H$. Let $M$ be a $C^1$ manifold modelled on $I$ that is also an extended metric space. It carries its Borel $\sigma$-algebra and is second countable. Its tangent bundle has a continuous Riemannian metric, and $M$ is a Riemannian manifold in the sense that its given extended metric equals the Riemannian distance. Write $\mu$ for the Riemannian volume measure on $M$. Let $Z$ be a complete metric space satisfying the project's CAT(0)-space condition.
 > 
-> The setting is as follows. $E$ is a finite-dimensional real normed space, $H$ is a topological space, and $I$ is a model with corners from $H$ into $E$. $M$ is a $C^1$ manifold modelled on $I$. It carries an extended metric, a Borel $\sigma$-algebra, and a second-countable topology. Its tangent bundle has a continuous Riemannian metric, and $M$ is a Riemannian manifold in the sense that its extended metric is the one induced by that Riemannian structure. Write $\mu$ for the Riemannian volume measure of $M$. On each preferred chart source, $\mu$ restricts to the chart's Riemannian volume. $Z$ is a complete metric space that is CAT(0): it is geodesic, and for every $z$ and every midpoint $m$ of $x,y$ it satisfies $d(z,m)^2 \le \tfrac12\big(d(z,x)^2+d(z,y)^2\big)-\tfrac14 d(x,y)^2$.
-> 
-> The axiom then asserts the following. Let $U\subseteq M$ and $f:M\to Z$. Suppose $f$ has locally finite KS energy on $U$, meaning all of the following hold:
+> Hypothesis ("locally finite Korevaar–Schoen energy"). Let $U\subseteq M$ and $f:M\to Z$. The hypothesis on $(U,f)$ is the following:
 > - $U$ is open.
-> - $f$ is a.e. strongly measurable with respect to $\mu$ restricted to $U$.
-> - Let $K\subseteq U$ be any compact set. Then $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$.
-> - For each such $K$ there are a finite $C$ and a $\delta>0$ with the following property. For all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C,$$
-> where $B_r(x)=\{y : d_{\mathrm{Riem}}(x,y)<r\}\cap U$. Here $d_{\mathrm{Riem}}$ is the infimum of lengths of $C^1$ paths, and the integrals and the quotient are taken in $[0,\infty]$.
+> - $f$ is $\mu|_U$-almost-everywhere strongly measurable.
+> - For every compact $K\subseteq U$, two things hold. First, $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$. Second, there are a finite $C$ and a $\delta>0$ such that for every $0<r<\delta$
+> $$\int_K \frac{\int_{B_x(r)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_x(r))}\,d\mu(x)\le C,$$
+> where $B_x(r)=\{y: d_{\mathrm{Riem}}(x,y)<r\}\cap U$. Everything here is computed in $[0,\infty]$, so a nonzero number divided by $0$ is $\infty$, and $0/0=0$.
 > 
-> Under these hypotheses there exists an assignment $\pi$ with the following properties.
+> This hypothesis does not use the CAT(0) assumption.
 > 
-> 1. To each $x\in M$, $\pi$ assigns a continuous real bilinear form $\pi_x$ on $T_xM$.
+> What the axiom asserts. The axiom is the declaration "ksPullbackTensor", whose definition is left unproved (sorry); it is assumed, not constructed. It asserts the following. For all data as above, whenever $(U,f)$ satisfies the hypothesis, there exists a family $\pi=(\pi_x)_{x\in M}$ of real bilinear forms $\pi_x$ on the tangent spaces $T_xM$ with two properties. Beyond these two properties, nothing is known about which family is meant.
 > 
-> 2. For $\mu$-almost every $x\in U$, $\pi_x$ is symmetric and positive semidefinite: $\pi_x(v,w)=\pi_x(w,v)$ and $\pi_x(v,v)\ge 0$ for all $v,w\in T_xM$. Nothing is required of $\pi_x$ for $x\notin U$, and no measurability in $x$ is required.
+> (1) For $\mu$-almost every $x\in U$, $\pi_x$ is symmetric and positive semidefinite: $\pi_x(v,w)=\pi_x(w,v)$ and $\pi_x(v,v)\ge 0$ for all $v,w$.
 > 
-> 3. (Directional limit.) Fix a point $a\in M$ and let $e$ be the extended chart at $a$. Fix a vector $v\in E$ and a compact set $K$ contained in $U\cap e^{-1}(\operatorname{int}(\text{target of } e))$, where $e^{-1}$ means the preimage taken within the source of $e$. For $x\in K$, let $V_x$ be the image of $v$ under the manifold derivative of $e^{-1}$ at the point $e(x)$, which gives a tangent vector at $x$. Then
-> $$\lim_{t\to 0^+}\int_K \left|\frac{d\big(f(e^{-1}(e(x)+t v)),\,f(x)\big)^2}{t^2}-\pi_x(V_x,V_x)\right|\,d\mu(x)=0.$$
-> The limit is one-sided ($t\to0^+$), the integrand is the nonnegative real $|\cdot|$ seen as an element of $[0,\infty]$, and this must hold for every $a$, $v$ and $K$ as above.
+> (2) Directional limits. Fix a point $a\in M$, a vector $v\in E$, and the extended chart $e$ at $a$. Let $K$ be any compact set with $K\subseteq U\cap \operatorname{source}(e)\cap e^{-1}(\operatorname{int}\operatorname{target}(e))$. For $x\in K$ let $V_x\in T_xM$ be the manifold derivative of $e^{-1}$ at $e(x)$ applied to $v$. Then
+> $$\lim_{t\to 0^+}\int_K \Big|\frac{d\big(f(e^{-1}(e(x)+tv)),\,f(x)\big)^2}{t^2}-\pi_x(V_x,V_x)\Big|\,d\mu(x)=0.$$
+> The integral is a $[0,\infty]$-valued integral of the absolute value.
 > 
-> The object produced depends only on $U$ and $f$; the energy hypothesis is used only to guarantee existence. The structure contains no other requirements: no uniqueness, no measurability or regularity of $x\mapsto\pi_x$, and no further link between $\pi$ and $f$.
+> Two details hold literally:
+> - If $e(x)+tv$ falls outside the chart's target, $e^{-1}$ is still applied to it and returns whatever value Lean's definition assigns; it need not be a meaningful point.
+> - If $e^{-1}$ is not differentiable at $e(x)$, Lean's convention makes the derivative zero, so $V_x=0$.
 > 
-> Two ordinary definitions come with the axiom but are not part of what it asserts. The directional energy of a bilinear form $p$ on a real normed space $V$ in direction $v$ is $p(v,v)$. The complex bilinear extension of $p$ is the base change of $p$ to $\mathbb{C}\otimes_{\mathbb{R}}V$. This is the $\mathbb{C}$-bilinear (not sesquilinear) form determined by $(\alpha\otimes v,\beta\otimes w)\mapsto \alpha\beta\,p(v,w)$.
+> The axiom gives no measurability of $x\mapsto\pi_x$, no uniqueness, and no control of $\pi_x$ outside a $\mu$-null-modulo subset of $U$ beyond (2).
+> 
+> The same file also defines two auxiliary notions, which are not part of the assumption:
+> - The "directional energy" of a bilinear form $p$ at $v$, which is $p(v,v)$.
+> - The "complex bilinear extension" of $p$, which is its base change to a $\mathbb C$-bilinear form on $\mathbb C\otimes_{\mathbb R}V$.
 
 ### theorem: Properties of the pull-back inner product
 
@@ -2756,15 +2736,6 @@ axiom ksPullbackTensor_ae_symmetric_nonnegative (hf : HasLocallyFiniteKSEnergy I
       (∀ v w, (ksPullbackTensor I hf).form x v w = (ksPullbackTensor I hf).form x w v) ∧
       (∀ v, 0 ≤ ksDirectionalEnergy ((ksPullbackTensor I hf).form x) v)
 
-axiom ksPullbackTensor_ae_tensorial (hf : HasLocallyFiniteKSEnergy I U f)
-    (c d : M → ℝ) (hc : LocallyLipschitzOn U c) (hd : LocallyLipschitzOn U d)
-    (V₁ V₂ W₁ W₂ : (x : M) → TangentSpace I x) :
-    ∀ᵐ x ∂(riemannianVolume I M).restrict U,
-      let p := (ksPullbackTensor I hf).form x
-      p (c x • V₁ x + V₂ x) (d x • W₁ x + W₂ x) =
-        c x * d x * p (V₁ x) (W₁ x) + c x * p (V₁ x) (W₂ x) +
-          d x * p (V₂ x) (W₁ x) + p (V₂ x) (W₂ x)
-
 axiom ksPullbackTensor_integrableOn_compact (hf : HasLocallyFiniteKSEnergy I U f)
     (V W : (x : M) → TangentSpace I x)
     (hV : IsLocallyLipschitzKSVectorField I U V) (hW : IsLocallyLipschitzKSVectorField I U W)
@@ -2788,42 +2759,43 @@ axiom ksPullbackTensor_continuousOn_lipschitzFields (hf : HasLocallyFiniteKSEner
 
 Independent reading of the Lean statement:
 
-> Throughout, $M$ is a $C^1$ manifold (possibly with boundary or corners) modelled on a finite-dimensional real normed space $E$ via the model $I$. It is second countable, carries its Borel $\sigma$-algebra, and has a continuous Riemannian metric $\langle\cdot,\cdot\rangle_x$ on each tangent space $T_xM$, compatible with its (extended) metric. $\mathrm{vol}$ is the library's Riemannian volume measure on $M$ and $d_M$ is the Riemannian distance. $Z$ is a complete CAT(0) metric space, $U\subseteq M$ is a set and $f\colon M\to Z$ is a map. The block contains four axioms, translated in turn below.
+> Throughout, the data are as follows.
 > 
-> **The hypothesis.** "$f$ has locally finite KS-energy on $U$" means all of the following:
+> - $E$ is a finite-dimensional real normed space.
+> - $M$ is a $C^1$ manifold (possibly with boundary or corners) modelled on $E$ through the model $I$. It carries an extended metric, a Borel σ-algebra and a second-countable topology.
+> - $M$ has a continuous Riemannian metric $g$ on its tangent bundle, and the given extended metric is the Riemannian distance.
+> - $\mu$ is the Riemannian volume measure of $M$.
+> - $Z$ is a complete CAT(0) metric space, $U\subseteq M$ is a set and $f\colon M\to Z$ is a map.
+> 
+> **Finite energy.** Say $f$ has locally finite KS energy on $U$ if all of the following hold:
 > - $U$ is open.
-> - $f$ is a.e. strongly measurable for $\mathrm{vol}$ restricted to $U$.
-> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f(x),q)^2\,d\mathrm{vol}<\infty$.
-> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mathrm{vol}(y)}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\,d\mathrm{vol}(x)\le C.$$
-> Here $B_r(x)$ is the open $d_M$-ball, and the integrals and quotient are taken in $[0,\infty]$.
+> - $f$ is $\mu|_U$-a.e. strongly measurable.
+> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f(x),q)^2\,d\mu<\infty$.
+> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, writing $B_r(x)=\{y: d_g(x,y)<r\}\cap U$,
+> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C$$
+> (computed in $[0,\infty]$).
 > 
-> **The object $p$.** For such $f$, $p=\mathrm{ksPullbackTensor}(f)$ is unspecified: it has no definition. All that is known is that it has the required structure type. So $p$ assigns to each $x\in M$ a continuous bilinear form $p_x$ on $T_xM$, and it satisfies two properties:
-> - For $\mathrm{vol}$-a.e. $x\in U$, $p_x$ is symmetric and positive semidefinite.
-> - For every chart point $a$, every $v\in E$ and every compact $K$ contained in $U$ and in the part of the chart domain of $a$ that maps into the interior of the chart's image, the following holds. Write $e$ for the extended chart at $a$ and $V_x=D(e^{-1})_{e(x)}v$. Then
-> $$\int_K \Big|\frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2}-p_x(V_x,V_x)\Big|\,d\mathrm{vol}(x)\to 0 \quad\text{as } t\to0^+.$$
+> **The tensor $\pi$.** Given such an $f$ with a proof $h_f$ of this property, the development assigns to it an object $\pi=\pi(h_f)$. This object is unspecified: it has no definition. All that is known about it is its type. It is a family of real bilinear forms $\pi_x$ on $T_xM$, $x\in M$, with two properties:
+> 1. For $\mu$-a.e. $x\in U$, $\pi_x$ is symmetric and satisfies $\pi_x(v,v)\ge0$ for all $v$.
+> 2. For every $a\in M$, $v\in E$ and compact $K$ contained in $U\cap\{x\in\mathrm{dom}\,\varphi_a:\varphi_a(x)\in\operatorname{int}\varphi_a(\mathrm{dom}\,\varphi_a)\}$: write $\varphi_a$ for the extended chart at $a$, and $V_x=D(\varphi_a^{-1})_{\varphi_a(x)}v$. Then as $t\to0^+$,
+> $$\int_K\Bigl|\,d\bigl(f(\varphi_a^{-1}(\varphi_a(x)+tv)),f(x)\bigr)^2/t^2-\pi_x(V_x,V_x)\Bigr|\,d\mu(x)\to0.$$
 > 
-> **Locally Lipschitz fields.** A possibly discontinuous, arbitrary section $V$ of the tangent bundle is a "locally Lipschitz KS vector field on $U$" if the following holds for every $a\in M$. Let $e$ be the extended chart at $a$, and set $s=e(\text{domain})\cap (e^{-1})^{-1}(U)$. Consider the chart representative
-> $$\tilde V(y)=De_{e^{-1}(y)}\big(V(e^{-1}(y))\big).$$
-> Here $De$ is the manifold derivative, taken as $0$ where $e$ is not differentiable. Then every $y\in s$ has a neighbourhood relative to $s$ on which $\tilde V$ is Lipschitz.
+> **Locally Lipschitz fields.** Call an arbitrary section $V$ of $TM$ (no continuity assumed) a locally Lipschitz field on $U$ if the following holds for every $a\in M$. Let $s=\varphi_a(\mathrm{dom}\,\varphi_a)\cap\varphi_a^{-1}{}^{*}(U)$, that is, the points $y$ of the chart target with $\varphi_a^{-1}(y)\in U$. Then the chart representative $y\mapsto D(\varphi_a)_{\varphi_a^{-1}(y)}\bigl(V(\varphi_a^{-1}(y))\bigr)$ must be Lipschitz, with some constant, on some neighbourhood of each $y\in s$ taken relative to $s$.
 > 
-> **Axiom 1.** For $\mathrm{vol}$-a.e. $x\in U$:
-> - $p_x(v,w)=p_x(w,v)$ for all $v,w\in T_xM$;
-> - $p_x(v,v)\ge0$ for all $v$.
+> **The axioms.** The block contains three axioms. Each one assumes that $f$ has locally finite KS energy on $U$, and each concerns the unspecified $\pi=\pi(h_f)$.
 > 
-> This merely restates the structure's first property.
+> (1) For $\mu$-a.e. $x\in U$, $\pi_x(v,w)=\pi_x(w,v)$ for all $v,w\in T_xM$, and $\pi_x(v,v)\ge0$ for all $v$. This only restates property 1 of the type.
 > 
-> **Axiom 2.** Let $c,d\colon M\to\mathbb R$ be locally Lipschitz on $U$ and let $V_1,V_2,W_1,W_2$ be arbitrary sections. Then for a.e. $x\in U$,
-> $$p_x(c(x)V_1+V_2,\;d(x)W_1+W_2)=c\,d\,p_x(V_1,W_1)+c\,p_x(V_1,W_2)+d\,p_x(V_2,W_1)+p_x(V_2,W_2),$$
-> with everything evaluated at $x$. Since each $p_x$ is bilinear, this actually holds at every $x$, and the Lipschitz hypotheses play no role.
+> (2) Let $V,W$ be locally Lipschitz fields on $U$, and let $K\subseteq U$ be compact. Then the function $x\mapsto\pi_x(V(x),W(x))$ is $\mu$-integrable on $K$.
 > 
-> **Axiom 3.** Let $V,W$ be locally Lipschitz KS vector fields on $U$ and let $K\subseteq U$ be compact. Then $x\mapsto p_x(V(x),W(x))$ is $\mathrm{vol}$-integrable on $K$. This includes that it is a.e. strongly measurable there.
+> (3) The main statement. Assume:
+> - $V,W$ are locally Lipschitz fields on $U$.
+> - $K$ is an open set whose closure $\overline K$ is compact and contained in $U$.
+> - $\varepsilon>0$.
 > 
-> **Axiom 4.** Let $V,W$ be locally Lipschitz KS vector fields on $U$. Let $K$ be open with $\overline K$ compact and $\overline K\subseteq U$, and let $\varepsilon>0$. Then there is $\delta>0$ with the following property. Let $V',W'$ be any locally Lipschitz KS vector fields on $U$ such that, for all $x\in\overline K$,
-> $$\langle V'(x)-V(x),V'(x)-V(x)\rangle_x<\delta^2 \quad\text{and}\quad \langle W'(x)-W(x),W'(x)-W(x)\rangle_x<\delta^2,$$
-> the inner products being the Riemannian metric. For all such $V',W'$,
-> $$\int_K \big|p_x(V'(x),W'(x))-p_x(V(x),W(x))\big|\,d\mathrm{vol}(x)<\varepsilon.$$
-> This integral is a Bochner integral, so by convention it is $0$ if the integrand is not integrable.
+> Then there exists $\delta>0$ with the following property. Let $V',W'$ be any locally Lipschitz fields on $U$ such that $g_x(V'(x)-V(x),V'(x)-V(x))<\delta^2$ and $g_x(W'(x)-W(x),W'(x)-W(x))<\delta^2$ for every $x\in\overline K$. Then
+> $$\int_K\bigl|\pi_x(V'(x),W'(x))-\pi_x(V(x),W(x))\bigr|\,d\mu(x)<\varepsilon.$$
+> This integral is a Bochner integral, which by convention equals $0$ when the integrand is not integrable on $K$. In that case the inequality holds trivially.
 
 ### theorem: Naturality of the energy density
 
@@ -2852,8 +2824,9 @@ axiom ksPullbackTensor_comp_target_isometry (hf : HasLocallyFiniteKSEnergy I U f
         (ksPullbackTensor I hi).form x = (ksPullbackTensor I hf).form x
 
 axiom ksPullbackTensor_restrict_open (hf : HasLocallyFiniteKSEnergy I U f)
-    {V : Set M} (hV : IsOpen V) (hVU : V ⊆ U) :
-    ∃ hVf : HasLocallyFiniteKSEnergy I V f,
+    {V : Set M} (hV : IsOpen V) (hVU : V ⊆ U)
+    {f' : M → Z} (hagree : Set.EqOn f f' V) :
+    ∃ hVf : HasLocallyFiniteKSEnergy I V f',
       ∀ᵐ x ∂(riemannianVolume I M).restrict V,
         (ksPullbackTensor I hVf).form x = (ksPullbackTensor I hf).form x
 
@@ -2873,6 +2846,12 @@ axiom ksPullbackTensor_comp_diffeomorph (hf : HasLocallyFiniteKSEnergy I U f)
           (ksPullbackTensor J hcomp).form x v w =
             (ksPullbackTensor I hf).form (φ x)
               (mfderiv J I φ x v) (mfderiv J I φ x w)
+
+/- Conformal density scaling is a consequence of the chain rule by taking
+   `TauCeti.bilinFormTrace` and applying `TauCeti.bilinFormTrace_eq_sum` in
+   orthonormal bases. In real dimension two the volume factor from
+   `TauCeti.WithMetric.lintegral_riemannianVolume_rescale` gives the integrated
+   energy invariance by change of variables. Neither is a separate assumption. -/
 
 axiom ksPullbackTensor_comp_domain_conformal (hf : HasLocallyFiniteKSEnergy I U f)
     (φ : Diffeomorph J I N M ⊤)
@@ -2972,34 +2951,53 @@ axiom ksEnergy_eq_classicalDirichletEnergy
 
 Independent reading of the Lean statement:
 
-> Throughout, $E$ is a finite-dimensional real normed space, $H$ is a topological space, and $I$ is a model with corners embedding $H$ into $E$. $M$ is an extended metric space with an atlas modelled on $H$ that makes it a $C^1$ manifold with corners. Its tangent bundle carries a continuous Riemannian metric $g$, and the given extended metric on $M$ is assumed to coincide with the Riemannian distance $d_g$. Here $d_g(y,z)$ is the infimum of the lengths of $C^1$ paths from $y$ to $z$, with value $+\infty$ allowed. For $x\in M$, $\varphi_x$ is the extended chart at $x$: the chart at $x$ followed by $I$, a map from its domain $\operatorname{dom}\varphi_x\subseteq M$ into $E$.
+> Throughout, $M$ is a manifold modelled on $I$ (a model with corners on a finite-dimensional real normed space $E$ over a model space $H$) and is of class $C^1$. Each tangent space $T_xM$ carries a continuously varying inner product (the Riemannian metric). $M$ also has an extended metric, and the hypothesis that $M$ is a Riemannian manifold says this extended metric is the Riemannian distance $d_M$: the infimum of the lengths $\int|\gamma'|$ over $C^1$ paths. $\varphi_x$ denotes the extended chart of $M$ at $x$, a partial map from $M$ to $E$, and $E$ carries the distance coming from its norm.
 > 
-> The first axiom, the local comparison of chart distance with Riemannian distance, says the following. For every $x\in M$ there are a compact set $S\subseteq M$ and constants $A,B\in[0,\infty)$ such that:
-> - $x$ lies in the interior of $S$, and $S\subseteq\operatorname{dom}\varphi_x$;
-> - for all $y,z\in S$, as inequalities in $[0,\infty]$,
-> $$\|\varphi_x(y)-\varphi_x(z)\|\le A\,d_g(y,z)\quad\text{and}\quad d_g(y,z)\le B\,\|\varphi_x(y)-\varphi_x(z)\|.$$
+> The block contains six axioms.
 > 
-> The norm here is the given norm of $E$, which need not be Euclidean.
+> (1) Local bi-Lipschitz comparison of the chart. For every point $x\in M$ there are a compact set $S\subseteq M$ and constants $A,B\in[0,\infty)$ with the following properties:
+> - $x$ lies in the interior of $S$, and $S$ lies in the domain of $\varphi_x$;
+> - for all $y,z\in S$, $\|\varphi_x(y)-\varphi_x(z)\|\le A\,d_M(y,z)$ and $d_M(y,z)\le B\,\|\varphi_x(y)-\varphi_x(z)\|$, as inequalities in $[0,\infty]$.
 > 
-> The block also states five further axioms, which share the following setting:
-> - $Y$ is a metric space that is a $C^1$ Riemannian manifold, modelled through $J$ on a finite-dimensional space $F$, whose metric equals its Riemannian distance.
-> - $M$ also carries its Borel $\sigma$-algebra and is second countable. $\mu$ is the Riemannian volume measure of $M$: on each chart domain it is coordinate Lebesgue measure weighted by $\sqrt{\det g}$.
-> - $Z$ is a complete CAT(0) space, in the Bruhat–Tits sense: a geodesic space in which every midpoint $m$ of $p,q$ satisfies $d(w,m)^2\le\frac12(d(w,p)^2+d(w,q)^2)-\frac14 d(p,q)^2$ for all $w$.
-> - $e:Z\to Y$ is an isometry whose image is closed and geodesically convex, meaning every constant-speed minimizing geodesic segment between two points of $e(Z)$ stays in $e(Z)$.
-> - $U\subseteq M$ is open, $f:M\to Z$, and $e\circ f$ is $C^1$ on $U$.
+> The axiom does not require $A$ or $B$ to be positive.
 > 
-> "$f$ has locally finite KS energy on $U$" is defined to mean:
-> - $U$ is open, and $f$ is almost everywhere strongly measurable for $\mu$ restricted to $U$;
-> - for every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f(x),q)^2\,d\mu<\infty$;
-> - for every compact $K\subseteq U$ there are a finite $C$ and a $\delta>0$ such that, writing $B_r(x)=\{y: d_g(x,y)<r\}\cap U$, for all $0<r<\delta$
-> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C.$$
+> For the remaining axioms, $Y$ is a second $C^1$ Riemannian manifold, modelled on $J$ over a finite-dimensional space $F$. Its metric is a genuine metric and agrees with its Riemannian distance. $M$ additionally carries its Borel $\sigma$-algebra and is second countable. $\mu$ denotes the Riemannian volume measure on $M$, characterised by agreeing with the chart volume on each chart domain.
 > 
-> The five further axioms, under these hypotheses, assert:
-> 1. Every $x\in U$ has an open neighbourhood $W\subseteq U$ on which $f$ is Lipschitz.
-> 2. $f$ has locally finite KS energy on $U$.
-> 3. Assume in addition a proof $h$ that $f$ has locally finite KS energy on $U$. The pullback tensor attached to $h$ is an object with no definition: all that is known is that it is a field $\pi_x$ of continuous bilinear forms on the tangent spaces satisfying the structure's fields. Those fields say that $\pi_x$ is symmetric and positive semidefinite for $\mu$-a.e. $x\in U$, and that certain chart difference quotients $d(f(\cdot),f(\cdot))^2/t^2$ converge to $\pi$ in $L^1$ on compact sets as $t\to0^+$. The axiom asserts that for $\mu$-a.e. $x\in U$, for all $v,w\in T_xM$, $\pi_x(v,w)=\langle d(e\circ f)_x v,\ d(e\circ f)_x w\rangle_{g_Y}$.
-> 4. For $\mu$-a.e. $x\in U$, the KS energy density $\sum_i\pi_x(b_i,b_i)$ equals $\sum_i |d(e\circ f)_x b_i|^2$. Here $(b_i)$ is a fixed standard orthonormal basis of $T_xM$, and $\pi$ is the unspecified tensor from item 3.
-> 5. The KS energy $\int_U \max(\sum_i\pi_x(b_i,b_i),0)\,d\mu$ equals the classical Dirichlet energy $\int_U \max(\sum_i|d(e\circ f)_x b_i|^2,0)\,d\mu(x)$, both computed in $[0,\infty]$.
+> Two "classical" quantities are defined for $g:M\to Y$:
+> - The density at $x$ is $\sum_i \langle dg_x(b_i),dg_x(b_i)\rangle_{T_{g(x)}Y}$, where $(b_i)$ is a fixed orthonormal basis of $T_xM$. Here $dg_x$ is the manifold derivative, which by convention is $0$ where $g$ is not differentiable.
+> - The classical Dirichlet energy of $g$ on $U$ is $\int_U \max(\text{density},0)\,d\mu\in[0,\infty]$.
+> 
+> The data for axioms (2)–(6) are:
+> - $Z$, a complete CAT(0) space: a geodesic metric space satisfying the Bruhat–Tits CN inequality at midpoints;
+> - an isometric embedding $e:Z\to Y$ whose image is closed and geodesically convex in $Y$, meaning every geodesic segment of $Y$ with both endpoints in the image lies in the image;
+> - an open set $U\subseteq M$ and a map $f:M\to Z$ such that $e\circ f$ is $C^1$ on $U$.
+> 
+> "$f$ has locally finite KS energy on $U$" means all of the following:
+> - $U$ is open, and $f$ is a.e. strongly measurable for $\mu$ restricted to $U$;
+> - for every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f,q)^2\,d\mu<\infty$;
+> - for every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, with $B_r(x)=\{y: d_M(x,y)<r\}\cap U$,
+> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C,$$
+> computed in $[0,\infty]$.
+> 
+> Given such a proof $h$, the development uses a "pullback tensor" $\pi_h$ that is unspecified. All that is known is that it assigns to each $x$ a real bilinear form $\pi_h(x)$ on $T_xM$ satisfying two structure properties:
+> - a.e. on $U$ the form is symmetric and positive semidefinite;
+> - for every $a\in M$, $v\in E$ and compact $K$ inside $U$ and inside the part of the chart domain at $a$ that maps into the interior of the chart's target, the following tends to $0$ as $t\to0^+$:
+> $$\int_K \Bigl|\frac{d\bigl(f(\varphi_a^{-1}(\varphi_a(x)+tv)),f(x)\bigr)^2}{t^2}-\pi_h(x)(V,V)\Bigr|\,d\mu(x),$$
+> where $V$ is the derivative of $\varphi_a^{-1}$ at $\varphi_a(x)$ applied to $v$.
+> 
+> The "KS energy density" at $x$ is the trace of $\pi_h(x)$ with respect to the inner product of $T_xM$. The "KS energy" on a set $V$ is $\int_V \max(\text{KS density},0)\,d\mu$.
+> 
+> Under the standing hypotheses on $e$, $U$ and $f$:
+> 
+> (2) Each $x\in U$ has an open neighbourhood $W\subseteq U$ on which $f$ is Lipschitz, with some constant $L\ge0$.
+> 
+> (3) $f$ has locally finite KS energy on $U$.
+> 
+> (4) For any proof $h$ of locally finite KS energy, for $\mu$-a.e. $x\in U$ and all $v,w\in T_xM$: $\pi_h(x)(v,w)=\langle d(e\circ f)_x v,\ d(e\circ f)_x w\rangle_{T_{e(f(x))}Y}$. This is a claim about the otherwise unspecified $\pi_h$.
+> 
+> (5) For any such $h$, for $\mu$-a.e. $x\in U$, the KS energy density of $f$ at $x$ (the trace of the unspecified $\pi_h(x)$) equals the classical energy density of $e\circ f$ at $x$.
+> 
+> (6) For any such $h$, the KS energy of $f$ on $U$ equals the classical Dirichlet energy of $e\circ f$ on $U$, as elements of $[0,\infty]$.
 
 ### theorem: Smooth harmonic maps into convex balls minimize energy
 
@@ -3070,41 +3068,40 @@ axiom smooth_harmonic_of_minimizes_ksEnergy [I.Boundaryless] [J.Boundaryless]
 
 Independent reading of the Lean statement:
 
-> These are two axioms. Both use the same setting and the same hypotheses, except for one extra hypothesis in the second axiom.
+> The development assumes two separate axioms. Both use the same setting and the same notion of minimizer.
 > 
-> **Setting.** $M$ is a smooth Riemannian manifold without boundary, modelled on a finite-dimensional real normed space $E$. Its distance is the Riemannian distance. It carries a Borel σ-algebra and is second countable, and $\mu$ is its Riemannian volume. $Y$ is a smooth Riemannian manifold without boundary, modelled on a finite-dimensional space $F$, with its own metric-space structure. Let $n=\dim E$.
+> **Setting.** $M$ and $Y$ are smooth manifolds without boundary, modelled on finite-dimensional real normed spaces $E$ (with $\dim E=n$) and $F$. Each carries a smooth Riemannian metric, and its given (extended) metric is the Riemannian distance. $M$ has its Borel σ-algebra and a second-countable topology, and $\mu$ is its Riemannian volume measure. On $Y$, $\nabla$ is the Levi-Civita connection and $Rm_y(u,v,w,z)=\langle R(u,v)w,z\rangle$ is its lowered curvature tensor.
 > 
-> **Hypotheses (common to both axioms).**
-> - $\Omega\subseteq M$ is a "KS Lipschitz domain". This means $\Omega$ is open, and near every point $x$ of its topological boundary, in the extended chart at $x$, $\Omega$ is the strict supergraph $\{(s,p): s>g(p)\}$ of some Lipschitz function $g:\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$. The supergraph is taken after a linear isomorphism $E\cong\mathbb R\times\mathbb R^{n-1}$ and translation of $x$ to $0$, and only inside some open neighbourhood $W$ of $0$ contained in the image of the chart target.
-> - The closure $\overline\Omega$ is compact.
-> - $c\in Y$ and $r\in\mathbb R$ are such that the closed metric ball $B=\bar B(c,r)\subseteq Y$ is compact.
-> - $B$ is geodesically convex: every geodesic segment in $Y$ between two points of $B$ stays in $B$.
-> - $B$, with the restricted metric, is assumed to be a CAT(0) space: a geodesic space satisfying the Bruhat–Tits CN inequality $d(z,m)^2\le \tfrac12\big(d(z,x)^2+d(z,y)^2\big)-\tfrac14 d(x,y)^2$ at every midpoint $m$ of $x,y$. Since $B$ is compact it is complete.
-> - For all $y\in Y$ and $u,v\in T_yY$, the Riemann curvature tensor of the Levi-Civita connection of $Y$ satisfies $R_y(u,v,v,u)\le 0$, in the library's sign and index convention.
-> - $f:M\to B$ is a map such that $f$, viewed as a map into $Y$, is $C^2$ on $\overline\Omega$ (in the manifold sense, relative to that set).
+> **Data shared by both axioms.**
+> - $\Omega\subseteq M$ is a "Lipschitz domain": $\Omega$ is open, and for every $x\in\partial\Omega$ the following holds. Let $\varphi$ be the extended chart at $x$. There are a linear isomorphism $A:E\to\mathbb R\times\mathbb R^{n-1}$, a Lipschitz $g:\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$, and an open $W\ni 0$ inside $a(\varphi(\text{target}))$, where $a(y)=A(y-\varphi(x))$. These satisfy $a(\varphi(\Omega\cap\text{source}))\cap W=\{(s,p):s>g(p)\}\cap W$.
+> - $\overline\Omega$ is compact.
+> - $B=\overline B(c,r)\subseteq Y$ is a closed ball that is compact. It is geodesically convex in $Y$ in the sense of the library predicate `Metric.IsGeodesicallyConvex`, whose definition I did not read. With the induced metric, $B$ is assumed to be a CAT(0) space: a geodesic space in which every midpoint $m$ of $x,y$ and every $z$ satisfy $d(z,m)^2\le\tfrac12\big(d(z,x)^2+d(z,y)^2\big)-\tfrac14 d(x,y)^2$. $B$ is complete because it is compact.
+> - For all $y\in Y$ and $u,v\in T_yY$, $Rm_y(u,v,v,u)=\langle R(u,v)v,u\rangle\le 0$. This is nonpositive sectional curvature if $R$ follows the usual sign convention, which I did not check.
+> - $f:M\to B$ is a map such that $f$, viewed as a map into $Y$, is $C^2$ on $\overline\Omega$.
 > 
-> **"Minimizes KS energy with trace".** For such $f$ this means the following:
-> 1. $f$ has finite KS energy on $\Omega$, meaning three things:
->    - it has locally finite KS energy on $\Omega$ (see below);
->    - its KS energy $\int_\Omega \max(e_f,0)\,d\mu$ is finite;
->    - $\int_\Omega d(f(x),q)^2\,d\mu(x)<\infty$ for some $q\in B$.
-> 2. For every map $w:M\to B$ with finite KS energy on $\Omega$ whose KS trace equals that of $f$, the energy of $f$ on $\Omega$ is at most the energy of $w$ on $\Omega$. Equality of traces means equality as elements of the space of a.e.-classes of $B$-valued functions on $\partial\Omega$, with respect to the pullback of $(n-1)$-dimensional Hausdorff measure.
+> **Finite energy.** A map $w:M\to B$ has finite energy on $\Omega$ when three things hold.
+> - (a) $w$ has locally finite KS energy on $\Omega$, meaning:
+>   - $\Omega$ is open and $w$ is a.e.-strongly measurable for $\mu|_\Omega$.
+>   - For every compact $K\subseteq\Omega$ and every $q\in B$, $\int_K d(w,q)^2\,d\mu<\infty$.
+>   - For every compact $K\subseteq\Omega$ there are $C<\infty$ and $\delta>0$ such that for all $0<\rho<\delta$, $\int_K \frac{\int_{B_\rho(x)\cap\Omega} d(w(x),w(y))^2\,d\mu(y)}{\rho^2\,\mu(B_\rho(x)\cap\Omega)}\,d\mu(x)\le C$.
+> - (b) Its energy $E_\Omega(w)$ is finite.
+> - (c) $\int_\Omega d(w,q)^2\,d\mu<\infty$ for some $q\in B$.
 > 
-> Here "locally finite KS energy on $\Omega$" means:
-> - $\Omega$ is open and $f$ is $\mu|_\Omega$-a.e. strongly measurable;
-> - for every compact $K\subseteq\Omega$ and every $q$, $\int_K d(f,q)^2\,d\mu<\infty$;
-> - for every such $K$ there are $C<\infty$ and $\delta>0$ such that for all $0<\rho<\delta$, with $B_\rho(x)$ the open Riemannian $\rho$-ball around $x$ intersected with $\Omega$,
-> $$\int_K \frac{\int_{B_\rho(x)} d(f(x),f(y))^2\,d\mu(y)}{\rho^2\,\mu(B_\rho(x))}\,d\mu(x)\le C.$$
+> **Energy.** $E_\Omega(w)=\int_\Omega \max(0,\operatorname{tr}\pi_x)\,d\mu(x)$, where $\operatorname{tr}$ is the library's `bilinFormTrace`, whose definition I did not read. Here $\pi$ is the "pullback tensor" of $w$, which is unspecified. All that is known is that it assigns to each $x$ a real bilinear form $\pi_x$ on $T_xM$ with two properties:
+> - $\pi_x$ is symmetric and positive semidefinite for $\mu$-a.e. $x\in\Omega$.
+> - For every chart point $a$ with extended chart $e$, every $v\in E$, and every compact $K$ inside $\Omega$, inside the chart source, and mapped into the interior of the chart target: $\int_K\big|\,d(w(e^{-1}(e(x)+tv)),w(x))^2/t^2-\pi_x(V,V)\big|\,d\mu\to0$ as $t\to0^+$, where $V=D(e^{-1})_{e(x)}v$.
 > 
-> The energy density is $e_f(x)=\sum_i \pi_x(b_i,b_i)$, where $(b_i)$ is the library's standard orthonormal basis of $T_xM$. Here $\pi$ is the "KS pullback tensor" of $f$.
+> **Trace.** The "trace" of such a $w$ is an unspecified map. It assigns to $w$ some a.e.-class of maps $\partial\Omega\to B$, taken with respect to the $(n-1)$-dimensional Hausdorff measure on $\partial\Omega$. Nothing more is known about it.
 > 
-> Two objects in this definition are unspecified. The pullback tensor $\pi$ has no definition; it is only some family of bilinear forms. Its type requires a.e. symmetry and nonnegativity on $\Omega$, and that chart difference quotients $d(f(e^{-1}(e(x)+tv)),f(x))^2/t^2$ converge to $\pi_x(V,V)$ in $L^1$ on compact subsets of $\Omega$ inside a chart, as $t\to0^+$; here $V$ is the image of $v$ under the derivative of the inverse chart. The KS trace map also has no definition; it is an arbitrary a.e.-class on $\partial\Omega$. So neither the energy nor the boundary-trace condition is the classical Korevaar–Schoen object. They are whatever these unspecified objects are.
+> **Minimizer.** $f$ is a minimizer when $f$ has finite energy on $\Omega$ and the following holds. For every $w:M\to B$ of finite energy on $\Omega$ whose trace equals that of $f$, $E_\Omega(f)\le E_\Omega(w)$.
 > 
-> "Harmonic map" means the following for the restriction of $f$ (as a map into $Y$) to the open submanifold $\Omega$: it is $C^2$ on all of $\Omega$, and its tension field vanishes at every point of $\Omega$. The tension field is the trace over an orthonormal basis of the second fundamental form $\nabla df$.
+> **Harmonic.** "$f$ is harmonic on $\Omega$" means that $f|_\Omega$, viewed as a map from the open submanifold $\Omega$ into $Y$, is $C^2$ there and its tension field is zero at every point of $\Omega$. The tension field is the library's `tensionField`, whose definition I did not read.
 > 
-> **First axiom.** Under the common hypotheses, if $f|_\Omega$ is a harmonic map into $Y$, then $f$ minimizes KS energy with trace, as a map into the CAT(0) space $B$.
+> **First axiom.** Under all the hypotheses above, if $f$ is harmonic on $\Omega$, then $f$ is a minimizer.
 > 
-> **Second axiom.** Assume the common hypotheses, and also that $f$ maps $\Omega$ into the topological interior of $B$ in $Y$. If $f$ minimizes KS energy with trace, then $f|_\Omega$ is a harmonic map into $Y$.
+> **Second axiom.** Under the same hypotheses, assume also that $f$ maps $\Omega$ into the topological interior (in $Y$) of $B$. Then, if $f$ is a minimizer, $f$ is harmonic on $\Omega$.
+> 
+> Both statements rely on the unspecified pullback tensor and trace. So "minimizer" means minimizing against competitors that share $f$'s value under an arbitrary trace assignment. The energy is likewise built from an arbitrary tensor that only has the two listed properties.
 
 ### theorem: Interior Lipschitz estimate
 
@@ -3141,41 +3138,36 @@ axiom IsKSHarmonicOn.locallyLipschitzOn
 
 Independent reading of the Lean statement:
 
-> Throughout, $M$ is a $C^1$ manifold (possibly with boundary or corners) modelled on a finite-dimensional real normed space $E$ via the model $I$. It carries a continuous Riemannian metric on its tangent bundle, and its given extended metric $d$ is the distance induced by that metric. $M$ is second countable and has its Borel $\sigma$-algebra. $\mu$ denotes the project's Riemannian volume measure on $M$. $B(x,\rho)=\{y: d(x,y)<\rho\}$ is the open ball. For a target, "admissible space" means a complete metric space $Z$ that satisfies the project's CAT(0) condition (the class `IsCATZeroSpace`, read here as "$Z$ is CAT(0)").
+> Throughout, $E$ is a finite-dimensional real normed space and $I$ is a model with corners on $E$ with model space $H$. $M$ is a $C^1$ manifold modelled on $I$. It carries an extended metric, the Borel $\sigma$-algebra and a second-countable topology. It also carries a continuous Riemannian metric on its tangent bundle, and the given extended metric is the Riemannian distance. Let $\mu$ be the Riemannian volume measure on $M$: the measure that agrees with the chart Riemannian volume on the source of each preferred chart. Target spaces $Z$ are complete metric spaces that are CAT(0). Here that means geodesic spaces satisfying the Bruhat–Tits CN inequality: if $m$ is a midpoint of $x,y$, then for every $z$, $d(z,m)^2 \le \tfrac12\big(d(z,x)^2+d(z,y)^2\big)-\tfrac14 d(x,y)^2$.
 > 
-> **Auxiliary notions.**
+> The notions used, as defined in the development:
 > 
-> 1. **Locally finite KS energy.** A map $f:M\to Z$ has locally finite KS energy on $U\subseteq M$ if all of the following hold:
->    - $U$ is open;
->    - $f$ is a.e. strongly measurable for $\mu$ restricted to $U$;
->    - for every compact $K\subseteq U$:
->      - $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$;
->      - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, writing $B_r(x)=B(x,r)\cap U$,
->        $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C,$$
->        with values computed in $[0,\infty]$.
+> Locally finite energy. A map $f:M\to Z$ has locally finite KS energy on $U\subseteq M$ when the following hold:
+> - $U$ is open, and $f$ is $\mu|_U$-a.e. strongly measurable.
+> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f(x),q)^2\,d\mu<\infty$.
+> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, with $B_r(x)=\{y : d(x,y)<r\}\cap U$,
+> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C,$$
+> using extended-real arithmetic.
 > 
-> 2. **The pullback tensor (unspecified).** To each such $f$ (and each proof of the property) the development assigns a "pullback tensor" with no definition. It is an unspecified family of continuous bilinear forms $\pi_x$ on the tangent spaces $T_xM$. All that is known is that it satisfies two conditions:
->    - for $\mu$-a.e. $x\in U$, $\pi_x$ is symmetric and positive semidefinite;
->    - a chart condition: in every extended chart $e$ at $a$, for every $v\in E$ and every compact $K$ contained in $U$, in the chart's source, and in the preimage of the interior of its target, the integral over $K$ of
->      $$\Big|\,d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2/t^2-\pi_x(V,V)\,\Big|$$
->      tends to $0$ as $t\to0^+$. Here $V$ is the image of $v$ under the derivative of $e^{-1}$ at $e(x)$.
+> Pullback tensor. To such an $f$ the development assigns a family of bilinear forms $\pi_x$ on the tangent spaces $T_xM$, the "pullback tensor". This assignment is unspecified: it is assumed without definition. The only thing known about it is what its structure type requires:
+> - $\pi_x$ is symmetric and positive semidefinite for $\mu|_U$-a.e. $x$.
+> - For every chart $e$ at a point $a$, every $v\in E$, and every compact $K$ contained in $U$, in the chart source, and in the preimage of the interior of the chart target, we have
+> $$\int_K \Big| \frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2} - \pi_x(V_x,V_x)\Big|\,d\mu(x)\to 0 \quad\text{as } t\to 0^+,$$
+> where $V_x=D(e^{-1})_{e(x)}v$.
 > 
-> 3. **Energy density and energy.** The energy density is $|\nabla f|^2(x)=\sum_i \pi_x(b_i,b_i)$, where $(b_i)$ is a fixed orthonormal basis of $T_xM$. The energy of $f$ on a set $V$ is $E_f(V)=\int_V \max(|\nabla f|^2(x),0)\,d\mu(x)\in[0,\infty]$. Both quantities depend on the unspecified tensor.
+> Energy. The energy density is the metric trace $\operatorname{tr}_g\pi_x=\sum_j \pi_x(b_j,b_j)$ over a $g$-orthonormal basis $(b_j)$ of $T_xM$. The energy of a set $V$ is $\mathcal E_f(V)=\int_V \max(\operatorname{tr}_g\pi_x,0)\,d\mu(x)\in[0,\infty]$.
 > 
-> 4. **KS-harmonic on $U$.** A map $f$ is KS-harmonic on $U$ if all of the following hold:
->    - $f$ is continuous on all of $M$;
->    - $f$ has locally finite KS energy on $U$;
->    - every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$, such that $E_f(B)\le E_w(B)$ for every $w:M\to Z$ that has locally finite KS energy on $U$ and agrees with $f$ outside some compact $K\subseteq B$.
+> KS-harmonic. $u$ is KS-harmonic on $U$ when:
+> - $u$ is continuous and has locally finite KS energy on $U$;
+> - every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$, such that $\mathcal E_u(B)\le\mathcal E_w(B)$ for every $w:M\to Z$ that has locally finite KS energy on $U$ and agrees with $u$ outside some compact subset of $B$.
 > 
-> **First axiom.** Fix $x\in M$, a real $r>0$ such that $\overline{B(x,r)}$ is compact, and a value $A\in[0,\infty]$. Then there is a constant $L\ge0$, depending only on $x$, $r$ and $A$, with the following property. For every admissible space $Z$ (within the fixed universe level), every set $U\subseteq M$, and every map $u:M\to Z$ that is KS-harmonic on $U$, if
-> - $\overline{B(x,r)}\subseteq U$, and
-> - the energy of $u$ on $B(x,r)$ is exactly $A$,
+> All energies above are computed from the unspecified pullback tensor.
 > 
-> then $u$ is $L$-Lipschitz on the half ball $B(x,r/2)$. That is, $d_Z(u(y),u(y'))\le L\,d(y,y')$ for all $y,y'\in B(x,r/2)$.
+> The two axioms:
 > 
-> **Second axiom.** For every admissible space $Z$, every $U\subseteq M$, and every map $u:M\to Z$ that is KS-harmonic on $U$, the following holds. Each $x\in U$ has an open set $W$ with $x\in W\subseteq U$ and a constant $L\ge0$ such that $u$ is $L$-Lipschitz on $W$.
+> First axiom. Fix $x\in M$, a real $r>0$ such that the closure of the open ball $B(x,r)$ is compact, and a value $A\in[0,\infty]$. Then there is a constant $L\ge 0$, depending only on $x$, $r$ and $A$, with the following property. Take any complete CAT(0) metric space $Z$ (ranging over types in a fixed universe), any $U\subseteq M$, and any map $u:M\to Z$ that is KS-harmonic on $U$. Suppose $\overline{B(x,r)}\subseteq U$ and $\mathcal E_u(B(x,r))=A$ exactly; note this is an equality, not a bound $\le A$. Then $u$ is $L$-Lipschitz on the open ball $B(x,r/2)$.
 > 
-> Both axioms depend on the unspecified pullback tensor, through the energy and through the definition of KS-harmonicity. So they are statements about that unspecified object, not about the classical Korevaar–Schoen energy.
+> Second axiom. Let $Z$ be a complete CAT(0) metric space, $U\subseteq M$, and $u:M\to Z$ KS-harmonic on $U$. Then every $x\in U$ has an open neighbourhood $W\subseteq U$ on which $u$ is Lipschitz with some constant $L\ge 0$. So $u$ is locally Lipschitz on $U$.
 
 ### theorem: Distance between harmonic maps is subharmonic
 
@@ -3421,36 +3413,37 @@ axiom ksEnergy_le_liminf
 
 Independent reading of the Lean statement:
 
-> The statement uses the following setting. $M$ is a Riemannian manifold, at least $C^1$, modelled on a finite-dimensional real normed space $E$ through the model with corners $I$. $M$ also carries an extended metric space structure (fixing its topology), is second countable, and has its Borel σ-algebra. Each tangent space $T_xM$ (as a set, a copy of $E$) has an inner product $\langle\cdot,\cdot\rangle_x$ that depends continuously on $x$, and the manifold is Riemannian in the project's sense. Write $\mu$ for the Riemannian volume measure on $M$: the unique measure that, on each chart domain, is coordinate Lebesgue measure weighted by $\sqrt{\det g}$. Write $d_g$ for the Riemannian extended distance on $M$. $Z$ is a complete metric space that is a CAT(0) space.
+> Setting. $M$ is a $C^1$ manifold (possibly with boundary or corners) modelled on a finite-dimensional real normed space $E$ through the model with corners $I$. It carries an extended metric, the Borel $\sigma$-algebra and a second-countable topology. It also has a Riemannian metric that is continuous along the tangent bundle and compatible with the manifold structure: the given extended distance is the Riemannian distance $d_g$. Let $\mu$ be the Riemannian volume measure of $M$; in each preferred chart it restricts to the chart volume. $Z$ is a complete metric space that is CAT(0): it is geodesic and satisfies the Bruhat–Tits CN inequality $d(z,m)^2 \le \tfrac12\big(d(z,x)^2+d(z,y)^2\big)-\tfrac14 d(x,y)^2$ for every midpoint $m$ of $x,y$.
 > 
-> Locally finite energy. For an open set $U\subseteq M$ and a map $g\colon M\to Z$, "$g$ has locally finite Korevaar–Schoen energy on $U$" means all of the following:
-> - $U$ is open.
-> - $g$ is $\mu|_U$-almost-everywhere strongly measurable.
-> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(g(x),q)^2\,d\mu(x)<\infty$.
-> - For every compact $K\subseteq U$ there are a constant $C<\infty$ and a $\delta>0$ such that, for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)} d(g(x),g(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C .$$
-> Here $B_r(x)=\{y\in U: d_g(x,y)<r\}$. All integrals are lower Lebesgue integrals in $[0,\infty]$, with the conventions $a/0=\infty$ for $a\neq 0$ and $0/0=0$.
+> Auxiliary notions.
 > 
-> The pullback form. Whenever $g$ has locally finite energy on $U$, the development uses an unspecified object, the "pullback tensor" of $g$ on $U$. Its definition is missing; all that is known is that it is a family of bounded bilinear forms $\pi_x$ on $T_xM$, one for each $x\in M$, with two properties:
-> - For $\mu|_U$-almost every $x$, $\pi_x$ is symmetric and positive semidefinite.
-> - For every point $a$, every $v\in E$, and every compact $K$ contained in $U$ and in the part of the chart domain of $a$ that maps into the interior of the chart image, write $e$ for the extended chart at $a$ and $V_x$ for the differential of $e^{-1}$ at $e(x)$ applied to $v$. Then
-> $$\int_K\Big|\tfrac{d(g(e^{-1}(e(x)+tv)),\,g(x))^2}{t^2}-\pi_x(V_x,V_x)\Big|\,d\mu(x)\to 0\quad\text{as } t\to 0^+ .$$
+> (a) For an open set $U\subseteq M$ and a map $g:M\to Z$, "$g$ has locally finite KS energy on $U$" means all of the following:
+> - $U$ is open;
+> - $g$ is a.e.-strongly measurable for $\mu|_U$;
+> - for every compact $K\subseteq U$, $\int_K d(g(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$;
+> - for every compact $K\subseteq U$ there are a finite $C$ and a $\delta>0$ such that, for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U} d(g(x),g(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C.$$
+> Here $B_r(x)$ is the open ball of radius $r$ for the Riemannian distance, and everything is computed in $[0,\infty]$.
 > 
-> These properties do not say that such a form exists. Any two such forms agree $\mu$-almost everywhere on $U$, but nothing else about $\pi$ is specified.
+> (b) A "KS pullback tensor" for $(U,g)$ is a family of real bilinear forms $\pi_x$ on the tangent spaces $T_xM$ with two properties:
+> - for $\mu|_U$-a.e. $x$, $\pi_x$ is symmetric and positive semidefinite;
+> - for every $a\in M$, every $v\in E$ and every compact $K$ contained in $U$ and in the part of the extended chart $\varphi_a$'s source that maps into the interior of its target, the following integral tends to $0$ as $t\to0^+$:
+> $$\int_K \Big|\frac{d\big(g(\varphi_a^{-1}(\varphi_a(x)+tv)),\,g(x)\big)^2}{t^2}-\pi_x(V_x,V_x)\Big|\,d\mu(x),$$
+> where $V_x$ is the image of $v$ under the derivative of $\varphi_a^{-1}$ at $\varphi_a(x)$.
 > 
-> Energy. The energy density at $x$ is $\operatorname{tr}\pi_x=\sum_i\pi_x(b_i,b_i)$ over an orthonormal basis $(b_i)$ of $(T_xM,\langle\cdot,\cdot\rangle_x)$. The energy of $g$ on a set $W$ is $E^U_g(W)=\int_W\max(0,\operatorname{tr}\pi_x)\,d\mu(x)\in[0,\infty]$. It is built from this unspecified form, so it depends on $U$ as well as on $g$.
+> (c) The project assigns to each $g$ with locally finite KS energy on $U$ a KS pullback tensor $\pi^g$. This assignment has no definition (it is a `sorry`), so it is unspecified: all that is known about $\pi^g$ is that it satisfies the two properties in (b). The energy density is $e_g(x)=\operatorname{tr}_{g_x}\pi^g_x$, the trace with respect to the Riemannian inner product on $T_xM$. For a set $V$ the energy is $\mathcal E_g(V)=\int_V \max(e_g(x),0)\,d\mu(x)\in[0,\infty]$. Because of this, $\mathcal E_g$ is only as determined as the unspecified tensor allows.
 > 
-> The axiom. Let $U\subseteq M$, $f\colon M\to Z$, and let $(f_j)_{j\in\mathbb N}$ be maps $M\to Z$ with these hypotheses:
-> - (a) Each $f_j$ has locally finite energy on $U$.
-> - (b) $f$ is $\mu|_U$-almost-everywhere strongly measurable.
-> - (c) For every compact $K\subseteq U$, $\int_K d(f_j(x),f(x))^2\,d\mu(x)\to 0$ as $j\to\infty$ (values in $[0,\infty]$).
-> - (d) For every open $K$ whose closure is compact and contained in $U$, $\liminf_{j\to\infty}E^U_{f_j}(K)<\infty$.
+> Hypotheses. Let $U\subseteq M$, $f:M\to Z$, and let $f_j:M\to Z$ for $j\in\mathbb N$. Assume:
+> 1. each $f_j$ has locally finite KS energy on $U$;
+> 2. $f$ is a.e.-strongly measurable for $\mu|_U$;
+> 3. for every compact $K\subseteq U$, $\int_K d(f_j(x),f(x))^2\,d\mu(x)\to0$ as $j\to\infty$;
+> 4. for every open $K$ whose closure is compact and contained in $U$, $\liminf_{j}\mathcal E_{f_j}(K)<\infty$.
 > 
-> Under (a)–(d), a companion axiom, also assumed without proof, asserts that $f$ has locally finite energy on $U$. This is needed so that the energy of $f$ is defined at all.
+> Under these hypotheses a companion axiom asserts that $f$ itself has locally finite KS energy on $U$. So $\mathcal E_f$ is defined, using the unspecified tensor $\pi^f$ attached to $f$.
 > 
-> The axiom then asserts that for every open set $V\subseteq U$,
-> $$E^U_f(V)\le\liminf_{j\to\infty}E^U_{f_j}(V).$$
-> The energies here are the integrals of the clipped traces of the unspecified pullback forms of $f$ and of the $f_j$ on $U$, so the assertion is only as meaningful as those forms.
+> Assertion. For every open set $V\subseteq U$,
+> $$\mathcal E_f(V)\;\le\;\liminf_{j\to\infty}\mathcal E_{f_j}(V)\quad\text{in }[0,\infty].$$
+> In words: under local $L^2$ convergence and locally bounded liminf energies, the (unspecified) KS energy is lower semicontinuous on every open subset of $U$.
 
 ### theorem: Absolute continuity along lines
 
@@ -3540,67 +3533,72 @@ axiom ks_directionalSpeed_le_of_localFlow_bound (hf : HasLocallyFiniteKSEnergy I
 
 Independent reading of the Lean statement:
 
-> The block contains four axioms. They share one setting, one auxiliary notion and one unspecified object, which are described first.
+> The block contains four axioms. They share one setting and depend on a single object, $\pi^f$, that is not defined.
 > 
-> **Setting.** $E$ is a finite-dimensional real normed space and $I$ is a model with corners from $E$ to a model space $H$. $M$ is a $C^1$ manifold modelled on $I$ (boundary or corners are allowed). It carries an extended metric, its Borel $\sigma$-algebra, and a second-countable topology. It also carries a continuous Riemannian metric on its tangent bundle, and the extended metric of $M$ is the Riemannian distance. Let $\mu$ be the Riemannian volume measure of $M$: the measure whose restriction to each preferred chart domain is coordinate Lebesgue measure weighted by $\sqrt{\det g}$. $Z$ is a complete CAT(0) metric space, $U \subseteq M$ is a set, and $f : M \to Z$ is a map. For $a \in M$, $e_a$ denotes the extended chart at $a$. Its inverse $e_a^{-1}$ is defined on all of $E$ and is differentiated as a map $E \to M$.
+> **Setting.** $M$ is a $C^1$ manifold modelled on a finite-dimensional real normed space $E$ through a model with corners $I$. It carries an extended metric, its Borel $\sigma$-algebra, and a second-countable topology. It also carries a continuous Riemannian metric on its tangent bundle, compatible with the metric structure. Let $\mu$ be its Riemannian volume measure and $d_g$ its Riemannian distance, defined as the infimum of lengths of $C^1$ paths. $Z$ is a complete metric space satisfying the Bruhat–Tits CAT(0) midpoint inequality. $U\subseteq M$ is a set and $f:M\to Z$ a map. For $a\in M$, $\varphi_a$ is the extended chart at $a$, a map from part of $M$ into $E$, and $T_a$ is its target set in $E$.
 > 
-> **Locally finite energy.** "$f$ has locally finite KS energy on $U$" means all of the following:
-> - $U$ is open and $f$ is a.e. strongly measurable for $\mu|_U$.
-> - For every compact $K \subseteq U$ and every $q \in Z$, we have $\int_K d(f(x),q)^2\,d\mu < \infty$.
-> - For every compact $K \subseteq U$ there are $C < \infty$ and $\delta > 0$ such that for all $0 < r < \delta$,
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x) \le C,$$
-> where $B_r(x)$ is the open Riemannian ball and the arithmetic is in $[0,\infty]$.
+> **Finite energy.** "$f$ has locally finite KS energy on $U$" means all of the following:
+> - $U$ is open.
+> - $f$ is a.e. strongly measurable for $\mu|_U$.
+> - For every compact $K\subseteq U$, $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$.
+> - For every such $K$ there are a finite $C$ and a $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C,$$
+>   where $B_r(x)=\{y:d_g(x,y)<r\}\cap U$ and the quotient is computed in $[0,\infty]$.
 > 
-> **The tensor $\pi^f$.** For such $f$, the tensor $\pi^f = \pi^f(\mathrm{hf})$ is unspecified (it has no definition). The only things known about it are the fields of its structure type:
-> - (i) To each $x \in M$ it assigns a continuous real bilinear form $\pi^f_x$ on $T_xM$.
-> - (ii) For $\mu|_U$-a.e. $x$, the form $\pi^f_x$ is symmetric and $\pi^f_x(v,v) \ge 0$ for all $v$.
-> - (iii) Let $a \in M$, $v \in E$, and $K$ compact with $K \subseteq U \cap e_a^{-1}(\operatorname{int}\operatorname{target} e_a) \cap \operatorname{source} e_a$. Put $V_x = d(e_a^{-1})_{e_a(x)}(v)$. Then
-> $$\int_K \Bigl|\frac{d(f(e_a^{-1}(e_a(x)+tv)),f(x))^2}{t^2} - \pi^f_x(V_x,V_x)\Bigr|\,d\mu(x) \to 0 \quad \text{as } t \to 0^+.$$
+> **The undefined object $\pi^f$.** For such an $f$, $\pi^f$ is an unspecified object. The only thing known about it is that it consists of a real bilinear form $\pi^f_x$ on each tangent space $T_xM$ with two properties:
+> - For $\mu|_U$-a.e. $x$, $\pi^f_x$ is symmetric and positive semidefinite.
+> - For every $a\in M$, every $v\in E$ and every compact $K\subseteq U\cap\operatorname{dom}\varphi_a\cap\varphi_a^{-1}(\operatorname{int}T_a)$,
+> $$\int_K \Big|\tfrac{d(f(\varphi_a^{-1}(\varphi_a x+tv)),f(x))^2}{t^2}-\pi^f_x(V_x,V_x)\Big|\,d\mu(x)\to0 \quad\text{as } t\to0^+,$$
+>   where $V_x=D(\varphi_a^{-1})_{\varphi_a x}(v)$.
 > 
-> Write $|V|^2_{\pi^f}(x) := \pi^f_x(V(x),V(x))$, and let $\sqrt{\cdot}$ be the real square root, with $\sqrt{s} = 0$ for $s < 0$.
+> Throughout, $\sqrt{\cdot}$ denotes the real square root, which sends negative numbers to $0$.
 > 
-> **Locally Lipschitz vector fields.** A field $V$ (an arbitrary choice $V(x) \in T_xM$) is "locally Lipschitz on $U$" if the following holds for every $a \in M$. Let $s = \operatorname{target}(e_a) \cap (e_a^{-1})^{-1}(U)$. Then the chart representative $y \mapsto d(e_a)_{e_a^{-1}y}\bigl(V(e_a^{-1}y)\bigr)$ is Lipschitz on some neighbourhood of $y$ in $s$, for each $y \in s$.
+> **Locally Lipschitz vector field.** A section $V$ of $TM$ is locally Lipschitz on $U$ if the following holds for every $a\in M$. Let $s=T_a\cap\varphi_a^{-1}{}^{-1}(U)$ and consider the chart representative $y\mapsto D(\varphi_a)_{\varphi_a^{-1}y}\big(V(\varphi_a^{-1}y)\big)$. Every $y\in s$ has a neighbourhood relative to $s$ on which this representative is Lipschitz.
 > 
-> **Local flows.** A local flow of $V$ on $U$ is a pair $(D,\psi)$ with $D \subseteq \mathbb{R}\times M$ and $\psi : \mathbb{R}\times M \to M$, written $\psi_t(x)$, such that:
-> - $D$ is open and $\{0\}\times U \subseteq D$.
-> - For each $x \in U$, the set $\{t : (t,x)\in D\}$ is an interval.
-> - $\psi$ is jointly continuous on $D$.
-> - $\psi_0(x) = x$ for $x \in U$.
-> - For $x \in U$ and $(t,x) \in D$, we have $\psi_t(x) \in U$, and $s \mapsto \psi_s(x)$ is differentiable at $t$ with velocity $V(\psi_t(x))$.
-> - For $x \in U$: if $(t,x)$, $(s,\psi_t x)$ and $(s+t,x)$ all lie in $D$, then $\psi_s(\psi_t x) = \psi_{s+t}(x)$.
+> **Local flow.** $(D,\psi)$, with $D\subseteq\mathbb R\times M$ and $\psi:\mathbb R\times M\to M$, is a local flow of $V$ on $U$ if all of the following hold:
+> - $D$ is open and contains $\{0\}\times U$.
+> - For each $x\in U$, $\{t:(t,x)\in D\}$ is an interval.
+> - $(t,x)\mapsto\psi_t(x)$ is continuous on $D$.
+> - $\psi_0(x)=x$ for every $x\in U$.
+> - For $x\in U$ and $(t,x)\in D$: $\psi_t(x)\in U$, and $s\mapsto\psi_s(x)$ is differentiable at $t$ with velocity $V(\psi_t(x))$.
+> - For $x\in U$: whenever $(t,x)$, $(s,\psi_t x)$ and $(s+t,x)$ all lie in $D$, we have $\psi_s(\psi_t x)=\psi_{s+t}(x)$.
 > 
 > **Axiom 1 (absolute continuity on coordinate lines).** Assume:
-> - $f$ has locally finite energy on $U$.
-> - $F$ is a finite-dimensional real normed space with an additive Haar measure $\lambda$.
-> - $a \in M$, and $A : F\times\mathbb{R} \to E$ is a continuous linear isomorphism.
-> - $B \subseteq F$ is open and $J \subseteq \mathbb{R}$ is an open interval.
-> - $A(B\times J) \subseteq \operatorname{int}\operatorname{target}(e_a) \cap (e_a^{-1})^{-1}(U)$.
+> - $f$ has locally finite KS energy on $U$.
+> - $F$ is a finite-dimensional real normed space with a Haar measure.
+> - $a\in M$, and $A:F\times\mathbb R\to E$ is a continuous linear isomorphism.
+> - $B\subseteq F$ is open, and $J\subseteq\mathbb R$ is an open interval (open and order-connected, so possibly empty or unbounded).
+> - $A(B\times J)\subseteq \operatorname{int}T_a$ and $\varphi_a^{-1}(A(B\times J))\subseteq U$.
 > 
-> Then there is $f' : M \to Z$ with the following properties.
-> - $f' = f$ $\mu|_U$-a.e.
-> - If $f$ is continuous on $U$, then $f' = f$ on all of $M$.
-> - For $\lambda$-a.e. $y \in B$, the curve $c(t) = f'(e_a^{-1}(A(y,t)))$ satisfies (a) and (b):
->   - (a) For all $u \le v$ with $[u,v] \subseteq J$, there is an integrable $m$ on $[u,v]$ with $d(c(s),c(t)) \le \int_s^t m$ for all $u \le s \le t \le v$.
->   - (b) For a.e. $t \in J$, put $x = e_a^{-1}(A(y,t))$ and $w = d(e_a^{-1})_{A(y,t)}(A(0,1))$. Then $d(c(t+h),c(t))/|h| \to \sqrt{\pi^f_x(w,w)}$ as $h \to 0$ with $h \neq 0$.
+> Then there is a map $f':M\to Z$ with:
+> - $f'=f$ $\mu|_U$-a.e.
+> - If $f$ is continuous on $U$, then $f'=f$ everywhere on $M$.
+> - For Haar-a.e. $y\in B$, the curve $c(t)=f'(\varphi_a^{-1}(A(y,t)))$ satisfies (i) and (ii).
 > 
-> **Axiom 2.** This axiom does not assume finite energy of $f$. Let $f : M \to Z$ be arbitrary, $V$ locally Lipschitz on $U$, $(D,\psi)$ a local flow of $V$ on $U$, $f'$ equal to $f$ $\mu|_U$-a.e., and $t \in \mathbb{R}$. Then for $\mu|_U$-a.e. $x$ with $(t,x) \in D$,
-> $$d(f'(\psi_t x), f'(x)) = d(f(\psi_t x), f(x)).$$
+> (i) For all $u\le v$ with $[u,v]\subseteq J$ there is a function $m$, integrable on $[u,v]$, such that $d(c(s),c(t))\le\int_s^t m$ for all $u\le s\le t\le v$.
 > 
-> **Axiom 3 (directional speed along a flow).** Assume $f$ has locally finite energy on $U$, $V$ is locally Lipschitz on $U$, and $(D,\psi)$ is a local flow of $V$ on $U$. Take any $f'$ equal to $f$ $\mu|_U$-a.e., and any open $W$ with $\overline W$ compact and contained in $U$. Let $\mu_W$ be the pullback of $\mu$ to $W$ along the inclusion. Define, for all $x \in W$ (with no requirement that $(t,x) \in D$),
-> $$q_t(x) = \Bigl(\frac{d(f'(\psi_t x),f'(x))}{t}\Bigr)^2, \qquad \varepsilon(x) = \pi^f_x(V(x),V(x)).$$
-> Then:
-> - $\varepsilon$ is $\mu_W$-integrable.
-> - $q_t$ is $\mu_W$-integrable for all sufficiently small $t > 0$.
-> - For every bounded continuous $\varphi : W \to \mathbb{R}$, we have $\int_W \varphi\, q_t\, d\mu_W \to \int_W \varphi\,\varepsilon\, d\mu_W$ as $t \to 0^+$.
+> (ii) For Lebesgue-a.e. $t\in J$,
+> $$\lim_{h\to0,\,h\ne0}\frac{d(c(t+h),c(t))}{|h|}=\sqrt{\pi^f_x(w,w)},$$
+> where $x=\varphi_a^{-1}(A(y,t))$ and $w=D(\varphi_a^{-1})_{A(y,t)}(A(0,1))$.
 > 
-> **Axiom 4 (comparison).** Assume:
-> - $f$ and $g : M \to Z$ both have locally finite energy on $U$.
-> - $V$ is locally Lipschitz on $U$ and $(D,\psi)$ is a local flow of $V$ on $U$.
-> - For all sufficiently small $t > 0$ and $\mu|_U$-a.e. $x$ with $(t,x) \in D$, we have $d(f(\psi_t x),f(x)) \le d(g(\psi_t x),g(x))$.
+> **Axiom 2 (a.e. modification does not change flow increments).** Assume $V$ is locally Lipschitz on $U$, $(D,\psi)$ is a local flow of $V$ on $U$, $f'=f$ $\mu|_U$-a.e., and $t\in\mathbb R$. No energy assumption on $f$ is made. Then for $\mu|_U$-a.e. $x$ with $(t,x)\in D$,
+> $$d(f'(\psi_tx),f'(x))=d(f(\psi_tx),f(x)).$$
 > 
+> **Axiom 3 (directional speed along a flow).** Assume $f$ has locally finite KS energy on $U$, $V$ is locally Lipschitz on $U$, and $(D,\psi)$ is a local flow of $V$ on $U$. Let $f'$ be any map with $f'=f$ $\mu|_U$-a.e. Let $W$ be any open set with compact closure $\overline W\subseteq U$, and let $\mu_W$ be $\mu$ restricted to $W$. Set
+> $$q_t(x)=\big(d(f'(\psi_tx),f'(x))/t\big)^2,\qquad e(x)=\pi^f_x(V_x,V_x).$$
+> Then all three of the following hold:
+> - $e$ is $\mu_W$-integrable.
+> - For all sufficiently small $t>0$, $q_t$ is $\mu_W$-integrable.
+> - For every bounded continuous $\phi:W\to\mathbb R$, $\int_W\phi\,q_t\,d\mu_W\to\int_W\phi\,e\,d\mu_W$ as $t\to0^+$.
+> 
+> Here $q_t$ is defined using $\psi_t(x)$ whether or not $(t,x)\in D$.
+> 
+> **Axiom 4 (comparison of directional energies).** Assume $f$ and $g$ both have locally finite KS energy on $U$, $V$ is locally Lipschitz on $U$, and $(D,\psi)$ is a local flow of $V$ on $U$. Suppose that for all sufficiently small $t>0$, for $\mu|_U$-a.e. $x$ with $(t,x)\in D$,
+> $$d(f(\psi_tx),f(x))\le d(g(\psi_tx),g(x)).$$
 > Then for $\mu|_U$-a.e. $x$,
-> $$\sqrt{\pi^f_x(V(x),V(x))} \le \sqrt{\pi^g_x(V(x),V(x))}.$$
-> Here $\pi^g$ is the equally unspecified tensor attached to $g$.
+> $$\sqrt{\pi^f_x(V_x,V_x)}\le\sqrt{\pi^g_x(V_x,V_x)}.$$
+> 
+> Axioms 1, 3 and 4 depend on the unspecified $\pi^f$ and $\pi^g$. Everything they say about these forms rests only on the two listed properties.
 
 ### theorem: Convexity of energy along geodesic interpolation
 
@@ -3662,36 +3660,41 @@ axiom ksDirectionalEnergy_geodesic_convexity
 
 Independent reading of the Lean statement:
 
-> Setting. $M$ is a $C^1$ manifold modelled, through the model with corners $I$, on a finite-dimensional real normed space $E$. It is second countable and carries an extended metric and its Borel $\sigma$-algebra. It has a continuous Riemannian metric on its tangent bundle that is compatible with that extended metric. $\mu$ is the measure the project calls the Riemannian volume of $M$. $Z$ is a complete metric space satisfying the project's CAT(0) condition. Fix a set $U\subseteq M$ and maps $f_0,f_1\colon M\to Z$.
+> Let $M$ be a manifold modelled on a finite-dimensional real normed space $E$ via the model with corners $I$. It is of class $C^1$, carries an extended metric, is second countable, and has its Borel $\sigma$-algebra. It also has a continuous Riemannian metric on its tangent bundle that is compatible with the metric structure. Let $\mu$ be the Riemannian volume measure of $M$. Let $Z$ be a complete metric space that is CAT(0). Fix a subset $U \subseteq M$ and maps $f_0, f_1 : M \to Z$.
 > 
-> Local finiteness of the energy. Say $f\colon M\to Z$ has locally finite Korevaar–Schoen energy on $U$ if all of the following hold. $U$ is open, and $f$ is almost-everywhere strongly measurable for $\mu$ restricted to $U$. For every compact $K\subseteq U$:
-> - $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$;
-> - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, writing $B_r(x)=\{y:d_g(x,y)<r\}\cap U$ with $d_g$ the Riemannian distance,
-> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C,$$
-> computed in $[0,\infty]$.
+> **Locally finite energy.** For $U \subseteq M$ and $f : M \to Z$, say that $f$ has locally finite KS-energy on $U$ if:
+> - $U$ is open;
+> - $f$ is $\mu|_U$-a.e. strongly measurable;
+> - for every compact $K \subseteq U$:
+>   - $\int_K d(f(x),q)^2\,d\mu(x) < \infty$ for every $q \in Z$;
+>   - there are a constant $C < \infty$ and a $\delta > 0$ such that for all $0 < r < \delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x) \le C.$$
+> Here $B_r(x)$ is the open ball of radius $r$ for the Riemannian distance, and the integrals are extended-nonnegative.
 > 
-> Hypotheses of the main axiom.
-> 1. $f_0$ and $f_1$ both have locally finite energy on $U$.
-> 2. For every $x\in U$, the curve $\gamma_x=\gamma(x,\cdot)\colon\mathbb R\to Z$ is a geodesic segment from $f_0(x)$ to $f_1(x)$. That is, $\gamma_x(0)=f_0(x)$, $\gamma_x(1)=f_1(x)$, and $d(\gamma_x(s),\gamma_x(t))=|s-t|\,d(f_0(x),f_1(x))$ for all $s,t\in[0,1]$.
-> 3. $s\in[0,1]$.
-> 4. $W$ is a vector field on $M$ (not assumed continuous) such that for every point $a$, the expression of $W$ in the extended chart at $a$ is locally Lipschitz. Here "locally" is relative to the part of the chart's target whose inverse image lies in $U$.
+> **The pullback tensor (unspecified).** To each such $f$ the development assigns an object $\pi_f$ by a declaration that has no definition, so $\pi_f$ is unspecified. All that is known is that it is a family of real bilinear forms $\pi_f(x)$ on the tangent spaces $T_xM$ with two properties:
+> - for $\mu$-a.e. $x \in U$, $\pi_f(x)$ is symmetric and positive semidefinite;
+> - for every $a \in M$, every $v \in E$, and every compact $K$ contained in $U$, in the source of the extended chart $\varphi = \varphi_a$ at $a$, and in the preimage of the interior of the chart's target,
+> $$\int_K \Big|\, t^{-2}\, d\big(f(\varphi^{-1}(\varphi(x)+tv)),\, f(x)\big)^2 - \pi_f(x)(V_x,V_x) \Big|\,d\mu(x) \to 0 \quad\text{as } t \to 0^+,$$
+> where $V_x = D(\varphi^{-1})_{\varphi(x)}\,v$.
 > 
-> Accompanying axioms. The following are themselves assumed, not proved:
-> - the map $x\mapsto d(f_0(x),f_1(x))$, a real-valued function, has locally finite energy on $U$;
-> - the interpolation $f_s(x)=\gamma_x(s)$ has locally finite energy on $U$.
+> Nothing guarantees that a family with these properties exists.
 > 
-> The pullback tensor is unspecified. To each map $f$ with locally finite energy the development assigns an object $\pi_f$ that is not defined. All that is known is that it has the fields of the project's pullback-tensor structure:
-> - a family $\pi_f(x)$ of continuous bilinear forms on $T_xM$;
-> - $\pi_f(x)$ is symmetric and positive semidefinite for $\mu$-a.e. $x\in U$;
-> - a chart-wise $L^1$ directional limit property: for every compact $K\subseteq U$ inside a chart's domain (with chart image in the interior of the chart's target) and every $v\in E$, with $V$ the image of $v$ under the derivative of the inverse chart,
-> $$\int_K \Big|\, d\big(f(\text{chart}^{-1}(\text{chart}(x)+tv)),\,f(x)\big)^2/t^2-\pi_f(x)(V,V)\Big|\,d\mu(x)\to 0 \quad\text{as } t\to 0^+.$$
+> **Hypotheses of the axiom.**
+> - $f_0$ and $f_1$ have locally finite KS-energy on $U$.
+> - $\gamma : M \times \mathbb{R} \to Z$ is such that for every $x \in U$ the curve $\gamma(x,\cdot)$ is a geodesic segment from $f_0(x)$ to $f_1(x)$. That is, $\gamma(x,0)=f_0(x)$, $\gamma(x,1)=f_1(x)$, and $d(\gamma(x,s),\gamma(x,t)) = |s-t|\,d(f_0(x),f_1(x))$ for all $s,t \in [0,1]$. (I inferred this definition from how it is used elsewhere in the library; I did not find its source.)
+> - $s \in [0,1]$.
+> - $W$ is a vector field on $M$ ($W(x) \in T_xM$) that is locally Lipschitz on $U$ in charts. This means: for every $a \in M$, with $S = \varphi_a(\text{source}) \cap \varphi_a^{-1\,*}U$ (the points of the chart target whose preimage lies in $U$), the coordinate expression $y \mapsto D\varphi_a\big(W(\varphi_a^{-1}y)\big)$ is Lipschitz on some neighbourhood of $y$ within $S$, for each $y \in S$.
 > 
-> Nothing more is known about $\pi_f$; in particular the development does not prove that it is the Korevaar–Schoen pullback tensor. The directional energy is $e_f(x)=\pi_f(x)(W(x),W(x))$.
+> **The four maps.** The development has two further axioms, assumed without proof, which state that $f_s(x) := \gamma(x,s)$ and the real-valued map $d(x) := d(f_0(x),f_1(x))$ (with $\mathbb{R}$ as target) also have locally finite KS-energy on $U$. So the unspecified forms $\pi_{f_s}$ and $\pi_d$ are available.
 > 
-> Conclusion. Write $e=e_{f_s}$, $e_0=e_{f_0}$, $e_1=e_{f_1}$, and $e_d$ for the directional energy of $x\mapsto d(f_0(x),f_1(x))$. For $\mu$-almost every $x\in U$, both of the following hold:
-> $$\sqrt{e(x)}\le(1-s)\sqrt{e_0(x)}+s\sqrt{e_1(x)},$$
-> $$e(x)\le(1-s)\,e_0(x)+s\,e_1(x)-s(1-s)\,e_d(x).$$
-> Here the square root of a negative number is taken to be $0$.
+> **Conclusion.** For $\mu$-almost every $x \in U$, set
+> $$e = \pi_{f_s}(x)(W_x,W_x),\quad e_0 = \pi_{f_0}(x)(W_x,W_x),\quad e_1 = \pi_{f_1}(x)(W_x,W_x),\quad e_d = \pi_d(x)(W_x,W_x).$$
+> These are real numbers. Then both of the following hold:
+> $$\sqrt{e} \le (1-s)\sqrt{e_0} + s\sqrt{e_1},$$
+> $$e \le (1-s)e_0 + s e_1 - s(1-s)e_d.$$
+> Here $\sqrt{\cdot}$ is the real square root with the convention $\sqrt{t}=0$ for $t<0$.
+> 
+> Because the forms $\pi$ come from an undefined construction, this axiom is a pointwise a.e. convexity statement about unspecified bilinear forms. They are constrained only by the a.e. symmetry and positivity property and the directional-limit property above.
 
 ### theorem: Existence of equivariant harmonic maps on compact quotients
 
@@ -3905,46 +3908,28 @@ axiom isKSHarmonicOn_iff_of_conformal_change
 
 Independent reading of the Lean statement:
 
-> The excerpt contains three axioms. It also defines one auxiliary point: for real $t,\theta$, $z(t,\theta)=e^{-t+i\theta}\in\mathbb C$. I first set out the notions the axioms use, then state each axiom.
+> Throughout, the energy functional depends on an unspecified object. For a manifold $M$ with a Riemannian structure, a CAT(0) target $Z$, an open set $U$ and a map $f$ with locally finite energy, the construction assigns a "pullback tensor": a field of real bilinear forms $\pi_f(x)$ on the tangent spaces $T_xM$. Its definition is a placeholder (`sorry`). The only things known about it are the requirements of its structure type:
 > 
-> **Common setting.** Let $M$ be a topological space with a $C^1$ manifold structure modelled, through a model with corners $I$, on a finite-dimensional real normed space $E$. Assume $M$ is second countable and carries a Borel $\sigma$-algebra. Let $Z$ be a complete metric space that is CAT(0).
+> - for $\mathrm{vol}$-almost every $x\in U$, $\pi_f(x)$ is symmetric and positive semidefinite;
+> - in every chart $e$ around a point $a$, for every $v\in E$ and every compact $K\subseteq U$ lying in the chart's source with image in the interior of its target, $\int_K \big|\, d(f(e^{-1}(e(x)+tv)),f(x))^2/t^2-\pi_f(x)(V_x,V_x)\big|\,d\mathrm{vol}(x)\to 0$ as $t\to0^+$, where $V_x$ is the image of $v$ under the differential of $e^{-1}$ at $e(x)$.
 > 
-> A Riemannian structure here consists of three things:
-> - a continuous Riemannian metric $g$ on the tangent bundle;
-> - an extended metric $d$ on $M$ that induces the given topology of $M$;
-> - the requirement that $d(x,y)$ equals the Riemannian distance of $g$ for all $x,y$.
+> Here $\mathrm{vol}$ is the Riemannian volume measure. The "energy density" is the metric trace of $\pi_f(x)$, that is, $\sum_i\pi_f(x)(e_i,e_i)$ for an orthonormal basis $(e_i)$ of $T_xM$. The "energy" of a set $V$ is $\mathcal E_f(V)=\int_V \max(\operatorname{tr}\pi_f(x),0)\,d\mathrm{vol}(x)\in[0,\infty]$.
 > 
-> The measure $\mu_g$ is a "Riemannian volume" from the library. On each preferred chart domain it agrees with that chart's Riemannian volume.
+> "Locally finite energy on $U$" is fully defined, as follows. $U$ is open and $f$ is a.e. strongly measurable on $U$. Also, for every compact $K\subseteq U$, two things hold. First, $\int_K d(f(x),q)^2\,d\mathrm{vol}<\infty$ for every $q\in Z$. Second, there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mathrm{vol}(y)}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\,d\mathrm{vol}(x)\le C,$$
+> where the balls are taken in the Riemannian distance.
 > 
-> **Locally finite energy.** A map $f:M\to Z$ has locally finite KS-energy on $U\subseteq M$ (with respect to $(g,d)$) if all of the following hold:
-> - $U$ is open.
-> - $f$ is $\mu_g$-a.e. strongly measurable on $U$.
-> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d_Z(f,q)^2\,d\mu_g<\infty$.
-> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that, for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)\cap U} d_Z(f(x),f(y))^2\,d\mu_g(y)}{r^2\,\mu_g(B_r(x)\cap U)}\,d\mu_g(x)\le C.$$
-> Here $B_r(x)$ is the Riemannian ball, and the arithmetic is in $[0,\infty]$.
+> "$f$ is KS-harmonic on $U$" is also fully defined. It means $f$ is continuous, has locally finite energy on $U$, and the following holds. Every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$, such that $\mathcal E_f(B)\le\mathcal E_w(B)$ for every $w:M\to Z$ that has locally finite energy on $U$ and agrees with $f$ outside some compact $K\subseteq B$.
 > 
-> **The pullback tensor.** Given such $f$, the object $p=$ `ksPullbackTensor` is unspecified (it has no definition). All that is known is the content of its structure type. It assigns to each $x$ a continuous bilinear form $p_x$ on $T_xM$ such that:
-> - $p_x$ is symmetric and positive semidefinite for $\mu_g$-a.e. $x\in U$;
-> - take any chart $e$ at a point $a$, any $v\in E$, and any compact $K$ contained in $U$, in the chart domain, and in the preimage of the interior of the chart's target. Write $V_x=D(e^{-1})_{e(x)}v$. Then as $t\to0^+$,
-> $$\int_K \Big|\tfrac{d_Z(f(e^{-1}(e(x)+tv)),f(x))^2}{t^2}-p_x(V_x,V_x)\Big|\,d\mu_g\to0.$$
+> Common setting for the first and third axioms. $M$ is a $C^1$ manifold modelled on a finite-dimensional real space $E$ with $\dim E=2$. $M$ is second countable and carries its Borel σ-algebra. $Z$ is a complete CAT(0) metric space, $U\subseteq M$ and $f:M\to Z$. Let $g,g'$ be two continuous Riemannian metrics on $TM$. Let $d,d'$ be extended metrics on $M$, both inducing the given topology, with $d$ equal to the Riemannian distance of $g$ and $d'$ equal to that of $g'$. Let $c:M\to\mathbb R$ satisfy $c(x)>0$ for all $x$, with $g'_x(v,w)=c(x)\,g_x(v,w)$ for all $x$ and all $v,w\in T_xM$. Nothing further is assumed about $c$: no continuity or measurability.
 > 
-> **Energy.** The energy density is $|\nabla f|^2(x)=\sum_i p_x(b_i,b_i)$, where $(b_i)$ is an orthonormal basis of $(T_xM,g_x)$. The energy of a set $V$ is $\mathcal E(V)=\int_V \max(|\nabla f|^2,0)\,d\mu_g$, with values in $[0,\infty]$.
+> First axiom (conformal invariance of energy). Assume, in addition, that $f$ has locally finite energy on $U$ with respect to $(g,d)$. Then $f$ also has locally finite energy on $U$ with respect to $(g',d')$. Moreover, for every $V\subseteq U$, the energy $\mathcal E_f(V)$ computed with $(g,d)$ equals the energy $\mathcal E_f(V)$ computed with $(g',d')$. Each side is built from its own unspecified pullback tensor, so this is an assumed relation between two unspecified tensor fields.
 > 
-> **Harmonicity.** $f$ is KS-harmonic on $U$ if all of the following hold:
-> - $f$ is continuous on all of $M$.
-> - $f$ has locally finite energy on $U$.
-> - Every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$, with the following property. Let $w$ be any map with locally finite energy on $U$ that agrees with $f$ on $M\setminus K$ for some compact $K\subseteq B$. Then $\mathcal E_f(B)\le\mathcal E_w(B)$.
+> Second axiom (annulus in log-polar coordinates). Let $Z$ be a complete CAT(0) space, $f:\mathbb C\to Z$, and $0<r<R$. Let $A=\{z: r<|z|<R\}$. View $\mathbb C\cong\mathbb R^2$ with its standard flat structure, distance and Lebesgue measure. Assume $f$ has locally finite energy on $A$. Write $z(t,\theta)=e^{-t+i\theta}$ and $p_z=\pi_f(z)$, the unspecified pullback tensor. Then
+> $$\mathcal E_f(A)=\int_{-\log R}^{-\log r}\int_0^{2\pi}\max\!\big(p_z(-z,-z)+p_z(iz,iz),\,0\big)\,d\theta\,dt,$$
+> as lower (extended non-negative) integrals over the open intervals, with $z=z(t,\theta)$.
 > 
-> **Axiom 1 (conformal invariance of energy).** Assume $\dim_{\mathbb R}E=2$. Let $(g,d)$ and $(g',d')$ be two Riemannian structures on $M$ as above. Suppose there is a function $c:M\to(0,\infty)$ with $g'_x(v,w)=c(x)\,g_x(v,w)$ for all $x$ and all $v,w\in T_xM$. Fix an open-or-not set $U$ and a map $f:M\to Z$ with locally finite KS-energy on $U$ for $(g,d)$.
-> 
-> Then $f$ also has locally finite KS-energy on $U$ for $(g',d')$. Moreover, for every $V\subseteq U$, the energy of $f$ on $V$ computed with $(g,d)$ equals the energy computed with $(g',d')$. Each energy is built from the corresponding unspecified pullback tensor.
-> 
-> **Axiom 2 (annulus energy in log-polar coordinates).** Take $\mathbb C$ with its standard Euclidean Riemannian structure. Let $0<r<R$ and let $A=\{z: r<|z|<R\}$. Let $f:\mathbb C\to Z$ have locally finite KS-energy on $A$, and let $p$ be its unspecified pullback tensor. Then
-> $$\mathcal E_f(A)=\int_{-\log R}^{-\log r}\int_0^{2\pi}\max\big(p_z(-z,-z)+p_z(iz,iz),\,0\big)\,d\theta\,dt,\qquad z=e^{-t+i\theta},$$
-> where these are Lebesgue integrals in $[0,\infty]$.
-> 
-> **Axiom 3 (conformal invariance of harmonicity).** Make the same hypotheses as in Axiom 1: dimension 2, two structures $(g,d)$ and $(g',d')$, and $g'=c\,g$ with $c>0$. Do not assume anything about $f$. Then, for any $U$ and any $f:M\to Z$, $f$ is KS-harmonic on $U$ with respect to $(g,d)$ if and only if it is KS-harmonic on $U$ with respect to $(g',d')$.
+> Third axiom (conformal invariance of harmonicity). In the common setting, with no hypothesis on $f$: $f$ is KS-harmonic on $U$ with respect to $(g,d)$ if and only if it is KS-harmonic on $U$ with respect to $(g',d')$.
 
 ### theorem: Removable isolated singularities of finite-energy harmonic maps in dimension two
 
@@ -3978,45 +3963,42 @@ axiom isKSHarmonicOn_of_punctured_unitDisc {Z : Type*}
 
 Independent reading of the Lean statement:
 
-> Let $D=\{z\in\mathbb C : |z|<1\}$ be the open unit disc. It is a real 2‑dimensional manifold with the identity model $\mathbb C\cong\mathbb R^2$. It carries the flat Euclidean Riemannian metric restricted from $\mathbb C$, so its Riemannian distance is $|z-w|$. Let $\mu$ be its Riemannian volume, which is Lebesgue measure on $D$. Write $D^*=D\setminus\{0\}$.
+> Let $D=\{z\in\mathbb C:|z|<1\}$ be the open unit disc, viewed as an open subset of $\mathbb C\cong\mathbb R^2$. It is a 2‑dimensional real manifold modelled on $\mathbb C$ with no boundary or corners. Its Riemannian metric is the flat Euclidean one inherited from $\mathbb C$. Because $D$ is convex, its Riemannian distance is $|z-w|$, which is its metric as a subspace of $\mathbb C$. Its Riemannian volume $\mu$ is the volume measure built chart by chart, which here should be Lebesgue measure. Write $0$ for the centre of $D$.
 > 
-> **Notions used.** Let $Z$ be a complete CAT(0) metric space, $U\subseteq D$ a set and $f\colon D\to Z$ a map.
+> **Auxiliary notions.** These are needed for any open $U\subseteq D$ and any map $f:D\to Z$.
 > 
-> 1. **Locally finite KS energy on $U$.** This means all of the following hold:
->    - $U$ is open.
->    - $f$ is a.e. strongly measurable for $\mu$ restricted to $U$.
->    - For every compact $K\subseteq U$:
->      - $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$;
->      - there are a constant $C<\infty$ and a $\delta>0$ such that for all $0<r<\delta$,
->      $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C .$$
+> (a) Locally finite energy on $U$. Say $f$ has locally finite energy on $U$ if all of the following hold:
+> - $U$ is open.
+> - $f$ is $\mu|_U$‑a.e. strongly measurable.
+> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f(x),q)^2\,d\mu<\infty$.
+> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C .$$
 > 
-> 2. **The pullback tensor.** Whenever $f$ has locally finite KS energy on $U$, the development attaches to it an object $\pi_f$. This object is unspecified: it is declared without a definition. All that is known is the structure it belongs to:
->    - $\pi_f$ assigns to each $x\in D$ a real bilinear form $\pi_f(x)$ on $T_xD\cong\mathbb C$.
->    - For $\mu$‑a.e. $x\in U$, the form $\pi_f(x)$ is symmetric and positive semidefinite.
->    - In every chart $e$, for every vector $v$ and every compact $K\subseteq U$ inside the interior of the chart domain,
->    $$\int_K \Big|\, \frac{d\big(f(e^{-1}(e(x)+tv)),\,f(x)\big)^2}{t^2}-\pi_f(x)(V,V)\Big|\,d\mu(x)\;\longrightarrow\;0 \quad\text{as } t\to0^+,$$
->    where $V$ is $v$ pushed forward to $T_xD$.
+> (b) Pullback tensor. Given such a proof, the development attaches a "pullback tensor": a family of real bilinear forms $\pi_x$ on the tangent spaces $T_xD\cong\mathbb R^2$. This object is unspecified; it has no definition. All that is known is what its structure requires:
+> - $\mu|_U$‑almost every $\pi_x$ is symmetric and positive semidefinite.
+> - For every point $a$, vector $v$ and compact $K\subseteq U$ lying inside the chart's domain (here the chart is the identity), we have
+> $$\int_K\Big|\tfrac{d(f(x+tv),f(x))^2}{t^2}-\pi_x(v,v)\Big|\,d\mu(x)\to0 \quad\text{as } t\to0^+ .$$
 > 
->    Several further properties of $\pi_f$ appear only as unproved statements in the file.
+> The tensor attached to $U$ and $f$ may differ from the one attached to another set $U'$.
 > 
-> 3. **Energy density and energy.** The energy density is $|\nabla f|^2(x)=\sum_i \pi_f(x)(b_i,b_i)$ for an orthonormal basis $(b_i)$ of $T_xD$. For a set $V$, the energy is $E_f(V)=\int_V \max(|\nabla f|^2,0)\,d\mu\in[0,\infty]$.
+> (c) Energy. For a measurable $V$, the energy is
+> $$E^U_f(V)=\int_V \max\big(\operatorname{tr}\pi_x,0\big)\,d\mu(x)\in[0,\infty],$$
+> where $\operatorname{tr}$ is the trace with respect to the Euclidean inner product.
 > 
-> 4. **KS‑harmonic on $U$.** This means:
->    - $f$ is continuous on $D$;
->    - $f$ has locally finite KS energy on $U$;
->    - every $x\in U$ has an open neighbourhood $B$ with $\overline B$ compact and $\overline B\subseteq U$ such that $E_f(B)\le E_w(B)$ for every map $w\colon D\to Z$ that has locally finite KS energy on $U$ and agrees with $f$ outside some compact $K\subseteq B$.
+> (d) Harmonic on $U$. Say $f$ is harmonic on $U$ if all of the following hold:
+> - $f$ is continuous.
+> - $f$ has locally finite energy on $U$.
+> - For every $x\in U$ there is an open $B\ni x$ with $\overline B$ compact and $\overline B\subseteq U$, such that every $w:D\to Z$ with locally finite energy on $U$ that agrees with $f$ outside some compact $K\subseteq B$ satisfies $E^U_f(B)\le E^U_w(B)$.
 > 
->    The competitors $w$ need not be continuous. Their energy $E_w$ is computed from the equally unspecified object $\pi_w$.
+> **The axiom.** Let $Z$ be a complete metric space that is a CAT(0) space. Let $u:D\to Z$ satisfy:
+> 1. $u$ is continuous.
+> 2. $u$ has locally finite energy on all of $D$.
+> 3. Its total energy on $D$, computed from the unspecified tensor attached to $(D,u)$, is finite: $E^D_u(D)<\infty$.
+> 4. $u$ is harmonic, in the sense of (d), on the punctured disc $D\setminus\{0\}$. This uses the possibly different unspecified tensor attached to $(D\setminus\{0\},u)$.
 > 
-> **The axiom.** Let $Z$ be a complete CAT(0) metric space and $u\colon D\to Z$ a map such that:
-> - (i) $u$ is continuous;
-> - (ii) $u$ has locally finite KS energy on all of $D$;
-> - (iii) its total energy over $D$, computed from the pullback object attached to $u$ on $D$, is finite: $E_u(D)<\infty$;
-> - (iv) $u$ is KS‑harmonic on the punctured disc $D^*$.
+> Then $u$ is harmonic, in the sense of (d), on all of $D$.
 > 
-> Then the axiom asserts that $u$ is KS‑harmonic on the whole disc $D$. In particular, $0$ also has a neighbourhood $B$ with compact closure in $D$ on which $u$ minimizes energy among all compactly supported perturbations inside $B$ that have locally finite KS energy on $D$.
-> 
-> Because the pullback objects are unspecified, the energies in the hypotheses and in the conclusion are only constrained by the structural properties in item 2. So this is not literally the classical removable‑singularity theorem for harmonic maps.
+> This is a removable‑singularity statement for isolated points. Because the energies come from the unspecified pullback tensor, constrained only by the properties in (b), the axiom says nothing about the classical Korevaar–Schoen energy unless that tensor is the actual one.
 
 ### theorem: Unique continuation for harmonic maps into Riemannian manifolds
 
@@ -4123,35 +4105,39 @@ axiom pluriharmonic_partial_unique_continuation
 
 Independent reading of the Lean statement:
 
-> I give two statements below. The displayed axiom block declares two axioms, and they differ only in whether $\bar\partial$ or $\partial$ vanishes.
+> I read the axiom as two separate statements. I could not find the definition of the antiholomorphy predicate used in the second one; this is flagged below.
 > 
-> **Setting.** $E$ and $E'$ are finite-dimensional complex normed spaces.
-> - $M$ is a connected complex manifold modelled on $E$, with a $C^\infty$ (holomorphic) atlas.
-> - $Y$ is a complex manifold modelled on $E'$, with a $C^\infty$ (holomorphic) atlas.
-> - $Y$ carries a Riemannian metric $g$ on its real tangent bundle, and $g$ is of class $C^1$.
-> - Every tangent space of $M$ is identified with $E$, and every tangent space of $Y$ with $E'$, through the charts.
-> - $J$ is the almost complex structure on $Y$ coming from its complex atlas: multiplication by $i$ in each tangent space $E'$.
+> **Setting.** $E$ and $E'$ are finite-dimensional complex normed spaces. $M$ is a connected complex manifold modelled on $E$ and $Y$ is a complex manifold modelled on $E'$, both of class $C^\infty$ as complex manifolds. Each is also regarded as a real manifold through the same charts.
 > 
-> **The two operators.** Let $u: M\to Y$ be a map and $x\in M$. Let $Du_x: E\to E'$ be its real (manifold) derivative at $x$, computed in charts; the library sets this to $0$ where $u$ is not differentiable. For $v\in E$ define
-> $$\bar\partial u_x(v)=\tfrac12\big(Du_x(v)+i\,Du_x(iv)\big),\qquad \partial u_x(v)=\tfrac12\big(Du_x(v)-i\,Du_x(iv)\big),$$
-> both viewed as elements of $T_{u(x)}Y\cong E'$.
+> The real tangent bundle of $Y$ carries a Riemannian metric $g$, given as data, which is $C^1$ in the sense of the library. At each point the tangent space of $M$ is identified with $E$, and that of $Y$ with $E'$.
 > 
-> **Hypotheses shared by both axioms.**
-> 1. $\omega$ is a smooth real 2-form on $Y$ that is Kähler for $J$. That is, $\omega$ is closed, $\omega$ is compatible with $J$, and the Nijenhuis tensor of $J$ vanishes.
-> 2. The metric comes from $\omega$: $g_y(a,b)=\omega_y(a,Jb)$ for all $y\in Y$ and all $a,b\in T_yY$.
-> 3. $u: M\to Y$ is $C^\infty$ as a map of real manifolds.
-> 4. $u$ is pluriharmonic in the following sense. Take any open set $U\subseteq\mathbb C$ and any map $\varphi: U\to M$ that is complex-differentiable (holomorphic) at every point. Then $u\circ\varphi: U\to Y$ is harmonic, meaning it is $C^2$ and its tension field (with respect to $g$ on $Y$) vanishes everywhere. The metric on $U$ is not written in the statement. It is whatever Riemannian structure the library attaches to $U$ as a real manifold modelled on $\mathbb C$, presumably the flat Euclidean one.
-> 5. $s\subseteq M$ is a nonempty open set.
+> **Two derivative operators.** Let $u : M \to Y$. For $x \in M$, let $D = du_x : E \to E'$ be the real derivative of $u$ at $x$, computed in the preferred charts at $x$ and at $u(x)$. For a tangent vector $v \in E$ at $x$ set
+> $$\bar\partial u_x(v) = \tfrac12\bigl(D v + i\,D(iv)\bigr), \qquad \partial u_x(v) = \tfrac12\bigl(D v - i\,D(iv)\bigr).$$
+> Both are elements of $E'$, the tangent space at $u(x)$.
 > 
-> **First axiom.** If, in addition, $\bar\partial u_x(v)=0$ for every $x\in s$ and every $v\in E$, then two things hold:
-> - $\bar\partial u_x(v)=0$ for every $x\in M$ and every $v\in E$;
-> - $u$ is holomorphic, i.e. complex-differentiable as a map of complex manifolds at every point of $M$.
+> - $\bar\partial u_x(v) = 0$ for all $v$ means $D(iv) = iDv$, i.e. $D$ is complex-linear.
+> - $\partial u_x(v) = 0$ for all $v$ means $D(iv) = -iDv$, i.e. $D$ is conjugate-linear.
 > 
-> **Second axiom.** If, in addition, $\partial u_x(v)=0$ for every $x\in s$ and every $v\in E$, then two things hold:
-> - $\partial u_x(v)=0$ for every $x\in M$ and every $v\in E$;
-> - $u$ is antiholomorphic. At every $x\in M$, $u$ is real-differentiable and its real differential anticommutes with multiplication by $i$: $Du_x(iv)=-i\,Du_x(v)$ for all $v\in E$, with the tangent spaces identified with $E$ and $E'$.
+> **Common hypotheses.** Both statements assume all of the following.
 > 
-> So both axioms are unique-continuation statements. For a smooth pluriharmonic map from a connected complex manifold into a Kähler manifold whose metric comes from the Kähler form, $\bar\partial u$ (respectively $\partial u$) vanishing on a nonempty open set forces it to vanish everywhere, and then $u$ is holomorphic (respectively antiholomorphic).
+> 1. $\omega$ is a smooth real 2-form on $Y$ that is Kähler for the almost complex structure $J$ of $Y$, where $J$ is multiplication by $i$ on each tangent space. Being Kähler means three things: $\omega$ is closed, it is compatible with $J$ in the library's sense, and the Nijenhuis tensor of $J$ vanishes.
+> 2. The metric is induced by $\omega$: $g_y(a,b) = \omega_y(a, Jb)$ for all $y \in Y$ and all tangent vectors $a, b$ at $y$.
+> 3. $u : M \to Y$ is $C^\infty$ as a map of real manifolds.
+> 4. $u$ is pluriharmonic in the following sense. Take any open set $U \subseteq \mathbb{C}$ and any holomorphic (complex-differentiable) map $\varphi : U \to M$. Then $u \circ \varphi : U \to Y$ is a harmonic map from $U$, as a real 2-dimensional manifold, into $(Y, g)$.
+>    - Harmonic here means $C^2$ with identically vanishing tension field.
+>    - The tension field is the trace of the second fundamental form of the map, taken over an orthonormal basis of the tangent space of $U$.
+>    - That tangent space is $\mathbb{C}$ with its standard Euclidean inner product.
+> 5. $s \subseteq M$ is a nonempty open set.
+> 
+> **First statement.** Assume in addition that $\bar\partial u_x(v) = 0$ for every $x \in s$ and every $v$. Then:
+> - $\bar\partial u_x(v) = 0$ for every $x \in M$ and every $v$; and
+> - $u$ is complex-differentiable, i.e. holomorphic, as a map between the complex manifolds $M$ and $Y$.
+> 
+> **Second statement.** Assume instead that $\partial u_x(v) = 0$ for every $x \in s$ and every $v$. Then:
+> - $\partial u_x(v) = 0$ for every $x \in M$ and every $v$; and
+> - $u$ satisfies the predicate `Complex.IsAntiholomorphic` relative to $E$, $M$, $E'$, $Y$.
+> 
+> I could not find that predicate's definition in the library (only a different, Riemann-surface version with another signature exists). Its name suggests that $u$ is antiholomorphic, i.e. that its differential is conjugate-linear in holomorphic charts, but that reading is unconfirmed.
 
 ### theorem: Mese: local uniqueness argument in CAT(−κ) targets
 
@@ -4206,46 +4192,58 @@ axiom mese_locally_maps_into_geodesic
 
 Independent reading of the Lean statement:
 
+> Fix the following setting.
+> 
+> The domain $M$ is a Riemannian manifold modelled on a finite-dimensional real normed space $E$ through a model with corners $I$, so boundary is allowed. It is of class $C^1$, and its extended metric is the one compatible with the manifold structure. It is second countable and carries its Borel $\sigma$-algebra. Its Riemannian metric is continuous, and $\mu$ is its Riemannian volume measure.
+> 
+> The target $B$ is a smooth ($C^\infty$) Riemannian manifold without boundary, modelled on a finite-dimensional space $F$ through $J$, with a smooth metric. $B$ is a metric space whose distance is the Riemannian one.
+> 
+> Let $\kappa>0$, and suppose:
+> 
+> - For every $b\in B$ and every pair of linearly independent tangent vectors $a,c\in T_bB$, the sectional curvature at $b$ of the plane spanned by $a$ and $c$, computed from the Levi-Civita connection of $B$, is at most $-\kappa$.
+> - $C\subseteq B$ is geodesically convex: whenever $\gamma$ is a geodesic segment in $B$ whose endpoints lie in $C$, then $\gamma(t)\in C$ for all $t\in[0,1]$. Here a geodesic segment from $x$ to $y$ is a map $\gamma:\mathbb R\to X$ with $\gamma(0)=x$, $\gamma(1)=y$, and $d(\gamma(s),\gamma(t))=|s-t|\,d(x,y)$ for all $s,t\in[0,1]$.
+> - $C$, with the restricted metric, is a CAT$(-\kappa)$ space in the following sense:
+>   - $C$ is complete.
+>   - Any two points of $C$ are joined by a geodesic segment in $C$. The diameter bound is infinite because the curvature bound $-\kappa$ is negative.
+>   - Angle comparison holds: for geodesic segments $\gamma$ from $p$ to $x$ and $\sigma$ from $p$ to $y$ with $x\neq p$ and $y\neq p$, and for all $s,t\in(0,1]$, the comparison angle at $p$ (in the model space of curvature $-\kappa$) of the triple $p,\gamma(s),\sigma(t)$ is at most that of $p,x,y$.
+> 
+>   This makes $C$ a complete CAT$(0)$ space, and that structure is used on $C$ throughout.
+> - $U\subseteq M$ is open and connected.
+> - $u,w:M\to C$ are maps.
+> 
+> "KS-harmonic on $U$" is meant in the following sense. A map $f$ is KS-harmonic on $U$ if $f$ is continuous (on all of $M$) and has locally finite Korevaar–Schoen energy on $U$, meaning:
+> 
+> - $f$ is $\mu|_U$-a.e. strongly measurable.
+> - For every compact $K\subseteq U$ and every point $q$, the integral $\int_K d(f,q)^2\,d\mu$ is finite.
+> - There are $C_K<\infty$ and $\delta>0$ such that for all $0<r<\delta$, with $B_r(x)=\{y:d(x,y)<r\}\cap U$,
+> $$\int_K\frac{\int_{B_r(x)}d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C_K.$$
+> 
+> In addition, every $x\in U$ must have an open neighbourhood $B'\ni x$ whose closure is compact and contained in $U$, such that for every $g$ with locally finite energy on $U$ that agrees with $f$ outside some compact subset of $B'$,
+> $$\int_{B'}\max(\operatorname{tr}\pi_f,0)\,d\mu\le\int_{B'}\max(\operatorname{tr}\pi_g,0)\,d\mu.$$
+> 
+> Here, for a map $f$ of locally finite energy, $\pi_f$ is the "KS pullback tensor" assigned to $f$. This assignment is unspecified: it is a declaration with no definition. All that is known about it is that it is some family of real bilinear forms $\pi_f(x)$ on $T_xM$ with two properties:
+> 
+> - For $\mu|_U$-a.e. $x$, the form $\pi_f(x)$ is symmetric and positive semidefinite.
+> - For every point $a$, every vector $v\in E$, and every compact $K$ contained in $U$ and in the part of the chart domain of $a$ that maps into the interior of the chart image, as $t\to0^+$:
+> $$\int_K\Big|\frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2}-\pi_f(x)(V,V)\Big|\,d\mu(x)\to0.$$
+>   Here $e$ is the extended chart at $a$ and $V$ is the push-forward of $v$ under the derivative of $e^{-1}$ at $e(x)$.
+> 
+> The directional energy is $\pi_f(x)(v,v)$.
+> 
 > The axiom asserts the following.
 > 
-> The source is a Riemannian manifold $M$, modelled on a finite-dimensional real normed space $E$ through a model with corners $I$ and of class $C^1$. $M$ is second countable and carries its Borel $\sigma$-algebra. Its extended metric is the Riemannian distance, and $\mu$ denotes its Riemannian volume measure.
+> Suppose $u$ and $w$ are KS-harmonic on $U$, and $D>0$ is a constant with $d(u(x),w(x))=D$ for every $x\in U$. Suppose $\gamma:M\times\mathbb R\to C$ is a family such that, for each $x\in U$, $\gamma(x,\cdot)$ is a geodesic segment in $C$ from $u(x)$ to $w(x)$. Let $m(x)=\gamma(x,1/2)$ be the midpoint map; it has locally finite energy on $U$. Suppose further that for $\mu$-a.e. $x\in U$ and every $v\in T_xM$,
+> $$\pi_u(x)(v,v)=\pi_w(x)(v,v)=\pi_m(x)(v,v),$$
+> where these are the unspecified pullback tensors described above.
 > 
-> The target is a smooth ($C^\infty$) Riemannian manifold $B$ without boundary, modelled on a finite-dimensional space $F$ and with a smooth metric. Its metric-space structure is the Riemannian one. Fix $\kappa>0$ and assume that every sectional curvature of the Levi-Civita connection of $B$ is at most $-\kappa$. This means: for every $b\in B$ and every pair of linearly independent $a,c\in T_bB$, the sectional curvature of the plane they span is $\le -\kappa$.
+> Then for every $x\in U$ there exist an open set $V$ with $x\in V\subseteq U$, points $a,b\in B$, and a geodesic segment $\eta:\mathbb R\to B$ from $a$ to $b$, such that $u(V)\subseteq\eta([0,1])$.
 > 
-> Let $C\subseteq B$ be a geodesically convex set. Here a geodesic segment from $p$ to $q$ is a map $\eta:\mathbb R\to B$ with $\eta(0)=p$, $\eta(1)=q$ and $d(\eta(s),\eta(t))=|s-t|\,d(p,q)$ for all $s,t\in[0,1]$. Geodesic convexity of $C$ means: every geodesic segment whose endpoints lie in $C$ satisfies $\eta([0,1])\subseteq C$. With the restricted metric, $C$ is assumed to be a CAT$(-\kappa)$ space in the following sense:
-> - $C$ is complete;
-> - any two points of $C$ are joined by a geodesic segment in $C$;
-> - comparison angles with respect to the model space of curvature $-\kappa$ do not increase when the endpoints of a geodesic triangle are moved inward along its two sides from a common vertex.
+> Two points about this conclusion:
 > 
-> From this, $C$ is complete and CAT$(0)$, which is what the definitions below require.
+> - The segment $\eta$ is a metric geodesic segment in $B$ (with $\eta(0)=a$, $\eta(1)=b$), not one in $C$.
+> - It is allowed that $a=b$. In that case the conclusion says $u$ is constant on $V$.
 > 
-> Let $U\subseteq M$ be open and connected, and let $u,w:M\to C$ be maps. Assume:
-> 
-> 1. Both $u$ and $w$ are "KS-harmonic on $U$". This notion is defined as follows. The map is continuous on all of $M$. It has locally finite KS energy on $U$:
->    - it is $\mu|_U$-a.e. strongly measurable;
->    - for every compact $K\subseteq U$, the integral $\int_K d(f(x),q)^2\,d\mu$ is finite for every $q$;
->    - for some finite $C_K$ and some $\delta>0$, every $0<r<\delta$ satisfies
->    $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C_K.$$
-> 
->    It is also locally energy-minimizing: every point of $U$ has an open neighbourhood $B'$ with compact closure contained in $U$, such that $\mathcal E_f(B')\le \mathcal E_g(B')$ for every competitor $g$ of locally finite KS energy on $U$ that agrees with $f$ outside some compact subset of $B'$. Here $\mathcal E_f(V)=\int_V \max(e_f,0)\,d\mu$, and $e_f(x)=\sum_i \pi_f(x)(b_i,b_i)$ for an orthonormal basis $(b_i)$ of $T_xM$.
-> 
->    The object $\pi_f$ is the "KS pullback tensor" attached to $f$. It is unspecified: no definition is given. The only things known about it are the fields of its structure type:
->    - for each $x$, $\pi_f(x)$ is a continuous bilinear form on $T_xM$;
->    - for $\mu|_U$-a.e. $x$, $\pi_f(x)$ is symmetric and positive semidefinite;
->    - for each point $a$, vector $v\in E$ and compact $K$ inside $U$ and inside the interior part of the extended chart $\varphi$ at $a$, the integrals
->    $$\int_K \Big|\frac{d\big(f(\varphi^{-1}(\varphi(x)+tv)),f(x)\big)^2}{t^2}-\pi_f(x)(V,V)\Big|\,d\mu(x)$$
->    tend to $0$ as $t\to0^+$. Here $V$ is the image of $v$ under the derivative of $\varphi^{-1}$ at $\varphi(x)$.
-> 
-> 2. There is a constant $D>0$ with $d(u(x),w(x))=D$ for every $x\in U$.
-> 
-> 3. $\gamma:M\to(\mathbb R\to C)$ is a family such that, for each $x\in U$, $\gamma(x)$ is a geodesic segment from $u(x)$ to $w(x)$. Let $m(x)=\gamma(x)(1/2)$ be the midpoint map. A previously established lemma states that $m$ has locally finite KS energy on $U$, so $\pi_m$ is defined.
-> 
-> 4. For $\mu|_U$-almost every $x$ and every $v\in T_xM$,
-> $$\pi_u(x)(v,v)=\pi_w(x)(v,v)=\pi_m(x)(v,v).$$
-> 
-> The conclusion: for every $x\in U$ there are an open set $V$ with $x\in V\subseteq U$, points $a,b\in B$, and a geodesic segment $\eta$ in $B$ from $a$ to $b$, such that $u(V)\subseteq\eta([0,1])$. In words, $u$ locally maps into the image of a single geodesic segment of $B$. The segment may be degenerate ($a=b$ is allowed).
-> 
-> Because $\pi_u$, $\pi_w$ and $\pi_m$ (the KS pullback tensors) are unspecified beyond the listed properties, both the harmonicity hypothesis and hypothesis 4 refer to these unspecified objects.
+> Because $\pi_u$, $\pi_w$ and $\pi_m$ are unspecified, the hypothesis on directional energies, and the KS-harmonicity hypotheses themselves, concern unspecified objects. They do not concern the standard Korevaar–Schoen pullback tensors.
 
 ### theorem: Sun: harmonic maps into a stratum are smooth
 
@@ -4302,42 +4300,35 @@ axiom wp_harmonic_single_smooth_stratum {g m : ℕ} [Fact (2 ≤ g)]
 
 Independent reading of the Lean statement:
 
-> Both axioms are stated for a fixed genus $g\ge 2$ and an integer $m\ge 0$. They share the following standing data and definitions.
+> The source contains two axioms. Both share the same hypotheses on $g$, $M$ and $u$, which I state first.
 > 
-> **The domain $M$.** $M$ is a connected $C^\infty$ manifold modelled on $\mathbb R^m$ (no boundary). It carries:
-> - an extended metric;
-> - its Borel $\sigma$-algebra;
-> - a second-countable topology;
-> - a Riemannian metric on its tangent bundle that is continuous and $C^\infty$.
+> **Common setting.** Fix natural numbers $g\ge 2$ and $m$.
 > 
-> The extended distance of $M$ equals the Riemannian path distance of this metric. Let $\mu$ be the Riemannian volume measure.
+> - $M$ is a connected, second-countable space carrying an extended metric and its Borel $\sigma$-algebra. It is a manifold modelled on $\mathbb R^m$ (the Euclidean space $\mathbb R^{\mathrm{Fin}\,m}$) of smoothness class $\top$. In current Mathlib this $\top$ means analytic (transition maps of class $\omega$).
+> - $M$ carries a $C^\infty$ Riemannian metric on its tangent bundle, and its extended distance equals the Riemannian distance of that metric.
+> - Let $\mathcal T_g$ be the type `WeilPetersson.TeichmullerSpace g`, which I read as "Teichmüller space of genus $g$". Its metric is the Riemannian distance of the metric field of `weilPeterssonMetricData g`, taken in the charts of `teichmullerComplexStructure g`. Both of these are unspecified: they are only some data satisfying the fields of their structures (a Hermitian smooth metric with certain duality properties; Bers-type charts). So this metric is not known to be the actual Weil–Petersson metric.
+> - Let $\overline{\mathcal T_g}$ be the metric completion of $\mathcal T_g$. It is treated as a CAT(0) space via a stated but unproved lemma.
+> - $u\colon M\to\overline{\mathcal T_g}$ is a map that is not constant: there are $x,y\in M$ with $u(x)\ne u(y)$.
+> - $u$ is "KS-harmonic on all of $M$", which by definition means:
+>   - $u$ is continuous.
+>   - $u$ has locally finite Korevaar–Schoen-type energy on $M$. That is, $u$ is a.e. strongly measurable for the Riemannian volume $\mu$. For every compact $K$ and every point $q$, $\int_K d(u,q)^2\,d\mu<\infty$. And there exist $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, $\int_K \frac{1}{r^2\mu(B_r(x))}\int_{B_r(x)} d(u(x),u(y))^2\,d\mu(y)\,d\mu(x)\le C$.
+>   - Writing $\pi_u$ for an unspecified a.e.-symmetric, nonnegative bilinear form field (`ksPullbackTensor`), the energy is $E_u(B)=\int_B \max(0,\operatorname{tr}_{\text{metric}}\pi_u)\,d\mu$. The only constraint on $\pi_u$ is the structure field saying that, in charts, $\pi_u(V,V)$ is the $L^1$-limit as $t\to0^+$ of $d(u(\exp\text{-chart}(x+tv)),u(x))^2/t^2$ on compact sets.
+>   - Every point has an open neighbourhood $B$ with compact closure such that $E_u(B)\le E_w(B)$ for every $w\colon M\to\overline{\mathcal T_g}$ of locally finite energy that agrees with $u$ outside some compact subset of $B$. Here $E_w$ uses that same unspecified choice applied to $w$.
 > 
-> **The target $\overline{\mathcal T}_g$.** This is the metric completion of the type $\mathcal T_g$ that the development uses as Teichmüller space. Its structure comes from unspecified data:
-> - The charts on $\mathcal T_g$ (modelled on $\mathbb C^{3g-3}$) are those of the unspecified object teichmullerComplexStructure.
-> - The metric on $\mathcal T_g$ is the Riemannian path distance of a smooth Riemannian metric taken from the unspecified object weilPeterssonMetricData.
+> **Strata.** A multicurve $\sigma$ is a finite set of simple essential primitive curves on the genus-$g$ surface whose members are pairwise disjoint.
 > 
-> These objects are constrained only by the fields of their structures. Those fields assert properties named after Bers charts, holomorphic quadratic differentials, a Hermitian condition and a dual-pairing formula. Nothing beyond those fields is known; in particular, the metric is not known to be the classical Weil–Petersson metric. $\overline{\mathcal T}_g$ is treated as a CAT(0) space. This rests on a stated result whose proof is omitted.
+> A curve $a$ is pinched at a point $x\in\overline{\mathcal T_g}$ if, for every $\varepsilon>0$, $x$ lies in the closure of the set of points of $\mathcal T_g$ represented by a marked surface on which $a$ has length $<\varepsilon$.
 > 
-> **Harmonicity.** Call $u:M\to\overline{\mathcal T}_g$ harmonic if all of the following hold:
-> 1. $u$ is continuous.
-> 2. $u$ has locally finite Korevaar–Schoen energy on $M$. That is, $u$ is a.e. strongly measurable, and for every compact $K\subseteq M$:
->    - $\int_K d(u(x),q)^2\,d\mu<\infty$ for every $q$;
->    - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, $\int_K \frac{1}{r^2\,\mu(B_r(x))}\int_{B_r(x)} d(u(x),u(y))^2\,d\mu(y)\,d\mu(x)\le C$.
-> 3. $u$ is locally energy-minimizing. Every point lies in an open set $B$ with compact closure such that $E_B(u)\le E_B(w)$ for every $w$ with locally finite energy that agrees with $u$ outside some compact subset of $B$.
+> The stratum $\mathcal S_\sigma$ comes from unspecified data (`wpStratumData`), but its fields pin it down: $x\in\mathcal S_\sigma$ exactly when the set of curves pinched at $x$ is $\sigma$. A further field says $\mathcal S_\emptyset$ is the image of $\mathcal T_g$ in its completion.
 > 
-> The energy is $E_B(u)=\int_B \max(e(u),0)\,d\mu$. Here $e(u)(x)$ is the trace, with respect to an orthonormal basis of $T_xM$, of a bilinear form $\pi_u(x)$ on $T_xM$. The pullback tensor $\pi_u$ is an unspecified object. It is only required to be a.e. symmetric and positive semidefinite. It must also satisfy, for every chart direction $v$ and compact $K$ in the chart domain, $\int_K \big|\,d(u(e^{-1}(e(x)+tv)),u(x))^2/t^2-\pi_u(x)(V,V)\big|\,d\mu\to 0$ as $t\to 0^+$, where $V$ is the vector at $x$ corresponding to $v$. This requirement determines $\pi_u(x)(V,V)$ up to null sets.
+> **Charts on a stratum.** Each $\mathcal S_\sigma$ is given a dimension $n_\sigma$ and charts modelled on $\mathbb C^{n_\sigma}$, through `wpStratumKahlerData`:
 > 
-> **Curves and multicurves.** A curve is a primitive essential curve class on the closed genus-$g$ surface that is simple. A multicurve $\sigma$ is a finite set of curves that are pairwise disjoint.
+> - If $\sigma=\emptyset$: $n_\sigma=3g-3$, and the charts are those of $\mathcal T_g$ transported along the isometry $\mathcal T_g\cong\mathcal S_\emptyset$. These are themselves the unspecified charts above.
+> - If $\sigma\ne\emptyset$: both $n_\sigma$ and the charts come from the unspecified `wpNonemptyStratumKahlerData`. They are constrained only by its structure fields, which include a Kähler metric, a product decomposition into punctured Teichmüller factors, a biholomorphism onto the product, and a dimension formula.
 > 
-> **Strata.** The stratum $S_\sigma\subseteq\overline{\mathcal T}_g$ is characterized as follows. A point $x$ lies in $S_\sigma$ exactly when the curves $a$ "pinched at $x$" are precisely the elements of $\sigma$. Here $a$ is pinched at $x$ if, for every $\varepsilon>0$, $x$ lies in the closure of the set of points of $\mathcal T_g$ represented by a marked surface on which $a$ has length $<\varepsilon$. Also, $S_\emptyset$ is the image of $\mathcal T_g$.
+> **First axiom** (`wp_harmonic_smooth_into_stratum`). Under the hypotheses above, let $\sigma$ be any multicurve with $u(M)\subseteq\mathcal S_\sigma$. Then $u$, viewed as a map $M\to\mathcal S_\sigma$, is $C^\infty$. Here $\mathcal S_\sigma$ carries the charts just described, and $\mathbb C^{n_\sigma}$ is regarded as a real vector space.
 > 
-> **Charts on a stratum.** Each stratum gets an unspecified number $n_\sigma$ and an atlas of charts on $S_\sigma$ (with the subspace topology) modelled on $\mathbb C^{n_\sigma}$, viewed as a real vector space:
-> - For $\sigma=\emptyset$: $n_\emptyset=3g-3$, and the charts are those of $\mathcal T_g$ transported along $\mathcal T_g\cong S_\emptyset$. These charts are themselves unspecified, as above.
-> - For $\sigma\neq\emptyset$: $n_\sigma$ and the charts are entirely unspecified. They come from an unspecified structure that says $S_\sigma$ is biholomorphic to a product of punctured Teichmüller spaces, among other things.
-> 
-> **First axiom.** Let $u:M\to\overline{\mathcal T}_g$ be harmonic and non-constant, meaning $u(x)\neq u(y)$ for some $x,y\in M$. Let $\sigma$ be a multicurve with $u(M)\subseteq S_\sigma$. Then $u$, viewed as a map $M\to S_\sigma$, is $C^\infty$ with respect to the smooth structure of $M$ and the (unspecified) charts on $S_\sigma$ just described.
-> 
-> **Second axiom.** Let $u$ be harmonic and non-constant as above. Then there exists a multicurve $\sigma$ such that $u(M)\subseteq S_\sigma$ and $u:M\to S_\sigma$ is $C^\infty$ with respect to the same charts on $S_\sigma$.
+> **Second axiom** (`wp_harmonic_single_smooth_stratum`). Under the same hypotheses on $u$, with no multicurve given in advance, there exists a multicurve $\sigma$ with $u(M)\subseteq\mathcal S_\sigma$ such that $u\colon M\to\mathcal S_\sigma$ is $C^\infty$ in the same sense.
 
 ### theorem: Siu's local Bochner identity
 
@@ -4559,66 +4550,57 @@ axiom siu_bochner_identity
 
 Independent reading of the Lean statement:
 
-> The block contains four axioms. All four share the same setting and the same constructions, so these are described first. Every object involved has an explicit definition; nothing is unspecified.
+> Throughout, $M$ is a complex manifold modelled on a finite-dimensional complex normed space $E$, and $Y$ is a complex manifold modelled on a finite-dimensional complex normed space $F$. Both are smooth ($C^\infty$) with respect to their holomorphic models. We are given complex-linear isomorphisms $e:E\to\mathbb C^n$ and $b:F\to\mathbb C^m$, an integer $n\ge 2$, and a map $u:M\to Y$ that is $C^\infty$ in the real sense. The source states four axioms. All of them use the coordinate objects defined in the next three paragraphs.
 > 
-> **Setting.** $E$ and $F$ are finite-dimensional complex normed spaces. $M$ and $Y$ are smooth complex manifolds modelled on $E$ and $F$. The form $\omega$ is a smooth real 2-form on $M$, and $\eta$ is one on $Y$. In the first three axioms the hypotheses are that $\omega$ and $\eta$ are Kähler for the canonical almost complex structures: closed, compatible, with vanishing Nijenhuis tensor. We also have $n\ge 2$, complex-linear topological isomorphisms $e:E\to\mathbb C^n$ and $b:F\to\mathbb C^m$, a real-$C^\infty$ map $u:M\to Y$, and a point $x\in M$.
+> **Coordinates.** Fix $x\in M$. Let $\varphi_x(z)=(\text{chart at }x)^{-1}(e^{-1}z)$ for $z\in\mathbb C^n$. Let $f(z)=b\big(\text{chart}_{u(x)}(u(\varphi_x(z)))\big)\in\mathbb C^m$, the coordinate expression of $u$. These formulas are used on all of $\mathbb C^n$, with no restriction to the chart domain. Let $z_0=e(\text{chart}_x(x))$ be the coordinate of $x$.
 > 
-> **Coordinates.** Let $\phi_x(z)=(\text{ext. chart at }x)^{-1}(e^{-1}z)$ for $z\in\mathbb C^n$. Since the inverse chart is used as a total function, its values are arbitrary outside the chart's range. Define:
-> - $f(z)=b\big(\text{chart}_{u(x)}(u(\phi_x(z)))\big)$, a map $\mathbb C^n\to\mathbb C^m$;
-> - $z_0=e(\text{chart}_x(x))$.
+> **Metric matrices.** For a real 2-form $\theta$ and a point, let $v_j$ be the complex derivative of the inverse chart applied to the $j$-th standard basis vector $e_j$. Set $H_{jk}=\theta(v_j,iv_k)-i\,\theta(v_j,v_k)$.
+> - $h(w)\in M_m(\mathbb C)$, for $w\in\mathbb C^m$, is this matrix built from $\eta$ and the chart of $Y$ at $u(x)$ composed with $b^{-1}$.
+> - $g\in M_n(\mathbb C)$ is the constant matrix built from $\omega$ at $z_0$ in the chart at $x$.
 > 
-> For a real 2-form $\theta$, write $v_j=d\phi(z)(e_j)$, where $\phi$ is the inverse chart (as above) and $d\phi$ is the complex manifold derivative. The matrix function is $H_\theta(z)_{jk}=\theta(v_j,\,i v_k)-i\,\theta(v_j,v_k)$, with $\theta$ evaluated at $\phi(z)$. Set:
-> - $g=H_\omega(z_0)$, built from $\phi_x$ and $e$; this is a single $n\times n$ matrix;
-> - $h(w)=H_\eta(w)$, built from the chart at $u(x)$ and $b$; this is a function from $\mathbb C^m$ to $m\times m$ matrices.
+> **Differential operators.** $\partial_j=\tfrac12(\partial_{x_j}-i\partial_{y_j})$ and $\bar\partial_j=\tfrac12(\partial_{x_j}+i\partial_{y_j})$, using real Fréchet derivatives.
 > 
-> **Notation.** $\partial_j F=\tfrac12(\partial F/\partial x_j-i\,\partial F/\partial y_j)$ and $\bar\partial_j F=\tfrac12(\partial F/\partial x_j+i\,\partial F/\partial y_j)$. These use real Fréchet derivatives, which are taken to be $0$ where $F$ is not differentiable. Matrix inverses are Mathlib's: an inverse is $0$ if the matrix is singular.
+> **Forms.** A "$k$-form" means any function assigning to $z$ and to each $k$-tuple of slots $t\in\{dz_1,\dots,dz_n,d\bar z_1,\dots,d\bar z_n\}^k$ a vector in $\mathbb C^m$ (or in $\mathbb C$). Antisymmetry is not required.
+> - $\alpha=\partial f$ takes the value $\partial_j f$ on the slot $dz_j$ and $0$ on $d\bar z_j$. $\psi=\bar\partial f$ takes $\bar\partial_j f$ on $d\bar z_j$ and $0$ on $dz_j$.
+> - For scalar forms, $\partial a(t)=\sum_i(-1)^i D_{t_i}\big(a(\hat t_i)\big)$, where $\hat t_i$ is $t$ with entry $i$ removed. Here $D_{t_i}=\partial_j$ if $t_i=dz_j$ and $0$ if $t_i$ is a $d\bar z$; $\bar\partial a$ is defined the same way with the roles swapped.
+> - **Covariant versions.** Let $\Gamma^{(j)}(y)=(\partial_j h)(y)\,h(y)^{-1}$. $D'a$ is defined like $\partial a$, but each derivative term $D_j c$ is replaced by $D_jc+\sum_{k,a}(D_jf^k)\,\Gamma^{(k)}_{ab}(f)\,c^a$ in component $b$. $D''a$ is defined the same way from $\bar\partial$.
+> - **Pairing.** For a $p$-form $a$ and a $q$-form $c$:
+>  $\langle a,c\rangle(z,t)=\frac1{p!q!}\sum_{\sigma\in S_{p+q}}\operatorname{sgn}\sigma\sum_{i,j}h_{ij}(f(z))\,a(z,t_{\sigma(1..p)})_i\,\overline{c(z,\overline{t_{\sigma(p+1..p+q)}})_j}$,
+>  where the bar on slots exchanges $dz_j\leftrightarrow d\bar z_j$.
+> - **Wedge with the Kähler form.** Let $\Omega(dz_j,d\bar z_k)=\tfrac i2g_{jk}$, $\Omega(d\bar z_k,dz_j)=-\tfrac i2g_{jk}$, and $\Omega=0$ otherwise. For a scalar $p$-form $P$ with $p+2r=d$:
+>  $W_r(P)(t)=\frac1{p!\,2^r\,r!}\sum_{\sigma\in S_d}\operatorname{sgn}\sigma\,P(t_{\sigma(1..p)})\prod_{k<r}\Omega(t_{\sigma(p+2k)},t_{\sigma(p+2k+1)})$.
+> - **Volume.** $\mathrm{vol}(t)=W_n(1)(t)$.
 > 
-> **Form coefficients.** A "form coefficient of degree $p$" is any function $a(z,t)$, where $t=(t_0,\dots,t_{p-1})$ is a tuple of symbols in $\{1,\dots,n\}\sqcup\{\bar1,\dots,\bar n\}$ and the values lie in $\mathbb C^m$. Scalar versions have values in $\mathbb C$. No antisymmetry is assumed. "Swap" exchanges $j$ and $\bar j$, and $\hat t_i$ means $t$ with entry $i$ deleted.
+> **Curvature and the quantity $Q$.**
+> - $R_{ijkl}=-\partial_i\bar\partial_j h_{kl}+\sum_{p,q}(h^{-1})_{qp}\,\partial_ih_{kq}\,\bar\partial_jh_{pl}$, evaluated at $f(z_0)$.
+> - The quartic form is $\mathcal Q(t)=-\sum_{\sigma\in S_4}\operatorname{sgn}\sigma\sum_{i,j,l,k}R_{lkij}\,\alpha_l(t_{\sigma0})\,\overline{\alpha_k(\bar t_{\sigma1})}\,\psi_i(t_{\sigma2})\,\overline{\psi_j(\bar t_{\sigma3})}$, evaluated at $z_0$.
+> - Let $t^\ast=(dz_1,d\bar z_1,\dots,dz_n,d\bar z_n)$. Then $Q=\operatorname{Re}\big(W_{n-2}(\mathcal Q)(t^\ast)/\mathrm{vol}(t^\ast)\big)$.
+> - The mixed curvature operator is $\mathcal R a=-(D'D''a+D''D'a)$.
 > 
-> - **The forms $\alpha$ and $\psi$.** These have degree 1:
->   - $\alpha(z,(j))=\partial_j f(z)$ and $\alpha(z,(\bar j))=0$;
->   - $\psi(z,(\bar j))=\bar\partial_j f(z)$ and $\psi(z,(j))=0$.
-> - **Connection.** $\Gamma_k(y)=(\partial_k h(y))\,h(y)^{-1}$ as a matrix product. For $s\in\{\partial,\bar\partial\}$, set $C^s_j(z)v=\sum_{k,a}s_jf^k(z)\,\Gamma_k(f(z))_{a\,\cdot}\,v_a$.
-> - **Covariant operators $D'$, $D''$.** These take degree $k$ to degree $k+1$:
->   - $(D'a)(z,t)=\sum_i(-1)^i\big[\partial_j a(\cdot,\hat t_i)(z)+C^\partial_j(z)a(z,\hat t_i)\big]$ when $t_i=j$, and the $i$-th term is $0$ when $t_i$ is barred;
->   - $D''$ is the same with $\bar\partial_j$ and $C^{\bar\partial}_j$, acting only on barred slots.
-> - **Curvature operator.** $\Theta(a)=-(D'D''a+D''D'a)$.
-> - **Scalar operators $d'$, $d''$.** These are the same as $D'$, $D''$ but with no connection term.
-> - **Pairing.** $\langle a,c\rangle_h(z,t)=\frac1{p!q!}\sum_{\sigma\in S_{p+q}}\operatorname{sgn}\sigma\sum_{i,j}h(f(z))_{ij}\,a(z,t_{\sigma(0..p-1)})_i\,\overline{c(z,\mathrm{swap}\,t_{\sigma(p..p+q-1)})_j}$.
-> - **The 2-form $\Omega$.** $\Omega(j,\bar k)=\tfrac i2 g_{jk}$, $\Omega(\bar k,j)=-\tfrac i2 g_{jk}$, and $\Omega=0$ otherwise.
-> - **Wedge with $\Omega$.** For a scalar function $a$ of $p$-tuples and $d=p+2r$:
->   $$W_r(a)(t)=\frac1{p!\,2^r\,r!}\sum_{\sigma\in S_d}\operatorname{sgn}\sigma\; a(t_{\sigma(0)},\dots,t_{\sigma(p-1)})\prod_{k<r}\Omega(t_{\sigma(p+2k)},t_{\sigma(p+2k+1)}).$$
->   The volume form is $\mathrm{vol}_g=W_n(1)$ with $p=0$.
-> - **Curvature coefficients.** At $y=f(z_0)$: $R_{ijkl}=-\partial_i\bar\partial_j h_{kl}+\sum_{p,q}(h^{-1})_{qp}\,\partial_i h_{kq}\,\bar\partial_j h_{pl}$.
-> - **Quartic form.** $P(t)=-\sum_{\sigma\in S_4}\operatorname{sgn}\sigma\sum_{i,j,k,l}R_{lkij}\,\alpha(t_{\sigma0})_l\,\overline{\alpha(\mathrm{swap}\,t_{\sigma1})_k}\,\psi(t_{\sigma2})_i\,\overline{\psi(\mathrm{swap}\,t_{\sigma3})_j}$, with everything evaluated at $z_0$.
-> - **The scalar $Q$.** $Q=\operatorname{Re}\big(W_{n-2}(P)(t^*)/\mathrm{vol}_g(t^*)\big)$, where $t^*=(1,\bar1,2,\bar2,\dots,n,\bar n)$.
-> - **Trace and norms.**
->   - $\operatorname{tr}_g(a)_b=\sum_{j,k}(g^{-1})_{kj}a_{jkb}$;
->   - $|v|_h^2=\operatorname{Re}\sum_{a,b} h_{ab}v_a\bar v_b$;
->   - $\|a\|^2=\operatorname{Re}\sum(g^{-1})_{ji}(g^{-1})_{kl}h_{bc}\,a_{ikb}\,\overline{a_{jlc}}$, summed over all indices $i,j,k,l,b,c$;
->   - here $h$ means $h(f(z_0))$.
-> - **Mixed form.** $\varphi_a(z,(j,\bar k))=a(z)_{jk}$, $\varphi_a(z,(\bar k,j))=-a(z)_{jk}$, and $\varphi_a=0$ otherwise.
-> - **Mixed derivative.** $a_{jk}=\partial_j(\bar\partial_k f)(z_0)+C^\partial_j(z_0)\,\bar\partial_k f(z_0)$.
+> **Norms.**
+> - Mixed norm: $|a|^2=\operatorname{Re}\sum g^{-1}_{ji}g^{-1}_{kl}h_{bc}\,a^b_{ik}\,\overline{a^c_{jl}}$, with $h$ taken at $f(z_0)$.
+> - Fibre norm: $|v|_h^2=\operatorname{Re}\sum h_{ab}v_a\bar v_b$.
+> - Trace: $(\operatorname{tr}_g a)^b=\sum_{j,k}g^{-1}_{kj}a^b_{jk}$.
 > 
-> **Axiom 1.** Let $A=D'\psi$. For every 4-tuple $t$:
-> $$-\,d'd''\langle\psi,\psi\rangle_h(z_0,t)=\langle A,A\rangle_h(z_0,t)+\langle\psi,\Theta\psi\rangle_h(z_0,t).$$
+> **Kähler hypotheses.** "Kähler" means the library structure: the 2-form is closed and compatible with the manifold's almost complex structure, and that structure has vanishing Nijenhuis tensor. In the first three axioms $\omega$ and $\eta$ are assumed Kähler in this sense. No harmonicity is assumed there, and the dependence on $\omega$ in the first axiom is vacuous.
 > 
-> **Axiom 2.** For every $2n$-tuple $t$, both of the following hold:
-> - $W_{n-2}\big(\langle\psi,\Theta\psi\rangle_h(z_0,\cdot)\big)(t)=-Q\,\mathrm{vol}_g(t)$;
-> - $Q\,\mathrm{vol}_g(t)=W_{n-2}(P)(t)$.
+> **Axiom 1.** For all $x$ and all 4-tuples $t$, with everything evaluated at $z_0$:
+> $$-\partial\bar\partial\langle\psi,\psi\rangle(t)=\langle D'\psi,D'\psi\rangle(t)+\langle\psi,\mathcal R\psi\rangle(t).$$
 > 
-> **Axiom 3.** For every function $a:\mathbb C^n\to(\mathbb C^m)^{n\times n}$ and every $2n$-tuple $t$:
-> $$-W_{n-2}\big(\langle\varphi_a,\varphi_a\rangle_h(z_0,\cdot)\big)(t)=4\big(\|a(z_0)\|^2-|\operatorname{tr}_g a(z_0)|_h^2\big)\,\mathrm{vol}_g(t).$$
+> **Axiom 2.** For all $x$ and all $2n$-tuples $t$:
+> $$W_{n-2}\big(\langle\psi,\mathcal R\psi\rangle(z_0)\big)(t)=-Q\,\mathrm{vol}(t)\quad\text{and}\quad Q\,\mathrm{vol}(t)=W_{n-2}(\mathcal Q)(t).$$
 > 
-> **Axiom 4.** Here $TM$ and $TY$ carry $C^1$ Riemannian metrics. The hypotheses are:
-> - $\omega$ is Kähler and the metric on $M$ satisfies $\langle v,w\rangle_y=\omega_y(v,iw)$; likewise for $\eta$ on $Y$;
-> - $u$ is a harmonic map in the sense of the library's `IsHarmonicMap` (I did not read its definition).
+> **Axiom 3.** For every function $a(z)_{jk}\in\mathbb C^m$, let $\phi$ be the 2-form with $\phi(dz_j,d\bar z_k)=a_{jk}$, $\phi(d\bar z_k,dz_j)=-a_{jk}$, and all other values $0$. Then for all $t$:
+> $$-W_{n-2}\big(\langle\phi,\phi\rangle(z_0)\big)(t)=4\big(|a(z_0)|^2-|\operatorname{tr}_g a(z_0)|_h^2\big)\mathrm{vol}(t).$$
 > 
-> Let $a$ be the mixed derivative and set $L=(4\|a\|^2+Q)\,\mathrm{vol}_g(t)$. Then for every $2n$-tuple $t$, both of the following hold:
-> - $W_{n-2}\big(d'd''\langle\psi,\psi\rangle_h(z_0,\cdot)\big)(t)=L$;
-> - $L=W_{n-2}\big(d'd''\beta(z_0,\cdot)\big)(t)$, where $\beta(y,s)=\overline{\langle\alpha,\alpha\rangle_h(y,\mathrm{swap}\,s)}$.
+> **Axiom 4 (main identity).** Here $M$ and $Y$ carry $C^1$ Riemannian metrics $\langle\cdot,\cdot\rangle$ on their tangent bundles. Assume:
+> - $\omega$ is Kähler in the above sense and $\langle v,w\rangle=\omega(v,iw)$ at every point of $M$;
+> - $\eta$ satisfies the same two conditions on $Y$;
+> - $u$ is $C^\infty$ and satisfies the library's predicate of being a harmonic map for these metrics. I could not read that definition.
 > 
-> Unlike Axiom 1, the first equation of Axiom 4 has no minus sign.
+> Let $a_{jk}=\partial_j\bar\partial_kf+\sum_{k',a}\partial_jf^{k'}\,\Gamma^{(k')}_{a\,\cdot}(f)\,\bar\partial_kf^a$ at $z_0$, the covariant mixed derivative. Let $L=(4|a|^2+Q)\,\mathrm{vol}(t)$. Then for every $x\in M$ and every $2n$-tuple $t$:
+> $$W_{n-2}\big(\partial\bar\partial\langle\bar\partial f,\bar\partial f\rangle\big)(t)=L=W_{n-2}\big(\partial\bar\partial\,\overline{\langle\partial f,\partial f\rangle}\big)(t),$$
+> everything evaluated at $z_0$. Here $\overline{P}(y,s)=\overline{P(y,\bar s)}$ is the conjugate form.
 
 ### definition: Unitary normal disk bundles and crossing charts
 
@@ -4853,56 +4835,94 @@ noncomputable def QPCompactification.normalTubes {C : QPCompactification S}
 
 Independent reading of the Lean statement:
 
-> Let $E$ be a finite-dimensional complex normed space and $M$ a connected complex manifold modelled on $E$. Let $S$ be a smooth quasi-projective structure on $M$. This means: an integral, smooth, quasi-projective $\mathbb C$-scheme $X$; a bijection between $M$ and the $\mathbb C$-points of $X$ under which Zariski-open sets pull back to open sets and regular functions become holomorphic; and, near every point, holomorphic coordinates given by regular functions on an affine open.
+> This axiom asserts that a certain structure of data always exists. Formally it is a definition with no body, so it supplies an unspecified choice of the data below, and nothing about that choice is known beyond the properties listed. Everything happens under one hypothesis: $\dim_{\mathbb C}E=2$, so $M$ is a complex surface.
 > 
-> Let $C$ be a compactification of $X$ of the given kind. It consists of a reduced scheme $\bar X$ that is projective over $\mathbb C$, together with a dense compactification $j\colon X\to\bar X$ (an open immersion) taken from the library. It also includes a closed immersion $\bar X\hookrightarrow\mathbb P^N$ over $\mathbb C$, and homogeneous polynomials $f_1,\dots,f_k$ generating the ideal of the image. Finally there is a bijection $\kappa$ from the $\mathbb C$-points of $\bar X$ onto the common zero locus $Z\subset\mathbb P^N(\mathbb C)$, compatible with the equations. Under $\kappa$, $M$ maps onto an open, dense subset of $Z$, by a topological embedding that is holomorphic and detects holomorphy of maps into $M$. Give $Z$ the subspace topology.
+> **Setting.** $M$ is a connected complex manifold modelled on a finite-dimensional complex vector space $E$, with complex-analytic transition maps. $S$ is a "smooth quasi-projective structure" on $M$:
+> - an integral, smooth, quasi-projective $\mathbb C$-scheme $X$;
+> - a bijection between $M$ and the set of $\mathbb C$-points of $X$;
+> - compatibility conditions: preimages of Zariski opens are open, regular functions are holomorphic, and there are local algebraic coordinates.
 > 
-> Let $B$ be a simple-normal-crossings boundary structure on $C$. That is: $\bar X$ is smooth over $\mathbb C$, and there are finitely many closed connected subsets $D_1,\dots,D_m\subset Z$ whose union is $Z\setminus M$. Around every boundary point $x$ there is a holomorphic chart, relative to a submanifold chart of $Z\subset\mathbb P^N$, sending $x$ to $0$, in which each $D_j$ through $x$ is the zero set of its own coordinate (distinct $j$ get distinct coordinates). Every $D_j$ not containing $x$ is disjoint from the chart domain. The crossing points are the points lying in $D_i\cap D_j$ for some $i\neq j$.
+> $C$ is a compactification of $S$:
+> - a dense projective compactification $X\hookrightarrow \bar X$ (an open immersion, $\bar X$ reduced and projective over $\mathbb C$);
+> - a closed immersion $\bar X\hookrightarrow\mathbb P^N_{\mathbb C}$;
+> - homogeneous polynomials generating the ideal of the image;
+> - a bijection between the $\mathbb C$-points of $\bar X$ and the common zero set $Z\subset\mathbb P^N(\mathbb C)$ of those polynomials;
+> - further conditions: $M$ maps onto an open dense subset of $Z$ by a holomorphic topological embedding, and holomorphy into $M$ can be tested in $\mathbb P^N$.
 > 
-> The axiom asserts: whenever $\dim_{\mathbb C}E=2$, for every such $M$, $S$, $C$ and $B$ there exists a structure of "normal tubes" as described below. The axiom is a declaration whose body is sorry, so it asserts only that such a structure exists. The particular structure it returns is unspecified.
+> $Z$ carries the subspace topology. The boundary is $Z\setminus M$.
 > 
-> The structure consists of the following data and properties.
+> $B$ is a simple-normal-crossings boundary structure on $C$:
+> - $\bar X$ is smooth over $\mathbb C$;
+> - the boundary is a finite union $D_1\cup\dots\cup D_m$ of closed connected subsets;
+> - each boundary point has a local holomorphic chart in which each $D_j$ through the point is a coordinate hyperplane, and the $D_j$ not through it miss the chart domain.
 > 
-> (1) An atlas on $Z$ modelled on $\mathbb C^2$, making $Z$ both a complex manifold and a real $C^\infty$ manifold. A map $a\colon P\to Z$ from any complex manifold $P$ with a finite-dimensional model is holomorphic for this atlas if and only if $a$, viewed as a map into $\mathbb P^N$, is holomorphic.
+> A crossing point is a point lying in $D_i\cap D_j$ for some $i\neq j$.
 > 
-> (2) For each $j$, an atlas on $D_j$ modelled on $\mathbb C$, making $D_j$ a complex manifold and a real $C^\infty$ manifold, such that the inclusion $D_j\hookrightarrow Z$ is holomorphic. For $b\in D_j$ let $N_b=\mathbb C^2/\operatorname{im}(d\iota_b)$, where $d\iota_b$ is the complex derivative of the inclusion at $b$. This is a quotient of the model tangent space.
+> **The asserted data.** For every such $M,E,S,C,B$ with $\dim_{\mathbb C}E=2$, the following data are given.
 > 
-> (3) For each $j$, a "unitary normal tube" $T_j$ around $D=D_j$ in $A=Z$. It consists of:
-> - An open set $R\subset A$ and a continuous projection $\pi\colon R\to D$.
-> - For each $x\in D$, an open neighbourhood $U_x$ of $x$ in $D$, and a partial homeomorphism $\varphi_x$ from $D\times\mathbb C$ to $A$. Its source is $U_x\times\{|z|<1\}$ and its target is $\{t\in R:\pi(t)\in U_x\}$. Both $\varphi_x$ and $\varphi_x^{-1}$ are real $C^\infty$ on their source and target respectively.
-> - The first component of $\varphi_x^{-1}(t)$ equals $\pi(t)$, and $\varphi_x(b,0)=b$ for $b\in U_x$.
-> - For each $b$, a function $\nu_b\colon N_b\to\mathbb R$, which is otherwise arbitrary.
-> - For each $x$ and $b\in U_x$, a $\mathbb C$-linear isomorphism $F_{x,b}\colon\mathbb C\to N_b$ with $\nu_b(F_{x,b}(z))=|z|^2$. Here $F_{x,b}(z)$ is the class in $N_b$ of the real derivative of $\varphi_x$ at $(b,0)$ applied to the vector $(0,z)$.
-> - For $b\in U_x\cap U_{x'}$ and $|z|<1$: the second component of $\varphi_{x'}^{-1}(\varphi_x(b,z))$ equals $F_{x',b}^{-1}F_{x,b}(z)$.
-> - For all $x,x'$ there is a function $g\colon D\to\mathbb C$, real $C^\infty$ on $U_x\cap U_{x'}$, with $|g(b)|=1$ and $g(b)=F_{x',b}^{-1}F_{x,b}(1)$ there.
-> - Each $b\in U_x\cap U_{x'}$ has an open neighbourhood $U\subset U_x\cap U_{x'}$ carrying a real $C^\infty$ function $\theta$ with $F_{x',c}^{-1}F_{x,c}(1)=e^{i\theta(c)}$ for $c\in U$.
-> - An extension: a radius $\rho>1$, an open set $R'$ with continuous projection $\pi'\colon R'\to D$, and partial homeomorphisms $\psi_x$. The source of $\psi_x$ is $U_x\times\{|z|<\rho\}$ and its target is $\{t\in R':\pi'(t)\in U_x\}$. The first component of $\psi_x^{-1}$ equals $\pi'$, and $\psi_x$ agrees with $\varphi_x$ on $U_x\times\{|z|<1\}$. Both $\psi_x$ and $\psi_x^{-1}$ are $C^\infty$. Finally, $\psi_x(b,z)=\psi_{x'}(b,F_{x',b}^{-1}F_{x,b}(z))$ for $b\in U_x\cap U_{x'}$ and $|z|<\rho$.
+> (1) An atlas on $Z$ modelled on $\mathbb C^2$:
+> - it makes $Z$ a complex-analytic manifold, and also a real $C^\infty$ manifold with respect to the real model $\mathbb C^2\cong\mathbb R^4$;
+> - it is compatible in this sense: for every complex manifold $P$ modelled on a finite-dimensional complex space, a map $a:P\to Z$ is complex differentiable in these charts if and only if the composite $P\to Z\subset\mathbb P^N$ is holomorphic.
 > 
-> For such a tube define:
-> - the closed region $\bigcup_x\psi_x(U_x\times\{|z|\le1\})$;
-> - for $s\in\mathbb R$, the region $R(s)=\bigcup_x\varphi_x(U_x\times\{|z|<\min(1,s)\})$;
-> - the normal coordinate $\zeta_x(y)$ = the second component of $\varphi_x^{-1}(y)$.
+> (2) For each $j$, an atlas on $D_j$ modelled on $\mathbb C$:
+> - it makes $D_j$ a complex-analytic curve and also a real $C^\infty$ surface;
+> - the inclusion $D_j\to Z$ is holomorphic.
 > 
-> (4) For each crossing point $p$, a "crossing bidisk". This is a partial homeomorphism $c_p$ from $Z$ to $\mathbb C^2$ with:
-> - target $\{|z_1|<r_1\}\times\{|z_2|<r_2\}$ for some $r_1,r_2>0$;
-> - $c_p$ holomorphic on its source and $c_p^{-1}$ holomorphic on its target;
-> - $p$ in the source and $c_p(p)=0$.
+> (3) For each $j$, a "unitary normal tube" $T_j$ for $D=D_j\subset A=Z$. Write the normal space at $b\in D$ as $N_b=\mathbb C^2/\operatorname{im}(d\iota_b)$, where $d\iota_b$ is the complex differential at $b$ of the inclusion $\iota:D\to A$, read in the model spaces. The tube consists of the following.
+> - An open set $U\subset A$ and a continuous map $\pi:U\to D$.
+> - For each $x\in D$, an open neighbourhood $W_x$ of $x$ in $D$, and a partial homeomorphism $\varphi_x$ from $D\times\mathbb C$ to $A$, such that:
+>   - its source is $W_x\times\{|z|<1\}$ and its target is $\{y\in U:\pi(y)\in W_x\}$;
+>   - $\varphi_x$ is real $C^\infty$ on its source and $\varphi_x^{-1}$ is real $C^\infty$ on its target;
+>   - for $y$ in the target, the first component of $\varphi_x^{-1}(y)$ is $\pi(y)$;
+>   - $\varphi_x(b,0)=b$ for $b\in W_x$.
+> - For each $b\in D$, a function $\nu_b:N_b\to\mathbb R$.
+> - For each $x$ and $b\in W_x$, a $\mathbb C$-linear isomorphism $F_{x,b}:\mathbb C\to N_b$, such that:
+>   - $\nu_b(F_{x,b}(z))=|z|^2$;
+>   - $F_{x,b}(z)$ is the class in $N_b$ of the real differential of $\varphi_x$ at $(b,0)$ applied to the tangent vector $(0,z)$.
+> - Overlap conditions, for $b\in W_x\cap W_{x'}$:
+>   - for $|z|<1$, the second component of $\varphi_{x'}^{-1}(\varphi_x(b,z))$ equals $F_{x',b}^{-1}F_{x,b}(z)$;
+>   - for all $x,x'$ there is $g:D\to\mathbb C$, real $C^\infty$ on $W_x\cap W_{x'}$, with $|g(b)|=1$ and $g(b)=F_{x',b}^{-1}F_{x,b}(1)$ on the overlap;
+>   - each $b$ in the overlap has an open neighbourhood $V\subset W_x\cap W_{x'}$ and a real $C^\infty$ function $\theta$ on $V$ with $F_{x',c}^{-1}F_{x,c}(1)=e^{i\theta(c)}$ for $c\in V$.
+> - A radius $R>1$, an open set $U'\subset A$, a continuous map $\pi':U'\to D$, and for each $x$ a partial homeomorphism $\psi_x$ from $D\times\mathbb C$ to $A$, such that:
+>   - its source is $W_x\times\{|z|<R\}$ and its target is $\{y\in U':\pi'(y)\in W_x\}$;
+>   - the first component of $\psi_x^{-1}(y)$ is $\pi'(y)$;
+>   - $\psi_x=\varphi_x$ on $W_x\times\{|z|<1\}$;
+>   - $\psi_x$ and $\psi_x^{-1}$ are real $C^\infty$;
+>   - $\psi_x(b,z)=\psi_{x'}\big(b,F_{x',b}^{-1}F_{x,b}(z)\big)$ for $b\in W_x\cap W_{x'}$ and $|z|<R$.
 > 
-> It also includes a bijection from the set of indices $j$ with $p\in D_j$ onto a two-element set, so exactly two components pass through $p$. Through this bijection each such $j$ is assigned an axis coordinate $k(j)\in\{1,2\}$. For $y$ in the source, $y\in D_j$ if and only if the $k(j)$-th coordinate of $c_p(y)$ vanishes. Components not containing $p$ are disjoint from the source.
+> For a tube, three derived objects are used below:
+> - the normal coordinate of $y$ in the target of $\varphi_x$ is the second component of $\varphi_x^{-1}(y)$;
+> - the closed region is $\bigcup_x\psi_x(W_x\times\{|z|\le1\})$;
+> - for $s\in\mathbb R$, the radius-$s$ region is $\bigcup_x\varphi_x\big(W_x\times\{|z|<\min(1,s)\}\big)$.
 > 
-> (5) Compatibility conditions:
-> - (a) Distinct crossing points have disjoint chart sources.
+> (4) For each crossing point $p$, a "crossing bidisk": a partial homeomorphism $c_p$ from $Z$ to $\mathbb C^2$ such that:
+> - its target is $\{|z_1|<r_1\}\times\{|z_2|<r_2\}$ for some $r_1,r_2>0$;
+> - $c_p$ and $c_p^{-1}$ are holomorphic, using the atlas from (1);
+> - $p$ is in the source and $c_p(p)=0$;
+> - there is a bijection $\alpha_p$ from the set of indices $j$ with $p\in D_j$ to $\{\text{false},\text{true}\}$, so exactly two components pass through $p$;
+> - for such $j$ and $y$ in the source, $y\in D_j$ if and only if the $j$-coordinate of $c_p(y)$ vanishes. Here the $j$-coordinate means the second coordinate if $\alpha_p(j)$ is true and the first otherwise;
+> - every $D_j$ not containing $p$ is disjoint from the source.
+> 
+> (5) Relations between the tubes and the bidisks:
+> - (a) Distinct crossing points have disjoint bidisk sources.
 > - (b) If $p\notin D_j$, the closed region of $T_j$ is disjoint from the source of $c_p$.
-> - (c) If $D_i\cap D_j=\emptyset$, the regions $R_i$ and $R_j$ are disjoint.
-> - (d) For $i\neq j$, $R_i\cap R_j$ is contained in the union of the sources of $c_p$ over crossing points $p\in D_i\cap D_j$.
-> - (e) For each crossing $p$ and each $j$ with $p\in D_j$ there is a chosen base point $d_{p,j}\in D_j$ with the following property. Every $y$ in the source of $c_p$ that lies in $R_j$ lies in the target of $\varphi_{d_{p,j}}$. For such $y$, $\zeta_{d_{p,j}}(y)$ equals the $k(j)$-th coordinate of $c_p(y)$, and the first component of $\varphi_{d_{p,j}}^{-1}(y)$ equals $c_p^{-1}$ applied to $c_p(y)$ with its $k(j)$-th coordinate replaced by $0$.
-> - (f) For $0<s\le1$ and $y$ in the source of $c_p$: $y\in R_j(s)$ if and only if the $k(j)$-th coordinate of $c_p(y)$ has modulus $<s$.
-> - (g) For each crossing $p$, each $j$ through $p$ and each $x\in D_j$, write $d=d_{p,j}$. There is $g\colon D_j\to\mathbb C$, real $C^\infty$ on $U_d\cap U_x$, with $|g(b)|=1$ and $g(b)=F_{x,b}^{-1}F_{d,b}(1)$ on $U_d\cap U_x$. Moreover, for every $y$ in the source of $c_p$ and in the target of $\varphi_x$, with $b$ the first component of $\varphi_x^{-1}(y)$:
->   - $\zeta_x(y)=g(b)\cdot w$, where $w$ is the $k(j)$-th coordinate of $c_p(y)$;
->   - $|\zeta_x(y)|=|w|$;
->   - $b=c_p^{-1}$ applied to $c_p(y)$ with its $k(j)$-th coordinate set to $0$.
+> - (c) If $D_i\cap D_j=\emptyset$, the regions $U$ of $T_i$ and $T_j$ are disjoint.
+> - (d) For $i\neq j$, the intersection of the regions of $T_i$ and $T_j$ lies in the union of the bidisk sources over crossing points in $D_i\cap D_j$.
+> - (e) For each crossing point $p$ and each $j$ with $p\in D_j$, a chosen base point $d=d_{p,j}\in D_j$ is given. For every $y$ in the source of $c_p$ that lies in the region of $T_j$:
+>   - $y$ is in the target of $\varphi_d$;
+>   - the normal coordinate of $y$ for $\varphi_d$ equals the $j$-coordinate of $c_p(y)$;
+>   - the point $\pi(y)\in D_j$, viewed in $Z$, equals $c_p^{-1}$ of $c_p(y)$ with its $j$-coordinate set to $0$.
+> - (f) For $0<s\le1$ and $y$ in the source of $c_p$: $y$ lies in the radius-$s$ region of $T_j$ if and only if the $j$-coordinate of $c_p(y)$ has modulus $<s$.
+> - (g) For every $p$, $j\ni p$ and $x\in D_j$, with $d=d_{p,j}$, there is $g:D_j\to\mathbb C$ such that:
+>   - $g$ is real $C^\infty$ on $W_d\cap W_x$, with $|g(b)|=1$ and $g(b)=F_{x,b}^{-1}F_{d,b}(1)$ there;
+>   - for every $y$ in the source of $c_p$ and in the target of $\varphi_x$, with $b$ the first component of $\varphi_x^{-1}(y)$: the normal coordinate of $y$ for $\varphi_x$ equals $g(b)$ times the $j$-coordinate of $c_p(y)$, its modulus equals the modulus of that $j$-coordinate, and $b=c_p^{-1}$ of $c_p(y)$ with its $j$-coordinate set to $0$.
 > 
->   The identity $\zeta_x(y)=g(b)\,w$ is required for every such $y$, even though $g$ is only pinned down on $U_d\cap U_x$.
+>     The identity $g(b)\cdot(\cdot)$ is required even when $b\notin W_d$, where nothing else constrains $g(b)$.
+> 
+> Three features of the statement are easy to misread:
+> - The complex structures on $Z$ and on the $D_j$ are not the standard ones. They are part of the asserted data and are tied to $Z\subset\mathbb P^N$ only through the compatibility condition in (1) and the holomorphy of the inclusions in (2).
+> - The functions $\nu_b$ are arbitrary apart from $\nu_b(F_{x,b}(z))=|z|^2$.
+> - The hypothesis is only $\dim_{\mathbb C}E=2$. No other condition on $C$ or $B$ is assumed.
 
 ### theorem: Homotopy invariance of cohomology with local coefficients
 
@@ -5536,7 +5556,7 @@ Independent reading of the Lean statement:
 
 ### theorem: Change of coefficients for FP groups
 
-*Assumed, citing: K. Brown, Cohomology of Groups, GTM 87, Springer 1982, Proposition VIII.4.8 (G of type FP iff H^\*(G, −) commutes with direct limits) and Proposition VIII.6.6.*
+*Assumed, citing: (a) P. H. Kropholler, Groups with many finitary cohomology functors, arXiv:1208.1008v1 (https://arxiv.org/abs/1208.1008), Lemma 1.1 (Brown, Bieri-Eckmann): G is of type FP\_n iff H^i(G, -) commutes with filtered colimits for all i \< n; a group of type FP has a finite-length resolution of Z by finitely generated projective ZG-modules, hence is of type FP\_n for every n. (b) follows from (a) with Lazard theorem, Stacks Project Tag 058G (https://stacks.math.columbia.edu/tag/058G): a flat Z-module A is a directed colimit of finite free Z-modules Z^m, ZG tensor\_Z (-) commutes with colimits, and H^d(G; (ZG)^m) = H^d(G; ZG)^m naturally in Z^m..*
 
 The statement, as assumed (Lean):
 
@@ -5663,8 +5683,9 @@ The statement, as assumed (Lean):
 open Geometry
 open scoped ENat
 
-/-- The incidence relation for codimension-one faces of unordered deleted-product cells.
-Each pair is stored with one chosen ordering. -/
+universe u
+
+/-- Codimension-one incidence in the unordered deleted product, with one ordering chosen for each cell. -/
 def obstructorBoundaryIncidence {n : ℕ} (s t : Finset (Fin n))
     (p : Finset (Fin n) × Finset (Fin n)) : Prop :=
   (s ⊆ p.1 ∧ s.card + 1 = p.1.card ∧ t = p.2) ∨
@@ -5672,7 +5693,9 @@ def obstructorBoundaryIncidence {n : ℕ} (s t : Finset (Fin n))
   (t ⊆ p.1 ∧ t.card + 1 = p.1.card ∧ s = p.2) ∨
   (t = p.1 ∧ s ⊆ p.2 ∧ s.card + 1 = p.2.card)
 
-/-- A finite obstructor in the sense of Bestvina–Kapovich–Kleiner. -/
+open scoped Classical in
+/-- A finite BKK `m`-obstructor, with a mod-two deleted-product cycle of
+nonzero intersection parity and with the extra vertex parity condition. -/
 structure BKKObstructor (m n : ℕ) where
   complex : PreAbstractSimplicialComplex (Fin n)
   dimension_le : ∀ s ∈ complex.faces, s.card ≤ m + 1
@@ -5680,33 +5703,30 @@ structure BKKObstructor (m n : ℕ) where
   pairs_valid : ∀ p ∈ pairs, p.1 ∈ complex.faces ∧ p.2 ∈ complex.faces ∧
     Disjoint p.1 p.2 ∧ p.1.card + p.2.card = m + 2 ∧ p.swap ∉ pairs
   cycle : ∀ s ∈ complex.faces, ∀ t ∈ complex.faces, Disjoint s t →
-    open Classical in
     Even (pairs.filter (obstructorBoundaryIncidence s t)).card
   intersection_odd : ∃ f : Fin n → (Fin m → ℝ),
     (∀ s : Finset (Fin n), s.card ≤ m + 1 → AffineIndependent ℝ (fun i : s => f i)) ∧
-    (open Classical in
-      Odd (pairs.filter (fun p =>
-        (convexHull ℝ (f '' (p.1 : Set (Fin n))) ∩
-          convexHull ℝ (f '' (p.2 : Set (Fin n)))).Nonempty)).card)
+    Odd (pairs.filter (fun p =>
+      (convexHull ℝ (f '' (p.1 : Set (Fin n))) ∩
+        convexHull ℝ (f '' (p.2 : Set (Fin n)))).Nonempty)).card
   vertex_parity : ∀ s ∈ complex.faces, s.card = m + 1 →
     Even (pairs.filter (fun p => (p.1 = s ∧ p.2.card = 1) ∨
       (p.2 = s ∧ p.1.card = 1))).card
 
-/-- A simplex's part of the open cone, in nonnegative vertex coordinates (including the apex). -/
+/-- The open cone of a simplex, with the apex included and no outer boundary. -/
 def obstructorSimplexCone {n : ℕ} (s : Finset (Fin n)) : Set (Fin n → ℝ) :=
   {x | (∀ i, 0 ≤ x i) ∧ ∀ i ∉ s, x i = 0}
 
-/-- The graph given by the vertices and edges of the cone triangulation. -/
+/-- The one-skeleton of a cone triangulation. -/
 noncomputable def obstructorConeGraph {n : ℕ} (T : SimplicialComplex ℝ (Fin n → ℝ)) :
     SimpleGraph T.vertices := by
   classical
   exact SimpleGraph.fromRel (fun x y : T.vertices => {x.val, y.val} ∈ T.faces)
 
-/-- A proper, Lipschitz, expanding vertex map from a locally finite triangulation
-of an obstructor's open cone, with the edge-path metric on the vertices. -/
-def HasObstructorConeMap (G : Type*) [Group G] (m : ℕ) : Prop := by
-  classical
-  exact ∃ (n k : ℕ) (K : BKKObstructor m n) (P : Group.Generators G (Fin k))
+/-- An `m`-obstructor admits a proper Lipschitz expanding vertex map to `G`,
+using the edge-path metric on the triangulation and a word metric on `G`. -/
+def HasObstructorConeMap (G : Type u) [Group G] (m : ℕ) : Prop :=
+  ∃ (n k : ℕ) (K : BKKObstructor m n) (P : Group.Generators G (Fin k))
     (T : SimplicialComplex ℝ (Fin n → ℝ)) (f : T.vertices → G),
     T.space = (⋃ s ∈ K.complex.faces, obstructorSimplexCone s) ∧
     (∀ s ∈ K.complex.faces, obstructorSimplexCone s =
@@ -5725,65 +5745,63 @@ def HasObstructorConeMap (G : Type*) [Group G] (m : ℕ) : Prop := by
         x.val ∈ obstructorSimplexCone s → y.val ∈ obstructorSimplexCone t →
         r ≤ ‖x.val‖ → r ≤ ‖y.val‖ → R ≤ P.wordLength ((f x)⁻¹ * f y))
 
-/-- The defining cases for the BKK obstructor dimension. -/
-structure ObdimData (G : Type*) [Group G] [Group.FG G] where
+/-- Specification of the obstructor dimension away from the finite and two-ended cases. -/
+structure ObdimData (G : Type u) [Group G] [Group.FG G] where
   value : ℕ∞
-  finite_case : Finite G → value = 0
-  two_ended_case : ¬ Finite G → Group.groupEndCount G = 2 → value = 1
-  greatest_case : ¬ Finite G → Group.groupEndCount G ≠ 2 → ∀ m : ℕ,
-    IsGreatest {j | HasObstructorConeMap G j} m → value = (m : ℕ∞) + 2
-  no_greatest_case : ¬ Finite G → Group.groupEndCount G ≠ 2 →
-    (¬ ∃ m : ℕ, IsGreatest {j | HasObstructorConeMap G j} m) → value = ⊤
+  greatest_case : ∀ m : ℕ, IsGreatest {j | HasObstructorConeMap G j} m →
+    value = (m : ℕ∞) + 2
+  no_greatest_case : (¬ ∃ m : ℕ, IsGreatest {j | HasObstructorConeMap G j} m) → value = ⊤
 
-noncomputable def obdimData (G : Type*) [Group G] [Group.FG G] : ObdimData G := sorry
+noncomputable def obdimData (G : Type u) [Group G] [Group.FG G]
+    (hfinite : ¬ Finite G) (hends : Group.groupEndCount G ≠ 2) : ObdimData G := sorry
 
-/-- Bestvina–Kapovich–Kleiner obstructor dimension. -/
-noncomputable def obdim (G : Type*) [Group G] [Group.FG G] : ℕ∞ := (obdimData G).value
+open scoped Classical in
+/-- Bestvina–Kapovich–Kleiner obstructor dimension of a finitely generated group. -/
+noncomputable def obdim (G : Type u) [Group G] [Group.FG G] : ℕ∞ :=
+  if hf : Finite G then 0 else if he : Group.groupEndCount G = 2 then 1
+    else (obdimData G hf he).value
 ```
 
 Independent reading of the Lean statement:
 
-> For every finitely generated group $G$, the axiom gives an element $v \in \mathbb{N}\cup\{\infty\}$, called $\mathrm{obdim}(G)$, that satisfies four case conditions. The term that supplies $v$ is left undefined (its body is a placeholder) and is otherwise unspecified. Still, the four cases cover every possibility and each fixes $v$, so the axiom pins down $v$ exactly. It can also be proved by an ordinary case split, so it adds no new mathematical content.
+> The only declaration here with no definition is $\mathrm{obdimData}$, so it is the assumed statement. Its type says the following. Let $G$ be a finitely generated group. Suppose $G$ is infinite and $\mathrm{groupEndCount}(G)\neq 2$; this is a library notion I did not read, presumably the number of ends of $G$. Then there is an element $v\in\mathbb{N}\cup\{\infty\}$, written $\mathbb{N}_\infty$, with two properties:
 > 
-> The definitions it uses are these. Write $[n]=\{0,\dots,n-1\}$.
+> (a) if, for some natural number $m$, $m$ is the largest element of $S_G=\{j\in\mathbb{N} : G \text{ has an obstructor cone map in dimension } j\}$, then $v=m+2$;
 > 
-> An obstructor of type $(m,n)$ consists of the following.
+> (b) if $S_G$ has no largest element (for instance if it is empty or unbounded), then $v=\infty$.
 > 
-> - A family $K$ of nonempty subsets of $[n]$ (the faces). If $s \in K$ and $\emptyset\neq s'\subseteq s$, then $s'\in K$. Every face has at most $m+1$ elements.
-> - A finite set $Z$ of ordered pairs $(\sigma,\tau)$ of faces of $K$. In each pair, $\sigma$ and $\tau$ are disjoint, $|\sigma|+|\tau|=m+2$, and the reversed pair $(\tau,\sigma)$ is not in $Z$.
-> - (Cycle condition.) For all disjoint faces $s,t$ of $K$, of any sizes, an even number of pairs $(\sigma,\tau)\in Z$ are incident to $(s,t)$. Here $(\sigma,\tau)$ is incident to $(s,t)$ if one of the following holds:
->   1. $s\subseteq\sigma$, $|\sigma|=|s|+1$ and $\tau=t$;
->   2. $\sigma=s$, $t\subseteq\tau$ and $|\tau|=|t|+1$;
->   3. $t\subseteq\sigma$, $|\sigma|=|t|+1$ and $\tau=s$;
->   4. $\sigma=t$, $s\subseteq\tau$ and $|\tau|=|s|+1$.
-> - (Odd intersection.) There is a map $f:[n]\to\mathbb{R}^m$ with two properties. First, for every $s\subseteq[n]$ with $|s|\le m+1$, the points $f(i)$, $i\in s$, are affinely independent. Second, the number of pairs $(\sigma,\tau)\in Z$ with $\operatorname{conv} f(\sigma)\cap\operatorname{conv} f(\tau)\neq\emptyset$ is odd.
-> - (Vertex parity.) For every face $s$ with $|s|=m+1$, the number of pairs in $Z$ of the form $(s,\{v\})$ or $(\{v\},s)$ is even.
+> The axiom asserts nothing else about $v$. The quantity $\mathrm{obdim}(G)$ is defined as $0$ if $G$ is finite, as $1$ if $G$ is infinite with end count $2$, and otherwise as this $v$. Since a largest element is unique when it exists, the assumption just says that this case split by (a) and (b) gives a well-defined value.
 > 
-> For $s\subseteq[n]$, let $C_s=\{x\in\mathbb{R}^n : x_i\ge 0 \text{ for all } i,\ x_i=0 \text{ for } i\notin s\}$.
+> "$G$ has an obstructor cone map in dimension $m$" means: there exist natural numbers $n,k$ and data (1)–(4) satisfying conditions (i)–(vi) below.
 > 
-> A group $G$ has an obstructor cone map in dimension $m$ if there exist the following data:
+> (1) An "$m$-obstructor" $K$ on the vertex set $\{1,\dots,n\}$. This consists of:
+> - an abstract simplicial complex $L$ on $\{1,\dots,n\}$, all of whose faces have at most $m+2$ vertices (I did not read the library definition of this complex type);
+> - a finite set $\mathcal P$ of ordered pairs $(\sigma,\tau)$ of faces of $L$ with $\sigma\cap\tau=\emptyset$ and $|\sigma|+|\tau|=m+2$, such that $(\tau,\sigma)\notin\mathcal P$ whenever $(\sigma,\tau)\in\mathcal P$.
 > 
-> - natural numbers $n$ and $k$;
-> - an obstructor $(K,Z)$ of type $(m,n)$;
-> - a family of $k$ elements generating $G$, which defines the word length $|\cdot|$ (words in the generators and their inverses);
-> - a geometric simplicial complex $T$ in $\mathbb{R}^n$, possibly with infinitely many simplices;
-> - a map $\varphi$ from the vertex set $V(T)$ to $G$.
+> It must satisfy three further conditions:
+> - Cycle condition: for all disjoint faces $s,t$ of $L$, an even number of pairs $(\sigma,\tau)\in\mathcal P$ are "incident" to $(s,t)$. Incident means one of four cases: $s$ is a codimension-one subset of $\sigma$ and $t=\tau$; or $s=\sigma$ and $t$ is a codimension-one subset of $\tau$; or the same two cases with $s$ and $t$ swapped.
+> - Odd intersection: there is a map $f:\{1,\dots,n\}\to\mathbb{R}^m$ such that every set of at most $m+1$ vertices goes to affinely independent points, and an odd number of pairs $(\sigma,\tau)\in\mathcal P$ have $\mathrm{conv} f(\sigma)\cap\mathrm{conv} f(\tau)\neq\emptyset$.
+> - Vertex parity: for each face $s$ of $L$ with $|s|=m+1$, an even number of pairs in $\mathcal P$ have the form $(s,\{v\})$ or $(\{v\},s)$.
 > 
-> These data must satisfy the following conditions.
+> (2) A generating family $P$ of $G$ indexed by $\{1,\dots,k\}$.
 > 
-> 1. The underlying space of $T$ equals $\bigcup_{s\in K} C_s$.
-> 2. For each $s\in K$, $C_s$ is the union of the convex hulls of those simplices of $T$ whose convex hull lies in $C_s$.
-> 3. Every compact subset of $\mathbb{R}^n$ meets the convex hulls of only finitely many simplices of $T$.
-> 4. The 1‑skeleton graph of $T$ is connected. Its vertices are $V(T)$, and distinct $x,y$ are adjacent when $\{x,y\}$ is a simplex.
-> 5. Give $V(T)$ the graph‑distance metric and $G$ the word metric. Then $\varphi$ is a proper map and is Lipschitz for some constant $L\ge 0$. Both metrics are discrete, so properness amounts to every finite set having a finite preimage.
-> 6. Take any disjoint faces $s,t$ of $K$ and any $R\in\mathbb{N}$. Then there is $r\in\mathbb{R}$ such that $|\varphi(x)^{-1}\varphi(y)|\ge R$ for all vertices $x\in C_s$, $y\in C_t$ with $\|x\|_\infty\ge r$ and $\|y\|_\infty\ge r$.
+> (3) A geometric simplicial complex $T$ in $\mathbb{R}^n$.
 > 
-> Let $S_G$ be the set of $j\in\mathbb{N}$ for which $G$ has an obstructor cone map in dimension $j$. Let $e(G)$ be the number of ends of $G$ (the library's end count). The four conditions on $v$ are:
+> (4) A map $\phi:\mathrm{Vert}(T)\to G$.
 > 
-> - (a) if $G$ is finite, then $v=0$;
-> - (b) if $G$ is infinite and $e(G)=2$, then $v=1$;
-> - (c) if $G$ is infinite, $e(G)\neq 2$, and $S_G$ has a greatest element $m$, then $v=m+2$;
-> - (d) if $G$ is infinite, $e(G)\neq 2$, and $S_G$ has no greatest element (it is empty or unbounded), then $v=\infty$.
+> For each $s\subseteq\{1,\dots,n\}$, write $C_s=\{x\in\mathbb{R}^n : x_i\ge 0 \text{ for all } i,\ x_i=0 \text{ for } i\notin s\}$. The conditions are:
+> 
+> (i) The underlying space of $T$ is $\bigcup_{s\in L}C_s$.
+> 
+> (ii) Each $C_s$ with $s\in L$ is the union of the closed simplices of $T$ contained in it.
+> 
+> (iii) Every compact subset of $\mathbb{R}^n$ meets only finitely many simplices of $T$.
+> 
+> (iv) Let $\Gamma$ be the 1-skeleton graph of $T$: vertices $x\neq y$ are adjacent when $\{x,y\}$ is a face of $T$. Then $\Gamma$ is connected.
+> 
+> (v) Give $\mathrm{Vert}(T)$ the path metric of $\Gamma$, and give $G$ the word norm of $P$ (word length as defined in the library). Then $\phi$ is a proper map and is Lipschitz.
+> 
+> (vi) For all disjoint faces $s,t$ of $L$ and every $R\in\mathbb{N}$, there is a real $r$ with the following property. If $x,y$ are vertices of $T$ with $x\in C_s$, $y\in C_t$, $\|x\|\ge r$ and $\|y\|\ge r$, then the word length of $\phi(x)^{-1}\phi(y)$ is at least $R$. Here $\|\cdot\|$ is the sup norm on $\mathbb{R}^n$.
 
 ### theorem: obdim ≤ actdim
 
@@ -5798,50 +5816,50 @@ axiom obdim_le_actdim (G : Type*) [Group G] [Group.FG G] :
 
 Independent reading of the Lean statement:
 
-> Let $G$ be a finitely generated group. The axiom asserts the inequality $\operatorname{obdim}(G)\le\operatorname{actdim}(G)$ in $\mathbb{N}\cup\{\infty\}$, where the two sides are as follows.
+> The axiom asserts that for every finitely generated group $G$, $\operatorname{obdim}(G) \le \operatorname{actdim}(G)$ in $\mathbb{N}\cup\{\infty\}$. The two sides are defined as follows.
 > 
-> **The right-hand side, $\operatorname{actdim}(G)$.** It is the infimum, in $\mathbb{N}\cup\{\infty\}$, of the natural numbers $n$ for which there is a space $X$ and an action of $G$ on $X$ such that:
-> - $X$ is Hausdorff and second countable;
-> - $X$ has an atlas of charts modelled on $\mathbb{R}^n$, so $X$ is a topological $n$-manifold without boundary (no smoothness is required);
-> - $X$ is contractible;
-> - each element of $G$ acts by a continuous map;
-> - the action is properly discontinuous: for any compact $K,L\subseteq X$, only finitely many $g$ satisfy $gK\cap L\neq\emptyset$.
+> The right-hand side, $\operatorname{actdim}(G)$, is the infimum in $\mathbb{N}\cup\{\infty\}$ of all $n\in\mathbb{N}$ for which there is a space $X$ such that:
+> 1. $X$ is Hausdorff and second countable.
+> 2. $X$ has an atlas of charts modelled on $\mathbb{R}^n$. These are topological charts only: no smoothness, and no boundary.
+> 3. $X$ is contractible.
+> 4. $G$ acts on $X$ so that each $g\in G$ is continuous.
+> 5. The action is properly discontinuous: for compact $K,L\subseteq X$, only finitely many $g$ satisfy $gK\cap L\neq\emptyset$.
 > 
-> The action does not have to be cocompact or faithful. If no such $n$ exists, then $\operatorname{actdim}(G)=\infty$.
+> The action need not be faithful. If no such $n$ exists, $\operatorname{actdim}(G)=\infty$.
 > 
-> **The left-hand side, $\operatorname{obdim}(G)$.** It is the value field of an object, $\operatorname{obdimData}(G)$, that is left undefined in the development. Nothing is known about this object except its type. That type does, however, force the value:
-> - $\operatorname{obdim}(G)=0$ if $G$ is finite.
-> - $\operatorname{obdim}(G)=1$ if $G$ is infinite and has exactly $2$ ends. The end count is the number of ends of the Cayley graph of $G$ with respect to any finite generating set.
-> - If $G$ is infinite and does not have exactly $2$ ends, let $M=\{m\in\mathbb{N} : \mathcal{H}(G,m)\}$, where $\mathcal{H}(G,m)$ is the property defined below. If $M$ has a greatest element $m$, then $\operatorname{obdim}(G)=m+2$. If $M$ has no greatest element (for instance if $M$ is empty or unbounded), then $\operatorname{obdim}(G)=\infty$.
+> The left-hand side, $\operatorname{obdim}(G)$, is defined by cases:
+> - $0$ if $G$ is finite;
+> - $1$ if $G$ is infinite and has exactly $2$ ends;
+> - otherwise, the value attached to $G$ by a construction that has no definition in the source and is unspecified.
 > 
-> **The obstructor complexes used in $\mathcal{H}$.** For $m,n\in\mathbb{N}$, an "obstructor of dimension $m$ on $n$ vertices" consists of an abstract simplicial complex $K$ and a finite set $\Pi$ of ordered pairs of faces of $K$, with the following properties.
-> - The vertex set of $K$ is $\{0,\dots,n-1\}$. Faces are nonempty and closed under passing to nonempty subsets. Every face has at most $m+1$ vertices.
-> - Each pair $(\sigma,\tau)\in\Pi$ consists of disjoint faces with $|\sigma|+|\tau|=m+2$, and $(\tau,\sigma)\notin\Pi$.
-> - (Cycle condition.) Call a pair of faces $(s,t)$ incident to $(\sigma,\tau)$ if one of the following holds:
->   - $s\subset\sigma$ with $|s|+1=|\sigma|$ and $t=\tau$;
->   - $s=\sigma$ and $t\subset\tau$ with $|t|+1=|\tau|$;
->   - the same two conditions with the roles of $s$ and $t$ swapped.
+> That unspecified construction must still satisfy two stated requirements, and together they fix its value completely. Let $M=\{m\in\mathbb{N} : G$ admits an $m$-obstructor cone map$\}$. If $M$ has a greatest element $m$, the value is $m+2$. Otherwise the value is $\infty$. This includes the case $M=\emptyset$, so an infinite group without two ends that has no obstructor cone maps at all gets $\operatorname{obdim}(G)=\infty$.
 > 
->   Then for all disjoint faces $s,t$ of $K$, the number of pairs in $\Pi$ to which $(s,t)$ is incident is even.
-> - (Odd intersection.) There is a map $\phi:\{0,\dots,n-1\}\to\mathbb{R}^m$ such that the images of any at most $m+1$ vertices are affinely independent, and the number of $(\sigma,\tau)\in\Pi$ with $\operatorname{conv}\phi(\sigma)\cap\operatorname{conv}\phi(\tau)\neq\emptyset$ is odd.
-> - (Vertex parity.) For each face $s$ with $|s|=m+1$, the number of pairs in $\Pi$ of the form $(s,\{v\})$ or $(\{v\},s)$ is even.
+> An $m$-obstructor on $n$ vertices consists of the following data:
+> - An abstract simplicial complex $K$ on $\{1,\dots,n\}$ (faces are nonempty and closed under passing to nonempty subsets), each face having at most $m+1$ vertices.
+> - A finite set $\Pi$ of ordered pairs $(\sigma,\tau)$ of disjoint faces of $K$ with $|\sigma|+|\tau|=m+2$, such that $(\sigma,\tau)\in\Pi$ implies $(\tau,\sigma)\notin\Pi$.
+> - A cycle condition: for all disjoint faces $s,t$, the number of $(\sigma,\tau)\in\Pi$ satisfying at least one of the following is even:
+>   - $s\subset\sigma$ with $|\sigma|=|s|+1$ and $\tau=t$;
+>   - $s=\sigma$ with $t\subset\tau$ and $|\tau|=|t|+1$;
+>   - $t\subset\sigma$ with $|\sigma|=|t|+1$ and $\tau=s$;
+>   - $t=\sigma$ with $s\subset\tau$ and $|\tau|=|s|+1$.
+> - An odd-intersection condition: there is a map $f:\{1,\dots,n\}\to\mathbb{R}^m$ under which every set of at most $m+1$ vertices goes to an affinely independent family, and the number of pairs in $\Pi$ with $\operatorname{conv} f(\sigma)\cap\operatorname{conv} f(\tau)\neq\emptyset$ is odd.
+> - A vertex-parity condition: for each face $s$ with $|s|=m+1$, the number of pairs in $\Pi$ of the form $(s,\{v\})$ or $(\{v\},s)$ is even.
 > 
-> **The property $\mathcal{H}(G,m)$.** For a face $s$, let $C(s)=\{x\in\mathbb{R}^n: x_i\ge 0 \text{ for all } i,\ x_i=0 \text{ for } i\notin s\}$. Then $\mathcal{H}(G,m)$ means that there exist all of the following:
-> - natural numbers $n,k$;
-> - an obstructor $(K,\Pi)$ of dimension $m$ on $n$ vertices;
-> - a generating family $P$ of $G$ indexed by $k$ elements, with word length $|\cdot|_P$;
+> For a subset $s$ of the vertices, let $C_s=\{x\in\mathbb{R}^n : x\ge 0$ coordinatewise, and $x_i=0$ for $i\notin s\}$.
+> 
+> $G$ admits an $m$-obstructor cone map if there exist all of the following:
+> - an $m$-obstructor $(K,\Pi)$ on $n$ vertices;
+> - a finite generating family of $G$, with its word length $|\cdot|$ and word metric;
 > - a geometric simplicial complex $T$ in $\mathbb{R}^n$;
 > - a map $f$ from the vertex set of $T$ to $G$.
 > 
-> These must satisfy:
-> 1. The underlying space of $T$ equals $\bigcup_{s\in K}C(s)$.
-> 2. Each $C(s)$, for $s\in K$, is the union of the closed simplices of $T$ contained in it.
-> 3. Every compact subset of $\mathbb{R}^n$ meets only finitely many simplices of $T$.
-> 4. The 1-skeleton graph $\Gamma$ of $T$ is connected.
-> 5. Give the vertices of $T$ the path metric of $\Gamma$, and give $G$ the metric induced by the word-length norm of $P$. Then $f$ is a proper map and is Lipschitz.
-> 6. For all disjoint faces $s,t$ of $K$ and every $R\in\mathbb{N}$, there is $r\in\mathbb{R}$ such that $|f(x)^{-1}f(y)|_P\ge R$ for all vertices $x\in C(s)$ and $y\in C(t)$ of $T$ whose sup-norms are both at least $r$.
-> 
-> **The assertion.** For every finitely generated group $G$, the value of $\operatorname{obdim}(G)$ fixed by the cases above is at most the infimum of the dimensions $n$ of contractible, Hausdorff, second countable topological $n$-manifolds on which $G$ acts properly discontinuously by continuous maps.
+> These must satisfy six conditions:
+> 1. The underlying space of $T$ is $\bigcup_{s\in K}C_s$.
+> 2. Each $C_s$ with $s\in K$ is the union of the simplices of $T$ contained in it.
+> 3. Every compact set meets only finitely many simplices of $T$.
+> 4. The graph on the vertices of $T$, with an edge whenever the two vertices span a face, is connected.
+> 5. With the vertices carrying the path metric of this graph, $f$ is proper and Lipschitz.
+> 6. For all disjoint faces $s,t$ of $K$ and every $R\in\mathbb{N}$, there is $r\in\mathbb{R}$ such that every vertex $x\in C_s$ and every vertex $y\in C_t$ with sup-norms $\|x\|,\|y\|\ge r$ satisfy $|f(x)^{-1}f(y)|\ge R$.
 
 ### theorem: obdim of finite-index subgroups
 
@@ -5862,45 +5880,46 @@ axiom obdim_eq_of_quasiIsometry {G H : Type*} [Group G] [Group H]
 
 Independent reading of the Lean statement:
 
-> The axiom states the following. Let $G$ and $H$ be finitely generated groups. Let $S\subseteq G$ and $T\subseteq H$ be finite symmetric generating sets: each is finite, contains the identity, equals its own set of inverses, and generates its group. Give $G$ the word metric $d_S(x,y)=|x^{-1}y|_S$, where $|\cdot|_S$ is word length with respect to $S$. Give $H$ the word metric $d_T$ defined the same way.
+> For finitely generated groups $G$ and $H$: if $G$ and $H$ are quasi-isometric for some word metrics coming from finite symmetric generating sets, then $\operatorname{obdim} G = \operatorname{obdim} H$ in $\mathbb N\cup\{\infty\}$.
 > 
-> Suppose there are a map $f\colon G\to H$ and real numbers $L,C$ such that $f$ is an $(L,C)$-quasi-isometry. This means:
-> - $L\ge 1$ and $C\ge 0$;
-> - for all $x,x'\in G$, $L^{-1}d_S(x,x')-C\le d_T(f(x),f(x'))\le L\,d_S(x,x')+C$;
-> - every $y\in H$ satisfies $d_T(f(x),y)\le C$ for some $x\in G$.
+> **Hypotheses.**
+> - $G$ and $H$ are finitely generated groups.
+> - $S\subseteq G$ and $T\subseteq H$ are finite subsets that contain the identity, are closed under inverses, and generate their groups.
+> - Each group carries the word metric $d_S$, respectively $d_T$. This is the metric $d_S(g,h)=$ "Cayley word distance with respect to $S$" (the project's cayleyWordDist).
+> - There are a map $f\colon G\to H$ and real constants $L, C$ such that $f$ is an $(L,C)$-quasi-isometry from $(G,d_S)$ to $(H,d_T)$. That is:
+>   - $f$ is an $(L,C)$-quasi-isometric embedding. I did not read the source of this notion; it is presumably the usual two-sided estimate $\tfrac1L d_S(x,y)-C\le d_T(f(x),f(y))\le L\,d_S(x,y)+C$.
+>   - Every $y\in H$ is within distance $C$ of some $f(x)$.
 > 
-> Then $\operatorname{obdim}(G)=\operatorname{obdim}(H)$, an equality in $\mathbb N\cup\{\infty\}$.
+> **Definition of $\operatorname{obdim}$.** For a finitely generated group $\Gamma$:
+> - $\operatorname{obdim}\Gamma=0$ if $\Gamma$ is finite.
+> - $\operatorname{obdim}\Gamma=1$ if $\Gamma$ is infinite and the project quantity "groupEndCount" of $\Gamma$ equals $2$. I did not read its definition; the name suggests the number of ends.
+> - Otherwise $\operatorname{obdim}\Gamma$ is the value field of an object (obdimData) that has no definition and is unspecified. Its type still forces the value:
+>   - if the set $\{m\in\mathbb N : \Gamma \text{ has an obstructor cone map in dimension } m\}$ has a greatest element $m$, the value is $m+2$;
+>   - if it has no greatest element (for example, if it is empty or unbounded), the value is $\infty$.
 > 
-> Here $\operatorname{obdim}(G)$ is the value field of an object $\operatorname{obdimData}(G)$ that has no definition: it is an unspecified element of the record type below. The value is still pinned down, because the record's fields cover every case:
-> - If $G$ is finite, the value is $0$.
-> - If $G$ is infinite and has exactly $2$ ends, the value is $1$.
-> - If $G$ is infinite with end count $\neq 2$, and the set $\{j\in\mathbb N : \text{HasObstructorConeMap}(G,j)\}$ has a greatest element $m$, the value is $m+2$.
-> - If $G$ is infinite with end count $\neq 2$ and that set has no greatest element (including when it is empty), the value is $\infty$.
+> So in this case $\operatorname{obdim}$ is determined despite the missing definition.
 > 
-> The end count is the library's number of ends of $G$, which for finitely generated groups agrees with the number of ends of a Cayley graph with respect to any finite generating set.
+> **Definition of an obstructor cone map in dimension $m$.** This holds when there exist the following data.
 > 
-> $\text{HasObstructorConeMap}(G,m)$ means that all of the following exist:
-> - natural numbers $n,k$;
-> - a finite generating family of $G$ indexed by $k$ elements, used for word length and the associated norm on $G$;
-> - an "$m$-dimensional BKK obstructor" $K$ on the vertex set $\{1,\dots,n\}$ (described next);
-> - a simplicial complex $\mathcal T$ in $\mathbb R^n$;
-> - a map $\phi$ from the vertices of $\mathcal T$ to $G$.
+> 1. Natural numbers $n,k$ and a generating family of $\Gamma$ indexed by $\{1,\dots,k\}$, with its word length $|\cdot|$.
+> 2. A combinatorial "obstructor" $K$ on the vertex set $\{1,\dots,n\}$:
+>    - an abstract simplicial complex whose faces have at most $m+2$ vertices;
+>    - a finite set of ordered pairs $(\sigma,\tau)$ of disjoint faces with $|\sigma|+|\tau|=m+2$, never containing both $(\sigma,\tau)$ and $(\tau,\sigma)$.
+> 3. These pairs satisfy three conditions:
+>    - **Cycle condition:** for disjoint faces $s,t$, an even number of pairs are boundary-incident to $(s,t)$ in the specified sense (one of $s,t$ is a codimension-one subface of one entry and the other equals the other entry).
+>    - **Odd-intersection condition:** some map $\{1,\dots,n\}\to\mathbb R^m$ sends every set of at most $m+1$ vertices to affinely independent points, and an odd number of pairs have intersecting convex hulls of their images.
+>    - **Parity condition:** for every face with $m+1$ vertices, the number of pairs consisting of it and a single vertex is even.
+> 4. A simplicial complex $\mathcal T$ in $\mathbb R^n$ with the following properties:
+>    - its underlying space is the union of the cones $\{x\ge 0,\ x_i=0 \text{ for } i\notin s\}$ over faces $s$ of $K$;
+>    - each such cone is the union of the simplices of $\mathcal T$ contained in it;
+>    - $\mathcal T$ is locally finite on compact sets;
+>    - its 1-skeleton graph on the vertices is connected.
+> 5. A map $\varphi$ from the vertices of $\mathcal T$ to $\Gamma$ that is proper and Lipschitz, for the graph metric on the vertices and the word norm on $\Gamma$.
+> 6. A divergence condition: for disjoint faces $s,t$ and every $R\in\mathbb N$ there is $r$ such that $|\varphi(x)^{-1}\varphi(y)|\ge R$ whenever:
+>    - $x$ is a vertex in the cone of $s$ and $y$ a vertex in the cone of $t$;
+>    - $\|x\|,\|y\|\ge r$.
 > 
-> An $m$-dimensional BKK obstructor $K$ consists of an abstract simplicial complex on $\{1,\dots,n\}$ whose faces have at most $m+1$ vertices, together with a finite set $P$ of ordered pairs $(\sigma,\tau)$ such that:
-> - in each pair, $\sigma$ and $\tau$ are disjoint faces with $|\sigma|+|\tau|=m+2$, and $(\tau,\sigma)\notin P$;
-> - for any two disjoint faces $s,t$, an even number of pairs in $P$ are obtained from $(s,t)$ or $(t,s)$ by adding one vertex to one coordinate;
-> - some map $\{1,\dots,n\}\to\mathbb R^m$ sends every set of at most $m+1$ vertices to an affinely independent set, and makes the convex hulls of $\sigma$ and $\tau$ intersect for an odd number of pairs $(\sigma,\tau)\in P$;
-> - for every face $s$ with $m+1$ vertices, an even number of pairs in $P$ consist of $s$ and a singleton.
-> 
-> The complex $\mathcal T$ and the map $\phi$ must satisfy:
-> - The underlying space of $\mathcal T$ is the union of the coordinate cones $\{x\ge 0 : x_i=0 \text{ for } i\notin s\}$ over the faces $s$ of $K$.
-> - Each such cone is the union of the simplices of $\mathcal T$ contained in it.
-> - $\mathcal T$ is locally finite: only finitely many simplices meet any compact set.
-> - The 1-skeleton graph of $\mathcal T$ is connected.
-> - With the graph metric on the vertices, $\phi$ is proper and Lipschitz with respect to the word norm on $G$.
-> - For any disjoint faces $s,t$ of $K$ and any $R\in\mathbb N$ there is an $r$ such that vertices $x$ in the cone of $s$ and $y$ in the cone of $t$, both of Euclidean norm at least $r$, satisfy $|\phi(x)^{-1}\phi(y)|\ge R$.
-> 
-> So the axiom says this quantity is a quasi-isometry invariant of finitely generated groups with word metrics coming from finite symmetric generating sets containing $1$.
+> **Conclusion.** Under the hypotheses above, $\operatorname{obdim} G=\operatorname{obdim} H$, as elements of $\mathbb N\cup\{\infty\}$.
 
 ### theorem: Despotović: obdim of the mapping class group
 
@@ -5916,42 +5935,46 @@ axiom mcg_obdim_eq (g : ℕ) (hg : 2 ≤ g) :
 
 Independent reading of the Lean statement:
 
-> For every natural number $g \ge 2$, write $G_g$ for the group named WeilPetersson.MappingClassGroup $g$. I could not find its definition in the available sources. The name suggests the mapping class group of a closed orientable surface of genus $g$, but that is not confirmed. $G_g$ is treated as finitely generated, using the result mcg_fg, which is stated with its proof left as "sorry". The axiom asserts that $\mathrm{obdim}(G_g) = 6g-6$, as an element of $\mathbb{N}\cup\{\infty\}$. Since $g \ge 2$, the natural-number subtraction is the ordinary one.
+> The axiom states that for every natural number $g \ge 2$, the group $G_g$ given by WeilPetersson.MappingClassGroup $g$ has $\operatorname{obdim}(G_g) = 6g-6$, as an element of $\mathbb{N}\cup\{\infty\}$. I could not find the definition of WeilPetersson.MappingClassGroup in the searchable libraries, so I cannot confirm which group $G_g$ is. The name suggests the mapping class group of a closed orientable surface of genus $g$, but the source does not show this. Finite generation of $G_g$ is supplied by a lemma whose proof is omitted. Only the fact of finite generation matters, so the axiom does not depend on that proof.
 > 
-> The function obdim reads off the value field of obdimData, and obdimData has no definition. Its type still pins the value down, because any such data must satisfy four rules for a finitely generated group $G$:
+> **How $\operatorname{obdim}$ is defined.** For a finitely generated group $G$:
+> - $\operatorname{obdim}(G) = 0$ if $G$ is finite.
+> - $\operatorname{obdim}(G) = 1$ if $G$ is infinite and its number of ends is $2$. The number of ends is defined in the library via pair end counts; a library theorem equates it with the number of ends of the Cayley graph for any finite generating set.
+> - Otherwise, $\operatorname{obdim}(G)$ is the value field of an object (obdimData) whose definition is omitted. That object is still pinned down by its two required properties:
+>   - if the set $M(G) = \{ j \in \mathbb{N} : G \text{ has an obstructor cone map in dimension } j\}$ has a largest element $m$, the value is $m+2$;
+>   - if $M(G)$ has no largest element (including when it is empty), the value is $\infty$.
 > 
-> - If $G$ is finite, the value is $0$.
-> - If $G$ is infinite and has exactly $2$ ends, the value is $1$.
-> - If $G$ is infinite, its end count is not $2$, and the set $\{j \in \mathbb{N} : \mathcal{H}(G,j)\}$ has a greatest element $m$, the value is $m+2$.
-> - If $G$ is infinite, its end count is not $2$, and that set has no greatest element, the value is $\infty$.
+> **Consequence for $G_g$.** Since $6g-6 \ge 6$, the axiom implies three things:
+> 1. $G_g$ is infinite.
+> 2. $G_g$ does not have exactly two ends.
+> 3. $M(G_g)$ has a largest element, and that element is exactly $6g-8$.
 > 
-> Here the end count is groupEndCount, a number in $\mathbb{N}\cup\{\infty\}$ which a library lemma shows equals the number of ends of a Cayley graph for a finite generating set. Because $6g-6 \ge 6$ is finite and differs from $0$ and $1$, the axiom is equivalent to three claims: $G_g$ is infinite, its number of ends is not $2$, and the greatest $j$ for which $\mathcal{H}(G_g,j)$ holds is exactly $6g-8$.
-> 
-> For a group $G$ and $m \in \mathbb{N}$, the property $\mathcal{H}(G,m)$ says that there exist the following data:
-> 
-> - natural numbers $n$ and $k$;
-> - an "obstructor" $K$ of dimension $m$ on the vertex set $\{1,\dots,n\}$ (described below);
-> - a generating family of $G$ indexed by $\{1,\dots,k\}$, giving a word length $|\cdot|$ and word metric on $G$;
+> **Obstructor cone map.** "$G$ has an obstructor cone map in dimension $j$" means there exist the following data:
+> - natural numbers $n, k$;
+> - a combinatorial obstructor $K$ of dimension $j$ on the vertex set $\{1,\dots,n\}$ (defined below);
+> - a family of $k$ generators of $G$, giving a word length and the associated word metric on $G$;
 > - a geometric simplicial complex $T$ in $\mathbb{R}^n$;
 > - a map $f$ from the vertices of $T$ to $G$.
 > 
-> These data must satisfy six conditions:
+> For a face $s$ of $K$, let $C_s = \{x \in \mathbb{R}^n : x_i \ge 0 \text{ for all } i,\ x_i = 0 \text{ for } i \notin s\}$, the coordinate cone on $s$. The data must satisfy:
+> 1. The underlying space of $T$ is $\bigcup_{s \in K} C_s$.
+> 2. Each $C_s$ is the union of the closed simplices of $T$ that it contains.
+> 3. $T$ is locally finite: every compact set meets only finitely many simplices.
+> 4. The 1-skeleton graph of $T$ is connected. Its vertices are those of $T$, and distinct $x, y$ are adjacent when $\{x,y\}$ is a face of $T$.
+> 5. Give the vertex set the graph-distance metric and $G$ the word metric. Then $f$ is proper and Lipschitz.
+> 6. For any two disjoint faces $s, t$ of $K$ and every $R \in \mathbb{N}$, there is a real $r$ with the following property. For all vertices $x \in C_s$ and $y \in C_t$ with $\|x\|, \|y\| \ge r$, the word length of $f(x)^{-1} f(y)$ is at least $R$. Here $\|\cdot\|$ is the sup norm on $\mathbb{R}^n$.
 > 
-> 1. For a face $s$, let $C_s = \{x \in \mathbb{R}^n : x_i \ge 0 \text{ for all } i,\ x_i = 0 \text{ for } i \notin s\}$. The underlying space of $T$ is the union of the cones $C_s$ over the faces $s$ of $K$.
-> 2. Each such $C_s$ is the union of the convex hulls of those simplices of $T$ whose convex hull lies in $C_s$.
-> 3. Every compact set meets only finitely many simplices of $T$.
-> 4. The 1-skeleton graph of $T$ is connected. Its vertices are those of $T$, and two vertices are adjacent when the pair forms a face.
-> 5. There is a metric on the vertices of $T$ equal to this graph's path distance. With respect to it and the word metric on $G$, $f$ is a proper map and is Lipschitz.
-> 6. For any two disjoint faces $s, t$ of $K$ and every $R \in \mathbb{N}$, there is $r \in \mathbb{R}$ such that $|f(x)^{-1}f(y)| \ge R$ for all vertices $x \in C_s$ and $y \in C_t$ with $\|x\| \ge r$ and $\|y\| \ge r$. The norm is the default one on $\mathbb{R}^n$, the sup norm.
+> **Combinatorial obstructor of dimension $j$ on $\{1,\dots,n\}$.** This consists of:
+> - an abstract simplicial complex $K$ on $\{1,\dots,n\}$ all of whose faces have at most $j+1$ vertices;
+> - a finite set $\mathcal{P}$ of ordered pairs $(\sigma,\tau)$ of disjoint faces of $K$ with $|\sigma| + |\tau| = j+2$, such that $\mathcal{P}$ never contains both $(\sigma,\tau)$ and $(\tau,\sigma)$.
 > 
-> An obstructor of dimension $m$ on $\{1,\dots,n\}$ consists of a simplicial complex $L$ on these vertices and a finite set $P$ of ordered pairs of faces. I assume the abstract-complex notion is the usual down-closed family of finite sets, since I did not check it. Every face of $L$ has at most $m+1$ elements. Each pair $(\sigma,\tau) \in P$ consists of disjoint faces of $L$ with $|\sigma|+|\tau| = m+2$, and $(\tau,\sigma) \notin P$. Three further conditions hold:
-> 
-> - Cycle condition: for all disjoint faces $s,t$ of $L$, the following number is even. It counts the pairs $(\sigma,\tau) \in P$ for which one of these holds:
->   - $s \subseteq \sigma$ with $|\sigma| = |s|+1$ and $\tau = t$;
->   - $\sigma = s$, $t \subseteq \tau$ with $|\tau| = |t|+1$;
->   - the same two conditions with $s$ and $t$ interchanged.
-> - Odd intersection: there is a map $\phi$ from $\{1,\dots,n\}$ to $\mathbb{R}^m$ under which any at most $m+1$ vertices have affinely independent images. Under this map, an odd number of pairs $(\sigma,\tau) \in P$ have convex hulls $\operatorname{conv}\phi(\sigma)$ and $\operatorname{conv}\phi(\tau)$ that intersect.
-> - Vertex parity: for each face $s$ with exactly $m+1$ elements, the number of pairs in $P$ of the form $(s,\{v\})$ or $(\{v\},s)$ is even.
+> $\mathcal{P}$ must satisfy three conditions:
+> 1. **Cycle condition.** For all disjoint faces $s, t$, an even number of pairs in $\mathcal{P}$ are incident to $(s,t)$. Here $(s,t)$ is incident to $(\sigma,\tau)$ if one of the following holds:
+>    - $s$ is a codimension-one face of $\sigma$ and $t = \tau$;
+>    - $s = \sigma$ and $t$ is a codimension-one face of $\tau$;
+>    - the same two conditions hold with the roles of $s$ and $t$ swapped.
+> 2. **Odd intersection.** There is a map $\varphi : \{1,\dots,n\} \to \mathbb{R}^j$ under which any at most $j+1$ points are affinely independent, such that an odd number of pairs $(\sigma,\tau) \in \mathcal{P}$ have $\operatorname{conv}\varphi(\sigma) \cap \operatorname{conv}\varphi(\tau) \neq \emptyset$.
+> 3. **Vertex parity.** For each face $s$ with exactly $j+1$ vertices, an even number of pairs in $\mathcal{P}$ have the form $(s,\{v\})$ or $(\{v\},s)$.
 
 ### definition: Projective compactifications
 
@@ -6199,48 +6222,43 @@ def QPCompactification.IsSNCBoundary (C : QPCompactification S) : Prop :=
 
 Independent reading of the Lean statement:
 
-> The construction is a set of definitions, not a theorem. It defines when a compactification has a "simple normal crossings boundary". It works as follows.
+> Here $C$ is a quasi-projective compactification datum attached to the smooth quasi-projective structure $S$ on the connected complex manifold $M$. It consists of a reduced projective $\mathbb C$-scheme $\overline X$ that contains the scheme $X$ underlying $S$ as a dense open subscheme. It also has a closed immersion $\overline X\hookrightarrow\mathbb P^N$ over $\mathbb C$ and homogeneous polynomials $f_1,\dots,f_r\in\mathbb C[z_0,\dots,z_N]$ that generate the ideal of this embedding. Finally, it has a bijection $\kappa$ from the $\mathbb C$-points of $\overline X$ onto the common zero set $Z=\{f_1=\dots=f_r=0\}\subseteq\mathbb P^N(\mathbb C)$.
 > 
-> **Setting.** $M$ is a connected complex manifold modelled on a finite-dimensional complex normed space $E$. $S$ is a smooth quasi-projective structure on $M$: an integral, smooth, quasi-projective $\mathbb{C}$-scheme $X$ together with a bijection $\iota$ from $M$ onto the $\mathbb{C}$-points of $X$, subject to the compatibility conditions in that structure.
+> Notation:
+> - $Z$ carries the subspace topology from $\mathbb P^N(\mathbb C)$. This is the space called the analytic space of $C$, and its points are written as points of $\mathbb P^N$.
+> - The inclusion $\iota_C:M\to Z$ sends $x$ to $\kappa$ of the image of $x$ under $X\hookrightarrow\overline X$.
+> - The boundary of $C$ is $\partial C = Z\setminus \iota_C(M)$.
+> - $\mathbb P^N(\mathbb C)$ is treated as a complex manifold modelled on $\mathbb C^N$, and maps into it are called holomorphic in that sense.
 > 
-> $C$ is a projective compactification of $S$ (a structure of type QPCompactification). It consists of:
-> - a dense compactification $j\colon X\hookrightarrow \bar X$, which is an open immersion, where $\bar X$ is reduced and projective over $\mathbb{C}$;
-> - a closed immersion of $\bar X$ into $\mathbb{P}^N$ over $\mathbb{C}$;
-> - homogeneous polynomials $f_1,\dots,f_r\in\mathbb{C}[z_0,\dots,z_N]$ that generate the ideal of the embedding;
-> - a bijection $\kappa$ from the $\mathbb{C}$-points of $\bar X$ onto the common zero set $Z=\{f_1=\dots=f_r=0\}\subseteq\mathbb{P}^N(\mathbb{C})$, with the further compatibility conditions listed in that structure.
+> A projective submanifold chart $R$ of $Z$ consists of the following data:
+> - an integer $d=\dim R\le N$;
+> - an open set $U\subseteq\mathbb P^N$ and an open set $V\subseteq\mathbb C^N$;
+> - a holomorphic diffeomorphism $\phi:U\to V$ (smooth of every order, with smooth inverse) such that, for $u\in U$, $u\in Z$ exactly when $\phi(u)_k=0$ for all $k\ge d$;
+> - a partial homeomorphism $\psi_R$ from $Z$ to $\mathbb C^d$ between open sets, with source $Z\cap U$, given by the first $d$ coordinates of $\phi$.
 > 
-> The "analytic space" of $C$ is $Z$ with the subspace topology of $\mathbb{P}^N(\mathbb{C})$; it is compact. The inclusion map $M\to Z$ is $x\mapsto\kappa(j(\iota(x)))$. The ambient map $Z\to\mathbb{P}^N(\mathbb{C})$ is the subset inclusion. $\mathbb{P}^N(\mathbb{C})$ carries its standard complex manifold structure, modelled on $\mathbb{C}^N$.
+> The definition being translated is the following. Let $D_1,\dots,D_m\subseteq Z$ be subsets and let $x\in Z$. An SNC boundary chart for $(D_j)$ at $x$ consists of:
+> - a projective submanifold chart $R$ of $Z$, with dimension $d$;
+> - a partial homeomorphism $\chi$ from $Z$ to $\mathbb C^d$ between open sets, whose source is contained in $Z\cap U_R$;
+> - an injective map $c$ from $J_x=\{j : x\in D_j\}$ into $\{1,\dots,d\}$.
 > 
-> **Boundary.** The boundary of $C$ is $\partial C = Z\setminus \operatorname{im}(M\to Z)$, the complement in $Z$ of the image of $M$.
+> These data satisfy the following conditions:
+> 1. The transition map $\chi\circ\psi_R^{-1}$ is complex-differentiable (holomorphic) on $\operatorname{target}(\psi_R)\cap\psi_R^{-1}(\operatorname{source}\chi)$.
+> 2. The composite $\chi^{-1}$ followed by the inclusion $Z\subseteq\mathbb P^N$ is holomorphic on $\operatorname{target}(\chi)$.
+> 3. $x$ lies in the source of $\chi$ and $\chi(x)=0$.
+> 4. For every $j\in J_x$ and every $y$ in the source of $\chi$: $y\in D_j$ if and only if the $c(j)$-th coordinate of $\chi(y)$ is $0$.
+> 5. For every $j\notin J_x$, $D_j$ is disjoint from the source of $\chi$.
 > 
-> **Submanifold charts.** A submanifold chart for $Z$ in $\mathbb{P}^N$ (the "reference") consists of:
-> - an integer $d\le N$;
-> - open sets $U\subseteq\mathbb{P}^N(\mathbb{C})$ and $V\subseteq\mathbb{C}^N$;
-> - a biholomorphism $\phi\colon U\to V$ such that, for $u\in U$, $u\in Z$ exactly when the coordinates $\phi(u)_k$ vanish for all $k\ge d$;
-> - a partial homeomorphism $\psi$ from $Z$ to $\mathbb{C}^d$ with source $Z\cap U$, given by $\psi(z)_i=\phi(z)_i$ for $i<d$.
+> The assertion that $C$ has SNC boundary means that all of the following data and conditions exist:
+> - $C$ is smooth, i.e. the structure morphism $\overline X\to\operatorname{Spec}\mathbb C$ is smooth.
+> - There are a natural number $m$ and subsets $D_1,\dots,D_m\subseteq Z$, each closed and connected (in particular nonempty).
+> - $\partial C=D_1\cup\dots\cup D_m$. With $m=0$ this is the case of empty boundary.
+> - For every boundary point $x\in\partial C$ there exists at least one SNC boundary chart for $(D_1,\dots,D_m)$ at $x$, as defined above.
 > 
-> **Adapted charts.** Let $D_1,\dots,D_m$ be subsets of $Z$ and $x\in Z$. An adapted chart at $x$ for $(D_j)$ consists of:
-> 1. a submanifold chart $(d,U,V,\phi,\psi)$ as above;
-> 2. a partial homeomorphism $\chi$ from $Z$ onto $\mathbb{C}^d$, with open source and open target, whose source lies inside the source of $\psi$;
-> 3. a holomorphic transition $\chi\circ\psi^{-1}$ on $\psi(\operatorname{source}\psi)\cap\psi^{-1}(\operatorname{source}\chi)$, as a map $\mathbb{C}^d\to\mathbb{C}^d$;
-> 4. a holomorphic map $\chi^{-1}$, viewed as a map from $\operatorname{target}\chi$ into $\mathbb{P}^N(\mathbb{C})$;
-> 5. the conditions that $x$ lies in the source of $\chi$ and $\chi(x)=0$;
-> 6. an injective map $c$ from $\{j : x\in D_j\}$ into $\{1,\dots,d\}$ such that, for every such $j$ and every $y$ in the source of $\chi$, $y\in D_j$ exactly when $\chi(y)_{c(j)}=0$;
-> 7. the condition that every $D_j$ with $x\notin D_j$ is disjoint from the source of $\chi$.
-> 
-> **SNC boundary data.** Such data for $C$ consist of:
-> - the requirement that $\bar X$ is smooth over $\mathbb{C}$;
-> - a natural number $m$, possibly $0$;
-> - subsets $D_1,\dots,D_m\subseteq Z$, each closed and connected (so in particular nonempty);
-> - the equality $\partial C=D_1\cup\dots\cup D_m$;
-> - for every boundary point $x\in\partial C$, the existence of at least one adapted chart at $x$ for $(D_j)$.
-> 
-> **The predicate.** "$C$ has SNC boundary" means that at least one such collection of data exists.
-> 
-> **What is not required.** This differs from the usual notion in several ways:
-> - The $D_j$ need not be distinct, irreducible or algebraic. They need only be closed and connected.
-> - Adapted charts are required only at boundary points.
-> - The dimension $d$ of each chart is not explicitly tied to $\dim M$ or to the local dimension of $\bar X$.
+> Several things are not required:
+> - The $D_j$ need not be pairwise distinct or irreducible.
+> - No relation is imposed between the chart dimension $d$ and the local dimension of $\overline X$.
+> - No charts are required at points of $\iota_C(M)$.
+> - Holomorphicity of $\chi$ is required only in the two senses stated in conditions 1 and 2.
 
 ### theorem: Existence of SNC compactifications
 
@@ -6296,44 +6314,46 @@ axiom QPCompactification.exists_boundaryBlowup_resolving_morphism
 
 Independent reading of the Lean statement:
 
-> Fix a finite-dimensional complex normed space $E$ and a connected complex manifold $M$ modelled on $E$, holomorphic in the sense of $C^\infty$ over $\mathbb C$. Let $S$ be a "smooth quasi-projective structure" on $M$. This consists of:
+> Fix the following data:
 > 
-> - an integral scheme $X = S.X_{\mathrm{alg}}$ over $\operatorname{Spec}\mathbb C$ that is smooth and quasi-projective over $\mathbb C$;
-> - a bijection $\iota\colon M \to X(\mathbb C)$ onto the $\mathbb C$-points (sections of $X \to \operatorname{Spec}\mathbb C$);
-> - the requirements that Zariski-open sets pull back to open sets of $M$, that regular functions pull back to holomorphic functions, and that every point of $M$ has a neighbourhood on which finitely many regular functions on an affine open form holomorphic coordinates.
+> - $E$, a finite-dimensional complex normed vector space.
+> - $M$, a connected complex manifold modelled on $E$.
+> - $S$, a smooth quasi-projective structure on $M$. Concretely, this is an integral scheme $X$ that is smooth and quasi-projective over $\operatorname{Spec}\mathbb C$, together with a bijection $\iota$ from $M$ to the $\mathbb C$-points of $X$. The bijection is compatible with the manifold structure: Zariski-open sets pull back to open sets, regular functions pull back to holomorphic functions, and near every point of $M$ some regular functions on an affine open give holomorphic coordinates.
+> - $C$, a "QP-compactification" of $S$. It consists of:
+>   - a compactification $j\colon X\hookrightarrow \bar X$ over $\operatorname{Spec}\mathbb C$, meaning $j$ is a quasi-compact open immersion and $p\colon \bar X\to\operatorname{Spec}\mathbb C$ is proper, with $p\circ j$ equal to the structure map of $X$;
+>   - the condition that $j$ is scheme-theoretically dense and $\bar X$ is reduced and projective over $\mathbb C$;
+>   - a closed embedding $\bar X\hookrightarrow\mathbb P^N_{\mathbb C}$ over $\mathbb C$;
+>   - homogeneous polynomials generating the ideal of the image;
+>   - an identification of the $\mathbb C$-points of $\bar X$ with their common zero locus in $\mathbb{P}^N(\mathbb{C})$, under which $M$ maps onto an open dense, embedded, holomorphic subset.
 > 
-> Let $C$ be a "QP-compactification" of $S$. This consists of:
+> Assume $C$ is smooth, i.e. $\bar X\to\operatorname{Spec}\mathbb C$ is smooth. Let $Y$ be an integral scheme that is projective over $\operatorname{Spec}\mathbb C$, and let $F\colon X\to Y$ be any morphism of $\mathbb C$-schemes.
 > 
-> - a dense compactification $j\colon X \hookrightarrow \bar X$ of $X \to \operatorname{Spec}\mathbb C$: $j$ is an open immersion with dense image and $\bar X \to \operatorname{Spec}\mathbb C$ is proper (this reading of the library's compactification type is assumed; I did not check its definition);
-> - the requirements that $\bar X$ is reduced and projective over $\mathbb C$;
-> - a closed immersion $\bar X \hookrightarrow \mathbb P^N_{\mathbb C}$ over $\mathbb C$;
-> - homogeneous polynomials that generate the ideal of the embedded image;
-> - a bijection $\kappa$ from $\bar X(\mathbb C)$ to their common zero locus in $\mathbb P^N(\mathbb C)$, compatible with coordinates;
-> - the requirement that $M$, sent into this zero locus through $\iota$, $j$ and $\kappa$, is an open, dense, holomorphic topological embedding, and that a map from a complex manifold into $M$ is holomorphic exactly when its composite into the ambient space is holomorphic.
+> The axiom asserts that there exist three things:
 > 
-> Assume $C$ is smooth, i.e. $\bar X$ is smooth over $\mathbb C$. Let $Y$ be any integral scheme that is projective over $\mathbb C$, and let $F\colon X \to Y$ be any morphism of $\mathbb C$-schemes.
+> - a second QP-compactification $C'$ of the same $S$, with open immersion $j'\colon X\hookrightarrow \bar X'$;
+> - a morphism of schemes $\mu\colon \bar X'\to\bar X$;
+> - a morphism of schemes $G\colon \bar X'\to Y$.
 > 
-> The axiom asserts that there exist:
-> 
-> - another QP-compactification $C'$ of $S$, with compactification $j'\colon X \hookrightarrow \bar X'$;
-> - a morphism of schemes $\mu\colon \bar X' \to \bar X$;
-> - a morphism of schemes $G\colon \bar X' \to Y$,
-> 
-> such that the following four conditions hold:
+> These satisfy four conditions:
 > 
 > 1. $\bar X'$ is smooth over $\mathbb C$.
-> 2. $\mu$ is a "smooth-center boundary blow-up". This means there is a morphism of compactifications $\nu\colon (j', \bar X') \to (j, \bar X)$ whose underlying scheme map is $\mu$. In addition, $\nu$ is a finite composite of steps $C_0' \to C_1' \to \dots \to C_k'$, where $C_0'$ is $C'$ and $C_k'$ is $C$ as compactifications of $X$, and $k = 0$ is allowed, in which case $\nu$ is the identity. Each step $C_i' \to C_{i+1}'$ satisfies the following:
->    - There is an ideal sheaf $I$ on the target compactification's scheme $\bar X_{i+1}$ that is "boundary-supported". Presumably this means its zero locus is disjoint from the image of $X$; the library definition was not available to check.
->    - $I$ is finitely generated on every affine open.
->    - The source compactification is isomorphic to the blow-up of $\bar X_{i+1}$ along $I$, regarded as a compactification of $X$.
->    - Under this isomorphism the step map is the blow-down map.
->    - The closed subscheme cut out by $I$ is smooth over $\mathbb C$.
-> 3. $G$ is a morphism over $\mathbb C$.
-> 4. $G \circ j' = F$, so $G$ extends $F$ from $X$ to all of $\bar X'$.
 > 
-> In short: given any smooth projective compactification $\bar X$ of $X$, every $\mathbb C$-morphism from $X$ to an integral projective $\mathbb C$-scheme $Y$ extends to a morphism $\bar X' \to Y$. Here $\bar X'$ is again a smooth QP-compactification of $S$, obtained from $\bar X$ by finitely many blow-ups along smooth centres supported in the boundary.
+> 2. $\mu$ is a composite of boundary blow-ups with smooth centres. More precisely, $\mu$ is the scheme map underlying a morphism of compactifications $\nu$ from $(\bar X',j',p')$ to $(\bar X,j,p)$, meaning $\mu\circ j'=j$ and $p\circ\mu=p'$. Moreover there are finitely many (possibly zero) compactifications of $X$ over $\mathbb C$,
+> $$C'=C_0\to C_1\to\cdots\to C_k=C,$$
+> with $\nu$ the composite of the maps, such that each step $C_i\to C_{i+1}$ has the following form. There is an ideal sheaf $\mathcal I$ on $\bar X_{i+1}$ such that:
+>    - $\mathcal I$ is finitely generated on every affine open;
+>    - the support of $\mathcal I$ lies in the boundary $\bar X_{i+1}\setminus j_{i+1}(X)$;
+>    - the closed subscheme $V(\mathcal I)$ is smooth over $\mathbb C$;
+>    - there is an isomorphism of compactifications from $C_i$ to the blow-up of $\bar X_{i+1}$ along $\mathcal I$. Here the blow-up carries the lifted open immersion of $X$ and the structure map obtained by composing to $\bar X_{i+1}$ and then to $\operatorname{Spec}\mathbb C$.
+>    - the map $C_i\to C_{i+1}$ equals this isomorphism followed by the blow-down map.
 > 
-> Unlike the companion axioms shown alongside it, this statement does not claim that the new boundary is a simple normal crossings divisor.
+>    The intermediate $C_i$ are only required to be compactifications of $X$ over $\mathbb C$. They need not be QP-compactifications, dense, or smooth.
+> 
+> 3. $G$ is a morphism over $\operatorname{Spec}\mathbb C$.
+> 
+> 4. $G\circ j'=F$.
+> 
+> In short, after finitely many blow-ups of $\bar X$ in smooth centres lying over the boundary, the morphism $F$ extends to the resulting smooth compactification. The axiom does not require the boundary of $C'$ to be a simple normal crossings divisor.
 
 ### theorem: Local model of a blow-up
 
@@ -6560,54 +6580,36 @@ axiom QPCompactification.bertini_completeLinearSystem (C : QPCompactification S)
 
 Independent reading of the Lean statement:
 
-> Throughout, $M$ is a connected complex manifold modelled on a finite-dimensional complex vector space $E$, so $\dim_{\mathbb C} M=\dim_{\mathbb C}E$. $S$ is a "smooth quasi-projective structure" on $M$. It consists of:
+> Let $M$ be a connected complex manifold modelled on a finite-dimensional complex vector space $E$, with $n=\dim_{\mathbb C}E$. Let $S$ be a smooth quasi-projective algebraic structure on $M$. This consists of an integral, smooth, quasi-projective $\mathbb C$-scheme $X$ together with a bijection $\iota$ from $M$ to the $\mathbb C$-points of $X$ (sections of $X\to\operatorname{Spec}\mathbb C$). It is required that preimages of Zariski-open sets are open, that regular functions are holomorphic, and that around every point there are local holomorphic coordinates given by regular functions on an affine open.
 > 
-> - an integral scheme $X$ that is smooth and quasi-projective over $\operatorname{Spec}\mathbb C$;
-> - a bijection $\iota$ from $M$ to the set of $\mathbb C$-points of $X$ (sections of $X\to\operatorname{Spec}\mathbb C$).
+> Let $C$ be a compactification of the kind defined in the development. This consists of:
+> - a dense compactification $j\colon X\hookrightarrow \bar X$ (an open immersion), where $\bar X$ is reduced and projective over $\mathbb C$;
+> - a closed immersion $\bar X\hookrightarrow\mathbb P^N_{\mathbb C}$ over $\mathbb C$;
+> - homogeneous polynomials $f_1,\dots,f_k\in\mathbb C[x_0,\dots,x_N]$ that generate the ideal of polynomials vanishing on the image of $\bar X$;
+> - a bijection $\kappa$ from the $\mathbb C$-points of $\bar X$ onto the common zero set $\bar X^{an}=\{f_1=\dots=f_k=0\}\subseteq\mathbb{CP}^N$, compatible with homogeneous coordinates.
 > 
-> These satisfy three conditions: preimages of Zariski-open sets are open; regular functions are holomorphic; and near each point there are algebraic functions on an affine open that give holomorphic coordinates.
+> Through $\kappa$, the manifold $M$ is an open, dense, holomorphic topological embedding into $\bar X^{an}$, and holomorphy of maps into $M$ can be tested in $\mathbb{CP}^N$.
 > 
-> $C$ is a "compactification datum" for $S$. It consists of:
+> Let $D$ be a simple-normal-crossings boundary structure on $C$. This means $\bar X\to\operatorname{Spec}\mathbb C$ is smooth, and the boundary $\bar X^{an}\setminus M$ is a finite union of closed connected sets $D_1,\dots,D_m$. Moreover, every boundary point $x$ has a chart of the following kind. It is a holomorphic chart of $\bar X^{an}$, compatible with a submanifold chart of $\bar X^{an}\subseteq\mathbb{CP}^N$, that is centred at $x$ (so $x\mapsto 0$). It assigns to each $D_j$ containing $x$ its own coordinate, with different $D_j$ getting different coordinates, so that on the chart domain $D_j$ is exactly the vanishing set of that coordinate. Every $D_j$ not containing $x$ is disjoint from the chart domain.
 > 
-> - a dense compactification $j\colon X\hookrightarrow \bar X$, where $j$ is an open immersion and $\bar X$ is reduced and projective over $\mathbb C$;
-> - a closed immersion $\epsilon\colon \bar X\to\mathbb P^N_{\mathbb C}$ over $\mathbb C$;
-> - homogeneous polynomials $f_1,\dots,f_k$ in $N+1$ variables that generate the homogeneous ideal of the image of $\epsilon$;
-> - a bijection $\kappa$ from the $\mathbb C$-points of $\bar X$ to the zero set $\bar X^{an}=V(f_1,\dots,f_k)\subset\mathbb P^N(\mathbb C)$, compatible with homogeneous coordinates.
+> The axiom assumes $n\ge 2$ and fixes an integer $d\ge 1$. Let $L$ be the pullback to $\bar X$ of the twisting sheaf $\mathcal O(d)$ on $\mathbb P^N_{\mathbb C}$. Its invertibility is itself a separate axiom of the development (bertiniAmbientTwist_invertible), not something proved. Let $V=\Gamma(\bar X,L)$, viewed as a complex vector space through $\mathbb C\to\Gamma(\bar X,\mathcal O_{\bar X})$.
 > 
-> The datum also requires that the induced map $M\to\bar X^{an}$ is an open, dense, holomorphic topological embedding, and that it detects holomorphy of maps into $M$.
+> For a point $[s]\in\mathbb P(V)$, write $s$ for the chosen nonzero representative. Let $H_s\subseteq\bar X$ be the closed subscheme cut out by the zero-locus ideal sheaf of $s$, i.e. the image of $L^\vee\to\mathcal O_{\bar X}$ induced by $s$. Let $Z_s\subseteq\bar X^{an}$ be the image under $\kappa$ of the $\mathbb C$-points of $H_s$. Call $[s]$ a "Bertini section" if both of the following hold:
+> 1. $H_s\to\operatorname{Spec}\mathbb C$ is smooth.
+> 2. For every $x\in Z_s$ there is a chart at $x$ of the kind described above for the family of $m+1$ sets $(Z_s,D_1,\dots,D_m)$. In other words, near each of its points, $Z_s$ is a coordinate hyperplane in a holomorphic chart in which the $D_j$ through that point are further, distinct coordinate hyperplanes, and the $D_j$ not through that point do not meet the chart domain.
 > 
-> $D$ is an "SNC boundary structure" for $C$. It consists of:
+> The axiom asserts that the following data exist:
+> - a natural number $r$ and a basis $b_1,\dots,b_r$ of $V$ (so in particular $V$ is finite-dimensional of dimension $r$);
+> - a natural number $e$;
+> - a homogeneous polynomial $F\in\mathbb C[y_1,\dots,y_r]$ of degree $e$.
 > 
-> - the condition that $\bar X$ is smooth over $\mathbb C$;
-> - closed, connected subsets $D_1,\dots,D_m\subset\bar X^{an}$ whose union is the boundary $\bar X^{an}\setminus M$;
-> - a simple-normal-crossings chart (defined in the next paragraph) at every boundary point.
+> They must satisfy:
+> - (a) $F$ does not vanish at the coordinate vector, with respect to $b$, of the representative of at least one point of $\mathbb P(V)$ (so $V\neq 0$ and $F\neq 0$);
+> - (b) every $[s]\in\mathbb P(V)$ at which $F$ does not vanish on the coordinates of its representative is a Bertini section.
 > 
-> For a family of subsets $A_0,\dots,A_m$ of $\bar X^{an}$, an SNC chart at $x$ consists of the following. First, a submanifold chart of $\bar X^{an}\subset\mathbb P^N(\mathbb C)$, that is, a biholomorphism from an open set of $\mathbb P^N$ to an open set of $\mathbb C^N$ that flattens $\bar X^{an}$ onto the first $n$ coordinates, inducing a chart $\bar X^{an}\supset U\to\mathbb C^n$. Second, a homeomorphism $\varphi$ from an open neighbourhood of $x$ (contained in that chart's domain) onto an open set of $\mathbb C^n$, satisfying:
+> Because $F$ is homogeneous, whether $F$ vanishes at a point does not depend on the representative chosen. So the conclusion says: the Bertini sections contain a nonempty Zariski-open subset of $\mathbb P(\Gamma(\bar X,L))$, namely the complement of a hypersurface. When $e=0$ and $F$ is a nonzero constant, this subset is all of $\mathbb P(V)$.
 > 
-> - $\varphi$ is holomorphic with respect to the intrinsic chart;
-> - $\varphi^{-1}$ is holomorphic as a map into $\mathbb P^N$;
-> - $\varphi(x)=0$;
-> - there is an injective assignment of a coordinate index $c(i)$ to each $i$ with $x\in A_i$, such that near $x$ the set $A_i$ is exactly $\{\varphi_{c(i)}=0\}$;
-> - every $A_i$ with $x\notin A_i$ is disjoint from the domain of $\varphi$.
-> 
-> Now fix $d\ge1$, and assume $\dim_{\mathbb C}E\ge 2$. Let $L=\epsilon^*\mathcal O_{\mathbb P^N}(d)$, the pullback of the $d$-th Serre twisting sheaf of $\operatorname{Proj}\mathbb C[x_0,\dots,x_N]$. Let $V=\Gamma(\bar X,L)$, made into a complex vector space through the structure map $\mathbb C\to\Gamma(\bar X,\mathcal O_{\bar X})$.
-> 
-> For a point $[s]\in\mathbb P(V)$, let $s$ be the fixed nonzero representative chosen for that point. Let $H_s\subset\bar X$ be the closed subscheme cut out by the zero-locus ideal sheaf of $s$ (locally generated by the local coordinate of $s$ in a trivialization of $L$). Let $Z_s=\kappa(\{\mathbb C\text{-points of }H_s\})\subset\bar X^{an}$. We call $[s]$ a "Bertini section" if both of the following hold:
-> 
-> 1. $H_s\to\operatorname{Spec}\mathbb C$ is a smooth morphism.
-> 2. At every point $x\in Z_s$ there is an SNC chart, in the sense above, for the family $(Z_s,D_1,\dots,D_m)$.
-> 
-> The axiom asserts the following:
-> 
-> 1. $V$ is finite-dimensional, with some basis $b_1,\dots,b_r$.
-> 2. There exist an integer $e\ge0$ and a homogeneous polynomial $F\in\mathbb C[y_1,\dots,y_r]$ of degree $e$ that does not vanish at the coordinates (in this basis) of the representative of at least one point of $\mathbb P(V)$.
-> 3. Every $[s]\in\mathbb P(V)$ at which $F$ does not vanish on the coordinates of its representative $s$ is a Bertini section.
-> 
-> So the axiom says that the Bertini sections contain a nonempty Zariski-open subset of the complete linear system $\mathbb P(\Gamma(\bar X,\epsilon^*\mathcal O(d)))$. The case $e=0$, where $F$ is a nonzero constant and every point qualifies, is allowed.
-> 
-> At the points $x\in Z_s$, condition 2 requires two things together. First, $Z_s$ is locally a coordinate hyperplane. Second, $Z_s$ and the boundary components through $x$ are distinct coordinate hyperplanes of one holomorphic chart, so they cross normally. Nothing is required at points outside $Z_s$.
-> 
-> The data $C$ and $D$ are arbitrary, subject only to the conditions listed above. All objects involved are explicitly defined; none is left unspecified.
+> Two things are worth flagging. First, the finite-dimensionality and non-vanishing of $\Gamma(\bar X,L)$ come out of this axiom itself rather than being hypotheses. Second, condition 1 does not exclude $H_s=\emptyset$, which is trivially smooth.
 
 ### theorem: Embedded resolution for surfaces
 
@@ -6650,96 +6652,96 @@ def surfaceCurveTransform {S T : Scheme.{0}} [S.Over (Spec (.of ℂ))]
     (μ : T ⟶ S) (C : ClosedSubvariety S) : Set T :=
   closure (μ.base ⁻¹' (C.schemePoints ∩ (μ.maxIsoOpen : Set S)))
 
-axiom projective_surface_curve_meets_regular_locus_of_normal (S : Scheme.{0})
-    [S.Over (Spec (.of ℂ))] [IsIntegral S] [IsProjective (S ↘ Spec (.of ℂ))]
-    (hd : topologicalKrullDim S = 2) (hn : (ClosedSubvariety.whole S).IsNormal)
-    (C : ClosedSubvariety S) (hc : C.IsIrreducible) (hdc : C.HasDimension 1) :
-    (C.schemePoints ∩ S.regularLocus).Nonempty
+/-- The reduced structure on the strict transform of a curve. -/
+noncomputable def surfaceCurveTransformReduced {S T : Scheme.{0}}
+    [S.Over (Spec (.of ℂ))] [LocallyOfFiniteType (S ↘ Spec (.of ℂ))]
+    [QuasiCompact (S ↘ Spec (.of ℂ))] [T.Over (Spec (.of ℂ))]
+    [LocallyOfFiniteType (T ↘ Spec (.of ℂ))] [QuasiCompact (T ↘ Spec (.of ℂ))]
+    (μ : T ⟶ S) (C : ClosedSubvariety S) : ClosedSubvariety T :=
+  ClosedSubvariety.ofClosedSupport ⟨surfaceCurveTransform μ C, isClosed_closure⟩
+
+/-- The ideal family indexed with the boundary first, for simultaneous log resolution. -/
+def surfaceResolutionIdeals {S : Scheme.{0}} [S.Over (Spec (.of ℂ))]
+    [LocallyOfFiniteType (S ↘ Spec (.of ℂ))] [QuasiCompact (S ↘ Spec (.of ℂ))]
+    (B : ClosedSubvariety S) {m : ℕ} (C : Fin m → ClosedSubvariety S) :
+    Fin (m + 1) → S.IdealSheafData :=
+  Fin.cons (α := fun _ ↦ S.IdealSheafData) B.ι.ker (fun i ↦ (C i).ι.ker)
 
 axiom exists_projective_surface_resolution_snc (S : Scheme.{0})
-    [S.Over (Spec (.of ℂ))] [IsIntegral S] [IsProjective (S ↘ Spec (.of ℂ))]
+    [S.Over (Spec (.of ℂ))] [IsReduced S] [IsProjective (S ↘ Spec (.of ℂ))]
     (hd : topologicalKrullDim S = 2) (B : ClosedSubvariety S) (hB : B.HasDimension 1)
     {m : ℕ} (C : Fin m → ClosedSubvariety S)
     (hC : ∀ i, (C i).IsIrreducible ∧ (C i).HasDimension 1 ∧
-      ¬ (C i).schemePoints ⊆ B.schemePoints ∧
+      (¬ ∃ Z ∈ irreducibleComponents B.Z, (C i).schemePoints = B.ι.base '' Z) ∧
       ((C i).schemePoints ∩ S.regularLocus).Nonempty)
-    {R : Scheme.{0}} [R.Over (Spec (.of ℂ))]
-    (ν : R ⟶ S) (hνOver : ν.IsOver (Spec (.of ℂ)))
-    (hνProj : IsProjective ν) (hνDesing : IsDesingularization ν)
-    (E : R.IdealSheafData) (hE : E.IsRegularNormalCrossings)
-    (hEsupp : (E.support : Set R) = ν.exceptionalLocus)
-    (hLog : ((B.ι.ker.comap ν * ∏ i, (C i).ι.ker.comap ν) * E).radical.IsRegularNormalCrossings) :
-    ∃ (T : Scheme.{0}) (oT : T.Over (Spec (.of ℂ))),
-      letI := oT
-      ∃ pT : IsProjective (T ↘ Spec (.of ℂ)),
-        letI := pT
-        ∃ (π : T ⟶ R) (k : ℕ), π.IsOver (Spec (.of ℂ)) ∧ IsPointBlowupTower k π ∧
-          let μ := π ≫ ν
-          IsProjective μ ∧ IsBirational μ ∧ Smooth (T ↘ Spec (.of ℂ)) ∧
-          let F := (B.ι.ker.comap μ * ∏ i, (C i).ι.ker.comap μ).radical
-          let G := (B.ι.ker.comap μ).radical
-          F.IsNormalCrossings ℂ ∧ G.IsNormalCrossings ℂ ∧
-          ∃ (n : ℕ) (D : Fin n → ClosedSubvariety T) (J : Set (Fin n))
-            (t : Fin m → Fin n) (Z : Fin n ≃ {Z : Set F.subscheme // Z ∈ irreducibleComponents F.subscheme}),
-            (∀ j, (D j).IsIrreducible ∧ (D j).HasDimension 1 ∧
-              (D j).schemePoints = F.subschemeι.base '' (Z j).1) ∧
-            (⋃ j, (D j).schemePoints) =
-              μ.base ⁻¹' (B.schemePoints ∪ ⋃ i, (C i).schemePoints) ∧
-            (⋃ j ∈ J, (D j).schemePoints) = μ.base ⁻¹' B.schemePoints ∧
-            (∀ i, closure ((C i).schemePoints ∩ (μ.maxIsoOpen : Set S)) = (C i).schemePoints ∧
-              t i ∉ J ∧ (D (t i)).schemePoints = surfaceCurveTransform μ (C i)) ∧
-            let Y := analytifyScheme T
-            let e := (isAnalyticSpaceAnalytification_analytifyScheme T).topHomeomorph.val
-            let A : Fin n → Set Y.carrier := fun j ↦ e ⁻¹' (D j).complexPoints
-            ∀ x ∈ ⋃ j, A j, Nonempty (SurfaceSNCChart Y A x)
+    (hDense : ∀ j, Dense ((surfaceResolutionIdeals B C j).support.compl : Set S))
+    {T : Scheme.{0}} [T.Over (Spec (.of ℂ))] [IsProjective (T ↘ Spec (.of ℂ))]
+    (μ : T ⟶ S) [μ.IsOver (Spec (.of ℂ))]
+    (hμProj : IsProjective μ) (hμLog : IsLogResolution ℂ (∏ j, surfaceResolutionIdeals B C j) μ)
+    (k : ℕ) (hTower : IsBlowupTower k μ)
+    (E : T.IdealSheafData) (hE : E.IsNormalCrossings ℂ)
+    (hEsupp : (E.support : Set T) = μ.exceptionalLocus)
+    (hTotal : ((∏ j, (surfaceResolutionIdeals B C j).comap μ) * E).radical.IsNormalCrossings ℂ)
+    (hIndividual : ∀ j, ((surfaceResolutionIdeals B C j).comap μ).IsEffectiveCartier ∧
+      ((surfaceResolutionIdeals B C j).comap μ).radical.IsNormalCrossings ℂ)
+    (hDenseIso : Dense (μ.maxIsoOpen : Set S))
+    (hDenseCurve : ∀ i, closure ((C i).schemePoints ∩ (μ.maxIsoOpen : Set S)) =
+      (C i).schemePoints) :
+    let F := ((∏ j, (surfaceResolutionIdeals B C j).comap μ) * E).radical
+    ∀ i,
+      let D := surfaceCurveTransformReduced μ (C i)
+      (∃ Z ∈ irreducibleComponents F.subscheme, D.schemePoints = F.subschemeι.base '' Z) ∧
+      let Y := analytifyScheme T
+      let e := (isAnalyticSpaceAnalytification_analytifyScheme T).topHomeomorph.val
+      let A : Fin 2 → Set Y.carrier := ![e ⁻¹' D.complexPoints,
+        e ⁻¹' (ClosedSubvariety.ofClosedSupport (B.ι.ker.comap μ).support).complexPoints]
+      ∀ x ∈ A 0 ∩ A 1, Nonempty (SurfaceSNCChart Y A x)
 ```
 
 Independent reading of the Lean statement:
 
-> Throughout, a "closed subvariety" of a scheme $V$ over $\operatorname{Spec}\mathbb C$ means a reduced scheme $Z$ together with a closed immersion $\iota: Z\to V$. Its point set is $|A|=\iota(Z)\subseteq V$. "$A$ is irreducible" means that $Z$ is an irreducible space. "$A$ has dimension $d$" means that the topological Krull dimension of $Z$ is exactly $d$; this does not require $A$ to be pure-dimensional or irreducible. $I_A$ denotes the ideal sheaf of $\iota$, i.e. its kernel.
+> Fix a scheme $S$ over $\operatorname{Spec}\mathbb C$. Suppose $S$ is reduced, projective over $\mathbb C$, and its underlying space has topological Krull dimension $2$. Suppose also we are given the following data and hypotheses.
 > 
-> The statement shown is the axiom exists_projective_surface_resolution_snc. The block also contains a second axiom, which I state first.
+> The data on $S$:
+> - $B$ is a reduced closed subscheme of $S$ (a closed immersion $B\hookrightarrow S$ with reduced source) of dimension $1$.
+> - $C_1,\dots,C_m$ are reduced closed subschemes of $S$. Each $C_i$ is irreducible and of dimension $1$. The point set of $C_i$ in $S$ is not the image of any irreducible component of $B$. The point set of $C_i$ meets the regular locus of $S$.
+> - Write $\mathcal I_0=\mathcal I_B$ and $\mathcal I_i=\mathcal I_{C_i}$ ($1\le i\le m$) for the kernel ideal sheaves of these closed immersions. For every $j\in\{0,\dots,m\}$, the complement of the support of $\mathcal I_j$ is dense in $S$.
 > 
-> **First axiom.** Let $S$ be an integral scheme over $\mathbb C$, projective over $\operatorname{Spec}\mathbb C$, with topological Krull dimension $2$. Suppose $S$ is normal, meaning that $S$, viewed as the whole-space closed subvariety, is a normal scheme. Let $C$ be an irreducible closed subvariety of $S$ of dimension $1$. Then $|C|$ meets the regular locus of $S$.
+> The morphism and its hypotheses:
+> - $T$ is a scheme over $\mathbb C$ that is projective over $\mathbb C$.
+> - $\mu\colon T\to S$ is a $\mathbb C$-morphism, and $\mu$ is projective.
+> - $\mu$ is a log resolution of the product ideal $\prod_{j=0}^m\mathcal I_j$, in the sense of the project's predicate IsLogResolution, whose definition I did not read.
+> - $\mu$ satisfies the project's predicate "blow-up tower of length $k$" for some $k\in\mathbb N$, whose definition I also did not read.
 > 
-> **Main axiom.** The hypotheses are as follows.
+> The ideal sheaves on $T$:
+> - $E$ is an ideal sheaf on $T$ that is an algebraic normal-crossings divisor over $\mathbb C$. Concretely, near every point there is an affine open on which the ideal admits an "algebraic chart"; this property implies $E$ is effective Cartier and radical.
+> - The support of $E$ is exactly the exceptional locus of $\mu$. Here $\mathrm{Exc}(\mu)$ is the complement of $\mu^{-1}(U_{\mathrm{iso}})$, and $U_{\mathrm{iso}}\subseteq S$ is the union of all opens $U$ over which $\mu|_{\mu^{-1}U}\colon\mu^{-1}U\to U$ is an isomorphism.
+> - The radical of $\bigl(\prod_j\mu^{*}\mathcal I_j\bigr)\cdot E$ is a normal-crossings divisor. Here $\mu^*$ denotes the comap (pullback) of an ideal sheaf.
+> - For every $j$, $\mu^*\mathcal I_j$ is an effective Cartier divisor and its radical is a normal-crossings divisor.
 > 
-> - $S$ is an integral scheme over $\mathbb C$, projective over $\operatorname{Spec}\mathbb C$, with topological Krull dimension $2$.
-> - $B$ is a closed subvariety of $S$ of dimension $1$.
-> - $C_1,\dots,C_m$ are closed subvarieties of $S$. Each $C_i$ is irreducible of dimension $1$, satisfies $|C_i|\not\subseteq|B|$, and meets the regular locus of $S$.
-> - $R$ is a scheme over $\mathbb C$ and $\nu: R\to S$ is a $\mathbb C$-morphism. It is projective and a desingularization, meaning a proper birational morphism (modification) with $R$ regular.
-> - $E$ is an ideal sheaf on $R$ that is a "regular normal crossings" divisor. By the library definition this means four things: $R$ is regular; $E$ is effective Cartier; the closed subscheme $V(E)$ is reduced; and at every point $x$ the stalk of $E$ is generated by a product $t_1\cdots t_r$ of elements of the maximal ideal of $\mathcal O_{R,x}$ whose images in $\mathfrak m_x/\mathfrak m_x^2$ are linearly independent over $\kappa(x)$.
-> - The support of $E$ equals the exceptional locus of $\nu$. This is the complement of $\nu^{-1}(U_\nu)$, where $U_\nu$ is the largest open set of $S$ over which $\nu$ restricts to an isomorphism.
-> - Let $\nu^*I$ denote the inverse-image ideal sheaf (comap along $\nu$). Then the radical of $\nu^*I_B\cdot\prod_i\nu^*I_{C_i}\cdot E$ is also a regular normal crossings divisor in the sense just described.
+> The density conditions:
+> - $U_{\mathrm{iso}}$ is dense in $S$.
+> - For every $i$, the closure of $C_i\cap U_{\mathrm{iso}}$ equals the point set of $C_i$.
 > 
-> The conclusion is that there exist the following objects.
+> Then, with $F=\operatorname{rad}\bigl((\prod_j\mu^*\mathcal I_j)\cdot E\bigr)$, the following holds for every $i$. Let $D_i$ be the reduced closed subscheme of $T$ whose support is the closure in $T$ of $\mu^{-1}(C_i\cap U_{\mathrm{iso}})$ (the strict transform). Then:
 > 
-> - A scheme $T$ over $\mathbb C$, projective over $\operatorname{Spec}\mathbb C$.
-> - A $\mathbb C$-morphism $\pi: T\to R$ and some $k\in\mathbb N$ such that $\pi$ is a tower of $k$ point blowups. This is defined inductively: $\pi$ is either an isomorphism ($k=0$), or it factors as $g$ followed by the blowup of a regular base $Y$ (with $\dim Y\le 2$) at a closed point of coheight $2$, where $g$ is itself a tower of $k-1$ point blowups.
+> (a) The point set of $D_i$ equals the image in $T$ of some irreducible component of the closed subscheme $V(F)$ cut out by $F$.
 > 
-> Setting $\mu=\nu\circ\pi$, the following hold.
+> (b) Let $Y$ be the complex analytic space attached to $T$ by the project's analytification construction. Let $e$ be the comparison homeomorphism from $Y$ to the analytification $T^{\mathrm{an}}$, whose points are the $\mathbb C$-points of $T$. Put:
+> - $A_0=e^{-1}(D_i(\mathbb C))$;
+> - $A_1=e^{-1}(B'(\mathbb C))$, where $B'$ is the reduced closed subscheme supported on the support of $\mu^*\mathcal I_B$.
 > 
-> 1. $\mu$ is projective and birational, and $T$ is smooth over $\mathbb C$.
-> 2. Let $F=\sqrt{\mu^*I_B\cdot\prod_i\mu^*I_{C_i}}$ and $G=\sqrt{\mu^*I_B}$. Both are normal crossings over $\mathbb C$ in the library's algebraic sense: every point has an affine open neighbourhood on which the ideal admits an "algebraic chart" over $\mathbb C$. I did not look up the internal definition of that chart.
-> 3. There are:
->    - a number $n$;
->    - closed subvarieties $D_1,\dots,D_n$ of $T$;
->    - a subset $J\subseteq\{1,\dots,n\}$;
->    - a map $t:\{1,\dots,m\}\to\{1,\dots,n\}$, not required to be injective;
->    - a bijection $j\mapsto Z_j$ from $\{1,\dots,n\}$ onto the set of irreducible components of the closed subscheme $V(F)$.
+> Then for every point $x\in A_0\cap A_1$ there exist:
+> - an open set $U\subseteq Y$ containing $x$;
+> - an open set $W\subseteq\mathbb C^2$;
+> - an isomorphism of complex analytic spaces from $U$ (with its restricted structure) onto $W$ (as an open subspace of the manifold $\mathbb C^2$), sending $x$ to $0$;
+> - an injection $c$ from $\{j\in\{0,1\}: x\in A_j\}$ into the two coordinate indices.
 > 
->    These satisfy:
->    - (a) each $D_j$ is irreducible of dimension $1$, and $|D_j|$ is the image of $Z_j$ in $T$;
->    - (b) $\bigcup_j|D_j|=\mu^{-1}\big(|B|\cup\bigcup_i|C_i|\big)$;
->    - (c) $\bigcup_{j\in J}|D_j|=\mu^{-1}(|B|)$;
->    - (d) for every $i$, the closure of $|C_i|\cap U_\mu$ equals $|C_i|$, where $U_\mu$ is the largest open set of $S$ over which $\mu$ is an isomorphism; moreover $t(i)\notin J$, and $|D_{t(i)}|$ equals the closure of $\mu^{-1}(|C_i|\cap U_\mu)$, i.e. the strict transform of $C_i$.
-> 4. Let $Y$ be the complex analytic space chosen as the analytification of $T$, and let $e$ be the homeomorphism it comes with from the underlying space of $Y$ to the set of $\mathbb C$-points of $T$. Put $A_j=e^{-1}(\text{$\mathbb C$-points of }D_j)$. Then every $x\in\bigcup_jA_j$ admits a chart consisting of:
->    - an open $U\subseteq Y$ and an open $W\subseteq\mathbb C^2$;
->    - an isomorphism of complex analytic spaces $\phi: Y|_U\cong(\mathbb C^2)|_W$, where $\mathbb C^2$ is regarded as an analytic space via its manifold structure;
->    - a point $c\in U$ corresponding to $x$ with $\phi(c)=0$;
->    - an injection $\sigma$ from $\{j: x\in A_j\}$ into the two coordinate indices.
+> These satisfy two conditions:
+> - For each $j$ with $x\in A_j$ and each $y\in U$, we have $y\in A_j$ if and only if the $c(j)$-th coordinate of the image of $y$ is $0$.
+> - Every $A_j$ not containing $x$ is disjoint from $U$; this is vacuous here.
 > 
->    The chart satisfies two conditions. For each $j$ with $x\in A_j$ and each $y\in U$, $y\in A_j$ if and only if the $\sigma(j)$-th coordinate of $\phi(y)$ is $0$. For each $j$ with $x\notin A_j$, $A_j$ is disjoint from $U$.
+> Since $x$ lies in both sets, $c$ sends $0$ and $1$ to different coordinates. So near $x$, in suitable local analytic coordinates, $A_0$ and $A_1$ are exactly the two coordinate axes. In particular, at each common point, the strict transform of $C_i$ and the support of the pullback of $B$ are both smooth curves meeting transversally.
 
 ### theorem: Zariski connectedness
 
@@ -7906,44 +7908,39 @@ axiom QPCompactification.isMaximal_independent
 
 Independent reading of the Lean statement:
 
-> Let $E$ be a finite-dimensional complex normed space. Let $X$ be a connected complex manifold modelled on $E$, meaning a $C^\infty$ manifold with charts in $E$ for the model $E$ over $\mathbb C$. Let $G$ be any group. Fix a smooth quasi-projective structure $S$ on $X$. This consists of:
+> Let $E$ be a finite-dimensional complex normed vector space. Let $X$ be a connected complex manifold modelled on $E$, i.e. a smooth manifold of class $C^\infty$ for the model $E$ with complex-differentiable structure. Let $G$ be an arbitrary group. Fix a smooth quasi-projective algebraic structure $S$ on $X$. This consists of an integral scheme $X_{\mathrm{alg}}$ that is smooth and quasi-projective over $\mathbb C$, together with a bijection $\iota$ from $X$ to the $\mathbb C$-points of $X_{\mathrm{alg}}$ (sections of the structure map). The bijection is required to satisfy three conditions:
 > 
-> - an integral scheme $X_{\mathrm{alg}}$ that is smooth and quasi-projective over $\operatorname{Spec}\mathbb C$;
-> - a bijection $\iota$ from $X$ to the set of $\mathbb C$-points of $X_{\mathrm{alg}}$, with three conditions:
->   - preimages of Zariski-open sets are open in $X$;
->   - regular functions on Zariski-open sets pull back to holomorphic functions;
->   - near every point of $X$ there are regular functions on an affine open set that give a holomorphic chart.
+> - Zariski-open sets pull back to open sets.
+> - Regular functions pull back to holomorphic functions.
+> - Around every point there are regular functions on an affine open that give a holomorphic chart.
 > 
-> Let $C_0$ and $C_1$ be two compactifications of $S$ of the following kind. Each $C$ is:
+> Let $C_0$ and $C_1$ be two arbitrary "QP-compactifications" of $S$. Each such compactification $C$ consists of the following data:
 > 
-> - a dense compactification $j\colon X_{\mathrm{alg}}\hookrightarrow \overline X_C$ by an open immersion, with $\overline X_C$ reduced and projective over $\mathbb C$;
-> - a closed embedding $\overline X_C\hookrightarrow \mathbb P^{N}_{\mathbb C}$ over $\mathbb C$, together with finitely many homogeneous polynomials that generate the ideal of the image;
-> - a bijection $\kappa$ from the $\mathbb C$-points of $\overline X_C$ to the common zero locus $\overline X_C^{\mathrm{an}}\subset \mathbb P^N(\mathbb C)$ of those polynomials, compatible with homogeneous coordinates.
+> - A dense compactification $j: X_{\mathrm{alg}} \hookrightarrow \overline X$ over $\mathbb C$ by an open immersion, where $\overline X$ is reduced and projective over $\mathbb C$.
+> - A closed immersion $\overline X \hookrightarrow \mathbb P^N_{\mathbb C}$ over $\mathbb C$.
+> - Homogeneous polynomials $f_1,\dots,f_k$ generating the ideal of the image, i.e. the intersection of the homogeneous ideals of the image points.
+> - A bijection $\kappa$ from the $\mathbb C$-points of $\overline X$ to the common zero locus $Z_C=\{f_1=\dots=f_k=0\}\subset\mathbb P^N(\mathbb C)$. It must match coordinates: a homogeneous polynomial lies in the ideal of the embedded point exactly when it vanishes on a representative vector.
 > 
-> The induced inclusion $\mathrm{inc}_C\colon X\to \overline X_C^{\mathrm{an}}$, $x\mapsto \kappa(j(\iota x))$, is required to be an open, dense topological embedding. It is also holomorphic, and a map from any complex manifold into $X$ is holomorphic exactly when its composite with $\mathrm{inc}_C$ is holomorphic.
+> These data are subject to the following conditions on the induced map $\mathrm{incl}_C: X\to Z_C$, $x\mapsto \kappa(j(\iota x))$:
 > 
-> Call a map from a complex manifold into $\overline X_C^{\mathrm{an}}$ holomorphic when it is holomorphic as a map into $\mathbb P^N$. Let $D=\{|z|<1\}$ and $D^*=D\setminus\{0\}$.
+> - $\mathrm{incl}_C$ is an open topological embedding with dense image.
+> - $\mathrm{incl}_C$ is holomorphic as a map into $\mathbb P^N$, which carries a manifold structure modelled on $\mathbb C^N$.
+> - A map from any finite-dimensional complex manifold into $X$ is holomorphic if and only if its composite with $\mathrm{incl}_C$ into $\mathbb P^N$ is holomorphic.
 > 
-> A boundary disc for $C$ consists of two maps:
+> Let $x_0\in X$ and let $\rho:\pi_1(X,x_0)\to G$ be a group homomorphism. A boundary disk for $C$ is a pair $(a,b)$ with the following properties:
 > 
-> - a holomorphic map $a\colon D\to \overline X_C^{\mathrm{an}}$;
-> - a holomorphic map $b\colon D^*\to X$;
+> - $a$ is a map from the open unit disk $\Delta=\{|z|<1\}$ to $Z_C$ whose composite with $Z_C\subset\mathbb P^N$ is holomorphic.
+> - $b$ is a holomorphic map from the punctured disk $\Delta^*=\Delta\setminus\{0\}$ to $X$.
+> - $\mathrm{incl}_C(b(z))=a(z)$ for all $z\in\Delta^*$.
+> - $a(0)$ does not lie in the image of $\mathrm{incl}_C$.
 > 
-> such that $\mathrm{inc}_C(b(z))=a(z)$ for all $z\in D^*$, and $a(0)$ does not lie in the image of $\mathrm{inc}_C$.
+> Say $C$ is maximal for $\rho$ if the following holds for every boundary disk $(a,b)$ and every path $\delta$ in $X$ from $b(1/2)$ to $x_0$. Let $\gamma$ be the loop $t\mapsto b\big(\tfrac12 e^{2\pi i t}\big)$, $t\in[0,1]$, based at $b(1/2)$. Transport its class to $\pi_1(X,x_0)$ by conjugating with $\delta$. Then $\rho$ of the resulting element is not the identity of $G$.
 > 
-> Fix a base point $x_0\in X$. A homomorphism $\rho\colon \pi_1(X,x_0)\to G$ is called maximal for $C$ if the following holds for every boundary disc $(a,b)$ of $C$ and every path $\delta$ in $X$ from $b(1/2)$ to $x_0$:
-> 
-> - let $\gamma$ be the loop $t\mapsto b\big(\tfrac12 e^{2\pi i t}\big)$, $t\in[0,1]$, based at $b(1/2)$;
-> - transport the class $[\gamma]\in\pi_1(X,b(1/2))$ along $\delta$ to an element of $\pi_1(X,x_0)$ (the standard isomorphism, essentially the class of $\delta^{-1}\gamma\delta$);
-> - then $\rho$ of this element is $\neq 1$.
-> 
-> The axiom asserts: for every such $E$, $X$, $G$, $S$, any two such compactifications $C_0$ and $C_1$, every base point $x_0$ and every homomorphism $\rho\colon\pi_1(X,x_0)\to G$, if $\rho$ is maximal for $C_0$ then $\rho$ is maximal for $C_1$. In other words, maximality of $\rho$ does not depend on which compactification is chosen.
-> 
-> None of the declarations involved is left undefined.
+> The axiom asserts: for all such $E$, $X$, $G$, $S$, any two QP-compactifications $C_0$ and $C_1$ of $S$, any base point $x_0$ and any homomorphism $\rho:\pi_1(X,x_0)\to G$, if $C_0$ is maximal for $\rho$, then $C_1$ is also maximal for $\rho$. In other words, whether $\rho$ has nontrivial monodromy around every boundary puncture in this sense does not depend on which compactification is chosen.
 
 ### definition: Conjugate complex manifold
 
-*Assumed, citing: D. Huybrechts, Complex Geometry, Springer 2005, §1.2 and §2.6 (the conjugate almost complex structure −J is integrable; holomorphic for −J means antiholomorphic for J).*
+*Assumed, citing: D. Rajan, Complex Spacetimes and the Newman-Janis trick, arXiv:1601.03862v2 (https://arxiv.org/abs/1601.03862), Definition 3.8 and Theorem 3.5 (the conjugate charts (U, conj z) form a complex structure on M); S. Wang, B. Xu, Hypercomplex structures arising from twistor spaces, arXiv:2402.13592v1 (https://arxiv.org/abs/2402.13592), Section 3 (the conjugate manifold has the same smooth structure with complex structure -I, and the identity M -> conj(M) is antiholomorphic). Maps antiholomorphic into X are holomorphic into conj(X) since a composite of two antiholomorphic maps is holomorphic..*
 
 The statement, as assumed (Lean):
 
@@ -8438,106 +8435,29 @@ axiom tendsto_puncturedDiscPoincareLength_circle :
 
 Independent reading of the Lean statement:
 
-> The block contains five axioms. All of them refer to the punctured unit disc $\mathbb D^* = \{z \in \mathbb C : 0<|z|<1\}$, an open subset of $\mathbb C$ with its usual complex-manifold structure, and to the following objects, which are all given explicit definitions:
+> The code block contains five axioms. The last one, which comes after the others, is translated first. The other four come after it.
 > 
-> - The half-plane $H = \{w \in \mathbb C : \operatorname{Re} w < \log 1 = 0\}$, an open subset of $\mathbb C$.
-> - The map $p : H \to \mathbb D^*$, $p(w) = e^{w}$.
-> - The density $\rho(z) = \dfrac{1}{2|z|\log(1/|z|)}$.
-> - For a function $\gamma:\mathbb R\to\mathbb C$, the length $L(\gamma;a,b) = \int_a^b \rho(\gamma(t))\,|\gamma'(t)|\,dt$. This is an oriented interval integral, $\gamma'$ is the ordinary derivative, and the integral is taken to be $0$ if the integrand is not integrable.
-> - For $x,y\in\mathbb D^*$, the distance $d_P(x,y)\in[0,\infty]$. It is the infimum of $L(\gamma;0,1)$, with negative values set to $0$, over all $\gamma:\mathbb R\to\mathbb C$ that are $C^1$ on $[0,1]$, map $[0,1]$ into $\mathbb D^*$, and satisfy $\gamma(0)=x$, $\gamma(1)=y$.
-> - The circle $c_r(t) = r e^{it}$ for real $r,t$. When $0<r<1$, this is viewed as a map $\mathbb R \to \mathbb D^*$.
-> - The Kobayashi pseudodistance $k$ of $\mathbb D^*$, with values in $[0,\infty]$. It is defined through chains of holomorphic discs, with the disc's Poincaré distance normalized as in the library.
+> Notation used throughout. Let $D^* = \{z \in \mathbb{C} : 0 < |z| < 1\}$ be the punctured unit disc, viewed as an open subset of $\mathbb{C}$. The "Poincaré density" is the real function $\rho(z) = \dfrac{1}{2|z|\log(1/|z|)}$ on $\mathbb{C}$, with the convention that division by $0$ gives $0$. For a function $\gamma:\mathbb{R}\to\mathbb{C}$ and reals $a,b$, its "Poincaré length" is the oriented integral $L(\gamma;a,b)=\int_a^b \rho(\gamma(t))\,|\gamma'(t)|\,dt$. Here $\gamma'(t)$ is the derivative of $\gamma$ at $t$, taken to be $0$ wherever $\gamma$ is not differentiable. For a real $r$, let $c_r(t) = r e^{it}$ for $t\in\mathbb{R}$.
 > 
-> The five axioms say the following.
+> The last axiom (the limit statement). The function $r \mapsto L(c_r;0,2\pi)$ tends to $0$ as $r \to 0$ from the right, that is, along $r>0$, $r\to 0$. Since $|c_r'(t)| = r$ and $\rho(c_r(t)) = 1/(2r\log(1/r))$, for $0<r<1$ this length is $\pi/\log(1/r)$. The claim is therefore the elementary fact that $\pi/\log(1/r)\to 0$ as $r\to 0^+$.
 > 
-> 1. The map $p(w)=e^w$ from $H$ to $\mathbb D^*$ is a covering map. It is surjective, $H$ is simply connected, and $p$ is holomorphic.
+> The other four axioms:
 > 
-> 2. For all $x,y\in\mathbb D^*$, the Kobayashi pseudodistance equals the path distance: $k(x,y) = d_P(x,y)$.
+> (1) Universal cover. Let $H=\{w\in\mathbb{C} : \operatorname{Re} w < \log 1 = 0\}$ be the left half-plane, and let $p:H\to D^*$ be $p(w)=e^w$. The axiom asserts four things:
+> - $p$ is a covering map;
+> - $p$ is surjective;
+> - $H$ is simply connected;
+> - $p$ is holomorphic, as a map between open subsets of $\mathbb{C}$ with their standard complex-manifold structures.
 > 
-> 3. For every $r$ with $0<r<1$, the length of the circle of radius $r$ over one turn is $L(c_r;0,2\pi) = \pi/\log(1/r)$.
+> (2) Kobayashi distance equals Poincaré distance. First, the Kobayashi distance used here is defined in the library as follows. A holomorphic disc in $D^*$ is a map $\mathbb{C}\to D^*$ that is holomorphic on the open unit disc $\mathbb{D}$. The Kobayashi distance $k(x,y)$ is a value in $[0,\infty]$: the infimum, over all finite chains, of $\sum_j d_{\mathbb{D}}(a_j,b_j)$. A chain consists of points $x=p_0,p_1,\dots,p_n=y$ of $D^*$, holomorphic discs $\varphi_j$, and points $a_j,b_j\in\mathbb{D}$ with $\varphi_j(a_j)=p_{j-1}$ and $\varphi_j(b_j)=p_j$. Here $d_{\mathbb{D}}$ is the hyperbolic distance on the unit disc.
 > 
-> 4. For every $r$ with $0<r<1$, give $\mathbb D^*$ the pseudo-extended-metric $k$. Then the total variation of the curve $t\mapsto r e^{it}$ on $[0,2\pi]$ is exactly $\pi/\log(1/r)$. In other words, the Kobayashi length of the circle of radius $r$ is $\pi/\log(1/r)$.
+> Next, the Poincaré distance $d(x,y)$ is the infimum, in $[0,\infty]$, of $\max(L(\gamma;0,1),0)$. The infimum runs over all $\gamma:\mathbb{R}\to\mathbb{C}$ that are $C^1$ on $[0,1]$, map $[0,1]$ into $D^*$, and satisfy $\gamma(0)=x$ and $\gamma(1)=y$.
 > 
-> 5. The length $L(c_r;0,2\pi)$ of the circle $t\mapsto re^{it}$, $t\in[0,2\pi]$, tends to $0$ as $r$ tends to $0$ through positive values:
-> $$\lim_{r\to 0^+} \int_0^{2\pi} \rho(re^{it})\,\bigl|\tfrac{d}{dt}(re^{it})\bigr|\,dt = 0.$$
-> For small $r>0$ the integrand is the constant $1/(2\log(1/r))$. So this limit says $\pi/\log(1/r)\to 0$, which is consistent with axiom 3.
-
-### theorem: Removable punctures for bounded-above subharmonic functions; maximum principle
-
-*Assumed, citing: Wikipedia, Subharmonic function (https://en.wikipedia.org/wiki/Subharmonic\_function), Formal definition (upper semicontinuous functions with values in ℝ ∪ {−∞}) and Properties (maximum principle: the maximum of a subharmonic function is not attained in the interior of a connected domain unless it is constant), applied to the extension across the puncture supplied by the library (in\_library inlib\_psh\_removable) and the bridge in\_library inlib\_psh\_subharmonic\_bridge; also T. Ransford, Potential Theory in the Complex Plane, Cambridge 1995, Theorems 3.6.1 and 2.3.1.*
-
-The statement, as assumed (Lean):
-
-```lean
-open Filter Set Complex
-open scoped Manifold Topology
-
-/-- The extended-real extension obtained by assigning the punctured limsup at zero. -/
-noncomputable def puncturedDiskLimsupExtension (ν : ℂ → ℝ) : ℂ → EReal :=
-  Function.update (fun z => (ν z : EReal)) (0 : ℂ)
-    (Filter.limsup (fun z => (ν z : EReal)) (𝓝[≠] (0 : ℂ)))
-
-axiom plurisubharmonic_punctureExtension_le_of_le_sphere {R r : ℝ}
-    (hr : 0 < r) (hrR : r < R) (ν : ℂ → ℝ)
-    (hpsh : IsPlurisubharmonicOn (puncturedDiskLimsupExtension ν) (Metric.ball (0 : ℂ) R))
-    {C : ℝ} (hle : ∀ z ∈ Metric.sphere (0 : ℂ) r, ν z ≤ C) :
-    ∀ z ∈ Metric.closedBall (0 : ℂ) r, puncturedDiskLimsupExtension ν z ≤ (C : EReal)
-
-axiom subharmonicOn_puncturedDisk_maximum {R : ℝ} (hR : 0 < R) (ν : ℂ → ℝ)
-    (hc : ContinuousOn ν (Metric.ball (0 : ℂ) R \ {0}))
-    (hν : TauCeti.SubharmonicOn ν (Metric.ball (0 : ℂ) R \ {0}))
-    (hb : ∃ C : ℝ, ∀ᶠ z in 𝓝[Metric.ball (0 : ℂ) R \ {0}] (0 : ℂ), ν z ≤ C)
-    {r : ℝ} (hr : 0 < r) (hrR : r < R) :
-    ∃ m : ℝ, IsGreatest (ν '' Metric.sphere (0 : ℂ) r) m ∧
-      ∀ z ∈ Metric.ball (0 : ℂ) r \ {0}, ν z ≤ m
-
-axiom subharmonicOn_puncturedCompactRiemannSurface_const
-    {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-    [ChartedSpace ℂ M] [IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ M]
-    (P : Set M) (hP : P.Finite) (ν : M → ℝ) (hc : ContinuousOn ν Pᶜ)
-    (hν : ∀ x ∈ Pᶜ, TauCeti.SubharmonicOn (ν ∘ (chartAt ℂ x).symm)
-      ((chartAt ℂ x).target ∩ (chartAt ℂ x).symm ⁻¹' Pᶜ))
-    (hb : ∀ p ∈ P, ∃ C : ℝ, ∀ᶠ x in 𝓝[Pᶜ] p, ν x ≤ C) :
-    ∃ c : ℝ, ∀ x ∈ Pᶜ, ν x = c
-```
-
-Independent reading of the Lean statement:
-
-> The statement contains three separate axioms. Here is what each one asserts.
+> The axiom asserts $k(x,y)=d(x,y)$ for all $x,y\in D^*$.
 > 
-> **Background definitions.**
+> (3) Length of a circle. For every $0<r<1$, $L(c_r;0,2\pi)=\pi/\log(1/r)$.
 > 
-> For a function $\nu:\mathbb C\to\mathbb R$, define $\tilde\nu:\mathbb C\to[-\infty,+\infty]$ by $\tilde\nu(z)=\nu(z)$ for $z\neq 0$ and
-> $$\tilde\nu(0)=\limsup_{z\to 0,\ z\neq 0}\nu(z),$$
-> where the limsup is taken in the extended reals. The value $\nu(0)$ plays no role.
-> 
-> "Plurisubharmonic on $U\subseteq\mathbb C$" means the following project definition, applied here with the ambient space $\mathbb C$. A function $u:\mathbb C\to[-\infty,+\infty]$ qualifies if:
-> - $u<+\infty$ everywhere on $U$;
-> - $u$ is upper semicontinuous on $U$;
-> - for all $z\in U$ and $v\in\mathbb C$ such that the closed disc $\{z+\zeta v:|\zeta|\le 1\}$ lies in $U$, and for every real $M$ with $u(z+e^{i\theta}v)\le M$ for all $\theta\in(0,2\pi]$, we have
-> $$\frac1{2\pi}\int^{-}_{(0,2\pi]}\big(M-u(z+e^{i\theta}v)\big)^+\,d\theta\;\le\;\big(M-u(z)\big)^+ .$$
-> Here $\int^{-}$ is the lower Lebesgue integral of a $[0,\infty]$-valued function, $x^+$ means truncation to $[0,\infty]$, and $M-(-\infty)=+\infty$. This is a sub-mean-value inequality on circles, encoded through upper bounds $M$.
-> 
-> "Subharmonic on $U$" (for a real-valued function on $\mathbb C$) means the following project definition:
-> - $u$ is continuous on $U$;
-> - for every $x\in U$ there are arbitrarily small radii $r>0$ with $u(x)\le \frac{1}{|B(x,r)|}\int_{B(x,r)}u$.
-> 
-> This is an average over the open ball with respect to Lebesgue measure. By the Lean convention, the integral is taken to be $0$ if $u$ is not integrable there.
-> 
-> **Axiom 1.** Let $0<r<R$ and let $\nu:\mathbb C\to\mathbb R$ be arbitrary. Assume $\tilde\nu$ is plurisubharmonic, in the above sense, on the open disc $\{|z|<R\}$. Let $C\in\mathbb R$ satisfy $\nu(z)\le C$ for all $|z|=r$. Then $\tilde\nu(z)\le C$ for all $|z|\le r$, including $z=0$, where this reads $\limsup_{z\to0,z\ne0}\nu\le C$.
-> 
-> **Axiom 2.** Let $R>0$ and $\nu:\mathbb C\to\mathbb R$. Assume:
-> - $\nu$ is continuous and subharmonic, in the above sense, on the punctured disc $D^*=\{0<|z|<R\}$;
-> - $\nu$ is bounded above near $0$: there is $C\in\mathbb R$ with $\nu(z)\le C$ for all $z\in D^*$ in some neighbourhood of $0$.
-> 
-> Then for every $r$ with $0<r<R$ there is a real number $m$ such that two things hold. First, $m$ is the maximum of $\nu$ on the circle $|z|=r$, i.e. it is attained there and no value on the circle exceeds it. Second, $\nu(z)\le m$ for all $0<|z|<r$.
-> 
-> **Axiom 3.** Let $M$ be a compact, connected Hausdorff space carrying a smooth ($C^\infty$) complex one-dimensional manifold structure modelled on $\mathbb C$, i.e. a compact connected Riemann surface. Let $P\subseteq M$ be finite and $\nu:M\to\mathbb R$. Assume:
-> - $\nu$ is continuous on $M\setminus P$;
-> - for every $x\in M\setminus P$, with $\varphi_x$ the chart that the atlas assigns to $x$, the function $\nu\circ\varphi_x^{-1}$ is subharmonic, in the above sense, on $\varphi_x(\operatorname{dom}\varphi_x)\cap\varphi_x^{-1}{}^{-1}(M\setminus P)$, the part of the chart's image corresponding to points outside $P$;
-> - for each $p\in P$ there is $C\in\mathbb R$ such that $\nu(x)\le C$ for all $x\in M\setminus P$ in some neighbourhood of $p$.
-> 
-> Then $\nu$ is constant on $M\setminus P$: there is $c\in\mathbb R$ with $\nu(x)=c$ for all $x\notin P$.
+> (4) Variation of a circle. Give $D^*$ the extended pseudometric $k$ from (2). Fix $0<r<1$ and view $t\mapsto c_r(t)$ as a map $\mathbb{R}\to D^*$. Its total variation over $[0,2\pi]$ is the supremum, over all finite increasing sequences $t_0\le\dots\le t_m$ in $[0,2\pi]$, of $\sum_i k(c_r(t_i),c_r(t_{i+1}))$. The axiom asserts this variation equals $\pi/\log(1/r)$, as an element of $[0,\infty]$.
 
 ### theorem: Gluing finite-energy maps with matching traces
 
@@ -8607,65 +8527,67 @@ axiom ksTrace_locality
 
 Independent reading of the Lean statement:
 
-> The statement consists of three axioms. All of them use the following setting and notation.
+> These are three axioms. They share one setting and a few derived notions, described first.
 > 
-> **Setting.** $E$ is a finite-dimensional real normed space and $n=\dim_{\mathbb R}E$. $M$ is a $C^1$ manifold modelled on $E$ through a model with corners $I$, and is second countable. $M$ also carries an extended metric $d_M$, given as separate data, and the Borel $\sigma$-algebra. Its tangent bundle carries a continuous Riemannian metric, declared compatible with the manifold structure. Write $\mu$ for the library's Riemannian volume measure on $M$. It is defined as the measure that agrees with the chart volume on each preferred chart domain. Write $\rho$ for the Riemannian extended distance. $Z$ is a complete metric space that is CAT(0).
+> **Setting.** $E$ is a finite-dimensional real normed space, and we write $n=\dim E$. $M$ is a $C^1$ manifold modelled on $E$ through a model with corners $I$. It is an extended metric space with its Borel $\sigma$-algebra and is second countable. It carries a continuous Riemannian metric on its tangent bundle, and its distance is the Riemannian distance. $\mathrm{vol}$ is the Riemannian volume measure of $M$: on each chart domain it is coordinate Lebesgue measure weighted by $\sqrt{\det g}$. $Z$ is a complete CAT(0) metric space.
 > 
-> **Lipschitz domain.** A set $U\subseteq M$ is a Lipschitz domain if two conditions hold:
-> - $U$ is open.
-> - For every $x\in\partial U$, with $c$ the extended chart at $x$, there exist a linear isomorphism $e:E\to\mathbb R\times\mathbb R^{n-1}$, a Lipschitz function $g:\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$, and an open set $W\ni 0$ with the following property. Set $a(y)=e(y-c(x))$. Then $W\subseteq a(c(\text{target}))$, and $a(c(U\cap\text{source}))\cap W=\{(t,p):g(p)<t\}\cap W$.
+> **Derived notions.**
 > 
-> **Boundary measure.** $\sigma_U$ is the measure on $\partial U$ obtained by pulling back the $(n-1)$-dimensional Hausdorff measure. This Hausdorff measure is taken with respect to the given metric $d_M$, which nothing in the setup identifies with $\rho$.
+> 1. $\sigma_\Omega$ (`ksBoundaryMeasure`) is the measure on the frontier $\partial\Omega$, viewed as a subspace, obtained by pulling back the $(n-1)$-dimensional Hausdorff measure of $M$ along the inclusion. Here $n-1$ is truncated subtraction, so it is $0$ when $n=0$.
 > 
-> **Locally finite energy.** "$f:M\to Z$ has locally finite energy on $U$" means three things:
-> - $U$ is open.
-> - $f$ is a.e.-strongly measurable for $\mu|_U$.
-> - For every compact $K\subseteq U$: first, $\int_K d(f,q)^2\,d\mu<\infty$ for every $q\in Z$. Second, there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_x}d(f(x),f(y))^2\,d\mu(y)}{r^2\mu(B_x)}\,d\mu(x)\le C,$$
-> where $B_x=\{y:\rho(x,y)<r\}\cap U$. The division is taken in $[0,\infty]$.
+> 2. "$\Omega$ is a Lipschitz domain" means the following. $\Omega$ is open. For every $x\in\partial\Omega$, let $c$ be the extended chart at $x$. Then there exist:
+>    - a linear isomorphism $e:E\to\mathbb R\times\mathbb R^{n-1}$,
+>    - a Lipschitz function $g:\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$,
+>    - an open set $W\ni 0$ contained in the image of the chart target under $a(y)=e(y-c(x))$,
 > 
-> **The tensor.** For such $f$ there is a family of bilinear forms $p_x$ on $T_xM$. This family is **unspecified**: its defining declaration has no body. All that is known about it is the following:
-> - $p_x$ is symmetric and positive semidefinite for $\mu$-a.e. $x\in U$.
-> - For every point $a$, every $v\in E$, and every compact $K$ contained in $U$ and in the part of the chart domain at $a$ that maps into the interior of the chart's target, the quantity
-> $$\int_K \Bigl|\,d\bigl(f(c_a^{-1}(c_a x+tv)),f(x)\bigr)^2/t^2-p_x(V,V)\Bigr|\,d\mu(x)$$
-> tends to $0$ as $t\to0^+$. Here $V$ is the image of $v$ under the derivative of $c_a^{-1}$ at $c_a(x)$.
+>    such that $a(c(\Omega\cap\mathrm{dom}\,c))\cap W=\{(s,p): s>g(p)\}\cap W$.
 > 
-> **Energy.** For any set $V$, the energy of $f$ on $V$ is
-> $$\mathcal E(V)=\int_V\max\Bigl(0,\sum_i p_x(b_i,b_i)\Bigr)\,d\mu(x),$$
-> where $(b_i)$ is the standard orthonormal basis of $T_xM$.
+> 3. "$f:M\to Z$ has locally finite KS energy on $U$" means the following. $U$ is open, and $f$ is a.e. strongly measurable for $\mathrm{vol}$ restricted to $U$. For every compact $K\subseteq U$:
+>    - $\int_K d(f(x),q)^2\,d\mathrm{vol}<\infty$ for every $q\in Z$;
+>    - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+>    $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mathrm{vol}(y)}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\,d\mathrm{vol}(x)\le C.$$
+>    Here $B_r(x)$ is the open Riemannian ball, and the arithmetic is in $[0,\infty]$.
 > 
-> **$L^2$ condition.** The "$L^2$ condition on $U$" means that there is some $q\in Z$ with $\int_U d(f,q)^2\,d\mu<\infty$.
+> 4. To such an $f$ is attached a field $x\mapsto p_x$ of real bilinear forms on the tangent spaces. This field is unspecified. All that is known is that it satisfies two conditions:
+>    - $p_x$ is symmetric and positive semidefinite for $\mathrm{vol}$-a.e. $x\in U$;
+>    - for every point $a$, vector $v\in E$ and compact $K$ contained in $U$, in the chart domain at $a$, and in the preimage of the interior of the chart target,
+>    $$\int_K \Big| \frac{d\big(f(c^{-1}(c(x)+tv)),f(x)\big)^2}{t^2}-p_x(V_x,V_x)\Big|\,d\mathrm{vol}(x)\to 0 \quad\text{as } t\to 0^+,$$
+>    where $c$ is the chart at $a$ and $V_x=D(c^{-1})_{c(x)}v$.
 > 
-> **Trace.** Let $U$ be a Lipschitz domain with compact closure, and let $f$ have locally finite energy on $U$, finite energy $\mathcal E(U)<\infty$, and satisfy the $L^2$ condition. Then $\mathrm{Tr}(f)$ is an **unspecified** $\sigma_U$-a.e. equivalence class of $\sigma_U$-a.e.-strongly measurable maps $\partial U\to Z$. Nothing about it is known beyond this. Wherever it is evaluated pointwise, this means evaluating some fixed but arbitrary representative.
+> 5. The energy of $f$ on a set $A$ is $\mathcal E(f;A)=\int_A \max(\operatorname{tr}_g p_x,0)\,d\mathrm{vol}(x)$, where the trace is taken with respect to the Riemannian inner product.
 > 
-> **Axiom 1 (trace of continuous maps).** Assume:
-> - $\Omega$ is a Lipschitz domain with compact closure.
-> - $f$ has locally finite energy on $\Omega$, $\mathcal E(\Omega)<\infty$, and $f$ satisfies the $L^2$ condition on $\Omega$.
-> - $F:M\to Z$ is continuous on $\overline\Omega$ and $f=F$ on $\Omega$.
+> 6. The trace $\mathrm{Tr}_\Omega f$ is defined whenever $\Omega$ is a Lipschitz domain with compact closure, $f$ has locally finite KS energy on $\Omega$, $\mathcal E(f;\Omega)<\infty$, and $\int_\Omega d(f,q)^2\,d\mathrm{vol}<\infty$ for some $q\in Z$. It is an unspecified $\sigma_\Omega$-a.e. equivalence class of a.e. strongly measurable maps $\partial\Omega\to Z$. Nothing is known about it beyond its type. When it is evaluated at points below, this means evaluating the representative that the formalism fixes for the class.
 > 
-> Then $\mathrm{Tr}(f)(x)=F(x)$ for $\sigma_\Omega$-a.e. $x\in\partial\Omega$.
+> All hypotheses below that mention a trace include the conditions needed to form it.
 > 
-> **Axiom 2 (gluing).** Assume:
-> - $\Omega,\Omega_1,\Omega_2$ are Lipschitz domains with compact closures, and $\Omega_1\cap\Omega_2=\emptyset$.
-> - $S=\Omega\cap\partial\Omega_1\cap\partial\Omega_2$ and $\Omega=\Omega_1\cup\Omega_2\cup S$.
-> - $f,f_1,f_2:M\to Z$ satisfy $f=f_1$ on $\Omega_1$ and $f=f_2$ on $\Omega_2$.
-> - For $j=1,2$, $f_j$ has locally finite energy on $\Omega_j$, finite energy there, and satisfies the $L^2$ condition on $\Omega_j$.
-> - The traces match on $S$: for almost every $x\in\partial\Omega_1$ with respect to $\sigma_{\Omega_1}$ restricted to $S$, if $x\in\partial\Omega_2$ then $\mathrm{Tr}(f_1)(x)=\mathrm{Tr}(f_2)(x)$.
+> **Axiom 1 (continuous extension).** Suppose $\Omega$ is a Lipschitz domain with compact closure, and $f$ satisfies the conditions in item 6 on $\Omega$. Suppose also that $F:M\to Z$ is continuous on $\overline\Omega$ and $f(x)=F(x)$ for every $x\in\Omega$. Then $\mathrm{Tr}_\Omega f=F|_{\partial\Omega}$ almost everywhere with respect to $\sigma_\Omega$.
+> 
+> **Axiom 2 (gluing).** Assume the following:
+> - $\Omega,\Omega_1,\Omega_2$ are Lipschitz domains with compact closures;
+> - $\Omega_1\cap\Omega_2=\emptyset$;
+> - $S=\Omega\cap\partial\Omega_1\cap\partial\Omega_2$ and $\Omega=\Omega_1\cup\Omega_2\cup S$;
+> - $f,f_1,f_2:M\to Z$ satisfy $f=f_1$ everywhere on $\Omega_1$ and $f=f_2$ everywhere on $\Omega_2$;
+> - for $i=1,2$, $f_i$ has locally finite KS energy on $\Omega_i$, $\mathcal E(f_i;\Omega_i)<\infty$, and $\int_{\Omega_i}d(f_i,q_i)^2\,d\mathrm{vol}<\infty$ for some $q_i\in Z$;
+> - for $\sigma_{\Omega_1}$-almost every $x\in\partial\Omega_1$ with $x\in S$ (the measure $\sigma_{\Omega_1}$ restricted to $S$), if also $x\in\partial\Omega_2$, then $(\mathrm{Tr}_{\Omega_1}f_1)(x)=(\mathrm{Tr}_{\Omega_2}f_2)(x)$.
 > 
 > Then:
-> - $f$ has locally finite energy on $\Omega$.
-> - Its energy on $\Omega$ is finite and $\mathcal E_f(\Omega)=\mathcal E_{f_1}(\Omega_1)+\mathcal E_{f_2}(\Omega_2)$, each energy computed with the corresponding unspecified tensor.
-> - $f$ satisfies the $L^2$ condition on $\Omega$.
+> - $f$ has locally finite KS energy on $\Omega$;
+> - $\mathcal E(f;\Omega)<\infty$;
+> - $\mathcal E(f;\Omega)=\mathcal E(f_1;\Omega_1)+\mathcal E(f_2;\Omega_2)$;
+> - $\int_\Omega d(f,q)^2\,d\mathrm{vol}<\infty$ for some $q\in Z$.
 > 
-> **Axiom 3 (locality of the trace).** Assume:
-> - $\Omega,\Omega'$ are Lipschitz domains with compact closures.
-> - $\Gamma\subseteq\partial\Omega\cap\partial\Omega'$, and $\Gamma$ is relatively open both in $\partial\Omega$ and in $\partial\Omega'$. That is, $\Gamma=O\cap\partial\Omega$ and $\Gamma=O'\cap\partial\Omega'$ for some open sets $O,O'$.
-> - $C$ is open, $C\subseteq\Omega\cap\Omega'$, and $\Gamma\subseteq\overline C$.
-> - For every $x\in\Gamma$, the set $C\cup\Gamma$ is a neighbourhood of $x$ relative to $\overline\Omega$ and also relative to $\overline{\Omega'}$.
-> - $f$ has locally finite energy on $\Omega$, finite energy there, and satisfies the $L^2$ condition on $\Omega$. The same holds for $f'$ on $\Omega'$.
-> - $f=f'$ $\mu$-a.e. on $C$.
+> **Axiom 3 (locality of the trace).** Assume the following:
+> - $\Omega,\Omega'$ are Lipschitz domains with compact closures;
+> - $\Gamma\subseteq\partial\Omega\cap\partial\Omega'$;
+> - $\Gamma$ is relatively open in $\partial\Omega$ and in $\partial\Omega'$, that is, $\Gamma=U\cap\partial\Omega=U'\cap\partial\Omega'$ for some open sets $U,U'$;
+> - $C$ is an open set with $C\subseteq\Omega\cap\Omega'$ and $\Gamma\subseteq\overline C$;
+> - for every $x\in\Gamma$, the set $C\cup\Gamma$ is a neighbourhood of $x$ relative to $\overline\Omega$ and also relative to $\overline{\Omega'}$;
+> - $f$ satisfies the conditions in item 6 on $\Omega$, and $f'$ satisfies them on $\Omega'$;
+> - $f=f'$ $\mathrm{vol}$-almost everywhere on $C$.
 > 
-> Then for almost every $x\in\partial\Omega$ with respect to $\sigma_\Omega$ restricted to $\Gamma$, if $x\in\partial\Omega'$ (which holds automatically for such $x$) then $\mathrm{Tr}(f)(x)=\mathrm{Tr}(f')(x)$.
+> Then, for $\sigma_\Omega$-almost every $x\in\partial\Omega$ with $x\in\Gamma$, if $x\in\partial\Omega'$, we have $(\mathrm{Tr}_\Omega f)(x)=(\mathrm{Tr}_{\Omega'}f')(x)$.
+> 
+> Since both the trace and the bilinear-form field are unspecified, these three axioms are not consequences of any definition. They impose properties on those unspecified objects.
 
 ### theorem: Poincaré inequality for functions with zero trace
 
@@ -8701,45 +8623,55 @@ axiom ks_poincare_zero_trace
 
 Independent reading of the Lean statement:
 
-> Let $E$ be a finite-dimensional real normed space with $n=\dim_{\mathbb R}E$. Let $M$ be a smooth ($C^\infty$) manifold without boundary modelled on $E$. It is second countable, carries an extended metric and its Borel $\sigma$-algebra, and has a Riemannian metric on its tangent bundle that is smooth and continuous. The metric on $M$ is assumed to be the distance induced by this Riemannian metric. Let $\mu$ be the Riemannian volume measure: the unique measure that agrees, on the source of each preferred chart, with coordinate Lebesgue measure weighted by $\sqrt{\det g}$.
+> The axiom asserts the following.
 > 
-> Let $\Omega\subseteq M$ satisfy three hypotheses.
+> **Setting.** Let $E$ be a finite-dimensional real normed space, and write $n=\dim E$. Let $M$ be a smooth ($C^\infty$) manifold without boundary modelled on $E$, with the following structure:
+> - $M$ is second countable and carries its Borel $\sigma$-algebra.
+> - $M$ has a Riemannian metric on its tangent bundle that is continuous and smooth.
+> - $M$ carries an extended metric equal to the Riemannian distance: $\mathrm{edist}(x,y)$ is the infimum of the lengths of piecewise $C^1$ paths from $x$ to $y$.
 > 
-> (i) $\Omega$ is a "Lipschitz domain" in the following sense. $\Omega$ is open. For every boundary point $x\in\partial\Omega$, write $c$ for the extended chart at $x$ and $F=\mathbb R^{n-1}$. Then there exist:
-> - a continuous linear isomorphism $e:E\to\mathbb R\times F$,
-> - a Lipschitz function $g:F\to\mathbb R$ with $g(0)=0$,
-> - an open set $W\ni 0$ with $W\subseteq a(c(\text{chart target}))$, where $a(y)=e(y-c(x))$,
+> Write $\mu$ for the Riemannian volume measure on $M$. This is the unique measure that, on the source of each chart, agrees with the chart's Riemannian volume.
 > 
-> such that
-> $$a\big(c(\Omega\cap\text{source})\big)\cap W=\{(t,p)\in\mathbb R\times F:\ t>g(p)\}\cap W .$$
+> **The domain $\Omega\subseteq M$.** Assume:
+> 1. $\Omega$ is open.
+> 2. $\Omega$ is a Lipschitz domain in the following sense. For each $x\in\partial\Omega$, let $c$ be the extended chart at $x$ and $F=\mathbb R^{n-1}$, where $n-1$ is truncated subtraction, so it is $0$ when $n=0$. Then there exist:
+>    - a continuous linear isomorphism $e:E\to\mathbb R\times F$, used to form $a(y)=e(y-c(x))$;
+>    - a Lipschitz function $g:F\to\mathbb R$ with $g(0)=0$;
+>    - an open set $W\ni 0$ contained in $a(c(\text{chart target}))$;
 > 
-> (ii) The closure $\overline\Omega$ is compact.
+>    such that $a(c(\Omega\cap\text{chart source}))\cap W=\{(t,p): t>g(p)\}\cap W$.
+> 3. The closure $\overline\Omega$ is compact.
+> 4. For every $x\in\Omega$, the connected component of $\Omega$ containing $x$ has nonempty frontier in $M$.
 > 
-> (iii) For every $x\in\Omega$, the connected component of $x$ in $\Omega$ has nonempty frontier.
+> **Conclusion.** There is a constant $C\ge 0$ with the following property. Let $\varphi:M\to\mathbb R$ satisfy conditions (a)–(c) below, and suppose its trace is the zero class. Then
+> $$\int_\Omega \varphi(x)^2\,d\mu(x)\;\le\; C\cdot \mathcal E(\varphi,\Omega).$$
+> The constant $C$ depends only on the setting and $\Omega$, not on $\varphi$.
 > 
-> The axiom asserts that there is a constant $C\ge 0$ such that the following holds for every function $\varphi:M\to\mathbb R$ satisfying conditions (a)–(d) below.
+> The conditions on $\varphi$ are:
 > 
-> (a) $\varphi$ has "locally finite KS energy" on $\Omega$. This means: $\varphi$ is a.e.-strongly measurable for $\mu$ restricted to $\Omega$, and for every compact $K\subseteq\Omega$ two things hold. First, $\int_K|\varphi-q|^2\,d\mu<\infty$ for every $q\in\mathbb R$. Second, there are a finite $C_K$ and a $\delta>0$ such that for all $0<r<\delta$, with $B_r(x)=\{y:d(x,y)<r\}\cap\Omega$,
-> $$\int_K \frac{\int_{B_r(x)}|\varphi(x)-\varphi(y)|^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C_K .$$
+> (a) $\varphi$ has "locally finite KS energy" on $\Omega$, meaning:
+>    - $\varphi$ is a.e.-strongly measurable for $\mu|_\Omega$;
+>    - for every compact $K\subseteq\Omega$, two things hold. First, $\int_K |\varphi-q|^2\,d\mu<\infty$ for every $q\in\mathbb R$. Second, there are $C_K<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+>    $$\int_K \frac{\int_{B_r(x)\cap\Omega}|\varphi(x)-\varphi(y)|^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap\Omega)}\,d\mu(x)\le C_K,$$
+>    where $B_r(x)$ is the open Riemannian-distance ball. The quotient is computed in $[0,\infty]$.
 > 
-> (b) The energy $\mathcal E(\varphi)$, defined below, is finite.
+> (b) $\mathcal E(\varphi,\Omega)<\infty$. Here
+> $$\mathcal E(\varphi,\Omega)=\int_\Omega \max\bigl(0,\operatorname{tr}_g \pi_x\bigr)\,d\mu(x),$$
+> where $\pi_x$ is a bilinear form on $T_xM$ and $\operatorname{tr}_g$ is the metric trace. The family $(\pi_x)$ is an **unspecified** object assigned to $\varphi$. All that is known about it is the following:
+>    - $\pi_x$ is symmetric and positive semidefinite for $\mu$-a.e. $x\in\Omega$;
+>    - for each point $a$, each $v\in E$, and each compact $K$ contained in $\Omega$, in the chart source at $a$, and in the preimage of the interior of the chart target, we have
+>    $$\int_K\Bigl|\frac{d\bigl(\varphi(c_a^{-1}(c_a(x)+tv)),\varphi(x)\bigr)^2}{t^2}-\pi_x(V,V)\Bigr|\,d\mu(x)\to 0 \quad\text{as } t\to 0^+,$$
+>    where $c_a$ is the chart at $a$ and $V$ is the image of $v$ under the derivative of $c_a^{-1}$ at $c_a(x)$.
+> 
+>    These properties are fields of a structure, so they hold by construction for this unspecified choice, but they do not pin down which family is chosen.
 > 
 > (c) There is some $q\in\mathbb R$ with $\int_\Omega|\varphi-q|^2\,d\mu<\infty$.
 > 
-> (d) The "trace" of $\varphi$ is a.e. zero. The trace is an equivalence class of functions $\partial\Omega\to\mathbb R$, modulo a.e. equality for the boundary measure, which is the pull-back to $\partial\Omega$ of the $(n-1)$-dimensional Hausdorff measure on $M$. The trace object is unspecified (see below), so this hypothesis is about an unspecified class: it says only that this class equals the class of the constant function $0$.
+> The trace condition is this. The "trace" $\operatorname{Tr}\varphi$ is an **unspecified** element of the space of a.e.-equivalence classes of functions $\partial\Omega\to\mathbb R$. Here "a.e." refers to the $(n-1)$-dimensional Hausdorff measure of $M$'s metric, pulled back to $\partial\Omega$. Nothing is known about $\operatorname{Tr}\varphi$ beyond its type. The hypothesis is that it equals the class of the constant function $0$.
 > 
-> For every such $\varphi$, the conclusion is
-> $$\int_\Omega \varphi^2\,d\mu\;\le\;C\,\mathcal E(\varphi).$$
-> 
-> The energy is $\mathcal E(\varphi)=\int_\Omega \max(0,e_\varphi(x))\,d\mu(x)$. Here $e_\varphi(x)=\sum_i \pi_x(b_i,b_i)$, where $(b_i)$ is a fixed orthonormal basis of $T_xM$ and $\pi_x$ is a bilinear form on $T_xM$ coming from a "pullback tensor" attached to $\varphi$.
-> 
-> That pullback tensor is unspecified. All that is known about it is what its structure type requires:
-> - for $\mu$-a.e. $x\in\Omega$, $\pi_x$ is symmetric and positive semidefinite;
-> - for every chart point $a$, every $v\in E$, and every compact $K$ contained in $\Omega$, in the chart source and in the preimage of the interior of the chart target,
-> $$\int_K\Big|\frac{|\varphi(e^{-1}(e(x)+tv))-\varphi(x)|^2}{t^2}-\pi_x(V_x,V_x)\Big|\,d\mu(x)\to 0\quad\text{as }t\to0^+ ,$$
-> where $e$ is the chart at $a$ and $V_x$ is the image of $v$ under the derivative of $e^{-1}$ at $e(x)$.
-> 
-> The trace map is also unspecified: it has no definition and depends only on its type. So hypothesis (d) is a condition on an arbitrary unspecified object, not the classical vanishing of the Sobolev boundary trace. The axiom is therefore a Poincaré-type inequality, $\int_\Omega\varphi^2\le C\,\mathcal E(\varphi)$, for functions whose unspecified "trace" is zero. Its content depends entirely on how that unspecified trace (and pullback tensor) behave.
+> Two features distinguish this from a standard zero-trace Poincaré inequality:
+> - The left side is the full $L^2$ norm of $\varphi$ on $\Omega$, not a mean-subtracted version.
+> - Both the energy $\mathcal E$ and the trace condition depend on unspecified data, namely the choice of $(\pi_x)$ and of $\operatorname{Tr}$.
 
 ### theorem: Curvature integral of a Hermitian line bundle and self-intersection
 
@@ -8890,59 +8822,60 @@ noncomputable def CurveDivisorRestriction.selfIntersection {A : Type} [Topologic
 
 Independent reading of the Lean statement:
 
-> The block contains three axioms. They are stated in order below. Two definitions could not be fully confirmed in the library, and the places where this matters are flagged.
+> I state the three axioms in this block one at a time, after setting up the notions they use. Two caveats. First, I could not inspect the planar Wirtinger derivatives the library uses, so I take them to be the standard $\partial_z=\tfrac12(\partial_x-i\partial_y)$ and $\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y)$. Second, the unspecified object QPCompactification.normalTubes (it has no definition) is not used by any of the three axioms.
 > 
-> Setting and objects used by all three. A "holomorphic line bundle" $L$ on a space $C$ with charts in $\mathbb C$ is given by the following data:
-> - an open cover $(U_i)_{i\in I}$ of $C$;
-> - functions $g_{ij}:C\to\mathbb C$, each holomorphic and nowhere zero on $U_i\cap U_j$, with $g_{ii}=1$ on $U_i$ and $g_{ij}g_{jk}=g_{ik}$ on triple overlaps.
+> **Setting.** A holomorphic line bundle $L$ on a manifold $C$ modelled on $\mathbb C$ is given purely by cocycle data:
+> - an indexed open cover $(U_i)_{i\in I}$ of $C$;
+> - functions $g_{ij}:C\to\mathbb C$, holomorphic on $U_i\cap U_j$ and nonvanishing there;
+> - the conditions $g_{ii}=1$ on $U_i$ and $g_{ij}g_{jk}=g_{ik}$ on triple overlaps.
 > 
-> A "Hermitian metric" $h$ on $L$ is a family of real-smooth functions $h_i:U_i\to(0,\infty)$ with $h_j=|g_{ij}|^2h_i$ on $U_i\cap U_j$.
+> A Hermitian metric $h$ on $L$ is a family of real-$C^\infty$ functions $h_i:U_i\to\mathbb R_{>0}$ with $h_j=|g_{ij}|^2h_i$ on $U_i\cap U_j$.
 > 
-> A "smooth section" $s$ of $L$ is a family of real-smooth functions $s_i:U_i\to\mathbb C$ with $s_i=g_{ij}s_j$ on overlaps.
+> A smooth section $s$ of $L$ is a family of real-$C^\infty$ functions $s_i:U_i\to\mathbb C$ with $s_i=g_{ij}s_j$ on overlaps.
 > 
-> Signed zero count. Say that $s$ has signed zero count $n\in\mathbb Z$ if there are a finite set $F\subset C$ and signs $\varepsilon:C\to\mathbb Z$ such that:
-> - for every $i$ and every $x\in U_i$, $s_i(x)=0$ exactly when $x\in F$;
-> - for every $i$ and every $x\in F\cap U_i$, the real-linear differential $ds_i(x)$, read in charts as an $\mathbb R$-linear map $\mathbb C\to\mathbb C$, has nonzero determinant $d$, with $\varepsilon(x)=1$ if $d>0$ and $\varepsilon(x)=-1$ if $d<0$;
+> **Zero count.** Say $s$ has zero count $n\in\mathbb Z$ if all of the following hold:
+> - there are a finite set $F\subset C$ and signs $\varepsilon$ such that, for every $i$ and every $x\in U_i$, $s_i(x)=0$ exactly when $x\in F$;
+> - at each $x\in F\cap U_i$ the determinant $d$ of the real derivative of $s_i$ at $x$ (computed in charts, as a real-linear map $\mathbb C\to\mathbb C$) satisfies either $d>0$ and $\varepsilon(x)=1$, or $d<0$ and $\varepsilon(x)=-1$;
 > - $n=\sum_{x\in F}\varepsilon(x)$.
 > 
-> Degree. The "degree" $\deg L$ is the infimum in $\mathbb Z$ of the set of all $n$ such that some smooth section has signed zero count $n$. Under the Lean convention for infima of integer sets, this is the least element if the set is nonempty and bounded below, and $0$ otherwise. In particular, $\deg L=0$ if no such section exists.
+> The derivative is taken to be $0$ where $s_i$ is not differentiable. So every zero must be nondegenerate.
 > 
-> Axiom 1. Let $C$ be a compact Hausdorff complex curve: a space with charts in $\mathbb C$ and holomorphic transition maps, equipped with its Borel $\sigma$-algebra. Let $L$ be a holomorphic line bundle on $C$, $h$ a Hermitian metric on $L$, and $g$ a real-smooth Riemannian metric on the real tangent bundle of $C$. Each tangent space is identified with $\mathbb C$ via the preferred chart $\varphi_x$ at $x$.
+> **Degree.** The degree $\deg L$ is the infimum in $\mathbb Z$ of the set of all $n$ for which some smooth section has zero count $n$. By the convention for this infimum, it is $0$ if that set is empty or unbounded below.
 > 
-> For each $x\in C$, choose an index $i$ with $x\in U_i$ (by choice). Define a function on $\mathbb C$ by $z\mapsto h_i(\varphi_x^{-1}(z))$ when $\varphi_x^{-1}(z)\in U_i$, and $1$ otherwise. Apply to it the library operation "coordFirstChernForm", which produces a coordinate $(1,1)$-form, i.e. a $1\times1$ coefficient function $\Omega$. I could not read its definition; it is presumably a normalised multiple of $\partial\bar\partial\log$ of the input, but its exact normalisation and sign were not confirmed. Set
-> $$\omega(x)(v,w)=\operatorname{Re}\big(\Omega(\varphi_x(x))\,(v\bar w-w\bar v)\big),$$
-> so that $\omega(x)(1,i)=\operatorname{Re}(-2i\,\Omega(\varphi_x(x)))$.
+> **First Chern form.** For $x\in C$, pick (by choice) an index $i$ with $x\in U_i$, and let $\varphi$ be the chart at $x$. Set $H(z)=h_i(\varphi^{-1}(z))$ when $\varphi^{-1}(z)\in U_i$, and $H(z)=1$ otherwise. The coefficient is
+> $$\Omega(x)=\frac{i}{2\pi}\bigl(-\partial_{\bar z}\partial_z\log H\bigr)(\varphi(x)).$$
+> For $v,w\in\mathbb C$ (tangent vectors in the chart at $x$) the form's value is
+> $$\omega_x(v,w)=\mathrm{Re}\bigl(\Omega(x)\,(v\bar w-w\bar v)\bigr).$$
+> With the standard Wirtinger derivatives this gives $\omega_x(1,i)=-\frac1\pi\,\mathrm{Re}\,\partial_{\bar z}\partial_z\log H(\varphi(x))$.
 > 
-> The axiom asserts
-> $$\int_C \frac{\omega(x)(1,i)}{\sqrt{g_x(1,1)\,g_x(i,i)-g_x(1,i)^2}}\;d\mathrm{vol}_g(x)=\deg L,$$
-> where $\mathrm{vol}_g$ is the Riemannian volume measure of $g$. The integral is the Lebesgue (Bochner) integral, which by convention equals $0$ if the integrand is not integrable.
+> **Integral of the form.** For a smooth Riemannian metric $g$ on $C$, the quantity $\int\omega$ is the Bochner integral (taken as $0$ if the integrand is not integrable), against the Riemannian volume measure of $g$, of
+> $$\frac{\omega_x(1,i)}{\sqrt{g_x(1,1)\,g_x(i,i)-g_x(1,i)^2}}.$$
 > 
-> Setting for Axioms 2 and 3. Let $A$ be a compact Hausdorff complex surface: charts in $\mathbb C^2$, holomorphic atlas. Let $D\subset A$ carry its own chart structure in $\mathbb C$ with holomorphic transition maps. Let $P$ be a "curve divisor restriction" datum. It consists of:
-> - the facts that $D$ is closed and the inclusion $\iota:D\to A$ is holomorphic;
-> - a holomorphic line bundle on $D$ with cover $(U_i)$ and cocycle $(g_{ij})$;
+> **Axiom 1.** Let $C$ be a compact Hausdorff complex manifold of complex dimension 1 with its Borel σ-algebra; it need not be connected. Then for every holomorphic line bundle $L$, every Hermitian metric $h$ on $L$, and every smooth Riemannian metric $g$ on $C$, the integral $\int\omega$ above equals $\deg L$, viewed as a real number.
+> 
+> **Data for Axioms 2 and 3.** Let $A$ be a compact Hausdorff complex manifold modelled on $\mathbb C^2$. Let $D\subset A$ carry the subspace topology and some chart structure modelled on $\mathbb C$ that makes it a complex manifold. Let $P$ consist of the following data:
+> - the fact that $D$ is closed and that the inclusion $\iota:D\to A$ is holomorphic;
+> - a holomorphic line bundle $L_P$ on $D$, with cover indexed by $I$;
 > - open sets $W_i\subset A$ with $U_i=D\cap W_i$;
-> - functions $f_i:A\to\mathbb C$ such that:
->   - $f_i$ is holomorphic on $W_i$, with $\{f_i=0\}\cap W_i=D\cap W_i$;
->   - $df_i(x)$ is surjective and $\operatorname{im} d\iota(x)=\ker df_i(x)$ for $x\in D\cap W_i$;
->   - for all $i,j$ there is a function $u$, holomorphic and nowhere zero on $W_i\cap W_j$, with $f_i=u\,f_j$ there and $g_{ij}(x)=u(x)$ for $x\in U_i\cap U_j$.
+> - functions $f_i:A\to\mathbb C$, holomorphic on $W_i$, such that on $W_i$ the zero set of $f_i$ is exactly $D$;
+> - at each $x\in D\cap W_i$, $df_i$ is surjective and $\operatorname{im} d\iota_x=\ker (df_i)_x$;
+> - for all $i,j$ a function $u$ holomorphic and nonvanishing on $W_i\cap W_j$, with $f_i=u f_j$ there and $g_{ij}=u$ on $U_i\cap U_j$.
 > 
-> Normal degree. For $x\in D$ let $N_x=\mathbb C^2/\operatorname{im}d\iota(x)$, the normal space. For $x\in U_i$, $df_i(x)$ induces a linear map $\nu_i^x:N_x\to\mathbb C$. The "normal degree" of $P$ is the integer infimum, with the same convention as above, of the set of all $n$ for which there exist:
-> - an arbitrary choice $\nu(x)\in N_x$ for each $x\in D$ (no regularity is required);
-> - a smooth section $s$ of the line bundle with $s_i(x)=\nu_i^x(\nu(x))$ for all $i$ and $x\in U_i$,
+> **Normal degree.** Let $N_x=\mathbb C^2/\operatorname{im}d\iota_x$. Then $(df_i)_x$ induces a linear map $\nu_i:N_x\to\mathbb C$. The normal degree is the infimum in $\mathbb Z$ of all $n$ for which there exist:
+> - an arbitrary choice $x\mapsto\nu(x)\in N_x$ (no continuity is required);
+> - a smooth section $s$ of $L_P$ with $s_i(x)=\nu_i(\nu(x))$ for all $i$ and all $x\in U_i$, such that $s$ has zero count $n$.
 > 
-> such that $s$ has signed zero count $n$.
+> **Self-intersection.** This is the infimum in $\mathbb Z$ of all $n$ for which there exist:
+> - a continuous map $f:D\to A$ that is homotopic to $\iota$ and real-$C^\infty$;
+> - a finite set $F\subset D$ with $x\in F$ exactly when $f(x)\in D$;
+> - signs $\varepsilon$ such that for $x\in F$ and every $i$ with $f(x)\in W_i$, the real derivative of $f_i\circ f$ at $x$ has determinant either $>0$ with $\varepsilon(x)=1$, or $<0$ with $\varepsilon(x)=-1$;
+> - the equation $n=\sum_{x\in F}\varepsilon(x)$.
 > 
-> Self-intersection. The "self-intersection" of $P$ is the integer infimum of the set of all $n$ for which there exist:
-> - a continuous map $f:D\to A$, homotopic to $\iota$ and real-smooth;
-> - a finite set $F\subset D$ with $x\in F\iff f(x)\in D$;
-> - signs $\varepsilon$ such that, for every $x\in F$ and every $i$ with $f(x)\in W_i$, the real Jacobian determinant of $f_i\circ f$ at $x$ is positive with $\varepsilon(x)=1$, or negative with $\varepsilon(x)=-1$;
-> - $n=\sum_{x\in F}\varepsilon(x)$.
+> The same conventions apply here: an empty or unbounded-below set gives $0$, and a non-differentiable map has derivative $0$.
 > 
-> Axiom 2. In the setting above, the degree of the line bundle of $P$ (as defined above) equals the normal degree of $P$.
+> **Axiom 2.** For all such $A$, $D$ and $P$, $\deg L_P$ equals the normal degree of $P$.
 > 
-> Axiom 3. In the same setting, the normal degree of $P$ equals the self-intersection of $P$.
-> 
-> The declaration listed as having no definition, QPCompactification.normalTubes, does not appear in any of the three statements.
+> **Axiom 3.** For all such $A$, $D$ and $P$, the normal degree of $P$ equals the self-intersection of $P$.
 
 ### theorem: Lifting holomorphic arcs through proper modifications
 
@@ -9090,53 +9023,52 @@ axiom ksTrace_comp_lipschitz
 
 Independent reading of the Lean statement:
 
-> Throughout, the following data are fixed. $E$ is a finite-dimensional real normed space and $I$ is a model with corners on a space $H$. $M$ is a $C^1$ manifold modelled on $I$. It carries an extended metric, its Borel $\sigma$-algebra and a second countable topology. Its tangent bundle carries a continuous Riemannian metric, and the extended metric of $M$ is the Riemannian distance. Write $\mu$ for the Riemannian volume measure on $M$ and $n=\dim E$. $Z$ and $W$ are complete CAT(0) metric spaces: geodesic spaces satisfying the Bruhat–Tits CN inequality.
+> The five axioms are stated on a common setup. $E$ is a finite-dimensional real normed space and $I$ is a model with corners on $E$ with model space $H$. $M$ is a $C^1$ manifold modelled on $I$ that is also an extended metric space. It has its Borel $\sigma$-algebra, is second countable, and carries a continuous Riemannian metric on its tangent bundle, compatible with the extended metric in the sense the project calls a Riemannian manifold. Let $\mu$ be the project's Riemannian volume measure on $M$ and $n=\dim_{\mathbb R}E$. $Z$ and $W$ are complete CAT(0) metric spaces: geodesic spaces satisfying the Bruhat–Tits CN inequality at midpoints. $\Omega\subseteq M$, $f:M\to Z$, and $\varphi:Z\to W$ is $L$-Lipschitz for some $L\ge 0$.
 > 
-> The definitions used, read off the Lean:
+> **Definitions used.**
 > 
-> (a) "$f:M\to Z$ has locally finite KS energy on $\Omega$" means all of the following:
-> - $\Omega$ is open and $f$ is a.e. strongly measurable for $\mu|_\Omega$.
-> - For every compact $K\subseteq\Omega$ and every $q\in Z$ we have $\int_K d(f(x),q)^2\,d\mu<\infty$.
-> - For every compact $K\subseteq\Omega$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, writing $B_r(x)=\{y: d(x,y)<r\}\cap\Omega$,
-> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C.$$
->   This is computed in $[0,\infty]$, with the conventions $a/0=\infty$ for $a\neq0$ and $0/0=0$. Note that the normalisation is by $r^2\mu(B_r(x))$, not by $r^{n+2}$.
+> Locally finite Korevaar–Schoen energy. "$f$ has locally finite KS energy on $U$" means all of the following:
+> - $U$ is open, and $f$ is $\mu|_U$-a.e. strongly measurable.
+> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f,q)^2\,d\mu<\infty$.
+> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C.$$
+> Here $B_r(x)$ is the open ball for the Riemannian distance, and the quotient uses extended-real conventions ($a/0=\infty$ for $a\neq 0$, $0/0=0$).
 > 
-> (b) For such $f$, a "pullback tensor" $\pi^f$ is a choice, for each $x$, of a continuous real bilinear form $\pi^f_x$ on $T_xM$ with two properties:
-> - For $\mu$-a.e. $x\in\Omega$, $\pi^f_x$ is symmetric and positive semidefinite.
-> - For every $a\in M$, every $v\in E$ and every compact $K$ contained in $\Omega\cap(\text{chart source at }a)\cap e^{-1}(\operatorname{int}\text{ chart target})$, where $e$ is the extended chart at $a$, we have
-> $$\int_K\Big|\frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2}-\pi^f_x(V_x,V_x)\Big|\,d\mu(x)\to0\quad\text{as }t\to0^+,$$
->   where $V_x=D(e^{-1})_{e(x)}v$.
+> Pullback tensor (unspecified). For such $f$, the "pullback tensor" $\pi_f$ is an unspecified object; it has no definition. All that is known is its type. It assigns to each $x$ a real bilinear form $\pi_f(x)$ on $T_xM$ such that:
+> - for $\mu|_U$-a.e. $x$, $\pi_f(x)$ is symmetric and positive semidefinite;
+> - in every chart, on compact subsets of $U$ inside the chart, the $L^1$ norm of $|d(f(\text{chart}^{-1}(\text{chart}(x)+tv)),f(x))^2/t^2-\pi_f(x)(V,V)|$ tends to $0$ as $t\to0^+$, where $V$ is the tangent vector corresponding to $v$.
 > 
-> The tensor actually used, $\pi^f$, is unspecified: it is some object with these properties, and nothing more is known about it.
+> It depends only on $(U,f)$.
 > 
-> (c) The energy density is $|\nabla f|^2(x)=\sum_i\pi^f_x(b_i,b_i)$ for an orthonormal basis $(b_i)$ of $T_xM$. The energy of a set $U$ is $E^f(U)=\int_U\max(|\nabla f|^2,0)\,d\mu\in[0,\infty]$.
+> Energy. The energy of $f$ on a set $S$ is $E_f(S)=\int_S \max(\operatorname{tr}\pi_f(x),0)\,d\mu$. The trace is the metric trace with respect to the Riemannian inner product on $T_xM$.
 > 
-> (d) "$f$ has finite KS energy on $\Omega$" means three things:
-> - $f$ has locally finite KS energy on $\Omega$;
-> - $E^f(\Omega)<\infty$;
-> - there is some $q\in Z$ with $\int_\Omega d(f,q)^2\,d\mu<\infty$.
+> Finite energy. "$f$ has finite KS energy on $U$" means three things: $f$ has locally finite energy on $U$, $E_f(U)<\infty$, and $\int_U d(f,q)^2\,d\mu<\infty$ for some $q\in Z$.
 > 
-> (e) "$\Omega$ is a Lipschitz domain" means $\Omega$ is open and every boundary point is a Lipschitz-graph point, in the following sense. For every $x\in\partial\Omega$, let $c$ be the extended chart at $x$. Then there exist a linear isomorphism $e:E\to\mathbb R\times\mathbb R^{n-1}$, a Lipschitz map $g:\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$, and an open set $W\ni 0$ with the following property. Put $\alpha(y)=e(y-c(x))$. Then $W\subseteq\alpha(\text{target of }c)$, and $\alpha(c(\Omega\cap\text{source}))\cap W=\{(s,p): g(p)<s\}\cap W$.
+> Lipschitz domain. "$\Omega$ is a KS-Lipschitz domain" means $\Omega$ is open and has the following property near each boundary point. Take the extended chart at the point and compose it with a translation and a continuous linear isomorphism $E\cong\mathbb R\times\mathbb R^{n-1}$. In these coordinates, within some open neighbourhood $W$ of $0$ contained in the image of the chart, the image of $\Omega$ is exactly $\{(s,p): s>g(p)\}$ for some Lipschitz $g$ with $g(0)=0$.
 > 
-> (f) The boundary measure $\sigma$ on $\partial\Omega$ is the $(n-1)$-dimensional Hausdorff measure of $M$, pulled back to $\partial\Omega$ along the inclusion.
+> Boundary measure. $\sigma$ is the measure on $\partial\Omega$ obtained by pulling back the $(n-1)$-dimensional Hausdorff measure of $M$.
 > 
-> (g) The trace $\operatorname{tr}(f)$ is unspecified. Given a Lipschitz domain $\Omega$ with compact closure and an $f$ of finite energy, it is some $\sigma$-a.e. equivalence class of $\sigma$-a.e. strongly measurable maps $\partial\Omega\to Z$; nothing more is known about it. Pointwise values mean the values of a representative.
+> Trace (unspecified). The trace $\operatorname{Tr}f$ is an unspecified $\sigma$-a.e. equivalence class of maps $\partial\Omega\to Z$; it has no definition. It is defined only when $\Omega$ is a KS-Lipschitz domain with compact closure and $f$ has finite energy, and it is evaluated pointwise through a representative.
 > 
-> Let $\Omega\subseteq M$, $f:M\to Z$, $L\ge0$, and let $\varphi:Z\to W$ be $L$-Lipschitz. The five axioms assert:
+> **The five axioms.**
 > 
-> 1. If $f$ has locally finite KS energy on $\Omega$, then so does $\varphi\circ f$.
+> (1) If $f$ has locally finite KS energy on $\Omega$, then so does $\varphi\circ f$.
 > 
-> 2. Suppose $f$ has locally finite KS energy on $\Omega$. Let $V$ be any choice of tangent vectors $V(x)\in T_xM$; no regularity or measurability is assumed. Then for $\mu$-a.e. $x\in\Omega$,
-> $$\pi^{\varphi\circ f}_x(V(x),V(x))\le L^2\,\pi^f_x(V(x),V(x)).$$
-> Here both tensors are the unspecified ones from (b), and the hypothesis for $\varphi\circ f$ is supplied by axiom 1.
+> (2) Assume $f$ has locally finite KS energy on $\Omega$, and let $V$ be any vector field on $M$ (no regularity assumed). Then for $\mu|_\Omega$-a.e. $x$,
+> $$\pi_{\varphi\circ f}(x)(V_x,V_x)\le L^2\,\pi_f(x)(V_x,V_x).$$
+> Both tensors are the unspecified ones above.
 > 
-> 3. Suppose $f$ has locally finite KS energy on $\Omega$. Then for every subset $U\subseteq\Omega$, not necessarily measurable, $E^{\varphi\circ f}(U)\le L^2\,E^f(U)$ in $[0,\infty]$.
+> (3) Under the same hypothesis, for every $U\subseteq\Omega$,
+> $$E_{\varphi\circ f}(U)\le L^2\,E_f(U)$$
+> in $[0,\infty]$. Both energies are built from the unspecified tensors, with $\Omega$ as the domain.
 > 
-> 4. If $f$ has finite KS energy on $\Omega$, then so does $\varphi\circ f$.
+> (4) If $f$ has finite KS energy on $\Omega$, then so does $\varphi\circ f$.
 > 
-> 5. Suppose $\Omega$ is a Lipschitz domain with compact closure and $f$ has finite KS energy on $\Omega$, so that by axiom 4 $\varphi\circ f$ does too. Then for $\sigma$-a.e. $x\in\partial\Omega$,
-> $$\operatorname{tr}(\varphi\circ f)(x)=\varphi\big(\operatorname{tr}(f)(x)\big),$$
-> where both traces are the unspecified trace objects from (g).
+> (5) Assume $\Omega$ is a KS-Lipschitz domain with compact closure and $f$ has finite KS energy on $\Omega$, so that $\varphi\circ f$ does too by (4). Then for $\sigma$-a.e. $x\in\partial\Omega$,
+> $$\operatorname{Tr}(\varphi\circ f)(x)=\varphi(\operatorname{Tr}f(x)),$$
+> where both traces are the unspecified trace object above.
+> 
+> The CAT(0) and completeness assumptions on $Z$ and $W$ are hypotheses of every axiom, even where the definitions involved do not use them.
 
 ### theorem: Serre: ample twists of coherent sheaves are globally generated
 
@@ -9899,51 +9831,56 @@ axiom stable_reduction_analytic {g : ℕ} (hg : 2 ≤ g) (D : DeligneMumfordComp
 
 Independent reading of the Lean statement:
 
-> The statement contains five axioms. The last one, the analytic stable-reduction statement, is the main one and is translated in the most detail. Throughout, $R_{\mathrm{formal}}$ is one of two rings. For formal $=$ false it is the ring of germs of holomorphic functions at $0\in\mathbb C$ (convergent power series), with distinguished parameter the uniformizer $z$. For formal $=$ true it is $\mathbb C[[X]]$, with parameter $X$. Write $t$ for the parameter and $K=\operatorname{Frac}(R)$. A field extension $L/K$ is a "disk root extension of order $N$" if $L=K(s)$ for some $s\in L$ with $s^N=t$.
+> Fix an integer $g \ge 2$ and an object $D$ of the structure "Deligne–Mumford compactification of genus $g$". Such an object provides the following data.
 > 
-> First axiom. Fix either choice of $R$, and let $E/K$ be any finite field extension. Then there are an integer $N\ge 1$, a field extension $L/K$ that is a disk root extension of order $N$, and a $K$-algebra embedding $E\hookrightarrow L$.
+> - A projective, integral, normal $\mathbb C$-scheme $\overline M = D.\mathrm{stableScheme}$ of finite type.
+> - An open immersion over $\mathbb C$ with dense image, $\iota: M \hookrightarrow \overline M$. Here $M$ is a scheme whose complex points are identified with the quotient of Teichmüller space by the full mapping class group.
+> - A presheaf $\mathcal M$ on schemes, together with a map $\phi$ from isomorphism classes of genus-$g$ stable curves (no marked points) to $\mathcal M$. This map makes $\mathcal M$ a coarse moduli space of the stable-curves stack.
+> - An identification of the functor of points of $\overline M$ with $\mathcal M \times \operatorname{Spec}\mathbb C$, compatible with the structure map.
+> - A boundary condition: a complex point of $\overline M$ whose image in $\mathcal M$ is the class of a stable curve $C/\mathbb C$ lies outside the image of $\iota$ if and only if $C$ has a non-smooth point.
 > 
-> Second axiom (algebraic stable reduction). Let $g\ge 2$, fix either choice of $R$, and let $p\colon X\to\operatorname{Spec}K$ be a morphism of schemes with these properties:
-> - $p$ is smooth, proper and geometrically irreducible;
-> - $X$ has topological Krull dimension $1$;
-> - $H^1(X,\mathcal O_X)$ is a finite-dimensional $K$-vector space and the scheme-genus of $X$ over $K$ is $g$ (in this library that is presumably $\dim_K H^1(X,\mathcal O_X)$).
+> **Notation.** Let $\Delta_r=\{|z|<r\}\subset\mathbb C$ be the disc of radius $r$, viewed as a complex analytic space. Let $\Delta_r^*=\Delta_r\setminus\{0\}$ be the punctured disc, an open subspace, and write $j_r:\Delta_r^*\hookrightarrow\Delta_r$ for the inclusion. Let $\Sigma=\mathbb H/\Gamma$ be the reference surface, where $\Gamma$ is the fixed hyperbolic surface group of genus $g$.
 > 
-> Then there exist $N\ge1$ and a finite extension $L/K$ that is a disk root extension of order $N$. Let $A$ be the integral closure of $R$ in $L$. There also exists a family $Y$ over $\operatorname{Spec}A$ in the project's category of stable $0$-pointed curves of genus $g$. Here "stable of genus $g$" means: for every algebraically closed field $k$ and every $k$-point of the base, the fibre has finite-dimensional $H^1(\mathcal O)$ of dimension $g$ and a finite automorphism group. Finally, the base change of $X$ to $\operatorname{Spec}L$ along $K\to L$ is isomorphic, as a scheme over $\operatorname{Spec}L$, to the base change of $Y$ along $\operatorname{Spec}L\to\operatorname{Spec}A$.
+> **Fibre condition.** For a holomorphic map $f:Y\to B$ of complex analytic spaces, a point $t\in B$ and a complex point $c$ of $\overline M$, say "the fibre of $f$ over $t$ has class $c$" if the following holds. There are a stable genus-$g$ curve $C$ over $\operatorname{Spec}\mathbb C$ with no marked points, and an analytic space $A$ with maps $A\to Y$ and $A\to \mathrm{pt}$, such that:
+> - the square formed with $f$ and the constant map $\mathrm{pt}\to B$ with value $t$ is a pullback;
+> - the image of $c$ in $\mathcal M(\operatorname{Spec}\mathbb C)$ equals $\phi([C])$;
+> - $A$ is an analytification of the total space of $C$, via some morphism of locally ringed spaces $A\to C$.
 > 
-> Third axiom. Let $g,n$ satisfy $2g+n>2$, let $S$ be a scheme, and let $x,y$ be objects of the stack $\overline{\mathcal M}_{g,n}$ over $S$, i.e. stable $n$-pointed genus-$g$ families over $S$. The finite-diagonal property of this stack supplies a scheme $G$ together with an isomorphism $e$ between the functor represented by $G$ and the functor of isomorphisms between $x$ and $y$; the axiom uses one specific such choice. Composing $e$ with the projection to $S$ gives a morphism $G\to S$, and the axiom says this morphism is unramified, in the sense of the library's notion of unramified.
+> **Hypotheses.** Let $X$ be a Hausdorff complex analytic space and $p:X\to\Delta_1^*$ a holomorphic map that is proper on underlying spaces. Assume that at every $x\in X$, the composite $j_1\circ p$ is smooth in the following sense: some neighbourhood of $x$ is isomorphic to a local model in $\mathbb C^2$ cut out by zero equations (an open subset of $\mathbb C^2$), and under this isomorphism the last coordinate is $p$.
 > 
-> Fourth axiom. Fix either choice of $R$, and let $X,Y$ be stable $0$-pointed genus-$g$ families over $\operatorname{Spec}R$. Let $j\colon\operatorname{Spec}K\to\operatorname{Spec}R$ be the generic point. Then every isomorphism between the pullbacks $j^*X\cong j^*Y$ is the pullback of exactly one isomorphism $X\cong Y$. No bound on $g$ is assumed here.
+> Let $b:\Delta_1\to\overline M^{\mathrm{an}}$ be a holomorphic map, and let $\gamma$ be an element of the mapping class group. Assume $\gamma$ is a monodromy of $p$ in the following sense. There are:
+> - a point $t\in\Delta_1^*$;
+> - a homeomorphism $T$ from $[0,1]\times\Sigma$ to $\{(s,x)\in [0,1]\times X : p(x)=te^{2\pi i s}\}$ that preserves the $[0,1]$-coordinate;
+> - a self-map $m$ of $\Sigma$ representing $\gamma$, meaning $m$ is induced by an orientation-preserving homeomorphism $F$ of $\mathbb H$ satisfying $F(\delta z)=\psi(\delta)F(z)$ for some automorphism $\psi$ of the surface group whose outer class is $\gamma$.
 > 
-> Fifth axiom (analytic stable reduction). Write $\Delta_r$ for the complex analytic disk $\{|z|<r\}$ and $\Delta_r^*$ for its open subspace $z\neq0$. The data are:
-> - an integer $g\ge2$;
-> - a structure $D$ of type "Deligne–Mumford compactification". It consists of a projective, normal, integral $\mathbb C$-scheme $\overline M$ containing a model of the coarse moduli space as a dense open subscheme, a coarse moduli space for the stack $\overline{\mathcal M}_{g,0}$ with classifying map, and the boundary property that a $\mathbb C$-point lies outside the open part exactly when the stable curve it classifies has a non-smooth point;
-> - a Hausdorff complex analytic space $X$ with a morphism $p\colon X\to\Delta_1^*$ whose underlying map is proper, such that at every point the composite $X\to\Delta_1$ is locally isomorphic to a $2$-dimensional chart with no equations whose last coordinate is the map to the disk (smooth of relative dimension one);
-> - a morphism of analytic spaces $b\colon\Delta_1\to\overline M^{\mathrm{an}}$, and an element $\gamma$ of the mapping class group of genus $g$.
+> These satisfy: the $X$-component of $T(1,x)$ equals the $X$-component of $T(0,m(x))$ for all $x\in\Sigma$.
 > 
-> The axiom assumes the following hypotheses.
+> Let $e$ be the canonical homeomorphism from $\overline M^{\mathrm{an}}$ to the complex points of $\overline M$, and set $b_0=e(b(0))$.
 > 
-> (i) Monodromy hypothesis. There are a point $t\in\Delta_1^*$ and a homeomorphism $T$ from $[0,1]\times\Sigma$ onto $\{(s,x)\in[0,1]\times X : p(x)=t\,e^{2\pi i s}\}$ that commutes with the projections to $[0,1]$. Here $\Sigma=\mathbb H/\Gamma$ is the fixed reference surface. There is also a map $m\colon\Sigma\to\Sigma$ representing $\gamma$, meaning: there exist an automorphism $\psi$ of the surface group whose mapping class is $\gamma$, and an orientation-preserving homeomorphism $F$ of $\mathbb H$ that is $\psi$-equivariant, with $m([z])=[F(z)]$. Finally, $T(1,x)$ and $T(0,m(x))$ have the same $X$-component for all $x$.
+> **Assertion.** Suppose that:
+> 1. for every $t\in\Delta_1^*$, the fibre of $p$ over $t$ has class $e(b(t))$; and
+> 2. $b_0$ is not in the image of the complex points of $M$ under $\iota$.
 > 
-> (ii) Fibre hypothesis. Let $e$ be the chosen homeomorphism from $\overline M^{\mathrm{an}}$ to the space of $\mathbb C$-points of $\overline M$. For every $t\in\Delta_1^*$, the point $e(b(t))$ is a "fibre class" of $p$ at $t$. Here "$c$ is a fibre class of a map $q\colon Z\to B$ at $u$" means: there are a stable genus-$g$ curve $C$ over $\mathbb C$ and an analytic space $A$ such that $A$ is the fibre of $q$ over $u$ (a pullback over a point mapping to $u$), the coarse-moduli image of $c$ equals the class of $C$, and $A$ is an analytification of $C$.
+> Then there exist an integer $N\ge1$, a real number $r$, and a stable family $F$ of genus $g$ over $\Delta_r$. Such a family consists of:
+> - $r>0$, and a Hausdorff analytic space $\mathcal X$ with a proper map $\pi:\mathcal X\to\Delta_r$ that is flat on all stalks;
+> - every fibre of $\pi$ is the analytification of a stable genus-$g$ curve over $\mathbb C$;
+> - $\pi$ is smooth (in the sense above) over $\Delta_r^*$;
+> - the set of nodes is finite, and consists of the non-smooth points of $\pi$ in the fibre over $0$;
+> - at each node, a chart of the form $z_0z_1=z_2^{k}u(z_2)$ with $k\ge1$ and $u$ a holomorphic unit;
+> - a basepoint $t_0\ne0$, a trivialization over the meridian $s\mapsto t_0e^{2\pi i s}$, and a monodromy automorphism $\psi_F$ with an equivariant lift satisfying the endpoint gluing;
+> - a vanishing curve attached to each node.
 > 
-> (iii) Boundary hypothesis. The point $b_0:=e(b(0))$ is not in the image of the open part of $\overline M$.
-> 
-> Under these hypotheses there exist an integer $N\ge1$, a real number $r$, and a "stable family" $F\to\Delta_r$. As the structure defines it, a stable family has these properties:
-> - $r>0$, and the total space is Hausdorff;
-> - the projection is proper and flat, and every fibre is a stable genus-$g$ curve in the above sense;
-> - the projection is smooth over $\Delta_r^*$;
-> - the set of non-smooth points over $0$ is finite and nonempty-able, and each such point has a node chart $xy=z^k u(z)$ with $k\ge1$ and $u(0)\ne0$;
-> - it comes with a meridian trivialization with monodromy class, and vanishing-cycle data.
-> 
-> Let $U$ be the preimage of $\Delta_r^*$ in $F$. Then there also exist morphisms $a\colon\Delta_r^*\to\Delta_1^*$, $i\colon U\to X$ and $q\colon U\to\Delta_r^*$ such that:
-> - $a(s)=s^N$;
-> - $q$ followed by $\Delta_r^*\hookrightarrow\Delta_r$ equals the restriction of the projection of $F$;
-> - the square formed by $i,q,p,a$ is a pullback, i.e. $F|_{\Delta_r^*}\cong X\times_{\Delta_1^*,\,s\mapsto s^N}\Delta_r^*$;
-> - the monodromy class of $F$ is the conjugacy class of $\gamma^N$;
-> - $b_0$ is a fibre class of $F$ at $0$;
+> Writing $U=\pi^{-1}(\Delta_r^*)$, there are moreover holomorphic maps $a:\Delta_r^*\to\Delta_1^*$, $i:U\to X$ and $q:U\to\Delta_r^*$ such that:
+> - $a(s)=s^N$ for all $s$;
+> - $j_r\circ q=\pi|_U$;
+> - the square formed by $i$, $q$, $p$ and $a$ is a pullback, so $\pi|_U$ is the base change of $p$ along $s\mapsto s^N$;
+> - the conjugacy class of the monodromy of $F$ (the outer class of $\psi_F$) equals the conjugacy class of $\gamma^N$;
+> - the fibre of $\pi$ over $0$ has class $b_0$;
 > - $F$ has at least one node.
 > 
-> Nothing in the statement forces $r\le1$ directly; it only follows implicitly from the existence of $a$.
+> None of the declarations listed as undefined (`teichmullerComplexStructure`, `dehnTwistData`, `weilPeterssonMetricData`) appears in this statement.
+> 
+> The block given as "the axiom" actually contains five axioms. I took the target to be the last one, `stable_reduction_analytic`, since the two definitions right before it are its helpers, and I did not translate the other four.
 
 ### theorem: Picard–Lefschetz formula for nodal degenerations
 
@@ -10037,42 +9974,48 @@ axiom siu_curvatureDensity_eq_zero_of_pluriharmonic
 
 Independent reading of the Lean statement:
 
-> Let $M$ be a complex manifold modelled on a finite-dimensional complex normed space $E$. Let $Y$ be a complex manifold modelled on a finite-dimensional complex normed space $F$. Both have smooth complex-analytic atlases. Suppose the real tangent bundle of $Y$ carries a Riemannian metric $g$ that is $C^1$ in the bundle sense. Fix natural numbers $d$ and $m$, and suppose given:
+> The axiom asserts the following. It has no hypothesis on the sign of the target's curvature and no compactness assumption on $M$.
 > 
-> - a smooth real 2-form $\omega$ on $M$ that is Kähler for the complex structure of $M$;
-> - a smooth real 2-form $\eta$ on $Y$ such that $\eta$ is Kähler for the complex structure of $Y$ and $g_y(v,w)=\eta_y(v,iw)$ for all $y\in Y$ and $v,w\in F$;
-> - a $C^\infty$ map $u:M\to Y$, smooth as a map of real manifolds;
-> - complex-linear isomorphisms $e:E\to\mathbb C^{d+2}$ and $b:F\to\mathbb C^m$. In particular $\dim_{\mathbb C}M=d+2$ and $\dim_{\mathbb C}Y=m$.
+> **Setting.**
 > 
-> Assume $u$ is pluriharmonic in the following sense. For every open set $U\subseteq\mathbb C$ and every holomorphic map $\varphi:U\to M$, the composite $u\circ\varphi$ is a harmonic map. Here harmonic means $u\circ\varphi$ is $C^2$ and its tension field vanishes everywhere, computed with $g$ on $Y$ and with the Riemannian structure that the library's instances give the real tangent spaces $\mathbb C$ of $U$. That is presumably the standard flat metric, but I did not confirm it in the source. No other hypotheses are imposed. In particular, $M$ is not assumed compact, and nothing is assumed about the sign of the curvature of $g$.
+> - $E$ and $F$ are finite-dimensional complex normed spaces.
+> - $M$ is a complex manifold modelled on $E$ with smooth ($C^\infty$, i.e. holomorphic) transition maps. $Y$ is a complex manifold modelled on $F$ with holomorphic transition maps.
+> - The real tangent bundle of $Y$ carries a Riemannian metric $g$ that is $C^1$ as a bundle metric.
+> - $\omega$ is a smooth real 2-form on $M$, viewed as a real manifold. It is Kähler for the complex structure of $M$, where at each point the complex structure is multiplication by $i$ on $E$. From the surrounding library, "Kähler" seems to mean closed and compatible with that complex structure. I could not read the exact definition of this notion.
+> - $\sigma$ is a smooth real 2-form on $Y$ that is Kähler for the complex structure of $Y$, and $g(v,w)=\sigma(v,iw)$ for all $y\in Y$ and $v,w\in F$.
+> - $u:M\to Y$ is $C^\infty$ as a map of real manifolds.
+> - $u$ is pluriharmonic in this sense: for every open $U\subseteq\mathbb C$ and every holomorphic map $\varphi:U\to M$, the composite $u\circ\varphi$ is harmonic. Harmonic here means of class $C^2$ with zero tension field, with $U$ viewed as a real 2-dimensional manifold modelled on $\mathbb C$ and $Y$ given the metric $g$. The metric on $U$ is not specified in what I was shown.
+> - $d,m$ are natural numbers, and $e:E\to\mathbb C^{d+2}$ and $b:F\to\mathbb C^m$ are continuous $\mathbb C$-linear isomorphisms. So $\dim_{\mathbb C}M=d+2$ and $\dim_{\mathbb C}Y=m$.
 > 
-> The axiom asserts that $S(x)=0$ for every $x\in M$, where the real number $S(x)$ is defined as follows.
+> **Conclusion.** For every $x\in M$, the real number $\rho(x)$ defined below equals $0$.
 > 
-> 1. **Derivative of $u$.** Let $L:E\to\mathbb C^m$ be the real derivative at $x$ of $z\mapsto b(\psi(u(z)))$, where $\psi$ is the chart of $Y$ at $u(x)$. For $v\in E$, split it as $A(v)=\tfrac12\big(L v-iL(iv)\big)$ and $B(v)=\tfrac12\big(Lv+iL(iv)\big)$. These are the complex-linear part (the $(1,0)$-part $\partial u$) and the antilinear part ($\bar\partial u$). Write $A_l$ and $B_i$ for their components.
+> **Definition of $\rho(x)$.**
 > 
-> 2. **Metric coefficients of $g$.** Use the chart $\psi$ composed with $b$, and let $\Phi(w)=\psi^{-1}(b^{-1}w)$ be its inverse. For $w\in\mathbb C^m$, set
-> $$h_{kl}(w)=\tfrac12\big(g(v_k,v_l)+i\,g(v_k,iv_l)\big),$$
-> where $v_k,v_l$ are the images of the standard basis vectors $\epsilon_k,\epsilon_l$ under the complex derivative of $\Phi$ at $w$, and $g$ is taken at $\Phi(w)$.
+> 1. *First derivatives.* Let $\psi$ be the chart of $Y$ at $u(x)$, followed by $b$. Let $L:E\to\mathbb C^m$ be the real differential at $x$ of $z\mapsto b(\psi(u(z)))$. For $v\in E$ and $j\le m$ put
+> $$A^j(v)=\tfrac12\big(L(v)_j-iL(iv)_j\big),\qquad B^j(v)=\tfrac12\big(L(v)_j+iL(iv)_j\big).$$
+> These are the $\partial u$ and $\bar\partial u$ components.
 > 
-> 3. **Curvature coefficients.** At $w_0=b(\psi(u(x)))$, set
-> $$R_{ijkl}=-\partial_{w_i}\partial_{\bar w_j}h_{kl}+\sum_{p,q}(h^{-1})_{qp}\,\partial_{w_i}h_{kq}\,\partial_{\bar w_j}h_{pl}.$$
-> Here $\partial_{w_i}=\tfrac12(\partial_{x_i}-i\partial_{y_i})$ and $\partial_{\bar w_j}=\tfrac12(\partial_{x_j}+i\partial_{y_j})$, all computed from real Fréchet derivatives. $h^{-1}$ is the matrix inverse, which by convention is $0$ if $h(w_0)$ is singular.
+> 2. *Metric coefficients.* Write $\chi$ for the inverse chart of $Y$ at $u(x)$ composed with $b^{-1}$, and $\epsilon_k$ for the $k$-th standard basis vector of $\mathbb C^m$. Near the coordinate point, the target metric has coefficients
+> $$h_{kl}(w)=\tfrac12\big(g(v_k,v_l)+i\,g(v_k,iv_l)\big),\qquad v_k=D\chi(w)\epsilon_k.$$
 > 
-> 4. **Basis of $E$.** For $a=0,\dots,2d+3$, let $\nu_a=e^{-1}(\epsilon_{\lfloor a/2\rfloor})$ if $a$ is even and $\nu_a=e^{-1}(i\,\epsilon_{\lfloor a/2\rfloor})$ if $a$ is odd. This is the real basis $e^{-1}\epsilon_1,\,e^{-1}(i\epsilon_1),\dots$ of $E$.
+> 3. *Curvature coefficients.* With $\partial_i$ and $\bar\partial_j$ the Wirtinger derivatives $\tfrac12(\partial_{x}\mp i\partial_{y})$ in the $i$-th and $j$-th coordinates, put
+> $$R_{ijkl}=-\partial_i\bar\partial_j h_{kl}+\sum_{p,q}(h^{-1})_{qp}\,\partial_ih_{kq}\,\bar\partial_jh_{pl},$$
+> evaluated at the coordinate point of $u(x)$.
 > 
-> 5. **Volume term.** With $\omega=\omega_x$, set
-> $$\mathrm{vol}=\frac{1}{2^{d+2}(d+2)!}\sum_{\sigma\in S_{2d+4}}\operatorname{sgn}\sigma\prod_{j=0}^{d+1}\omega(\nu_{\sigma(2j)},\nu_{\sigma(2j+1)}).$$
-> This is $\omega^{d+2}/(d+2)!$ evaluated on $(\nu_a)$.
+> 4. *Wedge operation.* For complex 1-forms $a_1,\dots,a_k$ on $E$, a real bilinear form $w$, and vectors $v_1,\dots,v_{k+2r}$, set
+> $$W_{k,r}(a;w)(v)=\frac{1}{2^r r!}\sum_{\sigma\in S_{k+2r}}\operatorname{sgn}(\sigma)\prod_{j=1}^{k}a_j(v_{\sigma(j)})\prod_{j=0}^{r-1}w\big(v_{\sigma(k+2j+1)},v_{\sigma(k+2j+2)}\big).$$
 > 
-> 6. **Wedge terms.** For each $i,j,k,l$, let $W_{lkij}$ be
-> $$\frac{1}{2^d d!}\sum_{\sigma\in S_{2d+4}}\operatorname{sgn}\sigma\;A_l(\nu_{\sigma(0)})\,\overline{A_k(\nu_{\sigma(1)})}\,B_i(\nu_{\sigma(2)})\,\overline{B_j(\nu_{\sigma(3)})}\prod_{r=0}^{d-1}\omega(\nu_{\sigma(4+2r)},\nu_{\sigma(5+2r)}).$$
-> This is $A_l\wedge\bar A_k\wedge B_i\wedge\bar B_j\wedge\omega^d/d!$ evaluated on $(\nu_a)$.
+> 5. *Real frame.* Let $f_1,\dots,f_{d+2}$ be the basis of $E$ pulled back by $e$ from the standard basis of $\mathbb C^{d+2}$. Use the ordered real frame $(f_1,if_1,f_2,if_2,\dots,f_{d+2},if_{d+2})$.
 > 
-> 7. **Density.** Then
-> $$S(x)=\operatorname{Re}\Big(\frac{-\sum_{i,j,l,k}R_{ijlk}\,W_{lkij}}{\mathrm{vol}}\Big).$$
-> Here $R_{ijlk}$ is the curvature coefficient of step 3 with its last two indices set to $l,k$. Division by zero gives $0$ by convention.
+> 6. *Volume term.* $\mathrm{vol}=W_{0,d+2}(\emptyset;\omega_x)$, evaluated on the frame.
 > 
-> So the axiom says that, for any $\omega$-Kähler source and any Kähler target, a smooth map that is pluriharmonic in the above sense has this Siu-type curvature density, computed in the given coordinates, identically zero.
+> 7. *Numerator.*
+> $$\mathrm{num}=-\sum_{i,j,l,k=1}^m R_{ijlk}\,W_{4,d}\big(A^l,\overline{A^k},B^i,\overline{B^j};\omega_x\big),$$
+> evaluated on the same frame.
+> 
+> 8. *Density.* $\rho(x)=\operatorname{Re}(\mathrm{num}/\mathrm{vol})$.
+> 
+> Thus the axiom claims that, for every pluriharmonic smooth map from a Kähler manifold of complex dimension $d+2$ into any Kähler manifold, this Siu-type curvature density vanishes identically. This is much stronger than the usual Siu–Sampson statements, which need a nonpositivity or negativity condition on the target curvature (and usually compactness).
 
 ### theorem: Siu's formula for Q in terms of the Z\_ij
 
@@ -10133,48 +10076,53 @@ axiom siu_mixedDifferentialTensor_curvature_nonneg {M Y E F : Type*} {n m : ℕ}
 
 Independent reading of the Lean statement:
 
-> This file assumes two separate axioms. Both use the following notation.
+> Throughout, $E$ and $F$ are finite-dimensional complex normed spaces. $M$ is a topological space with an atlas modelled on $E$, and $Y$ one with an atlas modelled on $F$. Tangent spaces of $M$ are identified with $E$ and those of $Y$ with $F$. Write $e_k$ for the $k$-th standard basis vector of $\mathbb C^n$. All objects below are given by explicit definitions; none is unspecified.
 > 
-> **Setting.** $E$ and $F$ are finite-dimensional complex normed spaces. $M$ is a topological space charted on $E$, and $Y$ is a topological space charted on $F$. A complex-linear topological isomorphism $e:E\to\mathbb C^n$ is fixed (in the first axiom $n=d+2$), together with $b:F\to\mathbb C^m$. Let $h$ be a Riemannian metric on the real tangent bundle of $Y$, with fibres identified with $F$. Let $u:M\to Y$ be a map and $x\in M$.
+> **Notation.**
 > 
-> **First-order data of $u$ at $x$.** Let $L:E\to\mathbb C^m$ be the real manifold derivative at $x$ of $z\mapsto b(\varphi(u(z)))$, where $\varphi$ is the preferred extended chart of $Y$ at $u(x)$. By convention $L=0$ if this map is not differentiable at $x$. Put $v_k=e^{-1}(\epsilon_k)$, where $\epsilon_k$ is the $k$-th standard basis vector. For $t\in E$ and $a\le m$ define
-> $$A(t)_a=\tfrac12\big(L(t)_a-iL(it)_a\big),\qquad B(t)_a=\tfrac12\big(L(t)_a+iL(it)_a\big),$$
-> and write $A_k=A(v_k)$, $B_k=B(v_k)$; these are vectors in $\mathbb C^m$.
+> *Wirtinger derivatives.* For a function $f$ on $\mathbb C^m$, let $Df$ be its real Fréchet derivative. Set
+> $$\partial_i f=\tfrac12\big(Df(e_i)-i\,Df(ie_i)\big),\qquad \bar\partial_j f=\tfrac12\big(Df(e_j)+i\,Df(ie_j)\big).$$
 > 
-> **Test tensor.** For $P,Q,S,T\in\mathbb C^m$ it is the $m\times m$ matrix
-> $$T(P,Q,S,T)_{ab}=P_a\overline{Q_b}-S_a\overline{T_b}.$$
-> The mixed differential tensor is $Z^{(ij)}=T(A_i,B_j,A_j,B_i)$, that is,
-> $$Z^{(ij)}_{ab}=A_{i,a}\overline{B_{j,b}}-A_{j,a}\overline{B_{i,b}}.$$
+> *Metric coefficients and curvature.* Let $h$ be a Riemannian metric on $Y$, let $b:F\to\mathbb C^m$ be a complex-linear topological isomorphism, and let $y\in Y$. Put $\psi=b\circ\varphi_y$, where $\varphi_y$ is the preferred chart of $Y$ at $y$. For $z\in\mathbb C^m$ let $v_k(z)$ be the complex derivative of $\psi^{-1}$ at $z$ applied to $e_k$. Define
+> $$h_{kl}(z)=\tfrac12\Big(g(v_k,v_l)+i\,g(v_k,iv_l)\Big),$$
+> where $g$ is $h$ at the point $\psi^{-1}(z)$. The curvature array at $y$ is
+> $$R_{ijkl}=-\partial_i\bar\partial_j h_{kl}+\sum_{p,q}(h^{-1})_{qp}\,\partial_i h_{kq}\,\bar\partial_j h_{pl},$$
+> evaluated at $\psi(y)$. Here $h^{-1}$ is the matrix inverse, which by Lean's convention is $0$ if the matrix is singular.
 > 
-> **Curvature at $y=u(x)$.** Let $\psi$ be the preferred extended chart of $Y$ at $y$, and set $\iota(w)=\psi^{-1}(b^{-1}w)$ for $w\in\mathbb C^m$. Define the matrix $H(w)$ by
-> $$H(w)_{pq}=\tfrac12\big(g(X_p,X_q)+i\,g(X_p,iX_q)\big),$$
-> where $g$ is $h$ at the point $\iota(w)$ and $X_p$ is the image of $\epsilon_p$ under the complex manifold derivative of $\iota$ at $w$. Let $\partial_i f=\tfrac12(Df(\epsilon_i)-iDf(i\epsilon_i))$ and $\bar\partial_j f=\tfrac12(Df(\epsilon_j)+iDf(i\epsilon_j))$, with $D$ the real Fréchet derivative. At $w_0=b(\psi(y))$, set
-> $$R_{ijkl}=-\partial_i\bar\partial_jH_{kl}+\sum_{p,q}(H^{-1})_{qp}\,\partial_iH_{kq}\,\bar\partial_jH_{pl},$$
-> where $H^{-1}$ is the matrix inverse, taken to be the zero matrix when $H$ is singular. For an $m\times m$ matrix $Z$, the curvature value is
-> $$\mathcal R(Z)=\operatorname{Re}\sum_{i,j,k,l}R_{ijkl}Z_{ij}\overline{Z_{lk}}.$$
-> "Strongly nonpositive at $y$" means $\mathcal R(T(P,Q,S,T))\le 0$ for all $P,Q,S,T\in\mathbb C^m$.
+> *Curvature value.* For an $m\times m$ complex matrix $Z$, set
+> $$Q_R(Z)=\operatorname{Re}\sum_{i,j,k,l}R_{ijkl}\,Z_{ij}\,\overline{Z_{lk}}.$$
 > 
-> **First axiom (siu_curvatureDensity_eq_neg_sum).** Its hypotheses are:
-> - $M$ and $Y$ are smooth complex manifolds.
-> - $\omega$ is a smooth real 2-form on $M$ that is Kähler for the almost complex structure coming from the complex structure of $M$.
-> - $\eta$ is a smooth 2-form on $Y$ that is Kähler for $Y$'s complex structure and satisfies $h(v,w)=\eta(v,iw)$ for every point and all $v,w$.
-> - $u$ is $C^\infty$ as a map of real manifolds.
-> - $e:E\cong\mathbb C^{d+2}$, and at $x$ we have $\omega_x(v_i,v_j)=0$ and $\omega_x(v_i,iv_j)=\delta_{ij}$ for all $i,j$.
+> *Strong nonpositivity.* "$h$ is strongly nonpositive at $y$ (w.r.t. $b$)" means: for all $A,B,C,D\in\mathbb C^m$, $Q_R(A\bar B^{T}-C\bar D^{T})\le 0$. The matrix $A\bar B^{T}-C\bar D^{T}$ has entries $A_a\overline{B_c}-C_a\overline{D_c}$.
 > 
-> The curvature density is built as follows. Use the ordered real vectors
-> $$(u_0,\dots,u_{2d+3})=(v_1,iv_1,v_2,iv_2,\dots,v_{d+2},iv_{d+2}).$$
-> For complex-valued functions $\alpha_1,\dots,\alpha_k$ on $E$ and an integer $r$ with $k+2r=2d+4$, set
-> $$W_r(\alpha)=\frac{1}{2^r r!}\sum_{\sigma\in S_{k+2r}}\operatorname{sgn}\sigma\prod_{j<k}\alpha_{j+1}(u_{\sigma(j)})\prod_{j<r}\omega_x\big(u_{\sigma(k+2j)},u_{\sigma(k+2j+1)}\big).$$
-> Let $\mathrm{vol}=W_{d+2}(\varnothing)$, with no functions ($k=0$), and
-> $$\mathrm{num}=-\sum_{i,j,l,k}R_{ijlk}\,W_d\big(A(\cdot)_l,\ \overline{A(\cdot)_k},\ B(\cdot)_i,\ \overline{B(\cdot)_j}\big).$$
-> The density is $\operatorname{Re}(\mathrm{num}/\mathrm{vol})$, with division by zero giving $0$.
+> *Kähler metric.* "$(h,\eta)$ is Kähler" means two things. First, the real 2-form $\eta$ on $Y$ is Kähler for multiplication by $i$: it is closed, compatible with $i$, and the Nijenhuis tensor of that structure vanishes. Second, $h_y(v,w)=\eta_y(v,iw)$ for all $y\in Y$ and $v,w\in F$.
 > 
-> The axiom asserts that there is a real constant $c>0$ such that
-> $$\operatorname{Re}(\mathrm{num}/\mathrm{vol})=c\cdot\Big(-\sum_{1\le i<j\le d+2}\mathcal R\big(Z^{(ij)}\big)\Big).$$
+> *Derivatives of $u$.* Let $u:M\to Y$, let $x\in M$, and let $e:E\to\mathbb C^n$ be a complex-linear topological isomorphism. Let $L:E\to\mathbb C^m$ be the real (manifold) derivative at $x$ of $z\mapsto b(\varphi_{u(x)}(u(z)))$. Put $v_k=e^{-1}(e_k)$ and
+> $$\partial_k u=\tfrac12\big(L v_k-iL(iv_k)\big),\qquad \bar\partial_k u=\tfrac12\big(Lv_k+iL(iv_k)\big)\in\mathbb C^m.$$
 > 
-> **Second axiom (siu_mixedDifferentialTensor_curvature_nonneg).** Here $n$ and $m$ are arbitrary and $u:M\to Y$ is any map. No smoothness, manifold or Kähler hypotheses are made. If the curvature built from $h$ and $b$ at $u(x)$ is strongly nonpositive, then
-> $$0\le-\mathcal R\big(Z^{(ij)}\big)\quad\text{for all }i,j\le n.$$
-> Since $Z^{(ij)}$ is itself a test tensor, this follows directly from the definition of strong nonpositivity.
+> *Mixed differential tensor.* $Z^{(ij)}$ is the $m\times m$ matrix with entries
+> $$Z^{(ij)}_{ac}=(\partial_iu)_a\overline{(\bar\partial_ju)_c}-(\partial_ju)_a\overline{(\bar\partial_iu)_c}.$$
+> 
+> *Curvature density* (here $n=d+2$, and $\omega$ is a real 2-form on $M$). Let $w_0,\dots,w_{2d+3}$ be the vectors $w_{2k}=e^{-1}(e_k)$ and $w_{2k+1}=e^{-1}(ie_k)$. For functionals $\alpha_1,\dots,\alpha_k$ on $E$ and $r\ge 0$, set
+> $$W(\alpha_1,\dots,\alpha_k;r)(v_1,\dots,v_{k+2r})=\frac1{2^r r!}\sum_{\sigma}\operatorname{sgn}\sigma\prod_{j=1}^k\alpha_j(v_{\sigma(j)})\prod_{j=1}^r\omega_x\big(v_{\sigma(k+2j-1)},v_{\sigma(k+2j)}\big).$$
+> Let $\alpha_l(t)=\tfrac12(Lt-iL(it))_l$ and $\beta_l(t)=\tfrac12(Lt+iL(it))_l$. Put $\mathrm{vol}=W(\,;d+2)(w)$ and
+> $$\mathrm{num}=-\sum_{i,j,l,k}R_{ijlk}\,W(\alpha_l,\bar\alpha_k,\beta_i,\bar\beta_j;d)(w),$$
+> with $R$ taken at $u(x)$. The density is $\operatorname{Re}(\mathrm{num}/\mathrm{vol})$, which by Lean's convention is $0$ if $\mathrm{vol}=0$.
+> 
+> **First axiom.** Assume:
+> - $M$ and $Y$ are $C^\infty$ complex manifolds.
+> - $\omega$ is a Kähler 2-form on $M$ for multiplication by $i$.
+> - $h$ is a Riemannian metric on $Y$, and $\eta$ is a 2-form on $Y$ with $(h,\eta)$ Kähler.
+> - $u:M\to Y$ is real $C^\infty$.
+> - $e:E\to\mathbb C^{d+2}$ and $b:F\to\mathbb C^m$ are complex-linear topological isomorphisms.
+> - $x\in M$ satisfies, for all $i,j$: $\omega_x(v_i,v_j)=0$ and $\omega_x(v_i,iv_j)=\delta_{ij}$.
+> 
+> Then there is a real $c>0$ such that
+> $$\text{curvature density at }x=c\cdot\Big(-\sum_{i<j}Q_R\big(Z^{(ij)}\big)\Big),$$
+> where the sum runs over pairs $0\le i<j\le d+1$ and $R$ is the curvature array at $u(x)$.
+> 
+> **Second axiom.** Take arbitrary $n,m$, any Riemannian metric $h$ on $Y$, any map $u$ with no smoothness assumed, any isomorphisms $e,b$, and any $x\in M$. No complex-manifold, Kähler or smoothness hypotheses are made. If $h$ is strongly nonpositive at $u(x)$, then for all $i,j$,
+> $$0\le -Q_R\big(Z^{(ij)}\big).$$
+> This is just the definition of strong nonpositivity applied with $A=\partial_iu$, $B=\bar\partial_ju$, $C=\partial_ju$, $D=\bar\partial_iu$.
 
 ### theorem: Kobayashi–Royden infinitesimal metric
 
@@ -10581,32 +10529,26 @@ axiom prescribed_point_bertini (N d m : ℕ) (hN : 3 ≤ N) (hd : 3 ≤ d)
 
 Independent reading of the Lean statement:
 
-> Fix natural numbers $N, d, m$ with $N \ge 3$ and $d \ge 3$. Let $x$ be a point of complex projective space $\mathbb P^N = \mathbb P(\mathbb C^{N+1})$. Let $v$ be a tangent vector to $\mathbb P^N$ at $x$, that is, a vector in $\mathbb C^N$ read through the complex-manifold structure of $\mathbb P^N$ at $x$. Let $i \in \{0,\dots,N\}$ be an index such that the $i$-th coordinate of the chosen representative of $x$ is nonzero, so $x$ lies in the $i$-th standard affine chart $\{x_i \ne 0\}$.
+> Fix natural numbers $N, d, m$ with $N \ge 3$ and $d \ge 3$. Let $\mathbb P^N = \mathbb P(\mathbb C^{N+1})$ be complex projective space, viewed as a complex manifold of dimension $N$ through its charted-space structure modelled on $\mathbb C^N$. Let $x \in \mathbb P^N$ be a point and $v \in T_x\mathbb P^N \cong \mathbb C^N$ a tangent vector at $x$. Let $i \in \{0,\dots,N\}$ be an index with $\hat x_i \neq 0$, where $\hat x \in \mathbb C^{N+1}\setminus\{0\}$ is the fixed chosen representative of $x$.
 > 
-> For a polynomial $F \in \mathbb C[x_0,\dots,x_N]$, let $F_{(i)}$ be the function on $\mathbb P^N$ defined as follows: take the $i$-th affine-chart coordinates of a point in $\mathbb C^N$, insert $1$ in position $i$, and evaluate $F$ there. This is the dehomogenization of $F$ with respect to $x_i$. Attach to $F$ the pair
-> $$\Big(F_{(i)}(x),\ dF_{(i)}(x)(v)\Big) \in \mathbb C^2,$$
-> where $dF_{(i)}(x)$ is the holomorphic differential at $x$. Two further axioms of the file assume, for this $x$ and $i$, that this pair depends additively and $\mathbb C$-homogeneously on $F$. The statement needs these only so that the map is a linear map.
+> For a polynomial $F \in \mathbb C[X_0,\dots,X_N]$, let $F^{(i)} : \mathbb P^N \to \mathbb C$ be the dehomogenization of $F$ in the $i$-th affine chart. Concretely, $F^{(i)}(p)$ is $F$ evaluated at the vector obtained by inserting $1$ in slot $i$ into the $i$-th affine-chart coordinates of $p$. Those coordinates come from a library chart map $\mathbb P^N \to \mathbb C^N$ that I did not inspect; it is presumably the standard one, $p \mapsto (p_j/p_i)_{j \ne i}$. Define
+> $$\Phi(F) = \bigl(F^{(i)}(x),\ dF^{(i)}_x(v)\bigr) \in \mathbb C^2,$$
+> where $dF^{(i)}_x$ is the manifold derivative at $x$. Two separately postulated axioms of the development say that $\Phi$ is additive and $\mathbb C$-homogeneous, so $\Phi$ is $\mathbb C$-linear.
 > 
-> Let $V$ be the set of homogeneous polynomials of degree $d$ in $x_0,\dots,x_N$ (together with $0$) that satisfy $F_{(i)}(x) = 0$ and $dF_{(i)}(x)(v) = 0$. So $V$ consists of the degree-$d$ forms that vanish at $x$ and whose differential at $x$ kills $v$. It is a complex vector space.
+> Let $V$ be the space of homogeneous polynomials $F$ of degree $d$ in $N+1$ variables with $\Phi(F) = 0$. These are the degree-$d$ forms whose dehomogenization vanishes at $x$ and has zero derivative in the direction $v$.
 > 
-> For $0 \ne F \in V$, let $H_F \subset \mathbb P^N$ be the closed subscheme cut out by $F$, regarded as a section of $\mathcal O(d)$ on $\mathbb P^N = \operatorname{Proj}\mathbb C[x_0,\dots,x_N]$.
-> 
-> Let $Y \subset \mathbb P^N$ be a reduced closed subscheme that is smooth over $\mathbb C$ of relative dimension $m$, with $m \ge 1$. Assume that either $m \ge 2$ or $x$ is not a complex point of $Y$, using the standard identification of complex points of $\mathbb P^N$ with $\mathbb P(\mathbb C^{N+1})$.
+> Let $Y$ be a closed subvariety of the scheme $\mathbb P^N_{\mathbb C}$, meaning a reduced scheme $Y$ with a closed immersion $\iota : Y \to \mathbb P^N_{\mathbb C}$. Assume:
+> - $Y \to \operatorname{Spec}\mathbb C$ is smooth of relative dimension $m$;
+> - $m \ge 1$;
+> - either $m \ge 2$, or $x$ is not a complex point of $Y$. Here $x$ is turned into a $\mathbb C$-point of the scheme $\mathbb P^N_{\mathbb C}$ by a given bijection between those $\mathbb C$-points and $\mathbb P(\mathbb C^{N+1})$, and being a complex point of $Y$ means being the composite of $\iota$ with some $\mathbb C$-point of $Y$.
 > 
 > Under these hypotheses the axiom asserts two things.
 > 
-> First, a general member of $\mathbb P(V)$ is good, in the following precise sense. There exist:
-> - a basis $b_1,\dots,b_r$ of $V$;
-> - a natural number $e$;
-> - a homogeneous polynomial $G \in \mathbb C[y_1,\dots,y_r]$ of degree $e$,
+> (1) A general member of $\mathbb P(V)$ is good, in the following sense. There exist a basis $b_1,\dots,b_r$ of $V$, an integer $e$ and a homogeneous polynomial $H$ of degree $e$ in $r$ variables such that:
+> - $H$ does not vanish at the $b$-coordinates of the chosen representative of some point of $\mathbb P(V)$ (in particular $V \neq 0$);
+> - for every $[G] \in \mathbb P(V)$ whose chosen representative $G$ has $b$-coordinates at which $H$ is nonzero, two properties hold. First, the hypersurface $Z(G) \subset \mathbb P^N_{\mathbb C}$ is smooth over $\mathbb C$. Here $Z(G)$ is the closed subscheme cut out by the zero-locus ideal sheaf of the global section of $\mathcal O(d)$ defined by $G$. Second, the scheme-theoretic intersection $Y \cap Z(G)$ is smooth over $\mathbb C$ of relative dimension $m-1$. This intersection is the closed subscheme of $Y$ given by the pullback ideal sheaf, i.e. by the fibre product $Y \times_{\mathbb P^N} Z(G)$.
 > 
-> such that $G$ does not vanish at the $b$-coordinates of (the chosen representative of) some point of $\mathbb P(V)$, and every $p \in \mathbb P(V)$ with $G \ne 0$ at those coordinates is good. Here $p$ is good when, writing $F$ for its chosen representative (a nonzero element of $V$):
-> - (a) the hypersurface $H_F$ is smooth over $\mathbb C$, with no dimension specified;
-> - (b) the scheme-theoretic intersection $H_F \cap Y$, i.e. the closed subscheme of $Y$ cut out by the pullback to $Y$ of the ideal sheaf of $H_F$, is smooth over $\mathbb C$ of relative dimension $m-1$.
-> 
-> Second, the common zero set of $V$ is exactly $x$:
-> $$\{\, y \in \mathbb P^N : F(\tilde y) = 0 \text{ for all } F \in V \,\} = \{x\},$$
-> where $\tilde y$ is the chosen representative of $y$.
+> (2) The common zero set of $V$ in $\mathbb P^N$ is exactly $\{x\}$: a point $y \in \mathbb P^N$ satisfies $F(\hat y) = 0$ for all $F \in V$ (with $\hat y$ the chosen representative of $y$) if and only if $y = x$.
 
 ### theorem: Coordinates whose coordinate disks lie in a trivial family of test curves
 
@@ -10705,62 +10647,63 @@ axiom QPCompactification.exists_bertini_boundary_adapted_coordinates (C : QPComp
 
 Independent reading of the Lean statement:
 
-> Throughout, let $M$ be a connected complex manifold modelled on a finite-dimensional complex vector space $E$. Write $n=\dim_{\mathbb C}E$ and $\Delta^r=\{w\in\mathbb C^r:|w_j|<1\ \forall j\}$ for the open unit polydisk, with centre $0$. The data are as follows.
+> Throughout, the following notation is used. $M$ is a connected complex manifold modelled on a finite-dimensional complex normed space $E$, and $n=\dim_{\mathbb C}E$. $S$ is a smooth quasi-projective structure on $M$: an integral, smooth, quasi-projective $\mathbb C$-scheme $X$, together with a bijection $\iota$ between $M$ and the $\mathbb C$-points of $X$ that satisfies the compatibility axioms of that structure. $C$ is a projective compactification of $S$. It consists of the following data:
 > 
-> The structure $S$ is a smooth integral quasi-projective $\mathbb C$-scheme $X$ together with a bijection $\iota$ from $M$ onto the $\mathbb C$-points $X(\mathbb C)$. Zariski-open sets pull back to open sets of $M$, regular functions pull back to holomorphic functions, and $M$ has local holomorphic coordinates given by regular functions.
+> - a dense open immersion $X\hookrightarrow\bar X$ into a reduced projective $\mathbb C$-scheme;
+> - a closed embedding $\bar X\hookrightarrow\mathbb P^N$ over $\mathbb C$, cut out by given homogeneous generators $f_1,\dots,f_r$ of its ideal;
+> - the zero set $Z\subset\mathbb P^N(\mathbb C)$ of $f_1,\dots,f_r$, called the analytic space, with the subspace topology. It is identified with $\bar X(\mathbb C)$ by a bijection $\kappa$.
 > 
-> The compactification $C$ consists of:
-> - a reduced projective dense compactification $\bar X\supset X$;
-> - a closed immersion $\bar X\hookrightarrow\mathbb P^N$;
-> - homogeneous generators of its ideal, with zero set $Z\subset\mathbb P^N(\mathbb C)$, which is compact;
-> - a bijection $\kappa:\bar X(\mathbb C)\to Z$.
+> The map $\mathrm{inc}:M\to Z$ sends $x$ to $\kappa$ of the image of $\iota(x)$ in $\bar X$. The boundary is $\partial=Z\setminus \mathrm{inc}(M)$.
 > 
-> The map $\mathrm{incl}:M\to Z$ sends $x$ to $\kappa(\iota(x))$. Its image is open and dense, it is a holomorphic topological embedding, and it detects holomorphy of maps into $M$. The boundary is $\partial=Z\setminus\mathrm{incl}(M)$.
+> $D$ is an SNC-boundary structure. It records that $\bar X$ is smooth, together with finitely many closed connected sets $D_1,\dots,D_\ell\subset Z$ whose union is $\partial$, and simple-normal-crossing charts at every boundary point.
 > 
-> $D$ is an SNC boundary structure. It contains the assertion that $\bar X$ is smooth over $\mathbb C$. It consists of closed connected sets $D_1,\dots,D_r\subset Z$ whose union is $\partial$, and every boundary point has an SNC chart for $(D_1,\dots,D_r)$.
+> For an ideal sheaf $I$ on $\bar X$, $Z(I)\subset Z$ denotes $\kappa$ of the $\mathbb C$-points of the closed subscheme defined by $I$. $L$ is a very ample invertible sheaf on $\bar X$ and $k\ge3$. $B=L^{\otimes k}$, and $H=\Gamma(\bar X,B)$ is its space of global sections, a complex vector space via the structure map.
 > 
-> An SNC chart at $x$ for a finite family $(A_\ell)$ of subsets of $Z$ consists of:
-> - a "projective submanifold chart" of $Z$. This is an open $U'\subset\mathbb P^N$ and a biholomorphism of $U'$ onto an open subset of $\mathbb C^N$ under which $Z\cap U'$ becomes the locus where all coordinates of index $\ge d$ vanish. Its "intrinsic chart" is $Z\cap U'\to\mathbb C^d$, given by the first $d$ coordinates;
-> - a local homeomorphism $\varphi$ from an open subset of $Z$ inside $U'$ onto an open subset of $\mathbb C^d$. It is holomorphic with respect to the intrinsic chart, its inverse is holomorphic into $\mathbb P^N$, and $\varphi(x)=0$;
-> - an injective assignment of distinct coordinates $c(\ell)$ to the members $A_\ell$ that contain $x$, such that near $x$ the set $A_\ell$ is exactly $\{\varphi_{c(\ell)}=0\}$;
-> - the condition that every $A_\ell$ not containing $x$ is disjoint from the domain of $\varphi$.
+> For a section $s\in H$, $Z(s)$ denotes $Z(I)$ for the zero-locus ideal sheaf $I$ of $s$. For a tuple $t=(t_1,\dots,t_{n-1})$ of points of $\mathbb P(H)$, the Bertini curve is $R(t)=\bigcap_j Z(t_j)$; here $Z(t_j)$ uses the chosen representative vector of $t_j$.
 > 
-> $L$ is a very ample invertible sheaf on $\bar X$, $n\ge 2$, $k\ge 3$, and $B=L^{\otimes k}$. Write $H=H^0(\bar X,B)$, a $\mathbb C$-vector space. For $s\in H$, let $Z(s)\subset Z$ be the image under $\kappa$ of the $\mathbb C$-points of the closed subscheme cut out by $s$.
+> A tuple $t$ is good if two conditions hold:
 > 
-> A tuple $t=(t_1,\dots,t_{n-1})\in\mathbb P(H)^{n-1}$ is good if two conditions hold. Fix a chosen nonzero representative $\hat t_j$ of each $t_j$. First, each zero subscheme of $\hat t_j$ is smooth over $\mathbb C$. Second, every point of $\bigcup_j Z(\hat t_j)$ has an SNC chart for the family $(Z(\hat t_1),\dots,Z(\hat t_{n-1}),D_1,\dots,D_r)$. The curve of $t$ is $R(t)=\bigcap_j Z(\hat t_j)\subset Z$.
+> - each zero scheme of (the representative of) $t_j$ is smooth over $\mathbb C$;
+> - at every point of $\bigcup_j Z(t_j)\cup\bigcup_c D_c$, there is a simple-normal-crossing chart for the family $(Z(t_1),\dots,Z(t_{n-1}),D_1,\dots,D_\ell)$, in the sense of the SNC-chart structure given.
 > 
-> For $i\in\{1,\dots,n\}$, let $\tau_i:\{1,\dots,n-1\}\to\{1,\dots,n\}\setminus\{i\}$ be the increasing bijection.
+> $\Delta^p\subset\mathbb C^p$ is the open unit polydisk and $0$ is its centre. For $i\in\{1,\dots,n\}$, let $\sigma_i:\{1,\dots,n-1\}\to\{1,\dots,n\}$ be the increasing injection that omits $i$.
 > 
-> **First axiom.** There exist $m\in\mathbb N$ and a basis $b$ of $H$ indexed by $m+1$ elements (so $\dim H=m+1$) with the following property. For every $x_0\in M$ there exist:
+> Two axioms are stated. Both assume $n\ge2$ and $k\ge3$.
+> 
+> **First axiom.** There exist $m\in\mathbb N$ and a basis $b$ of $H$ with $m+1$ elements such that the following holds. For every $x_0\in M$ there exist:
+> 
 > - an open set $U\ni x_0$ of $M$;
-> - a biholomorphism $z:U\to\Delta^n$;
-> - sections $s_0,s_1,\dots,s_n\in H$;
+> - a biholomorphism $z:U\to\Delta^n$ (a $C^\infty$ diffeomorphism in the complex sense);
+> - sections $s_0,s_1,\dots,s_n\in H$.
 > 
-> such that the following hold.
+> These satisfy the following conditions:
+> 
 > 1. $z(x_0)=0$.
-> 2. For all $y\in U$, $\mathrm{incl}(y)\notin Z(s_0)$.
-> 3. For all $y\in U$, $j\in\{1,\dots,n\}$ and $c\in\mathbb C$: $\mathrm{incl}(y)\in Z(s_j-cs_0)$ if and only if $z_j(y)=c$.
-> 4. For every $i\in\{1,\dots,n\}$, put $\sigma_{w,j}=s_{\tau_i(j)}-w_js_0$ for $w\in\Delta^{n-1}$. Then:
->    - (a) every $\sigma_{w,j}$ is nonzero. Let $t(w)=([\sigma_{w,1}],\dots,[\sigma_{w,n-1}])\in\mathbb P(H)^{n-1}$, and write $R(w)$ for the curve of $t(w)$.
->    - (b) $t(w)$ is good for every $w\in\Delta^{n-1}$.
->    - (c) For each $j$, the map $\Delta^{n-1}\to\mathbb P^m$ sending $w$ to the image of $[\sigma_{w,j}]$ under the coordinate isomorphism $H\cong\mathbb C^{m+1}$ given by $b$ is holomorphic.
->    - (d) For all $w\in\Delta^{n-1}$ and $y\in U$: if $z_{\tau_i(j)}(y)=w_j$ for all $j$, then $\mathrm{incl}(y)\in R(w)$.
->    - (e) There is a homeomorphism from $\{(w,p)\in\Delta^{n-1}\times Z: p\in R(w)\}$ onto $\Delta^{n-1}\times R(0)$ that preserves the first coordinate $w$.
+> 2. $\mathrm{inc}(y)\notin Z(s_0)$ for all $y\in U$.
+> 3. For all $y\in U$, all $j$ and all $c\in\mathbb C$: $\mathrm{inc}(y)\in Z(s_j-c\,s_0)$ if and only if $z_j(y)=c$.
+> 4. For every $i\in\{1,\dots,n\}$, the following hold:
+>    - For every $w\in\Delta^{n-1}$ and every $j$, the section $s_{\sigma_i(j)}-w_j s_0$ is nonzero. Define $t(w)=\big([s_{\sigma_i(j)}-w_j s_0]\big)_{j=1}^{n-1}$ and $R(w)=R(t(w))$.
+>    - Every $t(w)$ is good.
+>    - For each $j$, the map $w\mapsto$ (the point of $\mathbb P(\mathbb C^{m+1})$ given by the $b$-coordinates of $t(w)_j$) is holomorphic on $\Delta^{n-1}$.
+>    - For all $w\in\Delta^{n-1}$ and $y\in U$: if $z_{\sigma_i(j)}(y)=w_j$ for all $j$, then $\mathrm{inc}(y)\in R(w)$.
+>    - There is a homeomorphism from $\{(w,p)\in\Delta^{n-1}\times Z: p\in R(w)\}$ onto $\Delta^{n-1}\times R(0)$ that commutes with the projection to $\Delta^{n-1}$.
 > 
-> **Second axiom.** Under the same hypotheses, take $i=1$ (the first coordinate). Let $x_0\in Z$ be a point lying in exactly one of the sets $D_1,\dots,D_r$. Then there exist:
+> **Second axiom.** Let $x_0\in Z$ be a point that lies in exactly one boundary component $D_c$. Then there exist:
+> 
 > - an open set $U\ni x_0$ of $Z$;
 > - a homeomorphism $z:U\to\Delta^n$;
-> - a projective submanifold chart of $Z$ as above, with intrinsic chart $\psi$ and dimension $d$;
+> - a submanifold chart $\rho$ of $Z$ in $\mathbb P^N$.
 > 
-> such that the following hold.
-> 1. $U$ is contained in the domain of $\psi$.
-> 2. The map $\mathbb C^d\to\mathbb C^n$ sending $a\mapsto z(\psi^{-1}(a))$ (and to $0$ when $\psi^{-1}(a)\notin U$) is holomorphic on the set of $a$ in the image of $\psi$ with $\psi^{-1}(a)\in U$.
-> 3. The map $\Delta^n\to\mathbb P^N$, $w\mapsto z^{-1}(w)$, is holomorphic.
+> Here a submanifold chart means the following. It is an integer $d\le N$, an open set $U'\subset\mathbb P^N$ and a biholomorphism $\phi$ of $U'$ onto an open subset of $\mathbb C^N$. They satisfy: $Z\cap U'$ is exactly the set of points of $U'$ whose $\phi$-coordinates of index $\ge d$ vanish. The chart $\rho$ itself is a partial homeomorphism $Z\to\mathbb C^d$ with source $Z\cap U'$, given by the first $d$ coordinates of $\phi$.
+> 
+> These satisfy the following conditions:
+> 
+> 1. $U$ is contained in the source of $\rho$.
+> 2. The map $a\mapsto z(\rho^{-1}(a))$ (set to $0$ when $\rho^{-1}(a)\notin U$) is holomorphic on $\operatorname{target}(\rho)\cap\rho^{-1}{}^{-1}(U)$.
+> 3. The map $w\mapsto z^{-1}(w)\in Z\subset\mathbb P^N$ is holomorphic on $\Delta^n$.
 > 4. $z(x_0)=0$.
-> 5. For $y\in U$: $y\in\partial$ if and only if $z_1(y)=0$. This is stated for the whole boundary $\partial$, not just the component that contains $x_0$.
-> 6. For every $w\in\Delta^{n-1}$ there is a good tuple $t$ such that every $y\in U$ with $z_{j+1}(y)=w_j$ for all $j=1,\dots,n-1$ lies in $R(t)$.
-> 
-> The very-ampleness hypothesis on $L$ appears in the second axiom only as an assumption; it is not used in its conclusion in any visible way.
+> 5. For $y\in U$: $y\in\partial$ if and only if $z_1(y)=0$, where $z_1$ is the first coordinate.
+> 6. For every $w\in\Delta^{n-1}$ there is a good tuple $t$ such that every $y\in U$ with $z_{j+1}(y)=w_j$ for $j=1,\dots,n-1$ lies in $R(t)$. The tuple $t$ may depend on $w$ in an arbitrary way; no regularity in $w$ is required.
 
 ### theorem: Energy of a Sobolev map on a polydisk is the integral of slice energies
 
@@ -10837,45 +10780,37 @@ axiom ks_energy_eq_sum_disk_slice_energy {n : ℕ} {Z : Type*}
 
 Independent reading of the Lean statement:
 
-> Both axioms below are stated for the following fixed data. Let $n\ge 0$ and let $Z$ be a complete metric space that is CAT(0). Let $r=(r_1,\dots,r_n)$ be real numbers and $f:\mathbb C^n\to Z$ a map. Here $\mathbb C^n$ is the Euclidean (inner-product) space with coordinates indexed by $\{1,\dots,n\}$, viewed as a real Riemannian manifold of dimension $2n$ with the constant metric given by the real part of the inner product. All measures are the Riemannian volume measures of these flat Euclidean manifolds.
+> The block contains two axioms. Both use the following setting and conventions.
 > 
-> Notation.
+> Setting. Fix $n\in\mathbb N$, a complete CAT(0) metric space $Z$, radii $r=(r_1,\dots,r_n)$ of real numbers (they are not required to be positive), and a map $f:\mathbb C^n\to Z$. The space $\mathbb C^n$ is the Hermitian space $\ell^2$, viewed as the real Euclidean space $\mathbb R^{2n}$ with inner product $\mathrm{Re}\langle\cdot,\cdot\rangle$. It is regarded as a flat Riemannian manifold, with $\mathbb C^n$ itself as the tangent space at every point. Measures are the Riemannian volume measures of these flat Euclidean spaces.
 > 
-> The polydisk is $P_r=\{x\in\mathbb C^n : |x_j|<r_j \text{ for all } j\}$. For an index $i$, the complementary polydisk is $P_r^{(i)}=\{w\in\mathbb C^{\{j\ne i\}} : |w_j|<r_j \text{ for all } j\ne i\}$. Write $D_i$ for the open disk $\{z\in\mathbb C:|z|<r_i\}$.
+> The polydisk is $P_r=\{x\in\mathbb C^n : |x_j|<r_j \text{ for all } j\}$. For an index $i$, let $\mathbb C^{n-1}_{\hat\imath}$ be the Euclidean space with coordinates indexed by $j\neq i$. The complementary polydisk is $P_r^{\hat\imath}=\{w\in\mathbb C^{n-1}_{\hat\imath} : |w_j|<r_j \text{ for all } j\ne i\}$. For $w\in\mathbb C^{n-1}_{\hat\imath}$ and $z\in\mathbb C$, $\iota_i(w,z)\in\mathbb C^n$ is the point with $i$-th coordinate $z$ and $j$-th coordinate $w_j$ for $j\neq i$. The disk slice is $f_{i,w}(z)=f(\iota_i(w,z))$, defined on $\mathbb C$, and $D_i$ is the open disk $\{|z|<r_i\}$.
 > 
-> For $w\in\mathbb C^{\{j\ne i\}}$ and $z\in\mathbb C$, the point $\iota_i(w,z)\in\mathbb C^n$ has $i$-th coordinate $z$ and $j$-th coordinate $w_j$ for $j\ne i$. The slice $f_{i,w}:\mathbb C\to Z$ is $f_{i,w}(z)=f(\iota_i(w,z))$.
+> Finite Korevaar–Schoen energy. For an open set $U$ of a flat Euclidean manifold $M$, a map $g$ has finite energy on $U$ when three things hold:
 > 
-> A map $g$ has finite KS energy on an open set $U$ of such a manifold $M$ when all of the following hold:
-> - $U$ is open.
-> - $g$ is a.e. strongly measurable on $U$.
-> - For every compact $K\subset U$:
->   - for every $q\in Z$, $\int_K d(g(x),q)^2\,d\mu<\infty$;
->   - there are $C<\infty$ and $\delta>0$ such that for all $0<\rho<\delta$, writing $B_\rho(x)$ for the set of points of $U$ at Riemannian distance $<\rho$ from $x$,
->   $$\int_K \frac{\int_{B_\rho(x)} d(g(x),g(y))^2\,d\mu(y)}{\rho^2\,\mu(B_\rho(x))}\,d\mu(x)\le C.$$
-> - The total energy defined below is finite.
-> - For some $q\in Z$, $\int_U d(g,q)^2\,d\mu<\infty$.
+> 1. It has locally finite energy on $U$. That is, $U$ is open and $g$ is a.e. strongly measurable on $U$. Moreover, for every compact $K\subseteq U$: $\int_K d(g(x),q)^2\,dx<\infty$ for every $q\in Z$; and there are $C<\infty$ and $\delta>0$ such that for all $0<\varepsilon<\delta$
+> $$\int_K \frac{\int_{B_\varepsilon(x)\cap U} d(g(x),g(y))^2\,dy}{\varepsilon^2\,\mathrm{vol}(B_\varepsilon(x)\cap U)}\,dx\le C.$$
+> 2. Its total energy on $U$ is finite (defined below).
+> 3. $\int_U d(g(x),q)^2\,dx<\infty$ for some $q\in Z$.
 > 
-> The energy depends on a pullback tensor $\pi_g$ attached to such a $g$. This tensor is unspecified: it is declared without a definition. All that is known about it is the following. It assigns to each point $x$ a real bilinear form $\pi_g(x)$ on the tangent space at $x$. For a.e. $x\in U$ this form is symmetric and positive semidefinite. It also satisfies a directional-limit property: for every chart, every direction $v$ and every compact $K\subset U$ inside the chart, as $t\to0^+$,
-> $$\int_K \left|\frac{d\big(g(\varphi^{-1}(\varphi(x)+tv)),\,g(x)\big)^2}{t^2}-\pi_g(x)(V,V)\right|\to 0,$$
-> where $V$ is $v$ pushed to the tangent space at $x$.
+> Pullback tensor (unspecified). The pullback tensor $\pi^g$ attached to such a $g$ is not defined in the development; it is a placeholder. All that is known is that it assigns to each point $x$ a real bilinear form $\pi^g_x$ on the tangent space with two properties. First, for a.e. $x\in U$, $\pi^g_x$ is symmetric and positive semidefinite. Second, for every chart point $a$, every vector $v$, and every compact $K$ in $U$ inside the chart region, $\int_K \bigl|\,d(g(\text{chart}^{-1}(\text{chart}(x)+tv)),g(x))^2/t^2-\pi^g_x(V,V)\bigr|\,dx\to 0$ as $t\to0^+$, where $V$ is $v$ pushed to $T_xM$ by the inverse chart. It is not stated to be the classical pullback metric.
 > 
-> The energy density is $e_g(x)=\sum_k \pi_g(x)(b_k,b_k)$, where $(b_k)$ is the standard orthonormal basis of the tangent space. The energy of a set $S$ is $E_g(S)=\int_S \max(e_g,0)\,d\mu\in[0,\infty]$.
+> Energy density and energy. The energy density is $|\nabla g|^2(x)=\operatorname{tr}\pi^g_x$, the trace with respect to the Euclidean inner product. The energy of $g$ on a set $V$ is $E(g,V)=\int_V \max(|\nabla g|^2(x),0)\,dx\in[0,\infty]$.
 > 
-> For $f$ with finite KS energy on $P_r$, the coordinate-pair density is
-> $$c_i(x)=\pi_f(x)(\varepsilon_i,\varepsilon_i)+\pi_f(x)(\sqrt{-1}\,\varepsilon_i,\sqrt{-1}\,\varepsilon_i),$$
-> where $\varepsilon_i$ is the $i$-th standard complex basis vector.
+> Coordinate-pair density. Let $e_i\in\mathbb C^n$ be the $i$-th standard basis vector. Then $|\nabla f|^2_{(i)}(x)=\pi^f_x(e_i,e_i)+\pi^f_x(\sqrt{-1}\,e_i,\sqrt{-1}\,e_i)$.
 > 
-> The slice energy $S_i(w)$ is $E_{f_{i,w}}(D_i)$ if $f_{i,w}$ has finite KS energy on $D_i$, and $S_i(w)=0$ otherwise.
+> Slice energy. Set $\mathcal E_i(w)=E(f_{i,w},D_i)$ if $f_{i,w}$ has finite energy on $D_i$ (as a map on $\mathbb C\cong\mathbb R^2$), and $\mathcal E_i(w)=0$ otherwise.
 > 
-> Axiom 1 (slice density). Suppose $f$ has finite KS energy on $P_r$, and fix an index $i$. Then for almost every $w\in P_r^{(i)}$ two things hold:
-> - the slice $f_{i,w}$ has finite KS energy on the disk $D_i$;
-> - for almost every $z\in D_i$, the energy density of the slice at $z$ equals the coordinate-pair density of $f$ at the inserted point, that is, $e_{f_{i,w}}(z)=c_i(\iota_i(w,z))$.
+> Axiom 1 (slice density). Suppose $f$ has finite Korevaar–Schoen energy on $P_r$, and fix $i\in\{1,\dots,n\}$. Then for a.e. $w\in P_r^{\hat\imath}$ (Lebesgue measure on $\mathbb C^{n-1}_{\hat\imath}$) the following hold:
 > 
-> Both sides of this equality are computed from the unspecified pullback tensors: one for $f$, and one for each slice.
+> 1. The slice $f_{i,w}$ has finite Korevaar–Schoen energy on the disk $D_i$.
+> 2. For a.e. $z\in D_i$, the energy density of $f_{i,w}$ at $z$ equals $\pi^f_x(e_i,e_i)+\pi^f_x(\sqrt{-1}\,e_i,\sqrt{-1}\,e_i)$ at $x=\iota_i(w,z)$. This is an equality of real numbers, with no clipping at $0$.
 > 
-> Axiom 2 (energy decomposition). Suppose $f$ has finite KS energy on $P_r$. Then its energy on the polydisk, which may be $+\infty$, is the sum over coordinates of the integrated slice energies:
-> $$E_f(P_r)=\sum_{i=1}^n \int_{P_r^{(i)}} S_i(w)\,d\mu(w).$$
-> The integrals are lower Lebesgue integrals of functions valued in $[0,\infty]$. Again, both sides are built from the unspecified pullback tensors of $f$ and of its slices.
+> Axiom 2 (energy splits into slice energies). If $f$ has finite Korevaar–Schoen energy on $P_r$, then
+> $$E(f,P_r)=\sum_{i=1}^n\int_{P_r^{\hat\imath}}\mathcal E_i(w)\,dw,$$
+> as an equality in $[0,\infty]$, with lower Lebesgue integrals.
+> 
+> Both statements depend on the unspecified pullback-tensor construction $\pi$ through the energy densities and energies. That is true both for $f$ and for its slices.
 
 ### theorem: Torsion-freeness and metric compatibility for the pullback connection
 
@@ -11310,37 +11245,42 @@ noncomputable def ksTrace
 
 Independent reading of the Lean statement:
 
-> This axiom asserts no theorem. It is a definition with no body (its body is sorry), so it assumes only that a certain set of equivalence classes of functions has an element. The element, called the trace, is unspecified: nothing ties it to $f$ or to the boundary values of $f$.
+> This declaration is not a theorem. It is a construction whose definition is left as sorry, so it only posits that a certain output exists for given inputs, and it says nothing at all about that output.
 > 
-> Setting. $E$ is a finite-dimensional real normed space with $n=\dim_{\mathbb R}E$, and $I$ is a model with corners on $E$ with model space $H$. $M$ is a $C^1$ manifold modelled on $I$, and it is also an extended metric space. This metric is part of the data and is not required to be the Riemannian distance. $M$ has its Borel $\sigma$-algebra and a second-countable topology. Its tangent bundle carries a continuous Riemannian metric, and the manifold is Riemannian in the sense of the library class used here. Write $\mu$ for the Riemannian volume measure of $M$. $Z$ is a complete metric space that is CAT(0). $U\subseteq M$ is a set and $f:M\to Z$ is a map.
+> **Setting.** Let $E$ be a finite-dimensional real normed space with $n=\dim_{\mathbb R}E$. Let $M$ be a $C^1$ manifold modelled on $E$ through a model with corners $I$. $M$ also carries an extended metric, its Borel $\sigma$-algebra, and a second-countable topology. Its tangent bundle carries a continuous Riemannian metric, and the manifold is Riemannian in the sense that the given extended metric on $M$ is the one induced by that metric. Write $\mu$ for the Riemannian volume measure on $M$. Let $Z$ be a complete CAT(0) metric space, $U\subseteq M$ a subset and $f:M\to Z$ a map.
 > 
-> Hypotheses.
-> 
-> (1) $U$ is a Lipschitz domain in the following sense. $U$ is open. Let $F=\mathbb R^{n-1}$ with its Euclidean structure, where $n-1$ is truncated subtraction, so it is $0$ when $n=0$. For every $x\in\partial U$, let $c$ be the extended chart of $M$ at $x$. Then there exist:
+> **Lipschitz domain.** Call $U$ a Lipschitz domain if $U$ is open and the following holds at every boundary point $x\in\partial U$. Let $c$ be the extended chart at $x$ and $F=\mathbb R^{n-1}$ with the Euclidean norm. Then there exist:
 > - a continuous linear isomorphism $e:E\to\mathbb R\times F$,
-> - a function $g:F\to\mathbb R$ that is $K$-Lipschitz for some $K\ge0$ and satisfies $g(0)=0$,
+> - a function $g:F\to\mathbb R$ that is $K$-Lipschitz for some $K\ge 0$ and satisfies $g(0)=0$,
 > - an open set $W\subseteq\mathbb R\times F$ containing $0$.
 > 
-> Put $a(y)=e(y-c(x))$. These must satisfy $W\subseteq a(\text{target of }c)$ and
-> $$a\big(c(U\cap\operatorname{source}(c))\big)\cap W=\{(t,z): g(z)<t\}\cap W.$$
+> Set $a(y)=e(y-c(x))$. These must satisfy:
+> - $W$ is contained in the image under $a$ of the chart's target;
+> - $a\bigl(c(U\cap\operatorname{dom}c)\bigr)\cap W=\{(s,p): g(p)<s\}\cap W$, i.e. near $x$ the set $U$ is the region above a Lipschitz graph.
 > 
-> (2) The closure of $U$ is compact.
+> **Boundary measure.** The measure $\sigma$ on the boundary $\partial U$ (as a subspace) is the pullback along the inclusion $\partial U\hookrightarrow M$ of the $(n-1)$-dimensional Hausdorff measure of the metric space $M$.
 > 
-> (3) $f$ has locally finite Korevaar–Schoen energy on $U$ in the following sense. $U$ is open and $f$ is $\mu|_U$-a.e. strongly measurable. Moreover, for every compact $K\subseteq U$:
-> - $\int_K d(f(x),q)^2\,d\mu<\infty$ for every $q\in Z$;
-> - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C.$$
-> Here $B_r(x)$ is the open ball of radius $r$ for the Riemannian distance.
+> **Locally finite energy.** The hypothesis that $f$ has locally finite Korevaar–Schoen energy on $U$ means:
+> - $U$ is open and $f$ is a.e. strongly measurable for $\mu$ restricted to $U$;
+> - for every compact $K\subseteq U$, $\int_K d(f(x),q)^2\,d\mu<\infty$ for every $q\in Z$;
+> - for every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$
+> $$\int_K\frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C,$$
+> where $B_r(x)$ is the open ball for the Riemannian distance.
 > 
-> (4) The quantity $\int_U \max\big(0,\sum_i p_x(b_i,b_i)\big)\,d\mu(x)$ is finite. Here $(b_i)$ is a standard orthonormal basis of $T_xM$, and $p_x$ is the bilinear form at $x$ of the "pullback tensor" attached to $f$ via (3). That tensor is unspecified. All that is known about it is its structure fields:
-> - $p_x$ is $\mu|_U$-a.e. symmetric and positive semidefinite;
-> - in charts it is the $L^1$-on-compacts limit, as $t\to0^+$, of the difference quotients $d(f(\text{chart}^{-1}(e(x)+tv)),f(x))^2/t^2$, compared with $p_x(V,V)$, where $V$ is $v$ pushed to $T_xM$.
+> **Energy.** The energy of $f$ on $U$ is $\int_U \max(0,\operatorname{tr}\pi_x)\,d\mu(x)$. Here $\pi_x$ is the bilinear form at $x$ of a "pullback tensor" associated with $f$, and $\operatorname{tr}$ is the metric trace with respect to the Riemannian inner product. That pullback tensor is itself unspecified (its definition is also sorry). The only things known about it are the conditions built into its structure type:
+> - $\pi_x$ is symmetric and positive semidefinite for $\mu$-a.e. $x\in U$;
+> - in each chart, $\int_K\bigl|\,d\bigl(f(e^{-1}(e(x)+tv)),f(x)\bigr)^2/t^2-\pi_x(V,V)\bigr|\,d\mu\to 0$ as $t\to0^+$, for every compact $K$ inside $U$ and inside the chart's domain with image in the interior of its target. Here $V$ is the image of $v$ under the derivative of $e^{-1}$.
 > 
-> (5) For some $q\in Z$, $\int_U d(f(x),q)^2\,d\mu(x)<\infty$.
+> So the energy is a definite formula applied to an unspecified tensor.
 > 
-> The boundary measure $\sigma$ on $\partial U$ is the $(n-1)$-dimensional Hausdorff measure on $M$, built from the given extended metric of $M$ and pulled back along the inclusion $\partial U\hookrightarrow M$. Since $\partial U$ is closed, this is the restriction of that Hausdorff measure to $\partial U$.
+> **What is posited.** Suppose that:
+> 1. $U$ is a Lipschitz domain;
+> 2. the closure of $U$ is compact;
+> 3. $f$ has locally finite energy on $U$;
+> 4. the energy of $f$ on $U$ is finite;
+> 5. $\int_U d(f(x),q)^2\,d\mu<\infty$ for some $q\in Z$.
 > 
-> Conclusion. Under hypotheses (1)–(5), the axiom provides an unspecified element of $L^0(\partial U,\sigma;Z)$. This is the space of $\sigma$-a.e. strongly measurable maps $\partial U\to Z$, taken modulo equality $\sigma$-almost everywhere.
+> Then the declaration provides an a.e.-equivalence class, with respect to $\sigma$, of a.e.-strongly measurable maps $\partial U\to Z$. The name suggests this is the trace of $f$ on $\partial U$, but nothing ties it to $f$: it is just some class of maps $\partial U\to Z$ depending on the data. Such a class always exists (constant maps, since $U$ open forces $Z$ nonempty), so the declaration adds no assumption and no content.
 
 ### theorem: The mapping class group is finitely generated
 
@@ -11470,41 +11410,60 @@ axiom DiskSection.radial_energy_vanishes {Z : Type*} [MetricSpace Z]
 
 Independent reading of the Lean statement:
 
-> Both axioms are about a fixed family of objects, so the setting and the notions they use come first. Throughout, $Z$ is a complete CAT(0) metric space. $\rho$ is a group homomorphism from the fundamental group of the punctured unit disc $\mathbb D^*=\{0<|z|<1\}$, with base point $1/2$, into the isometry group of $Z$. Set $I=\rho([\gamma])$, where $\gamma(t)=\tfrac12 e^{2\pi i t}$ is the positively oriented loop (the monodromy). "$I$ is semisimple" means that some point $x\in Z$ attains the translation length, i.e. $d(x,Ix)=|I|:=\inf_y d(y,Iy)$. Write $\mathcal E(I)=|I|^2/(2\pi)$.
+> This block contains two axioms. Both depend on an unspecified object, described first.
 > 
-> Let $H=\{p\in\mathbb C:\operatorname{Re}p>0\}$. (Here $H$ is the "half-cylinder of radius 1"; its bound is $\log(1/1)=0$.) A disk section $u$ is a map $u:H\to Z$ with $u(p+2\pi i)=I(u(p))$ for all $p\in H$. A map $F:\mathbb C\to Z$ is a closed lift of $u$ if two things hold:
-> - $F=u$ on $H$;
-> - $F(p+2\pi i)=I(F(p))$ for every $p\in\mathbb C$ with $\operatorname{Re}p\ge 0$.
+> **The unspecified tensor.** For $f:\mathbb C\to Z$ with locally finite Korevaar–Schoen energy on an open set $U$, the "pullback tensor" $\pi=(\pi_x)_{x\in\mathbb C}$ has no definition in this development. It is only some family of real bilinear forms on $\mathbb R^2\cong\mathbb C$ that satisfies the fields of its structure type:
 > 
-> $\mathbb C$ is treated as a flat 2-dimensional Riemannian manifold with Riemannian volume $\mu$, presumably Lebesgue measure. A map $F$ has locally finite Korevaar–Schoen energy on $H$ if three things hold:
-> - $F$ is a.e.-strongly measurable on $H$;
-> - for every compact $K\subset H$ and every $q\in Z$, $\int_K d(F,q)^2<\infty$;
-> - for every compact $K\subset H$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, the integral over $x\in K$ of $\frac{1}{r^2\mu(B)}\int_{B} d(F(x),F(y))^2\,d\mu(y)$ is at most $C$, where $B=B_r(x)\cap H$.
+> - (a) For a.e. $x\in U$, $\pi_x$ is symmetric and positive semidefinite.
+> - (b) For every compact $K\subseteq U$ (in chart coordinates, which here are just the identity on $\mathbb C$) and every vector $v$, $\int_K \big|\,d(f(x+tv),f(x))^2/t^2-\pi_x(v,v)\big|\,dx\to0$ as $t\to0^+$.
 > 
-> To such an $F$ the development attaches a "pullback tensor" $\pi$. It is unspecified (it has no definition). All that is known is the content of its type: a field $x\mapsto\pi_x$ of real bilinear forms on $\mathbb C\cong\mathbb R^2$ with two properties:
-> - for $\mu$-a.e. $x\in H$, $\pi_x$ is symmetric and positive semidefinite;
-> - for every $v\in\mathbb C$ and every compact $K\subset H$, $\int_K \big|\,d(F(x+tv),F(x))^2/t^2-\pi_x(v,v)\big|\,d\mu(x)\to 0$ as $t\to0^+$.
+> Nothing else is known about it. In particular, no construction of it as the actual Korevaar–Schoen pullback metric is given.
 > 
-> The energy of $F$ on a set $V$ is $E(V)=\int_V \max(\operatorname{tr}\pi_x,0)\,d\mu(x)\in[0,\infty]$, where $\operatorname{tr}\pi_x$ is the trace with respect to an orthonormal basis.
+> **Notation.**
 > 
-> $F$ is KS-harmonic on $H$ if three things hold:
-> - $F$ is continuous on all of $\mathbb C$;
-> - $F$ has locally finite KS energy on $H$;
-> - every $x\in H$ has an open neighbourhood $B$ with compact closure $\overline B\subset H$ such that $E_F(B)\le E_w(B)$ for every $w:\mathbb C\to Z$ that has locally finite KS energy on $H$ and agrees with $F$ outside some compact subset of $B$.
+> - The measure is the Riemannian volume of $\mathbb C$ with its standard flat metric, presumably Lebesgue measure.
+> - The energy of $f$ on a set $V$ is $E_f(V)=\int_V \max(\operatorname{tr}\pi_x,0)\,dx\in[0,\infty]$.
+> - $f$ has locally finite KS energy on an open $U$ if:
+>   - $f$ is a.e. strongly measurable on $U$;
+>   - for every compact $K\subseteq U$, $\int_K d(f,q)^2<\infty$ for all $q\in Z$;
+>   - the $\varepsilon$-approximate energies $\int_K \frac{1}{r^2\,|B_r(x)\cap U|}\int_{B_r(x)\cap U} d(f(x),f(y))^2\,dy\,dx$ are bounded uniformly for small $r>0$.
+> - $f$ is KS-harmonic on $U$ if:
+>   - $f$ is continuous on all of $\mathbb C$;
+>   - $f$ has locally finite KS energy on $U$;
+>   - every $x\in U$ has an open neighbourhood $B$ with compact closure in $U$ such that $E_f(B)\le E_w(B)$ for every $w$ that has locally finite KS energy on $U$ and agrees with $f$ outside some compact subset of $B$.
+> - $H=\{p\in\mathbb C:\operatorname{Re}p>0\}$ is the half-cylinder, written in the coordinate $p=-\log z$.
+> - For $0<r\le1$, the rectangle is $A_r=\{p:0<\operatorname{Re}p<\log(1/r),\ 0<\operatorname{Im}p<2\pi\}$.
 > 
-> For $0<r\le1$ let $A_r=\{p:0<\operatorname{Re}p<\log(1/r),\ 0<\operatorname{Im}p<2\pi\}$. The outer logarithmic energy bound with constant $C_0$ means $E_F(A_r)\le \max\big(\mathcal E(I)\log(1/r)+C_0,\,0\big)$ for all $0<r\le1$.
+> **The isometry and sections.**
 > 
-> For $0<|z|<1$, let $w(z)=-\log|z|+i\arg z$, with the principal argument $\arg z\in(-\pi,\pi]$. The radial directional energy at $z$ is
-> $$e_{\mathrm{rad}}(z)=\pi_{w(z)}\big(-\tfrac1{|z|},-\tfrac1{|z|}\big)=\frac{1}{|z|^2}\,\pi_{w(z)}(1,1),$$
-> the $\pi$-energy at $w(z)$ in the real direction $1\in\mathbb C$, scaled by $1/|z|^2$.
+> - $\rho$ is a homomorphism from the fundamental group of the punctured unit disc $\{0<|z|<1\}$, based at $1/2$, to the isometry group of $Z$.
+> - The monodromy is $I=\rho(\gamma)$, where $\gamma$ is the class of the loop $t\mapsto\frac12e^{2\pi it}$.
+> - $I$ is semisimple: its translation length $\ell(I)$ (the infimum of $d(x,Ix)$) is attained.
+> - The circle energy is $\ell(I)^2/(2\pi)$.
+> - A disk section $u$ is a map $u:H\to Z$ with $u(p+2\pi i)=I(u(p))$.
+> - $F:\mathbb C\to Z$ is a closed lift of $u$ if:
+>   - $F=u$ on $H$;
+>   - $F(p+2\pi i)=I(F(p))$ for all $p$ with $\operatorname{Re}p\ge0$.
+> - The outer logarithmic energy bound with constant $C_0$ means: $E_F(A_r)\le \max\!\big(\tfrac{\ell(I)^2}{2\pi}\log(1/r)+C_0,\,0\big)$ for all $0<r\le1$.
 > 
-> **First axiom (radial energy estimate).** For every real $C_0$ there is a real constant $C$, depending only on $C_0$, with the following property. Take any complete CAT(0) space $Z$, any $\rho$ as above whose monodromy $I$ is semisimple, any disk section $u$ for $I$, and any closed lift $F:\mathbb C\to Z$ of $u$ that is KS-harmonic on $H$. If $F$ satisfies the outer logarithmic energy bound with constant $C_0$, then for Lebesgue-a.e. $z$ with $0<|z|<1/4$,
-> $$e_{\mathrm{rad}}(z)\le \frac{C}{|z|^2\,(-\log|z|)}.$$
+> **Radial directional energy.** For $z\in\mathbb C$, set $w(z)=-\log|z|+i\arg z$, with $\arg z\in(-\pi,\pi]$. Then
+> $$e_F(z)=\pi_{w(z)}\big(-1/|z|,-1/|z|\big)=|z|^{-2}\,\pi_{w(z)}(\partial_{\operatorname{Re}},\partial_{\operatorname{Re}}).$$
+> Here $-1/|z|$ is the real vector $(-1/|z|,0)$. Since $\pi$ is unspecified, so is $e_F$; it is only formally a "radial energy density".
 > 
-> **Second axiom (radial energy vanishes).** Take any complete CAT(0) space $Z$, any $\rho$ with semisimple monodromy $I$, any disk section $u$ for $I$, any closed lift $F$ of $u$ that is KS-harmonic on $H$, and any real $C_0$ for which the outer logarithmic energy bound holds. Then for every $\varepsilon>0$ there is an $r_0>0$ such that for Lebesgue-a.e. $z$ with $0<|z|<r_0$,
-> $$(-\log|z|)\,|z|^2\,e_{\mathrm{rad}}(z)\le\varepsilon.$$
+> **First axiom (radial energy estimate).** For every real $C_0$ there is a real constant $C$ with the following property. Take any (in a fixed universe):
 > 
-> Both conclusions concern the unspecified tensor $\pi$. They are therefore claims about whatever field of forms the development has chosen; that field is constrained only by the a.e. symmetry and positivity property and the $L^1$ difference-quotient limit property above.
+> - complete CAT(0) space $Z$;
+> - homomorphism $\rho$ whose monodromy $I$ is semisimple;
+> - disk section $u$ for $I$;
+> - closed lift $F$ of $u$ that is KS-harmonic on $H$;
+> - such that $F$ satisfies the outer logarithmic energy bound with constant $C_0$.
+> 
+> Then for Lebesgue-a.e. $z$ with $0<|z|<1/4$,
+> $$e_F(z)\le \frac{C}{|z|^2\,(-\log|z|)}.$$
+> Thus $C$ depends only on $C_0$, uniformly over all such $Z,\rho,u,F$.
+> 
+> **Second axiom (radial energy vanishes).** Take any $Z,\rho,u,F$ as above (semisimple monodromy, closed KS-harmonic lift) satisfying the outer logarithmic energy bound for some $C_0$. Then for every $\varepsilon>0$ there is $r_0>0$ such that for a.e. $z$ with $0<|z|<r_0$,
+> $$(-\log|z|)\,|z|^2\,e_F(z)\le\varepsilon.$$
 
 ### theorem: Fibre bundles over a contractible base are trivial
 
@@ -11611,35 +11570,38 @@ variable [IsCATZeroSpace Z]
 
 Independent reading of the Lean statement:
 
-> The development assumes four axioms, stated in the following common setting. $E$ is a finite-dimensional real normed space with $n=\dim_{\mathbb R}E$. $I$ is a model with corners from $E$ to a model space $H$. $M$ is a $C^1$ manifold modelled on $I$, carrying an extended metric, and it is second countable with its Borel $\sigma$-algebra. Its tangent bundle carries a continuous Riemannian metric $g$, and the given extended metric on $M$ is the Riemannian distance of $g$. Write $\mu$ for the Riemannian volume measure of $M$: the measure that agrees on each chart domain with coordinate Lebesgue measure weighted by $\sqrt{\det g}$. $Z$ is a complete metric space, $U\subseteq M$ is a set, and $f:M\to Z$ is a map.
+> Throughout, $E$ is a finite-dimensional real normed space with $n=\dim_{\mathbb R}E$. $M$ is a $C^1$ manifold modelled on $E$ through the model with corners $I$. It carries a continuous Riemannian metric on its tangent bundle and an extended metric, which the Riemannian-manifold hypothesis identifies with the Riemannian distance $d$ (the infimum of lengths of curves). $M$ is second countable and carries its Borel $\sigma$-algebra. Write $\mu$ for the Riemannian volume measure on $M$. $Z$ is a complete metric space. $U\subseteq M$ is a set and $f:M\to Z$ is a map.
 > 
-> **The hypothesis "$f$ has locally finite KS energy on $U$".** This means all of the following hold:
+> Auxiliary notion (locally finite Korevaar–Schoen energy). Say that $f$ has locally finite KS energy on $U$ when all of the following hold:
 > - $U$ is open.
 > - $f$ is $\mu|_U$-a.e. strongly measurable.
-> - For every compact $K\subseteq U$ and every $q\in Z$, $\int_K d(f(x),q)^2\,d\mu(x)<\infty$.
-> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C.$$
-> Here $B_r(x)$ is the open Riemannian-distance ball, and the integrals are valued in $[0,\infty]$.
+> - For every compact $K\subseteq U$: for every $q\in Z$ one has $\int_K d(f(x),q)^2\,d\mu(x)<\infty$; and there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C,$$
+> where $B_r(x)$ is the open Riemannian ball, and the integrals and quotient are taken in $[0,\infty]$.
 > 
-> **Axiom 1.** Let $Z$ be any complete metric space (no curvature assumption) and let $U$ be open. Suppose every $x\in U$ has an open neighbourhood $W\subseteq U$ and a constant $L\ge 0$ such that $f$ is $L$-Lipschitz on $W$. Then $f$ has locally finite KS energy on $U$.
-> 
-> **The pullback tensor.** For the other three axioms, assume in addition that $Z$ is a CAT(0) space and that $f$ has locally finite KS energy on $U$. These axioms involve an object attached to $f$ that is **unspecified**: no definition is given for it. All that is known is that it assigns to each $x\in M$ a continuous real bilinear form $\pi_x$ on $T_xM$ with two properties:
+> Auxiliary object (the pullback tensor). When $Z$ is in addition CAT(0) (a geodesic space satisfying the Bruhat–Tits CN inequality), the development has a "KS pullback tensor" $\pi$ attached to each proof that $f$ has locally finite KS energy on $U$. This object is unspecified: it has no definition. All that is known is that it is some family of real bilinear forms $\pi_x$ on the tangent spaces $T_xM$ with two properties:
 > - For $\mu|_U$-a.e. $x$, $\pi_x$ is symmetric and positive semidefinite.
-> - For every point $a$, every $v\in E$, and every compact $K$ inside $U$ and inside the part of the extended chart $e$ at $a$ whose image lies in the interior of the chart's target, we have
-> $$\int_K \Big| \frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2}-\pi_x(V,V)\Big|\,d\mu(x)\to 0 \quad\text{as } t\to 0^+,$$
-> where $V=D(e^{-1})_{e(x)}v$.
+> - For every $a\in M$, every $v\in E$ and every compact $K$ contained in $U$, in the source of the extended chart $e$ at $a$, and in the preimage under $e$ of the interior of the chart's target, the following integral tends to $0$ as $t\to0^+$:
+> $$\int_K\Big|\frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2}-\pi_x(V_x,V_x)\Big|\,d\mu(x),$$
+> where $V_x=D(e^{-1})_{e(x)}v$.
 > 
-> Nothing else about $\pi$ is specified.
+> The KS energy of a set $S$ is defined as $\mathcal E(S)=\int_S \max(0,\operatorname{tr}_g\pi_x)\,d\mu(x)\in[0,\infty]$. Here $\operatorname{tr}_g$ is the trace taken with respect to the Riemannian inner product.
 > 
-> **The energy.** Define the energy density $\rho(x)=\sum_i \pi_x(b_i,b_i)$, where $(b_i)$ is a fixed chosen $g_x$-orthonormal basis of $T_xM$. For a set $S$, define $\mathcal E(S)=\int_S \max(\rho,0)\,d\mu\in[0,\infty]$.
+> The block contains four axioms.
 > 
-> **Axiom 2.** Suppose $f$ is $L$-Lipschitz on $U$ for some $L\ge 0$. Let $V$ be an arbitrary assignment $x\mapsto V(x)\in T_xM$, with no measurability or regularity assumed. Then for $\mu|_U$-a.e. $x$,
-> $$\pi_x(V(x),V(x))\le L^2\,g_x(V(x),V(x)).$$
+> 1. Here $Z$ need not be CAT(0). Suppose $U$ is open and $f$ is locally Lipschitz on $U$: every $x\in U$ has an open neighbourhood $W\subseteq U$ on which $f$ is Lipschitz with some constant $L\ge0$. Then $f$ has locally finite KS energy on $U$.
 > 
-> **Axiom 3.** Suppose $f$ is $L$-Lipschitz on $U$. Then, in $[0,\infty]$,
-> $$\mathcal E(U)\le n\,L^2\,\mu(U).$$
+> 2. Now $Z$ is CAT(0) and $f$ has locally finite KS energy on $U$. Suppose $f$ is $L$-Lipschitz on $U$ and $V$ is any vector field on $M$, meaning any assignment $x\mapsto V(x)\in T_xM$ with no regularity assumed. Then for $\mu$-a.e. $x\in U$:
+> $$\pi_x(V(x),V(x))\le L^2\,\langle V(x),V(x)\rangle_{g}.$$
+> Here $\pi$ is the unspecified tensor attached to $f$.
 > 
-> **Axiom 4.** Suppose the closure $\overline U$ is compact and $f$ is $L$-Lipschitz on $\overline U$ for some $L\ge 0$. Then $\mathcal E(U)<\infty$.
+> 3. Under the same hypotheses ($Z$ CAT(0), $f$ of locally finite KS energy on $U$, $f$ $L$-Lipschitz on $U$):
+> $$\mathcal E(U)\le n\,L^2\,\mu(U),$$
+> an inequality in $[0,\infty]$.
+> 
+> 4. Suppose $Z$ is CAT(0), $f$ has locally finite KS energy on $U$, the closure $\overline U$ is compact, and $f$ is $L$-Lipschitz on $\overline U$ for some $L\ge0$. Then $\mathcal E(U)<\infty$.
+> 
+> In axioms 2–4 the conclusions are about the unspecified tensor $\pi$, so they are themselves assumptions about that unspecified object.
 
 ### theorem: Geodesic interpolation with a Lipschitz parameter
 
@@ -11699,33 +11661,34 @@ axiom ksDirectionalSpeed_variableGeodesicInterpolation_le
 
 Independent reading of the Lean statement:
 
-> Setting. Let $M$ be a $C^1$ manifold modelled, via a model with corners $I$, on a finite-dimensional real normed space $E$. Assume $M$ carries an extended metric, the Borel $\sigma$-algebra and a second-countable topology. Assume also a continuous Riemannian metric on the tangent bundle, compatible with the metric of $M$ (that is, $M$ is a Riemannian manifold for this metric). Let $\mu$ be the Riemannian volume measure on $M$, and write $d_g$ for the Riemannian (extended) distance. Let $Z$ be a complete CAT(0) metric space. For $p,q\in Z$ and $t\in\mathbb R$, $\gamma_{p,q}(t)$ is the point at time $t$ on the chosen geodesic segment $\gamma_{p,q}:[0,1]\to Z$ from $p$ to $q$, with $t$ first clamped to $[0,1]$. Given $f_0,f_1:M\to Z$ and $a:M\to\mathbb R$, the variable geodesic interpolation is $f_a(x)=\gamma_{f_0(x),f_1(x)}(a(x))$.
+> Throughout, $M$ is a $C^1$ manifold modelled on a finite-dimensional real normed space $E$ through a model with corners $I$. It is second countable, carries its Borel σ-algebra and an (extended) metric, and has a continuous Riemannian metric on its tangent bundle that is compatible with that metric. $\mu$ is the Riemannian volume measure of $M$ and $d_g$ the Riemannian distance. $Z$ is a complete CAT(0) metric space: a geodesic space satisfying the Bruhat–Tits CN inequality at midpoints.
 > 
-> "Locally finite KS energy on $U$." For $f:M\to Z$ this means all of the following:
+> **The interpolation.** For $x,y\in Z$ and $t\in\mathbb R$, $[x,y](t)$ denotes a fixed minimizing constant-speed geodesic from $x$ to $y$, chosen once and for all for each pair $(x,y)$. It is evaluated at $t$ clamped to $[0,1]$. Given maps $f_0,f_1:M\to Z$ and $a:M\to\mathbb R$, the interpolation is $f_a(x):=[f_0(x),f_1(x)](a(x))$.
+> 
+> **Locally finite KS energy.** A map $f:M\to Z$ has locally finite KS energy on $U\subseteq M$ if all of the following hold:
 > - $U$ is open.
-> - $f$ is $\mu|_U$-a.e. strongly measurable.
-> - For every compact $K\subseteq U$, $\int_K d(f(x),q)^2\,d\mu<\infty$ for every $q\in Z$.
-> - For every compact $K\subseteq U$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$
-> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C,$$
-> where $B_r(x)=\{y: d_g(x,y)<r\}$ and the computation is in $[0,\infty]$.
+> - $f$ is $\mu$-a.e. strongly measurable on $U$.
+> - For every compact $K\subseteq U$:
+>   - $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$;
+>   - there are a constant $C<\infty$ and a $\delta>0$ such that for all $0<r<\delta$, with $B_r(x)=\{y: d_g(x,y)<r\}\cap U$,
+> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C .$$
+>   These integrals are computed in $[0,\infty]$.
 > 
-> The first axiom (used to form $f_a$'s tensor). Let $U\subseteq M$ be open, and let $f_0,f_1$ have locally finite KS energy on $U$. Suppose that every $x\in U$ has a neighbourhood in $U$ (relative to $U$) on which $d(f_0,f_1)$ is bounded. Suppose further that $a$ maps $U$ into $[0,1]$ and is locally Lipschitz on $U$. Then $f_a$ has locally finite KS energy on $U$.
+> **The pullback tensor.** For each $f$ with locally finite KS energy on $U$, the development has an object $\pi_f$. It is unspecified: its construction is not given. All that is known is that it is some family of real bilinear forms $\pi_f(x)$ on the tangent spaces $T_xM$ with these two properties:
+> - For $\mu$-a.e. $x\in U$, $\pi_f(x)$ is symmetric and positive semidefinite.
+> - Take any point $p$ with extended chart $e$ at $p$, any $v\in E$, and any compact $K\subseteq U$ that lies in the chart's source and maps into the interior of the chart's target. Then, as $t\to0^+$,
+> $$\int_K \Big|\frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2}-\pi_f(x)(V_x,V_x)\Big|\,d\mu(x)\to0,$$
+>   where $V_x$ is the image of $v$ under the derivative of $e^{-1}$ at $e(x)$.
 > 
-> The pullback tensor. For each $f$ with locally finite KS energy on $U$ there is an assigned object $\pi_f$. It is unspecified: nothing is known about it except that it consists of the following.
-> - A field of continuous bilinear forms $\pi_f(x)$ on $T_xM$.
-> - For $\mu|_U$-a.e. $x$, $\pi_f(x)$ is symmetric and positive semidefinite.
-> - A directional-limit property. Let $e$ be any extended chart, $v\in E$, and $K\subseteq U$ compact, lying in the chart source and mapping into the interior of the chart target. Set $V_x=D(e^{-1})_{e(x)}v$. Then
-> $$\int_K \Big|\frac{d\big(f(e^{-1}(e(x)+tv)),f(x)\big)^2}{t^2}-\pi_f(x)(V_x,V_x)\Big|\,d\mu\to0\quad\text{as } t\to0^+.$$
+> Nothing beyond these two properties is known about $\pi_f$. In particular, it is not otherwise identified with the Korevaar–Schoen pullback tensor.
 > 
-> The axiom ksDirectionalSpeed_variableGeodesicInterpolation_le. Assume all the hypotheses of the first axiom: $U$ open, $f_0,f_1$ of locally finite KS energy on $U$, $d(f_0,f_1)$ locally bounded on $U$, and $a:U\to[0,1]$ locally Lipschitz. Let $V$ be a vector field, given by $V(x)\in T_xM$ with no continuity assumed. Suppose $V$ is locally Lipschitz on $U$ in charts. This means: for every point $p$ and its extended chart $e$, write $S=e(\text{chart domain})\cap e^{-1}$-preimage of $U$. The local representative $y\mapsto De_{e^{-1}(y)}\big(V(e^{-1}(y))\big)$ must be Lipschitz on some neighbourhood within $S$ of each $y\in S$.
+> **First axiom.** Let $U\subseteq M$ be open, and let $f_0,f_1$ have locally finite KS energy on $U$. Suppose $d(f_0,f_1)$ is locally bounded on $U$: every $x\in U$ has a neighbourhood relative to $U$ on which $d(f_0(y),f_1(y))\le C$ for some constant $C$. Suppose also that $a$ maps $U$ into $[0,1]$ and is locally Lipschitz on $U$. Then $f_a$ has locally finite KS energy on $U$. Write $h$ for this assertion.
 > 
-> Let $\pi_{f_a}$ be the unspecified tensor attached to $f_a$, using the energy finiteness from the first axiom. The axiom then asserts that for $\mu$-a.e. $x\in U$:
-> $$\sqrt{\pi_{f_a}(x)(V_x,V_x)}\le(1-a(x))\sqrt{\pi_{f_0}(x)(V_x,V_x)}+a(x)\sqrt{\pi_{f_1}(x)(V_x,V_x)}+|da_x(V_x)|\,d\big(f_0(x),f_1(x)\big).$$
+> **Second axiom.** Keep the same hypotheses. Let $V$ be a vector field on $M$ (an arbitrary choice of $V(x)\in T_xM$ for each $x$) that is locally Lipschitz in charts on $U$. Concretely, for every chart $e$ (at any point $p$) and every $y$ in the chart's target with $e^{-1}(y)\in U$, the coordinate expression $y\mapsto De(e^{-1}y)\,V(e^{-1}y)$ is Lipschitz on some neighbourhood of $y$ relative to that set.
 > 
-> Notes on the conventions:
-> - Here $da_x(V_x)$ is the manifold derivative of $a$ at $x$ applied to $V_x$. By convention it is $0$ wherever $a$ is not differentiable at $x$.
-> - The square root of a negative number is taken to be $0$.
-> - The inequality is about the unspecified tensors $\pi_{f_0},\pi_{f_1},\pi_{f_a}$. They are not otherwise defined; they are only required to satisfy the symmetry, nonnegativity and directional-limit properties listed above.
+> Then for $\mu$-a.e. $x\in U$,
+> $$\sqrt{\pi_{f_a}(x)(V_x,V_x)}\;\le\;(1-a(x))\sqrt{\pi_{f_0}(x)(V_x,V_x)}+a(x)\sqrt{\pi_{f_1}(x)(V_x,V_x)}+|da_x(V_x)|\,d(f_0(x),f_1(x)).$$
+> Here $\pi_{f_a}$ is the unspecified tensor attached to $f_a$ via $h$, and $\sqrt{\cdot}$ is the real square root, which returns $0$ for negative arguments. $da_x$ is the manifold derivative of $a$ at $x$, taken to be $0$ wherever $a$ is not differentiable at $x$.
 
 ### theorem: The distance of two Sobolev maps has the distance of their traces as trace
 
@@ -11844,6 +11807,26 @@ axiom ksEnergyDensity_real (hU : IsKSLipschitzDomain I U)
     ∀ᵐ x ∂(riemannianVolume I M).restrict U,
       ksEnergyDensity I hw.localEnergy x = ksCotangentNormSq I (A x)
 
+/-- The classical boundary trace, expressed as the boundary `L²` limit of
+restrictions of ambient `C¹` approximations in the Sobolev norm. -/
+def IsRiemannianW12Trace (U : Set M) (w : M → ℝ) (t : frontier U → ℝ) : Prop :=
+  MemLp t 2 (ksBoundaryMeasure E U) ∧
+  ∃ A : (x : M) → TangentSpace I x →L[ℝ] ℝ,
+    IsRiemannianW12Differential I U w A ∧
+    ∀ ε : ℝ≥0∞, 0 < ε → ∃ φ : M → ℝ,
+      ContMDiff I (modelWithCornersSelf ℝ ℝ) 1 φ ∧
+      eLpNorm (w - φ) 2 ((riemannianVolume I M).restrict U) +
+        eLpNorm (fun x =>
+          let D : TangentSpace I x →L[ℝ] ℝ := mfderiv I (modelWithCornersSelf ℝ ℝ) φ x
+          Real.sqrt (ksCotangentNormSq I (A x - D))) 2
+          ((riemannianVolume I M).restrict U) < ε ∧
+      eLpNorm (fun x : frontier U => t x - φ x.1) 2 (ksBoundaryMeasure E U) < ε
+
+axiom ksTrace_real_agrees_classical (hU : IsKSLipschitzDomain I U)
+    (hUc : IsCompact (closure U)) (hw : HasFiniteKSEnergy I U w) :
+    IsRiemannianW12Trace I U w
+      (ksTrace I hU hUc hw.localEnergy hw.energy_lt_top hw.l2)
+
 axiom hasZeroKSTrace_real_iff (hU : IsKSLipschitzDomain I U)
     (hUc : IsCompact (closure U)) (r : ℕ∞ω) [IsManifold I r M]
     (hr : r = 1 ∨ r = (∞ : ℕ∞ω)) :
@@ -11862,6 +11845,23 @@ axiom hasFiniteKSEnergy_real_iff_chart (hU : IsKSLipschitzDomain I U)
         W1p.value (mu := (volume : Measure F)) (Omega := V) (p := 2) f y =
           w ((extChartAt I a).symm (e.symm y))
 
+axiom ksTrace_real_eq_frontierTrace (hU : IsKSLipschitzDomain I U)
+    (hUc : IsCompact (closure U)) (a : M) (e : E ≃L[ℝ] WithLp 2 (ℝ × F))
+    (ha : closure U ⊆ (extChartAt I a).source ∩
+      (extChartAt I a) ⁻¹' interior (extChartAt I a).target)
+    (V : TopologicalSpace.Opens (WithLp 2 (ℝ × F)))
+    (hV : (V : Set (WithLp 2 (ℝ × F))) = e '' ((extChartAt I a) '' U))
+    {L : NNReal} (hVL : (V : Set (WithLp 2 (ℝ × F))).IsLipschitzDomainWith L)
+    (hb : Bornology.IsBounded (V : Set (WithLp 2 (ℝ × F))))
+    (hp : (2 : ℝ≥0∞) ≠ ⊤)
+    (hw : HasFiniteKSEnergy I U w) (f : W1p volume V 2)
+    (hf : ∀ᵐ y ∂(volume : Measure (WithLp 2 (ℝ × F))).restrict V,
+      W1p.value (mu := volume) (Omega := V) (p := 2) f y =
+        w ((extChartAt I a).symm (e.symm y))) :
+    ∀ᵐ x ∂ksBoundaryMeasure E U,
+      ksTrace I hU hUc hw.localEnergy hw.energy_lt_top hw.l2 x =
+        W1p.frontierTrace hp hVL hb f (e (extChartAt I a x.1))
+
 axiom hasZeroKSTrace_real_iff_chart (hU : IsKSLipschitzDomain I U)
     (hUc : IsCompact (closure U)) (a : M) (e : E ≃L[ℝ] F)
     (ha : closure U ⊆ (extChartAt I a).source ∩
@@ -11876,35 +11876,31 @@ axiom hasZeroKSTrace_real_iff_chart (hU : IsKSLipschitzDomain I U)
 
 Independent reading of the Lean statement:
 
-> Throughout, $E$ is a finite-dimensional real normed space and $M$ is a $C^1$ manifold modelled on $E$ via a model with corners $I$. $M$ is also an extended metric space, second countable, with its Borel σ-algebra. It carries a continuous Riemannian metric on its tangent bundle that is compatible with its metric structure, and $\mathrm{vol}$ denotes its Riemannian volume measure. $U\subseteq M$ is a set and $w\colon M\to\mathbb R$ is a function. $F$ is a finite-dimensional real inner product space with its Borel σ-algebra and its standard volume measure, the Lebesgue measure normalized by the inner product. The target space $Z$ in the definitions below is $\mathbb R$ with its usual metric.
+> Let $M$ be a $C^1$ manifold, possibly with boundary or corners, modelled on a finite-dimensional real normed space $E$ via a model with corners $I$, with $n=\dim_{\mathbb R}E$. Assume $M$ carries a continuous Riemannian metric on its tangent bundle that is compatible with its extended metric structure. It is also second countable and carries its Borel $\sigma$-algebra. Let $\mathrm{vol}$ be its Riemannian volume measure. A complete CAT(0) metric space $Z$ is fixed as ambient data. It plays no role in the statement, because the function involved is real-valued.
 > 
-> The axiom is stated for:
+> Let $U\subseteq M$ satisfy the "KS-Lipschitz domain" condition. This means $U$ is open, and for every point $x$ of the topological boundary $\partial U$ the following holds in the extended chart $\varphi_x$ at $x$. There are a linear isomorphism $E\cong\mathbb R\times\mathbb R^{n-1}$, a Lipschitz function $g:\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$, and an open neighbourhood $W$ of $0$. The neighbourhood $W$ lies in the image of the chart target under the affine map $y\mapsto(\text{isomorphism})(y-\varphi_x(x))$. Inside $W$, the image of $U$ under this map equals the supergraph $\{(t,p):t>g(p)\}$. Assume also that $\overline U$ is compact. Let $w:M\to\mathbb R$.
 > 
-> - (a) a set $U$ that is a "Lipschitz domain" in the following sense. $U$ is open, and for every boundary point $x\in\partial U$, with extended chart $c=\varphi_x$ at $x$, there exist a linear isomorphism $e_x\colon E\to\mathbb R\times\mathbb R^{n-1}$ (where $n=\dim E$), a Lipschitz function $g\colon\mathbb R^{n-1}\to\mathbb R$ with $g(0)=0$, and an open set $W\ni 0$ with the following properties. $W$ lies in the image of the chart target under $y\mapsto e_x(y-c(x))$. Inside $W$, that image of $c(U\cap\operatorname{dom}c)$ is exactly the supergraph $\{(t,p): g(p)<t\}$.
-> - (b) a set $U$ whose closure is compact.
-> - (c) a point $a\in M$ whose extended chart $\varphi_a$ satisfies $\overline U\subseteq \operatorname{dom}\varphi_a\cap\varphi_a^{-1}(\operatorname{int}\operatorname{range}\varphi_a)$.
-> - (d) a linear isomorphism $e\colon E\to F$.
-> - (e) an open set $V\subseteq F$ with $V=e(\varphi_a(U))$.
+> Fix:
+> - a point $a\in M$ with extended chart $\varphi_a$;
+> - a finite-dimensional real inner product space $F$ with Lebesgue measure $\lambda$ (the standard volume of an inner product space);
+> - a linear isomorphism $e:E\to F$.
 > 
-> The axiom then asserts that the following are equivalent.
+> Assume $\overline U\subseteq\operatorname{dom}\varphi_a$ and $\varphi_a(\overline U)\subseteq\operatorname{int}(\varphi_a(\operatorname{dom}\varphi_a))$. Let $V\subseteq F$ be an open set with $V=e(\varphi_a(U))$.
 > 
-> (i) $w$ has "zero KS trace" on $U$. This means three things:
+> The axiom asserts that the following two conditions are equivalent.
 > 
-> - First, $w$ has finite KS energy on $U$:
->   - $U$ is open.
->   - $w$ is a.e. strongly measurable for $\mathrm{vol}|_U$.
->   - For every compact $K\subseteq U$, $\int_K |w-q|^2\,d\mathrm{vol}<\infty$ for every $q\in\mathbb R$.
->   - For every compact $K\subseteq U$ there exist $C<\infty$ and $\delta>0$ such that, for all $0<r<\delta$, $\int_K \frac{\int_{B_r(x)\cap U}|w(x)-w(y)|^2\,d\mathrm{vol}(y)}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\,d\mathrm{vol}(x)\le C$. Here $B_r(x)$ is the ball for the Riemannian distance.
->   - The total energy $\int_U \max(\rho,0)\,d\mathrm{vol}$ is finite. Here $\rho(x)=\sum_i P_x(b_i,b_i)$, with $(b_i)$ the standard orthonormal basis of $T_xM$ and $P$ the "pullback tensor" attached to $w$.
->   - $\int_U |w-q|^2\,d\mathrm{vol}<\infty$ for some $q\in\mathbb R$.
-> - Second, the "KS trace" of $w$ vanishes for almost every boundary point. The trace is an a.e.-class of functions $\partial U\to\mathbb R$, and "almost every" refers to the $(n-1)$-dimensional Hausdorff measure on $\partial U$.
-> - Third, two ingredients of this condition are unspecified, and so condition (i) is itself not determined:
->   - The tensor $P$ has no definition. All that is known is that it is a field of bilinear forms on the tangent spaces. Almost everywhere on $U$ it is symmetric and nonnegative. In each chart, the $L^1$-on-compacts difference quotients $|w(\varphi_a^{-1}(\varphi_a(x)+tv))-w(x)|^2/t^2$ converge to $P_x(V,V)$ as $t\to0^+$, where $V$ is $v$ pushed forward by the derivative of the inverse chart.
->   - The trace operator also has no definition and is entirely unspecified. Nothing is known about it beyond its type.
+> (A) "$w$ has zero KS trace on $U$". This means there is a proof $h$ that $w$ has finite KS energy on $U$ such that $\operatorname{ksTrace}(w)=0$ for almost every boundary point. "Finite KS energy" has three parts:
+> 1. Local KS energy: $U$ is open and $w$ is a.e. strongly measurable on $U$. For every compact $K\subseteq U$, every integral $\int_K|w-q|^2\,d\mathrm{vol}$ is finite. There are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U}|w(x)-w(y)|^2\,d\mathrm{vol}(y)}{r^2\,\mathrm{vol}(B_r(x)\cap U)}\,d\mathrm{vol}(x)\le C,$$
+> where $B_r(x)$ is the ball of radius $r$ for the Riemannian distance.
+> 2. The energy $\int_U \max(\operatorname{ksEnergyDensity}(x),0)\,d\mathrm{vol}$ is finite. Here $\operatorname{ksEnergyDensity}(x)$ is the trace of a bilinear form at $x$ taken from the pullback-tensor object "ksPullbackTensor". That object has no definition, so it is unspecified. All that is known is that it is some family of bilinear forms on the tangent spaces with the properties its type records: a.e. symmetric and positive semidefinite on $U$, plus a directional-limit property in charts. This energy condition is therefore about an unspecified object.
+> 3. There is some $q$ with $\int_U|w-q|^2\,d\mathrm{vol}<\infty$.
 > 
-> (ii) There exists an element $f$ of the Sobolev space $W^{1,2}(V)$, taken with respect to the volume measure on $F$, with two properties. First, $f$ lies in the subspace $W^{1,2}_0(V)$. Second, the representative of $f$ agrees with $w\circ\varphi_a^{-1}\circ e^{-1}$ at Lebesgue-almost every point of $V$.
+> "ksTrace" is also unspecified. It is some class of functions $\partial U\to\mathbb R$, defined up to a.e. equality, with no stated properties. "Almost every boundary point" refers to the measure on $\partial U$ obtained by restricting the $(n-1)$-dimensional Hausdorff measure of the metric space $M$ to $\partial U$. That metric is $M$'s given extended metric.
 > 
-> I could not locate the source definitions of the Sobolev space and its zero-trace subspace. They live in the project's Sobolev library and their names suggest the standard objects, presumably the closure of the test functions on $V$ in the $W^{1,2}$ norm, but I have not verified this.
+> (B) There is an element $f$ of the Sobolev space $W^{1,2}(V)$, built with respect to $\lambda$, with two properties. First, $f$ lies in the closed subspace $W^{1,2}_0(V)$, which is the closure of the test functions on $V$. Second, the $L^2$ representative of $f$ satisfies $f(y)=w\big(\varphi_a^{-1}(e^{-1}(y))\big)$ for $\lambda$-almost every $y\in V$.
+> 
+> So the axiom says that, for a domain with compact closure lying inside a single chart, the unspecified KS zero-trace condition holds exactly when the pullback of $w$ to the chart (transported by $e$) is a.e. equal to a $W^{1,2}_0(V)$ function. Because condition (A) depends on the unspecified objects ksTrace and ksPullbackTensor, the axiom is a substantive assumption about them.
 
 ### theorem: Tension and pluriharmonicity via d\_∇ d^c
 
@@ -12101,44 +12097,45 @@ axiom kahler_mixed_eq_target_components {Y G : Type*} {l : ℕ} [NormedAddCommGr
 
 Independent reading of the Lean statement:
 
-> Throughout, "smooth" means $C^\infty$, and for a function $\varphi$ on $\mathbb C^p$ (complex-valued, or with values in $\mathbb C^q$ componentwise) the Wirtinger derivatives are taken from the real derivative $D\varphi$: $\partial_{z_j}\varphi=\tfrac12\big(D\varphi(e_j)-i\,D\varphi(ie_j)\big)$ and $\partial_{\bar z_j}\varphi=\tfrac12\big(D\varphi(e_j)+i\,D\varphi(ie_j)\big)$. Here $e_j$ is the $j$-th standard basis vector. These are taken at every point, whether or not $\varphi$ is differentiable there.
+> Let $M$ be a smooth complex manifold modelled on a finite-dimensional complex normed space $E$. Let $Y$ be a smooth complex manifold modelled on a finite-dimensional complex normed space $G$. Equip the real tangent bundle of $Y$ with a Riemannian metric $g^Y$ that varies $C^1$. Let $\sigma$ be a smooth real 2-form on $Y$ satisfying two hypotheses:
 > 
-> **Setting.**
-> - $M$ is a complex manifold modelled on a finite-dimensional complex normed space $E$.
-> - $Y$ is a complex manifold modelled on a finite-dimensional complex normed space $G$. Its real tangent bundle carries a Riemannian metric $g^Y$ that is $C^1$ as a bundle metric.
-> - $\sigma$ is a smooth real 2-form on $Y$. It is assumed Kähler with respect to the almost complex structure $J$ coming from the complex structure of $Y$, in the sense of the library predicate `IsKahler`. I could not locate that predicate's definition, so its exact content is not available to me.
-> - $\sigma$ is also assumed to induce the metric: $g^Y_y(u,v)=\sigma_y(u,Jv)$ for all $y\in Y$ and all tangent vectors $u,v$.
-> - $f:M\to Y$ is a smooth map of the underlying real manifolds.
-> - $x\in M$ is a point, $e:E\to\mathbb C^m$ is a continuous $\mathbb C$-linear isomorphism, and $b:G\to\mathbb C^l$ is a continuous $\mathbb C$-linear isomorphism.
+> - it satisfies the library's predicate "Kähler" with respect to the almost complex structure $J$ coming from the complex structure of $Y$ (I could not read this definition, so its exact content is not stated here);
+> - it induces the metric, meaning $g^Y_y(u,v)=\sigma_y(u,Jv)$ for every point $y$ and all tangent vectors $u,v$.
 > 
-> **Data built from these.**
-> - Let $\rho:\mathbb C^l\to\mathbb R^{2l}$ send $w$ to $(\operatorname{Re}w_1,\dots,\operatorname{Re}w_l,\operatorname{Im}w_1,\dots,\operatorname{Im}w_l)$.
-> - Let $\psi_x$ be the extended chart of $M$ at $x$, and $\chi$ the extended chart of $Y$ at $f(x)$.
-> - Let $F(z)=\rho\big(b(\chi(f(\psi_x^{-1}(e^{-1}z))))\big)$ for $z\in\mathbb C^m$. This is a real coordinate expression $\mathbb C^m\to\mathbb R^{2l}$.
-> - Let $\mathrm{inv}(y)=\chi^{-1}(b^{-1}(y))$ for $y\in\mathbb C^l$. The coordinate metric on $\mathbb R^{2l}$ is $G_{ij}(y)=g^Y(L e_i,L e_j)$, where $L$ is the derivative of $\chi^{-1}\circ b^{-1}\circ\rho^{-1}$ at $y$.
-> - The base point is $z_0=e(\psi_x(x))$.
-> - Let $\Gamma^k_{rj}=\tfrac12\sum_\ell G^{k\ell}(\partial_r G_{j\ell}+\partial_j G_{r\ell}-\partial_\ell G_{rj})$, evaluated at $F(z)$.
+> Let $f:M\to Y$ be real-$C^\infty$, and let $x\in M$. Let $e:E\to\mathbb C^m$ and $b:G\to\mathbb C^l$ be complex-linear continuous isomorphisms. Write $\phi_x$ for the extended chart of $M$ at $x$ and $\psi$ for the extended chart of $Y$ at $f(x)$. Then the following holds.
 > 
-> **The 2-form $\mathcal M$.** Each slot is labelled $\partial_{z_j}$ or $\partial_{\bar z_j}$, and $\mathcal M$ is a function of an ordered pair of slots with values in $\mathbb C^{2l}$:
-> - For a slot $s$ and a $\mathbb C^{2l}$-valued function $V$, the covariant derivative is $(\nabla_s V)_k=s(V_k)+\sum_{r,j}\Gamma^k_{rj}(F(z))\,s(F_r)\,V_j$.
-> - $\mathcal M(\partial_{z_j},\partial_{\bar z_k})=\nabla_{\partial_{z_j}}(\partial_{\bar z_k}F)$ at $z_0$.
-> - $\mathcal M(\partial_{\bar z_k},\partial_{z_j})=-\nabla_{\partial_{z_j}}(\partial_{\bar z_k}F)$ at $z_0$.
-> - $\mathcal M=0$ on two holomorphic slots and on two antiholomorphic slots.
+> **Real coordinates.** Let $R:\mathbb C^l\to\mathbb R^{2l}$ be the map $w\mapsto(\operatorname{Re}w_1,\dots,\operatorname{Re}w_l,\operatorname{Im}w_1,\dots,\operatorname{Im}w_l)$. Let $\beta=R\circ b$, viewed as a real-linear isomorphism $G\cong\mathbb R^{2l}$. The coordinate data $c$ consist of:
 > 
-> For $V\in\mathbb C^{2l}$ define $\mathrm{Hol}(V)_j=V_j+iV_{l+j}$ and $\mathrm{AntiHol}(V)_j=V_j-iV_{l+j}$.
+> - the map $F(z)=\beta\big(\psi(f(\phi_x^{-1}(e^{-1}z)))\big)$ from $\mathbb C^m$ to $\mathbb R^{2l}$;
+> - the Gram matrix $G_{pq}(y)=g^Y\big(D\iota(y)\epsilon_p,\,D\iota(y)\epsilon_q\big)$, taken at the point $\iota(y)$, where $\iota(y)=\psi^{-1}(\beta^{-1}y)$ and $\epsilon_p$ is the standard basis of $\mathbb R^{2l}$;
+> - the base point $z_0=e(\phi_x(x))$.
 > 
-> **Complex-coordinate data.**
-> - Let $\tilde g(z)=b(\chi(f(\psi_x^{-1}(e^{-1}z))))$, a map $\mathbb C^m\to\mathbb C^l$.
-> - Define the $l\times l$ complex matrix $h(y)_{ab}=g^Y(L'e_a,L'e_b)-i\,\sigma(L'e_a,L'e_b)$. Here $L'$ is the real derivative of $\mathrm{inv}$ at $y$, and both forms are evaluated at the point $\mathrm{inv}(y)$.
-> - Define the matrices $\Theta_r(y)=(\partial_{y_r}h(y))\,h(y)^{-1}$.
-> - For $j,k\le m$ and each component $c\le l$, set
-> $$T_{jk}=\partial_{z_j}\partial_{\bar z_k}\tilde g_c(z_0)+\sum_{r,a}\partial_{z_j}\tilde g_r(z_0)\,\Theta_r(\tilde g(z_0))_{ac}\,\partial_{\bar z_k}\tilde g_a(z_0).$$
-> This is a vector in $\mathbb C^l$.
+> Let $\Gamma^k_{rj}=\tfrac12\sum_s G^{ks}(\partial_r G_{js}+\partial_j G_{rs}-\partial_s G_{rj})$, evaluated at $F(z)$.
 > 
-> **Conclusion.** The axiom asserts three things:
-> 1. For all $j,k$: $\mathrm{Hol}\big(\mathcal M(\partial_{z_j},\partial_{\bar z_k})\big)=T_{jk}$.
-> 2. For every pair of slots $(s_1,s_2)$: $\mathrm{AntiHol}(\mathcal M(s_1,s_2))=-\overline{\mathrm{Hol}(\mathcal M(\bar s_1,\bar s_2))}$, with the conjugate taken componentwise. Here $\bar s$ swaps $\partial_{z_j}\leftrightarrow\partial_{\bar z_j}$.
-> 3. $\mathcal M$ vanishes on all pairs of slots if and only if $T_{jk}=0$ for all $j,k$.
+> **The mixed form.** Use the Wirtinger operators $\partial_{z_j}=\tfrac12(D_{e_j}-iD_{ie_j})$ and $\partial_{\bar z_j}=\tfrac12(D_{e_j}+iD_{ie_j})$, where $D$ is the real derivative. The "mixed" 2-form $\mathcal M$ is $\nabla^{1,0}$ applied to $\bar\partial F$, with components in $\mathbb C^{2l}$. It is indexed by pairs of slots, each slot being holomorphic $j$ or antiholomorphic $\bar j$. Its value at $z_0$ on the pair $(j,\bar k)$ is
+> $$\mathcal M(j,\bar k)^p=\partial_{z_j}\partial_{\bar z_k}F^p+\sum_{r,s}\Gamma^p_{rs}\,\partial_{z_j}F^r\,\partial_{\bar z_k}F^s .$$
+> For a general pair $(v_0,v_1)$ of slots, $\mathcal M(v_0,v_1)$ is the sum of two terms:
+> 
+> - if $v_0$ is holomorphic, $\nabla_{v_0}$ of the $\bar\partial F$-coefficient on $v_1$;
+> - if $v_1$ is holomorphic, minus $\nabla_{v_1}$ of the $\bar\partial F$-coefficient on $v_0$.
+> 
+> Here $\nabla_{v_0}$ is the covariant derivative given by the Wirtinger derivative plus the $\Gamma$-term above. The $\bar\partial F$-coefficient on a slot $\bar k$ is $\partial_{\bar z_k}F$, and on a holomorphic slot it is $0$.
+> 
+> For $V\in\mathbb C^{2l}$, define its holomorphic part by $(V^{1,0})_a=V_a+iV_{l+a}$ and its antiholomorphic part by $(V^{0,1})_a=V_a-iV_{l+a}$.
+> 
+> **Complex coordinates.** Let $\gamma(z)=b\big(\psi(f(\phi_x^{-1}(e^{-1}z)))\big)$, a map $\mathbb C^m\to\mathbb C^l$. Let $\iota'(y)=\psi^{-1}(b^{-1}y)$, and let $L=D\iota'(y)$ be its real derivative. Define
+> $$h_{ab}(y)=g^Y(L\epsilon_a,L\epsilon_b)-i\,\sigma(L\epsilon_a,L\epsilon_b),$$
+> evaluated at $\iota'(y)$, where $\epsilon_a$ is the $a$-th standard real direction in $\mathbb C^l$. Note that $\sigma$ is evaluated on the same pair of vectors as $g^Y$, with no $J$ inserted. Define
+> $$\Theta_{jk}{}^{b}=\partial_{z_j}\partial_{\bar z_k}\gamma^b+\sum_{k',a}\partial_{z_j}\gamma^{k'}\,\big[(\partial_{y_{k'}}h)\,h^{-1}\big]_{ab}(\gamma(z_0))\,\partial_{\bar z_k}\gamma^a ,$$
+> evaluated at $z_0$. Here $\partial_{y_{k'}}h$ is the entrywise holomorphic Wirtinger derivative of $h$, and the bracket is a matrix product.
+> 
+> The axiom asserts all three of the following:
+> 
+> 1. For all $j,k$: $\mathcal M(j,\bar k)^{1,0}=\Theta_{jk}$.
+> 2. For every pair of slots $v$: $\mathcal M(v)^{0,1}=-\overline{\mathcal M(\bar v)^{1,0}}$. Here $\bar v$ swaps holomorphic and antiholomorphic in each slot, and the conjugation is taken componentwise.
+> 3. $\mathcal M$ at $z_0$ vanishes on every pair of slots if and only if $\Theta_{jk}=0$ for all $j,k$.
+> 
+> The source contains several axioms; this is the last one, `kahler_mixed_eq_target_components`.
 
 ### theorem: Cartan–Hadamard globalization for CAT(κ), κ ≤ 0
 
@@ -12371,39 +12368,34 @@ axiom hasLocallyFiniteKSEnergy_of_openCover {ι : Type*}
 
 Independent reading of the Lean statement:
 
-> Throughout, $M$ is a second-countable $C^1$ manifold modelled on a finite-dimensional real normed space $E$ through a model with corners $I$. It carries an extended metric, its Borel $\sigma$-algebra, and a continuous Riemannian metric on its tangent bundle, and it is a Riemannian manifold in the sense that the extended metric is compatible with this Riemannian structure. Let $\mu$ be the Riemannian volume measure on $M$, and let $d_g$ be the Riemannian (extended) distance. $Z$ is a complete metric space that is CAT(0). $U \subseteq M$ is a set and $f : M \to Z$ is a map. All lower integrals below take values in $[0,\infty]$.
+> Throughout, $M$ is a manifold modelled on $I$, with model space a finite-dimensional real normed space $E$. It is $C^1$ and may have boundary or corners. It is an extended metric space, second countable, carries its Borel $\sigma$-algebra, and has a continuous Riemannian metric on its tangent bundle. Its extended metric agrees with the Riemannian distance. Let $\mu$ be the Riemannian volume measure of $M$. $Z$ is a complete CAT(0) metric space, $U\subseteq M$ and $f\colon M\to Z$.
 > 
-> **Finite local energy.** "$f$ has locally finite KS-energy on $U$" is defined to mean all of the following:
+> **The defined notion.** "$f$ has locally finite KS energy on $U$" means all of the following hold:
 > - $U$ is open.
-> - $f$ is almost everywhere strongly measurable with respect to $\mu$ restricted to $U$.
-> - For every compact $K \subseteq U$:
->   - $\int_K d(f(x),q)^2\,d\mu(x) < \infty$ for every $q \in Z$;
->   - there are a finite $C \in [0,\infty)$ and a real $\delta > 0$ such that for all real $0 < r < \delta$,
-> $$\int_K \frac{\int_{B_r(x)} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x) \le C, \qquad B_r(x) = \{y : d_g(x,y) < r\} \cap U.$$
->   The quotient is computed in $[0,\infty]$, so $0/0 = 0$ and $a/0 = \infty$ for $a > 0$.
+> - $f$ is a.e. strongly measurable for $\mu$ restricted to $U$.
+> - For every compact $K\subseteq U$:
+>   - $\int_K d(f(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$;
+>   - there are a finite $C$ and a $\delta>0$ such that for all real $0<r<\delta$
+>   $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x)\cap U)}\,d\mu(x)\le C.$$
+>   Here $B_r(x)$ is the open Riemannian-distance ball. The arithmetic is in $[0,\infty]$, so $a/0=\infty$ for $a>0$ and $0/0=0$.
 > 
-> **The unspecified tensor.** Any such $f$ is assigned an object $\pi$, the "KS pullback tensor". It has no definition in this development: nothing is known about it beyond its type. It consists of:
-> - a family of continuous bilinear forms $\pi_x$ on $T_xM$;
-> - a guarantee that for $\mu$-almost every $x \in U$, $\pi_x$ is symmetric and positive semidefinite;
-> - a chart-wise directional convergence condition: for every chart and every compact $K$ inside $U$ and inside the chart domain (over the interior of the chart's target), the integral over $K$ of the absolute difference between $d(f(\text{chart}^{-1}(\text{chart}(x)+tv)),f(x))^2/t^2$ and $\pi_x(V,V)$ tends to $0$ as $t \to 0^+$. Here $V$ is the pushforward of the coordinate vector $v$ to $T_xM$.
+> **The unspecified object.** Whenever this holds, the development attaches a tensor $T^{U,f}$ to $(U,f)$. It depends only on $U$ and $f$. It has no definition. All that is known is that it assigns to each $x\in M$ a real bilinear form $T_x$ on $T_xM$ such that:
+> - For $\mu$-a.e. $x\in U$, $T_x$ is symmetric and positive semidefinite.
+> - For every $a\in M$, every $v\in E$ and every compact $K$ that lies in $U$ and in the part of the extended chart $e$ at $a$ whose image is interior to the chart's target,
+> $$\int_K \Big|\tfrac{d(f(e^{-1}(e(x)+tv)),f(x))^2}{t^2}-T_x(V_x,V_x)\Big|\,d\mu(x)\to 0 \quad\text{as } t\to 0^+,$$
+> where $V_x$ is the image of $v$ under the derivative of $e^{-1}$ at $e(x)$.
 > 
-> The construction formally takes the hypothesis as an argument, but since proofs of a proposition are all equal, it depends only on $U$ and $f$.
+> The energy density is $\rho^{U,f}(x)=\operatorname{tr}_{g_x}T_x$, the trace taken with respect to the Riemannian inner product on $T_xM$. For any set $W$ the energy is $\mathcal E^{U,f}(W)=\int_W \max(\rho^{U,f},0)\,d\mu\in[0,\infty]$. Both are built from the unspecified $T^{U,f}$.
 > 
-> **Energy density and energy.** The density is $e_f(x) = \sum_i \pi_x(b_i,b_i)$, where $(b_i)$ is a fixed (standard) orthonormal basis of $T_xM$. For a set $V$, the energy is
-> $$\mathcal E_f(V) = \int_V \max(e_f(x),0)\,d\mu(x) \in [0,\infty].$$
-> Because $\pi$ is unspecified, so are $e_f$ and $\mathcal E_f$.
+> **What is assumed.** These are four separate axioms.
 > 
-> The axioms assert the following four statements. Each holds for every such $M$, every complete CAT(0) space $Z$, every $U$ and every $f$.
+> 1. Suppose $f$ has locally finite KS energy on $U$. Let $K$ be open with compact closure $\overline K\subseteq U$. Then $\mathcal E^{U,f}(K)<\infty$.
 > 
-> 1. Suppose $f$ has locally finite KS-energy on $U$. Let $K \subseteq M$ be open with compact closure $\overline K \subseteq U$. Then $\mathcal E_f(K) < \infty$, computed with the unspecified tensor attached to $(U,f)$.
+> 2. Suppose $f$ has locally finite KS energy on $U$, and $V$ is open with $V\subseteq U$. Then $f$ has locally finite KS energy on $V$.
 > 
-> 2. (Restriction.) Suppose $f$ has locally finite KS-energy on $U$, and $V$ is an open set with $V \subseteq U$. Then $f$ has locally finite KS-energy on $V$.
+> 3. Under the same hypotheses as in 2, $\rho^{V,f}=\rho^{U,f}$ holds $\mu$-a.e. on $V$. Here $\rho^{V,f}$ comes from the unspecified tensor for $(V,f)$, which exists by 2, and $\rho^{U,f}$ from the one for $(U,f)$.
 > 
-> 3. (Compatibility of densities.) Under the same hypotheses as in 2, compare two energy densities. The first, $e^{V}_f$, is built from the unspecified tensor attached to $(V,f)$. The second, $e^{U}_f$, is built from the unspecified tensor attached to $(U,f)$. They agree at $\mu$-almost every point of $V$, that is, almost everywhere with respect to $\mu$ restricted to $V$.
-> 
-> 4. (Gluing.) Let $(V_i)_{i \in \iota}$ be any family of open sets, indexed by an arbitrary type $\iota$ and not necessarily countable. Suppose $U = \bigcup_i V_i$ and $f$ has locally finite KS-energy on every $V_i$. Then $f$ has locally finite KS-energy on $U$.
-> 
-> Statement 2 concerns only the explicitly defined property. Statements 1 and 3 constrain the otherwise unspecified tensor.
+> 4. Let $(V_i)_{i\in\iota}$ be any family of open sets indexed by an arbitrary type $\iota$, with $U=\bigcup_i V_i$. If $f$ has locally finite KS energy on every $V_i$, then $f$ has locally finite KS energy on $U$.
 
 ### theorem: Adapted charts of the normal tubes
 
@@ -12500,66 +12492,48 @@ axiom QPCompactification.NormalTubes.crossingChart_radialDisks (T : C.NormalTube
 
 Independent reading of the Lean statement:
 
-> The block declares one definition and three axioms. The last axiom is the main one. I translate all three, after setting up the data they share.
+> In this statement $T$ is an arbitrary system of normal tubes, given as a hypothesis. The unspecified object $\mathrm{normalTubes}$ does not appear.
 > 
-> **Setting.** Let $A$ be a topological space with charts modelled on $\mathbb C^2$. Let $D\subseteq A$ be a subset with charts modelled on $\mathbb C$. A unitary normal tube $T$ over $D$ provides the following data:
+> **Setting.** Let $E$ be a finite-dimensional complex normed space and $M$ a connected complex manifold modelled on $E$. Let $S$ be a smooth quasi-projective structure on $M$, and $C$ a projective compactification of $S$. Its analytic space $\bar X$ is the zero locus in $\mathbb P^N(\mathbb C)$ of the homogeneous equations of $C$. Let $B$ be a simple-normal-crossing boundary structure on $C$, with closed connected components $D_1,\dots,D_m\subseteq \bar X$.
 > 
-> - an open set $\mathrm{region}\subseteq A$ and a continuous projection $\pi:\mathrm{region}\to D$;
-> - for each $x\in D$, an open neighbourhood $\mathrm{base}(x)$ of $x$ in $D$;
-> - for each $x\in D$, an open partial homeomorphism ("product chart") $P_x$ from $D\times\mathbb C$ to $A$. Its source is $\mathrm{base}(x)\times\{|z|<1\}$ and its target is $\{y\in\mathrm{region}:\pi(y)\in\mathrm{base}(x)\}$. It is real $C^\infty$ in both directions, and $P_x(b,0)=b$;
-> - for $b\in\mathrm{base}(x)$, complex-linear isomorphisms $\mathrm{frame}_x(b):\mathbb C\to N_b$. Here $N_b$ is $\mathbb C^2$ modulo the image of the complex derivative at $b$ of the inclusion $D\hookrightarrow A$;
-> - an extension radius $R>1$, and for each $x$ an extended chart $E_x$ with source $\mathrm{base}(x)\times\{|z|<R\}$. $E_x$ agrees with $P_x$ on the source of $P_x$.
+> Let $T$ be a system of normal tubes for $B$. It provides:
+> - a charted-space structure on $\bar X$ modelled on $\mathbb C^2$, and one on each $D_j$ modelled on $\mathbb C$;
+> - for each $j$, a "unitary normal tube" $t_j$ around $D_j$;
+> - for each crossing point $p$ (a point lying in two distinct components), a crossing bidisk.
 > 
-> The structure also contains further compatibility axioms (transition laws, smoothness of transitions, local phases). Two derived maps are used below:
+> The parts of a tube $t$ used here are these. For each $x\in D_j$ there is:
+> - an open neighbourhood $\mathrm{base}(x)$ of $x$ in $D_j$;
+> - a partial homeomorphism $f_x$ from $D_j\times\mathbb C$ to $\bar X$, with source $\mathrm{base}(x)\times\{|z|<1\}$;
+> - for $b\in\mathrm{base}(x)$, a $\mathbb C$-linear isomorphism $\mathrm{frame}_x(b)$ from $\mathbb C$ onto the normal space $\mathbb C^2/\operatorname{im}(d\iota_b)$, where $\iota$ is the inclusion $D_j\hookrightarrow\bar X$.
 > 
-> - the normal coordinate of $y$ in the target of $P_x$ is $\nu_x(y)=\mathrm{pr}_2(P_x^{-1}(y))$;
-> - the closed normal coordinate of $y\in E_x(\mathrm{base}(x)\times\overline{\mathbb D})$ is $\bar\nu_x(y)=\mathrm{pr}_2(E_x^{-1}(y))$.
+> The normal coordinate of a point $y$ in the target of $f_x$ is $\nu_x(y)=\mathrm{pr}_2(f_x^{-1}(y))\in\mathbb C$.
 > 
-> **Sets defined from a tube.**
+> For $s\in\mathbb R$, the open region of radius $s$ of the tube is
+> $$U^t_s=\bigcup_{x\in D_j}\{y\in\operatorname{target}(f_x): |\nu_x(y)|<s\}.$$
 > 
-> - The open region at radius $s$ is $U_T(s)=\bigcup_{x\in D}\{y\in\operatorname{target}P_x:\ |\nu_x(y)|<s\}$.
-> - The level set at radius $s$ is $\mathrm{level}(s)=\bigcup_{x\in D}E_x\big(\mathrm{base}(x)\times(\overline{\mathbb D}\cap\{|z|=s\})\big)$.
-> - For $x,x'\in D$ and $b\in\mathrm{base}(x)\cap\mathrm{base}(x')$, write $u_{x,x'}(b)=\mathrm{frame}_{x'}(b)^{-1}\big(\mathrm{frame}_x(b)(1)\big)\in\mathbb C$.
+> The crossing bidisk at $p$ consists of:
+> - a partial homeomorphism $c$ from $\bar X$ to $\mathbb C^2$ whose target is a bidisk, with $c(p)=0$;
+> - a bijection $\mathrm{axis}$ from the set of components containing $p$ onto $\{\text{true},\text{false}\}$.
 > 
-> **First axiom (radial levels).** Let $T$ be any unitary normal tube over $D$, let $x\in D$, and let $0<s\le 1$. Put $f=E_x$, $V=\mathrm{base}(x)$, $U=f(V\times\{|z|<s\})$ and $K=f(V\times\{|z|\le1\})$. Then:
+> For such a component $D_j$, write $c_{(j)}(y)$ for the second coordinate of $c(y)$ if $\mathrm{axis}(j)$ is true, and for the first coordinate otherwise.
 > 
-> 1. $U=U_T(s)\cap\operatorname{target}P_x$;
-> 2. $f(V\times\{|z|=s\})=\{y\in K:|\bar\nu_x(y)|=s\}$;
-> 3. $f(V\times\{|z|=s\})=\mathrm{level}(s)\cap K$;
-> 4. $f(V\times\{|z|=s\})=\partial U\cap K$, where $\partial U$ is the topological frontier of $U$ in $A$.
+> **The axiom.** For every such $T$, every crossing point $p$, and every real $s$ with $0<s\le 1$, both of the following hold.
 > 
-> **Second axiom (transition rotation).** Let $T$ be any such tube, let $x,x'\in D$, and put $V=\mathrm{base}(x)\cap\mathrm{base}(x')$. Then:
+> **(1) Radial regions in the crossing chart.** For every component $D_j$ containing $p$,
+> $$U^{t_j}_s\cap\operatorname{source}(c)=\{y\in\operatorname{source}(c): |c_{(j)}(y)|<s\}.$$
 > 
-> - (a) For every $b\in V$, we have $|u_{x,x'}(b)|=1$. Moreover, for every $z$ with $|z|\le1$, the number $w=\mathrm{pr}_2\big(E_{x'}^{-1}(E_x(b,z))\big)$ satisfies $w=u_{x,x'}(b)\,z$ and $|w|=|z|$.
-> - (b) There is a function $g:D\to\mathbb C$ that is real $C^\infty$ on $V$ and satisfies $|g(b)|=1$ and $g(b)=u_{x,x'}(b)$ for all $b\in V$.
-> - (c) For every $b\in V$ there are an open set $W\subseteq D$ with $b\in W\subseteq V$ and a function $\varphi:D\to\mathbb R$ that is real $C^\infty$ on $W$, with the following property. For all $p\in W$ and all $|z|<1$, the number $w=\mathrm{pr}_2\big(P_{x'}^{-1}(P_x(p,z))\big)$ satisfies $w=e^{i\varphi(p)}z$ and $|w|=|z|$.
+> **(2) Behaviour over an open set $\Omega$.** Fix a component $D_j$ containing $p$, a point $x\in D_j$, and an open set $\Omega\subseteq D_j$. Write $t=t_j$, $f=f_x$, and $a=\mathrm{axis}(j)$. Assume:
+> - (a) $\Omega\subseteq\mathrm{base}(x)$;
+> - (b) for all $b\in\Omega$ and all $z$ with $|z|<1$: if $f(b,z)\in\operatorname{source}(c)$, then $b\in\operatorname{source}(c)$, and $c(f(b,z))$ equals $(c(b)_1,z)$ if $a$ is true and $(z,c(b)_2)$ if $a$ is false.
 > 
-> **Setting for the main axiom.** Let $M$ be a connected complex manifold modelled on a finite-dimensional complex space $E$. Let $S$ be a smooth quasi-projective structure on $M$, let $C$ be a compactification of it, and let $\bar X$ be its analytic space, a closed subset of $\mathbb P^N$. Let $B$ be a simple-normal-crossing boundary structure on $C$, with closed connected components $D_1,\dots,D_m$.
+> Under these assumptions, the following two statements hold.
 > 
-> Let $T$ be an arbitrary normal-tube structure for $B$. (The unspecified object $\mathrm{normalTubes}$ is not involved.) $T$ supplies:
+> (i) Let $y\in\operatorname{source}(c)\cap\operatorname{target}(f)$ with $\mathrm{pr}_1 f^{-1}(y)\in\Omega$. Then $\nu_x(y)=c_{(j)}(y)$. Moreover, the base point $\mathrm{pr}_1 f^{-1}(y)$, viewed as a point of $\bar X$, equals $c^{-1}(c(y)_1,0)$ if $a$ is true and $c^{-1}(0,c(y)_2)$ if $a$ is false.
 > 
-> - charts making $\bar X$ a space modelled on $\mathbb C^2$, and charts making each $D_j$ a space modelled on $\mathbb C$; these are the structures used throughout;
-> - a unitary normal tube $T_j$ over each $D_j$;
-> - for each crossing point $p$ (a point lying in two distinct components), a crossing chart. This is an open partial homeomorphism $c:\bar X\to\mathbb C^2$ onto a bidisk with $c(p)=0$, together with a bijection $\mathrm{axis}$ from $\{j: p\in D_j\}$ to $\{\text{true},\text{false}\}$.
-> 
-> For $q\in\mathbb C^2$, let $\kappa_j(q)$ be the second coordinate of $q$ if $\mathrm{axis}(j)$ is true, and the first coordinate otherwise.
-> 
-> **Main axiom (radial disks at a crossing).** Let $p$ be a crossing point, let $0<s\le1$, let $c$ be the crossing chart at $p$, and write $U_j=U_{T_j}(s)$. Then both of the following hold.
-> 
-> **(1)** For every $j$ with $p\in D_j$:
-> $$U_j\cap\operatorname{source}(c)=\{y\in\operatorname{source}(c):|\kappa_j(c(y))|<s\}.$$
-> 
-> **(2)** Take any $j$ with $p\in D_j$, any $x\in D_j$, and any open $\Omega\subseteq D_j$. Let $t=T_j$, $a=\mathrm{axis}(j)$ and $f=P_x$ (the product chart of $t$ at $x$). Suppose:
-> 
-> - (H1) $\Omega\subseteq\mathrm{base}(x)$;
-> - (H2) for all $b\in\Omega$ and all $|z|<1$ with $f(b,z)\in\operatorname{source}(c)$, we have $b\in\operatorname{source}(c)$, and $c(f(b,z))$ equals $(c(b)_1,z)$ if $a$ is true and $(z,c(b)_2)$ otherwise.
-> 
-> Then the following two conclusions hold.
-> 
-> - (i) Let $y\in\operatorname{source}(c)\cap\operatorname{target}(f)$ with $\mathrm{pr}_1 f^{-1}(y)\in\Omega$. Then $\nu_x(y)=\kappa_j(c(y))$. Also, $\mathrm{pr}_1 f^{-1}(y)$, viewed as a point of $\bar X$, equals $c^{-1}(c(y)_1,0)$ if $a$ is true and $c^{-1}(0,c(y)_2)$ otherwise.
-> - (ii) For every $x'\in D_j$, put $V=\Omega\cap\mathrm{base}(x')$. There is a function $g:D_j\to\mathbb C$, real $C^\infty$ on $V$, with two properties:
->   - for every $b\in V$ (which lies in both bases), $|g(b)|=1$ and $g(b)=u_{x,x'}(b)$;
->   - for every $y\in\operatorname{source}(c)\cap\operatorname{target}(f)\cap\operatorname{target}(P_{x'})$ with $b:=\mathrm{pr}_1 f^{-1}(y)\in\Omega$, setting $z=\kappa_j(c(y))$ and $w=\nu_{x'}(y)$ (normal coordinate for $P_{x'}$), we have $b\in V$, $w=g(b)\,z$ and $|w|=|z|$.
+> (ii) For every $x'\in D_j$, set $V=\Omega\cap\mathrm{base}(x')$. There is a function $g:D_j\to\mathbb C$ with these properties:
+> - $g$ is real $C^\infty$ on $V$;
+> - for every $b\in V$ that lies in both $\mathrm{base}(x)$ and $\mathrm{base}(x')$, we have $|g(b)|=1$ and $g(b)=\mathrm{frame}_{x'}(b)^{-1}\big(\mathrm{frame}_x(b)(1)\big)$;
+> - for every $y\in\operatorname{source}(c)\cap\operatorname{target}(f)$ with $\mathrm{pr}_1 f^{-1}(y)\in\Omega$ and $y\in\operatorname{target}(f_{x'})$, set $b=\mathrm{pr}_1 f^{-1}(y)$, $z=c_{(j)}(y)$ and $w=\nu_{x'}(y)$. Then $b\in V$, $w=g(b)\,z$, and $|w|=|z|$.
 
 ### theorem: Base change of universal covers and associated flat bundles
 
@@ -12734,9 +12708,6 @@ variable {E X G : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 local instance kahlerQuotientRealSmoothAction : ContMDiffConstSMul 𝓘(ℝ, E) ∞ G X :=
   ⟨fun a => ((ContMDiffConstSMul.contMDiff_const_smul (I := 𝓘(ℂ, E)) (n := ⊤) a).restrictScalars ℝ).of_le le_top⟩
 
-local notation "Q" => MulAction.orbitRel.Quotient G X
-local notation "πQ" => Quotient.mk (MulAction.orbitRel G X)
-
 variable (g : ContMDiffNondegenerateMetric (I := 𝓘(ℝ, E)) (M := X))
   (hg : ∀ (a : G) (x : X) (v w : TangentSpace 𝓘(ℝ, E) x),
     g (a • x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (a • ·) x v)
@@ -12746,24 +12717,24 @@ variable (g : ContMDiffNondegenerateMetric (I := 𝓘(ℝ, E)) (M := X))
 `ContMDiffNondegenerateMetric.isPseudoLocalIsometry_quotientMk`; independently,
 `TauCeti.isLocalDiffeomorph_quotientMk` for the complex model gives the local biholomorphism. -/
 noncomputable def kahlerQuotientDescendedMetric :
-    ContMDiffNondegenerateMetric (I := 𝓘(ℝ, E)) (M := Q) := g.quotient hg
+    ContMDiffNondegenerateMetric (I := 𝓘(ℝ, E)) (M := MulAction.orbitRel.Quotient G X) := g.quotient hg
 
 variable [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
   (heq : ∀ x v w, g x v w = (inferInstance : RiemannianBundle
     (fun x : X => TangentSpace 𝓘(ℝ, E) x)).g.inner x v w)
 
 include heq in
-axiom kahlerQuotientMetric_pos (x : Q) (v : TangentSpace 𝓘(ℝ, E) x)
+axiom kahlerQuotientMetric_pos (x : MulAction.orbitRel.Quotient G X) (v : TangentSpace 𝓘(ℝ, E) x)
     (hv : v ≠ 0) : 0 < kahlerQuotientDescendedMetric g hg x v v
 
 include heq in
-axiom kahlerQuotientMetric_isVonNBounded (x : Q) :
+axiom kahlerQuotientMetric_isVonNBounded (x : MulAction.orbitRel.Quotient G X) :
     Bornology.IsVonNBounded ℝ {v : TangentSpace 𝓘(ℝ, E) x |
       kahlerQuotientDescendedMetric g hg x v v < 1}
 
 /-- The smooth positive metric with the library-descended inner pairing. -/
 noncomputable def kahlerQuotientRiemannianMetric :
-    ContMDiffRiemannianMetric 𝓘(ℝ, E) ∞ E (fun x : Q => TangentSpace 𝓘(ℝ, E) x) where
+    ContMDiffRiemannianMetric 𝓘(ℝ, E) ∞ E (fun x : MulAction.orbitRel.Quotient G X => TangentSpace 𝓘(ℝ, E) x) where
   inner := kahlerQuotientDescendedMetric g hg
   symm x v w := ((kahlerQuotientDescendedMetric g hg).symm x).eq v w
   pos := kahlerQuotientMetric_pos g hg heq
@@ -12774,13 +12745,11 @@ axiom kahlerQuotient_isKahler
     (ωX : SmoothTwoForm 𝓘(ℝ, E) X)
     (hωX : ωX.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hmetric : KahlerFormInducesMetric ωX) :
-    letI : RiemannianBundle (fun x : Q => TangentSpace 𝓘(ℝ, E) x) :=
+    letI : RiemannianBundle (fun x : MulAction.orbitRel.Quotient G X => TangentSpace 𝓘(ℝ, E) x) :=
       ⟨(kahlerQuotientRiemannianMetric g hg heq).toRiemannianMetric⟩
-    ∃ ωQ : SmoothTwoForm 𝓘(ℝ, E) Q,
-      ωQ.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E Q) ∧
+    ∃ ωQ : SmoothTwoForm 𝓘(ℝ, E) (MulAction.orbitRel.Quotient G X),
+      ωQ.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E (MulAction.orbitRel.Quotient G X)) ∧
       KahlerFormInducesMetric ωQ
-
-local notation "gQ" => kahlerQuotientRiemannianMetric g hg heq
 
 axiom kahlerQuotient_pluriharmonic_localLift_iff
     [IsContMDiffRiemannianBundle 𝓘(ℝ, E) 1 E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
@@ -12789,10 +12758,12 @@ axiom kahlerQuotient_pluriharmonic_localLift_iff
     (ωX : SmoothTwoForm 𝓘(ℝ, E) X)
     (hωX : ωX.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hmetric : KahlerFormInducesMetric ωX)
-    (U : Opens M) (f : U → Q) (l : U → X) (hl : Continuous l) (hlift : πQ ∘ l = f) :
-    letI : RiemannianBundle (fun x : Q => TangentSpace 𝓘(ℝ, E) x) := ⟨(gQ).toRiemannianMetric⟩
-    letI : IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : Q => TangentSpace 𝓘(ℝ, E) x) :=
-      ⟨(gQ).inner, (gQ).contMDiff, fun _ _ _ => rfl⟩
+    (U : Opens M) (f : U → MulAction.orbitRel.Quotient G X) (l : U → X) (hl : Continuous l)
+    (hlift : Quotient.mk (MulAction.orbitRel G X) ∘ l = f) :
+    letI : RiemannianBundle (fun x : MulAction.orbitRel.Quotient G X => TangentSpace 𝓘(ℝ, E) x) :=
+      ⟨(kahlerQuotientRiemannianMetric g hg heq).toRiemannianMetric⟩
+    letI : IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : MulAction.orbitRel.Quotient G X => TangentSpace 𝓘(ℝ, E) x) :=
+      ⟨(kahlerQuotientRiemannianMetric g hg heq).inner, (kahlerQuotientRiemannianMetric g hg heq).contMDiff, fun _ _ _ => rfl⟩
     IsKahlerPluriharmonicMap (E := F) (F := E) f ↔
       IsKahlerPluriharmonicMap (E := F) (F := E) l
 
@@ -12807,37 +12778,38 @@ axiom kahlerQuotient_harmonic_localLift_iff
     (ωX : SmoothTwoForm 𝓘(ℝ, E) X)
     (hωX : ωX.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X))
     (hmetric : KahlerFormInducesMetric ωX)
-    (f : U → Q) (l : U → X) (hl : Continuous l) (hlift : πQ ∘ l = f) :
-    letI : RiemannianBundle (fun x : Q => TangentSpace 𝓘(ℝ, E) x) := ⟨(gQ).toRiemannianMetric⟩
-    letI : IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : Q => TangentSpace 𝓘(ℝ, E) x) :=
-      ⟨(gQ).inner, (gQ).contMDiff, fun _ _ _ => rfl⟩
+    (f : U → MulAction.orbitRel.Quotient G X) (l : U → X) (hl : Continuous l)
+    (hlift : Quotient.mk (MulAction.orbitRel G X) ∘ l = f) :
+    letI : RiemannianBundle (fun x : MulAction.orbitRel.Quotient G X => TangentSpace 𝓘(ℝ, E) x) :=
+      ⟨(kahlerQuotientRiemannianMetric g hg heq).toRiemannianMetric⟩
+    letI : IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : MulAction.orbitRel.Quotient G X => TangentSpace 𝓘(ℝ, E) x) :=
+      ⟨(kahlerQuotientRiemannianMetric g hg heq).inner, (kahlerQuotientRiemannianMetric g hg heq).contMDiff, fun _ _ _ => rfl⟩
     IsHarmonicMap I 𝓘(ℝ, E) f ↔ IsHarmonicMap I 𝓘(ℝ, E) l
 ```
 
 Independent reading of the Lean statement:
 
-> Setting. Let $E$ be a finite-dimensional complex normed space and $X$ a complex manifold modelled on $E$ that is smooth ($C^\infty$ in the complex sense), Hausdorff and locally compact. Let $G$ be a group acting on $X$ such that:
+> Let $E$ be a finite-dimensional complex normed space and $X$ a complex manifold modelled on $E$. Assume $X$ is smooth ($C^\infty$ as a complex manifold), Hausdorff and locally compact. Let $G$ be a group acting on $X$ with the following properties: each element acts continuously; the action is cancellative, meaning $a\cdot x=b\cdot x$ forces $a=b$, so the action is free; the action is properly discontinuous; and each map $x\mapsto a\cdot x$ is holomorphic of class $C^\infty$. Consequently each such map is also real-smooth. Write $Q=X/G$ for the orbit space, which carries the manifold structure the library provides on this quotient. Let $\pi:X\to Q$ be the quotient map.
 > 
-> - each map $x\mapsto a\cdot x$ is continuous and holomorphically smooth;
-> - the action is cancellative: $a\cdot x=b\cdot x$ implies $a=b$, so in particular it is free;
-> - the action is properly discontinuous.
+> The data are as follows.
 > 
-> Let $Q=X/G$ be the orbit space and $\pi\colon X\to Q$ the quotient map. $Q$ is treated as a real smooth manifold modelled on $E$. The charts on $Q$ come from library instances that I could not read, presumably the charts descended from $X$.
+> (1) $g$ is a smooth nondegenerate symmetric bilinear metric on the real tangent bundle of $X$, and it is $G$-invariant: $g_{a x}(d(a\cdot)_x v,\,d(a\cdot)_x w)=g_x(v,w)$ for all $a\in G$, $x\in X$ and tangent vectors $v,w$.
 > 
-> The metric $g_Q$ on $Q$. Let $g$ be a smooth, symmetric, nondegenerate bilinear form on the real tangent bundle of $X$, invariant under $G$: for all $a\in G$, $x\in X$ and tangent vectors $v,w$ at $x$,
-> $$g_{a x}(d(a\cdot)_x v,\ d(a\cdot)_x w)=g_x(v,w).$$
-> The library operation `quotient` turns $g$ into a smooth nondegenerate form on $Q$. Its definition was not shown or read; presumably it is the form that $g$ induces on $Q$.
+> (2) $X$ carries a Riemannian bundle metric $\langle\cdot,\cdot\rangle$ that is of class $C^1$, and $g$ agrees with it pointwise: $g_x(v,w)=\langle v,w\rangle_x$.
 > 
-> Suppose $X$ also carries a Riemannian metric $\langle\cdot,\cdot\rangle$ that is $C^1$ as a bundle metric, with $g_x(v,w)=\langle v,w\rangle_x$ for all $x,v,w$. Two other axioms of the file give, under this hypothesis, that the descended form is positive definite and that its unit balls are bounded. With these, the descended form is packaged as a smooth Riemannian metric $g_Q$ on $Q$. In the statement, $Q$ carries $g_Q$ and $g_Q$ is declared smooth.
+> (3) $\omega_X$ is a smooth real 2-form on $X$ that is Kähler with respect to the almost complex structure $J$ coming from the complex structure of $X$. "Kähler" is the library's notion SmoothTwoForm.IsKahler, whose definition I did not read. The form also induces the metric: $\langle u,v\rangle_x=\omega_X(u,Jv)$ for all $x,u,v$.
 > 
-> Data. Let $M$ be a $C^2$ real manifold modelled by a model with corners $I$ on a finite-dimensional real normed space $F$. Let $U\subseteq M$ be an open subset carrying an arbitrary Riemannian metric that is $C^1$. Let $\omega_X$ be a smooth real 2-form on $X$ such that:
+> (4) $I$ is a model with corners on a finite-dimensional real normed space $F$ with model space $H$. $M$ is a $C^2$ manifold modelled on $I$, and $U$ is an open subset of $M$. $U$ carries a Riemannian bundle metric of class $C^1$.
 > 
-> - $\omega_X$ satisfies the library's `IsKahler` predicate with respect to the almost complex structure $J$ coming from the complex structure of $X$ (that predicate's definition was not shown or read);
-> - $\omega_X$ induces the metric: $\langle u,v\rangle_x=\omega_X(x)(u,Jv)$ for all $x,u,v$.
+> (5) $f:U\to Q$ is a map and $l:U\to X$ is a continuous map lifting it, so that $\pi\circ l=f$.
 > 
-> Let $f\colon U\to Q$ be any map, and let $l\colon U\to X$ be a continuous map lifting it, i.e. $\pi\circ l=f$.
+> The quotient $Q$ is given the following Riemannian metric. The $G$-invariant metric $g$ descends to a metric $\bar g$ on $Q$; this is the library construction applied to $g$ and its invariance, which I did not read. $\bar g$ counts as a smooth Riemannian metric only because of two further axioms in this development: $\bar g_q(v,v)>0$ for every $v\neq0$, and the set $\{v:\bar g_q(v,v)<1\}$ is von Neumann bounded in each tangent space. With this metric $Q$ is a smooth Riemannian manifold.
 > 
-> The assertion. $f$ is a harmonic map from $U$ (with its given metric) into $(Q,g_Q)$ if and only if $l$ is a harmonic map from $U$ into $(X,\langle\cdot,\cdot\rangle)$. Here "harmonic" means the library predicate `IsHarmonicMap`, whose definition I could not read; its use with `tensionField` elsewhere suggests it means the tension field vanishes. No smoothness of $f$ or $l$ is assumed beyond the continuity of $l$. The hypotheses on $\omega_X$ appear in the statement but do not enter the conclusion.
+> The axiom asserts that $f$ is a harmonic map from $U$ to $(Q,\bar g)$ if and only if $l$ is a harmonic map from $U$ to $(X,\langle\cdot,\cdot\rangle)$.
+> 
+> Here "harmonic map" has an explicit meaning. A map $\varphi$ is harmonic if it is $C^2$ (between manifolds with the indicated models) and its tension field vanishes at every point. The tension field at $x$ is $\tau(\varphi)(x)=\sum_i(\nabla d\varphi)_x(e_i,e_i)$, the sum running over a standard orthonormal basis $(e_i)$ of $T_xU$, where $\nabla d\varphi$ is the second fundamental form of $\varphi$ built from the metrics on the source and target.
+> 
+> The Kähler form $\omega_X$ and the two conditions on it appear only as hypotheses; they play no role in the conclusion. The lift $l$ is assumed only continuous, and no smoothness is assumed for $f$ or $l$; each side of the equivalence includes $C^2$ regularity of the map concerned.
 
 ### theorem: Conjugate complex structures: Kähler metrics and quotients
 
@@ -13329,54 +13301,71 @@ axiom exists_moduliCoverFamily (g : ℕ) (hg : 2 ≤ g) :
 
 Independent reading of the Lean statement:
 
-> Throughout, fix $g\ge 2$. All objects are built from the following data.
+> Throughout, $g\ge 2$ is a natural number. The statement depends on the following objects.
 > 
-> Groups and spaces. $\pi=\mathrm{Orientable}(g,0)$ is the presented genus-$g$ surface group. A marked closed surface $S$ consists of:
-> - a closed Fuchsian group $\Gamma_S\subset \mathrm{PSL}_2(\mathbb R)$ of genus $g$;
-> - a group isomorphism $\phi_S:\pi\to\Gamma_S$;
-> - an orientation condition: $\phi_S$ is induced, up to twisted equivariance, by an orientation-preserving self-homeomorphism of $\mathbb H$ from a fixed reference Fuchsian group $\Gamma_0$ (with its fixed isomorphism $e:\Gamma_0\cong\pi$).
+> **Teichmüller space.** A marked closed surface $S$ of genus $g$ consists of:
+> - a subgroup $\Gamma_S\subset \mathrm{PSL}(2,\mathbb R)$ that is a closed Fuchsian group of genus $g$;
+> - a group isomorphism $m_S:\pi\to\Gamma_S$, where $\pi$ is the closed orientable genus-$g$ surface group;
+> - a requirement that $m_S$ is orientation-preserving. This means there is an orientation-preserving homeomorphism of the upper half-plane $\mathbb H$ that intertwines a fixed reference genus-$g$ surface group $\Gamma_0\subset\mathrm{PSL}(2,\mathbb R)$ with $\Gamma_S$, via a fixed isomorphism $e:\Gamma_0\cong\pi$ and $m_S$.
 > 
-> Teichmüller space $\mathcal T_g$ is the set of marked surfaces modulo simultaneous conjugation by $\mathrm{PSL}_2(\mathbb R)$. It carries the topology induced from characters modulo conjugation, and $[S]$ denotes the class of $S$. The mapping class group $\mathrm{Mod}_g$ is the group of "orientation-preserving" automorphisms of $\pi$ (those realized by such a homeomorphism of $\mathbb H$), modulo inner automorphisms. It acts on $\mathcal T_g$ by $[\psi]\cdot[S]=[(\Gamma_S,\phi_S\circ\psi^{-1})]$.
+> Teichmüller space $\mathcal T_g$ is the set of such $S$ modulo simultaneous conjugation by elements of $\mathrm{PSL}(2,\mathbb R)$. Its topology is induced from the Fricke character space, and $[S]$ denotes the class of $S$.
 > 
-> The complex structure. $\mathcal T_g$ is given the charts of $\mathbb C^{3g-3}$ coming from `teichmullerComplexStructure`. This is unspecified: it is some structure whose fields say that the atlas consists of a uniformization homeomorphism composed with global Bers-type charts, with the properties stated in those fields. It is not proved to be the standard Bers structure. With these charts $\mathcal T_g$ is a complex manifold.
+> **Mapping class group.** Let $\mathrm{Aut}^+(\pi)$ be the automorphisms $\psi$ of $\pi$ induced by an orientation-preserving self-homeomorphism of $\mathbb H$ compatible with $\Gamma_0$. The mapping class group is $\mathrm{Mod}_g=\mathrm{Aut}^+(\pi)/\mathrm{Inn}(\pi)$. The class $[\psi]$ acts on $\mathcal T_g$ by $[S]\mapsto[\psi\cdot S]$, where $\psi\cdot S$ has the same group $\Gamma_S$ and marking $m_S\circ\psi^{-1}$.
 > 
-> Quotients by subgroups. For a subgroup $H\subset\mathrm{Mod}_g$ of finite index that is torsion-free, $B_H=\mathcal T_g/H$ carries the quotient complex-manifold structure and is connected. It is used together with the covering $q_H:\mathcal T_g\to B_H$. The reference surface is $\Sigma_0=\Gamma_0\backslash\mathbb H$, with projection $z\mapsto[z]$.
+> **Complex structure on $\mathcal T_g$.** It is modelled on $\mathbb C^{3g-3}$. It is the chart field of a structure `teichmullerComplexStructure` whose definition is omitted (`sorry`). That object is unspecified: one only knows the fields its type requires, namely Bers-type charts and holomorphic transition maps. Several facts are used as instances but proved only by `sorry`:
+> - $\mathrm{Mod}_g$ acts properly discontinuously on $\mathcal T_g$;
+> - $\mathcal T_g$ is homeomorphic to $\mathbb R^{6g-6}$;
+> - the projection $\mathcal T_g\to\mathcal T_g/H$ is a local diffeomorphism.
 > 
-> The axiom asserts that there exist:
+> **Quotients $M_H$.** For a subgroup $H\le\mathrm{Mod}_g$, let $M_H=\mathcal T_g/H$ with the quotient topology and quotient map $q_H$. When $H$ is torsion-free, $M_H$ carries the complex manifold structure induced by the free, properly discontinuous action.
 > 
-> (a) For every finite-index torsion-free $H$, a "smooth quasi-projective structure" $Q(H)$ on $B_H$. This consists of:
-> - an integral, smooth, quasi-projective $\mathbb C$-scheme $X_H$;
-> - a bijection $\iota_H$ from $B_H$ onto the $\mathbb C$-points of $X_H$;
-> - the conditions that preimages of Zariski-open sets are open, that regular functions on Zariski-open sets are holomorphic, and that near each point some $3g-3$ regular functions on an affine open form a holomorphic coordinate chart (a diffeomorphism onto an open set of $\mathbb C^{3g-3}$).
+> **Reference surface.** Let $\Sigma_0=\mathbb H/\Gamma_0$, with projection $z\mapsto[z]$.
 > 
-> (b) A "universal Teichmüller curve" $U$. Its data are as follows.
-> - A Hausdorff complex manifold $E$ modelled on $\mathbb C^{3g-3}\times\mathbb C$, with an action of $\mathrm{Mod}_g$ by holomorphic maps.
-> - A continuous map $P:E\to\mathcal T_g$ that is a holomorphic submersion and is $\mathrm{Mod}_g$-equivariant.
-> - A map $\mathrm{pt}$ from (marked surfaces)$\times\mathbb H$ to $E$ with these properties:
->   - $P(\mathrm{pt}(S,z))=[S]$;
->   - $\mathrm{pt}$ is surjective;
->   - $\mathrm{pt}(S,z)=\mathrm{pt}(T,w)$ if and only if there is $\sigma\in\mathrm{PSL}_2(\mathbb R)$ with $\phi_T(a)=\sigma\phi_S(a)\sigma^{-1}$ for all $a\in\pi$ and $w=\delta\sigma z$ for some $\delta\in\Gamma_T$;
->   - each $z\mapsto\mathrm{pt}(S,z)$ is a holomorphic immersion;
->   - $[\psi]\cdot\mathrm{pt}(S,z)=\mathrm{pt}(\psi\cdot S,z)$.
-> - A homeomorphism $\tau:E\to\mathcal T_g\times\Sigma_0$ whose first component is $P$. For each $S$ there is an orientation-preserving homeomorphism $F$ of $\mathbb H$ with $F(\delta z)=\phi_S(e(\delta))F(z)$ for $\delta\in\Gamma_0$, and with second component of $\tau(\mathrm{pt}(S,F(z)))$ equal to $[z]$.
+> **Smooth quasi-projective structure on $M_H$.** This consists of:
+> - an integral, smooth, quasi-projective $\mathbb C$-scheme $X$;
+> - a bijection $\iota$ from $M_H$ to the $\mathbb C$-points of $X$;
+> - the condition that Zariski-open sets pull back to open sets;
+> - the condition that regular functions pull back to holomorphic functions;
+> - the existence, near every point, of regular functions on an affine open giving a holomorphic coordinate chart.
 > 
-> These data satisfy two further conditions.
+> A map $f$ between spaces with such structures is finite (resp. étale) if some $\mathbb C$-morphism of the schemes induces $f$ on $\mathbb C$-points and that morphism is finite (resp. étale).
 > 
-> First condition. For all finite-index torsion-free $K\le H$, the natural map $B_K\to B_H$:
-> - is a topological covering map;
-> - is algebraic: some $\mathbb C$-morphism $X_K\to X_H$ induces it on $\mathbb C$-points;
-> - is finite and étale, in the sense that the algebraic lift picked by choice is a finite morphism and is étale.
+> **Universal Teichmüller curve.** A universal Teichmüller curve $U$ consists of the following data:
+> 1. A Hausdorff complex manifold $\mathcal C$ modelled on $\mathbb C^{3g-3}\times\mathbb C$, of class $C^{\top}$, i.e. analytic.
+> 2. An action of $\mathrm{Mod}_g$ on $\mathcal C$ by $C^{\top}$ maps.
+> 3. A continuous map $P:\mathcal C\to\mathcal T_g$ that is a $C^{\top}$ submersion and satisfies $P(\gamma x)=\gamma P(x)$.
+> 4. A surjective map $\mathrm{pt}:\{\text{marked surfaces}\}\times\mathbb H\to\mathcal C$ with the following properties:
+>    - $P(\mathrm{pt}(S,z))=[S]$;
+>    - $\mathrm{pt}(S,z)=\mathrm{pt}(T,w)$ if and only if there is $\sigma\in\mathrm{PSL}(2,\mathbb R)$ with $m_T(a)=\sigma m_S(a)\sigma^{-1}$ for all $a\in\pi$, and some $\delta\in\Gamma_T$ with $w=\delta\sigma z$;
+>    - each $z\mapsto\mathrm{pt}(S,z)$ is a $C^{\top}$ immersion;
+>    - $[\psi]\cdot\mathrm{pt}(S,z)=\mathrm{pt}(\psi\cdot S,z)$.
+> 5. A homeomorphism $\Phi:\mathcal C\to\mathcal T_g\times\Sigma_0$ with the following properties:
+>    - the first component of $\Phi$ is $P$;
+>    - for every $S$ there is an orientation-preserving homeomorphism $F$ of $\mathbb H$ with $F(\delta z)=m_S(e(\delta))F(z)$ for all $\delta\in\Gamma_0$, such that the second component of $\Phi(\mathrm{pt}(S,F(z)))$ is $[z]$ for all $z$.
 > 
-> Second condition. For every finite-index torsion-free $H$:
-> - $H$ acts on $E$ continuously, properly discontinuously and freely (if $h x=h'x$ then $h=h'$).
-> - Let $Y=E/H$ with its quotient manifold structure, and let $p:Y\to B_H$ be induced by $P$.
-> - There exist a $\mathbb C$-scheme $C$ locally of finite type and a $\mathbb C$-morphism $\pi_H:C\to X_H$ such that $p$ is holomorphic, $\pi_H$ is smooth and projective, and the following hold:
->   1. Analytic comparison. There are isomorphisms of complex analytic spaces $i$, from the analytic space of $Y$ to the analytification of $C$, and $j$, from the analytic space of $B_H$ to the analytification of $X_H$. On underlying points, $j$ followed by the canonical map from the analytification to $X_H$ sends $b$ to the point $\iota_H(b)$. Moreover $\pi_H^{an}\circ i=j\circ p$. I could not read the library source for the "analytic space of a manifold" and "analytification" constructions, so I am taking these names at face value.
->   2. Fibres. For every marked $S$, the image of $z\mapsto[\mathrm{pt}(S,z)]_H$ is exactly $p^{-1}(q_H([S]))$.
->   3. Monodromy. Take $b\in B_H$, a lift $x\in\mathcal T_g$ of $b$, and $L\in\pi_1(B_H,b)$. Let $\gamma\in H\subset\mathrm{Mod}_g$ be the element assigned to $L$ by the covering's fundamental-group isomorphism at basepoint $x$; this isomorphism goes to the opposite group of $H$, and $\gamma$ is read back in $H$. Define the endpoint transport $t$ on $\Sigma_0$ by setting $t(z)$ equal to the second component of $\tau(\gamma\cdot\tau^{-1}(x,z))$. Then $t$ is a transport class for $\gamma$: there exist $\psi$ representing $\gamma$ and an orientation-preserving homeomorphism $F$ of $\mathbb H$ such that
->      - $F(\delta z)=e^{-1}(\psi(e(\delta)))\,F(z)$ for all $\delta\in\Gamma_0$ and $z\in\mathbb H$;
->      - $t([z])=[F(z)]$ for all $z$.
->   4. Local monodromy. Take $r>0$ and a continuous map $a$ from the punctured disc $\{0<|z|<r\}$ to $B_H$ that is holomorphic. Take a lift $x$ of $a(r/2)$, and let $\delta\in H$ be the local monodromy at $x$ of the positively oriented circle $|z|=r/2$, obtained by lifting the loop through $q_H$. Then the endpoint transport $z\mapsto$ (second component of $\tau(\delta\cdot\tau^{-1}(x,z))$) is a transport class for $\delta$ in the same sense.
+> **Transport class.** A map $t:\Sigma_0\to\Sigma_0$ is a transport class of $\gamma\in\mathrm{Mod}_g$ if there exist:
+> - a representative $\psi\in\mathrm{Aut}^+(\pi)$ of $\gamma$;
+> - an orientation-preserving homeomorphism $F$ of $\mathbb H$ with $F(\delta z)=e^{-1}(\psi(e(\delta)))\,F(z)$ for all $\delta\in\Gamma_0$;
+> such that $t([z])=[F(z)]$ for all $z$.
+> 
+> **Endpoint transport.** For $x\in\mathcal T_g$ and $\gamma\in\mathrm{Mod}_g$, the endpoint transport is the map $\tau_{x,\gamma}(z)=\mathrm{pr}_2\,\Phi(\gamma\cdot\Phi^{-1}(x,z))$.
+> 
+> **The axiom asserts** that there exist an assignment $Q$ and a universal Teichmüller curve $U$ such that (A) and (B) hold. The assignment $Q$ gives, for each finite-index torsion-free subgroup $H\le\mathrm{Mod}_g$, a smooth quasi-projective structure $Q(H)=(X_H,\iota_H)$ on $M_H$.
+> 
+> (A) For finite-index torsion-free subgroups $K\le H$, the induced map $M_K\to M_H$ is a topological covering map. With respect to $Q(K)$ and $Q(H)$, it is both a finite map and an étale map.
+> 
+> (B) For every finite-index torsion-free $H$, the following hold.
+> - $H$ acts on $\mathcal C$ continuously, properly discontinuously and freely, meaning $h x=h'x$ implies $h=h'$.
+> - Let $Y=\mathcal C/H$ and $B=M_H$, and let $p:Y\to B$ be the map induced by $P$.
+> - There exist:
+>   - a scheme $C$ over $\mathbb C$, locally of finite type;
+>   - a $\mathbb C$-morphism $\varpi:C\to X_H$ that is smooth and projective.
+> - $p$ is holomorphic, using the quotient manifold structures on $Y$ and $B$.
+> - The following conditions hold:
+>   1. There are isomorphisms $i:Y\cong C^{an}$ and $j:B\cong X_H^{an}$, where $Y$ and $B$ are viewed as complex analytic spaces and $C^{an}$, $X_H^{an}$ are the library's analytification constructions. The point of $X_H$ underlying $j(b)$ is the $\mathbb C$-point $\iota_H(b)$ for every $b$, and $\varpi^{an}\circ i=j\circ p$.
+>   2. For each marked surface $S$, the image of $z\mapsto[\mathrm{pt}(S,z)]\in Y$ equals the fibre $p^{-1}(q_H([S]))$.
+>   3. (Monodromy.) Let $b\in B$, let $x\in\mathcal T_g$ with $q_H(x)=b$, and let $L\in\pi_1(B,b)$. Let $h\in H$ be the deck element assigned to $L$ by the covering $\mathcal T_g\to B$ and the base lift $x$ (via the isomorphism $\pi_1(B,b)\cong H^{op}$). Then $\tau_{x,h}$ is a transport class of $h$.
+>   4. (Local monodromy.) Let $r>0$ and let $a$ be a continuous map from the punctured disc $\{0<|z|<r\}$ to $B$ that is holomorphic. Let $x$ be a lift of $a(r/2)$. Let $\delta\in H$ be the local monodromy, i.e. the deck element of the loop $t\mapsto a\big(\tfrac r2e^{2\pi i t}\big)$ relative to $x$. Then $\tau_{x,\delta}$ is a transport class of $\delta$.
 
 ### definition: Dimension and global irreducible components of an analytic subset
 
@@ -13842,33 +13831,37 @@ axiom disk_germ_comparison_projective_formal (P : DiskProjectiveTarget)
 
 Independent reading of the Lean statement:
 
-> Write $\mathcal O$ for the ring of germs at $0$ of complex-valued functions on $\mathbb C$ that are complex-analytic at $0$. This is the ring of convergent power series, viewed as a ring of function germs. Write $\tau:\mathcal O\to\mathbb C[[t]]$ for the ring homomorphism called the "Taylor series" homomorphism at $0$. I take it to send a germ to its Taylor expansion at $0$; I did not read its definition. Let $\theta:\operatorname{Spec}\mathbb C[[t]]\to\operatorname{Spec}\mathcal O$ be the induced morphism of schemes.
+> Let $\mathcal O := \mathcal O^{\mathrm{an}}_{\mathbb C,0}$ be the ring of germs at $0$ of complex functions on $\mathbb C$ that are analytic at $0$, viewed as a subring of all germs at $0$ of functions $\mathbb C\to\mathbb C$. Let $T:\mathcal O\to\mathbb C[[t]]$ be the $\mathbb C$-algebra map that sends a germ to its Taylor series at $0$. Let $\tau:\operatorname{Spec}\mathbb C[[t]]\to\operatorname{Spec}\mathcal O$ be the induced morphism of schemes.
 > 
-> The setting is a "projective disk target" $P$. This consists of:
-> - a scheme $V$ over $\operatorname{Spec}\mathbb C$;
-> - a natural number $N$ and a closed immersion $\iota:V\to\mathbb P^N_{\mathbb C}$ over $\mathbb C$;
-> - finitely many homogeneous polynomials $F_1,\dots,F_m\in\mathbb C[x_0,\dots,x_N]$, of given degrees, that generate the ideal $\bigcap_{x\in V}I(\iota(x))$, where $I(y)$ is the homogeneous prime ideal of the point $y$, pulled back to the polynomial ring;
-> - a bijection $\kappa$ from the set of $\mathbb C$-points of $V$ (sections $\operatorname{Spec}\mathbb C\to V$ of the structure morphism) onto the zero locus $Z(F_1,\dots,F_m)\subseteq\mathbb P^N(\mathbb C)$.
+> **The data.** Let $P$ consist of the following:
+> - a scheme $V$ over $\mathbb C$;
+> - a closed immersion $V\hookrightarrow\mathbb P^N_{\mathbb C}$ over $\mathbb C$;
+> - homogeneous polynomials $F_1,\dots,F_m\in\mathbb C[x_0,\dots,x_N]$ that generate the ideal of homogeneous polynomials vanishing at all points of the image of $V$;
+> - a bijection $\kappa$ from the set of $\mathbb C$-points of $V$ (sections $\operatorname{Spec}\mathbb C\to V$ of the structure map) onto the zero locus $Z(F_1,\dots,F_m)\subset\mathbb P^N(\mathbb C)$. This bijection is compatible with homogeneous coordinates: a homogeneous $f$ lies in the ideal of the point $q$ exactly when $f(v)=0$ for any nonzero representative $v$ of $\kappa(q)$.
 > 
-> The bijection $\kappa$ must be compatible with coordinates: if $v\in\mathbb C^{N+1}\setminus\{0\}$ represents $\kappa(q)$, then for every homogeneous $f$, $f$ lies in the ideal of the point $\iota(q)$ exactly when $f(v)=0$.
+> Assume $V$ is locally of finite type over $\mathbb C$. Let $V^{\mathrm{an}}$ be the complex analytic space that the development fixes as the analytification of $V$, chosen by choice from an existence statement. It comes with a comparison morphism of locally ringed spaces $\iota:V^{\mathrm{an}}\to V$.
 > 
-> Assume $V\to\operatorname{Spec}\mathbb C$ is locally of finite type. The axiom then says the following.
+> **The statement.** Suppose we are given:
+> 1. An arbitrary function $a:\mathbb C\to Z(F_1,\dots,F_m)$. No holomorphy is assumed.
+> 2. A morphism $f:\operatorname{Spec}\mathcal O\to V$ over $\mathbb C$.
+> 3. A radius $r$ with $0<r\le 1$ and a morphism of complex analytic spaces $\beta:D_r\to V^{\mathrm{an}}$, where $D_r$ is the open disc of radius $r$ about $0$ in $\mathbb C$. Write $\beta(z)$ for the underlying point map, extended to all of $\mathbb C$ by sending points outside $D_r$ to $\beta(0)$.
+> 4. A ring isomorphism $e:\mathcal O_{D_r,0}\cong\mathcal O$. It must send the germ at $0$ of every section $s$ over an open $U\ni 0$ to the germ at $0$ of the function $z\mapsto s(z)$ (taken as $0$ outside $U$).
 > 
-> Let $a:\mathbb C\to Z(F_1,\dots,F_m)$ be any function; it need not be holomorphic or even continuous. Let $f:\operatorname{Spec}\mathcal O\to V$ be any morphism of schemes over $\mathbb C$. Let $b$ be a holomorphic disk representative: a radius $r$ with $0<r\le 1$, together with a morphism of complex analytic spaces $b:D_r\to V^{\mathrm{an}}$. Here $D_r$ is the open disk of radius $r$ about $0$, viewed as a complex manifold, and $V^{\mathrm{an}}$ is the analytification of $V$, which comes with a canonical morphism of locally ringed spaces $\pi:V^{\mathrm{an}}\to V$.
+> Put $\phi=\iota\circ\beta:D_r\to V$, a morphism of locally ringed spaces. Define two arcs:
+> - the "scheme arc" $\gamma(\beta,e):\operatorname{Spec}\mathcal O\to V$ is the composite $\operatorname{Spec}\mathcal O\to\operatorname{Spec}\mathcal O_{V,\phi(0)}\to V$. Here the first map is $\operatorname{Spec}$ of $e\circ\phi^\#_0$, with $\phi^\#_0:\mathcal O_{V,\phi(0)}\to\mathcal O_{D_r,0}$ the stalk map, and the second is the canonical morphism;
+> - the "formal arc" $\hat\gamma(\beta,e):\operatorname{Spec}\mathbb C[[t]]\to V$ is defined the same way, but using the ring map $T\circ e\circ\phi^\#_0$.
 > 
-> Let $e$ be a "disk stalk comparison" for $D_r$. This is a ring isomorphism $e:\mathcal O_{D_r,0}\xrightarrow{\sim}\mathcal O$ with the following property: for every open $U\ni 0$ of $D_r$ and every section $s$, $e$ sends the germ of $s$ at $0$ to the germ at $0$ of the function on $\mathbb C$ that equals the value of $s$ at $z$ for $z\in U$ and equals $0$ elsewhere.
+> Assume:
+> - (i) $\gamma(\beta,e)=f$;
+> - (ii) for all $z$ in some neighbourhood of $0$, the point of $V$ underlying the $\mathbb C$-point $\kappa^{-1}(a(z))$ equals $\iota(\beta(z))$.
 > 
-> From these data, set $g=\pi\circ b$ and $q=g(0)$, and consider the stalk map $g^\#_0:\mathcal O_{V,q}\to\mathcal O_{D_r,0}$. Two arcs are built from it:
-> - The "scheme arc" $\alpha_{b,e}:\operatorname{Spec}\mathcal O\to V$ is $\operatorname{Spec}(e\circ g^\#_0)$ followed by the canonical morphism $\operatorname{Spec}\mathcal O_{V,q}\to V$.
-> - The "formal arc" $\beta_{b,e}:\operatorname{Spec}\mathbb C[[t]]\to V$ is $\operatorname{Spec}(\tau\circ e\circ g^\#_0)$ followed by the same canonical morphism.
+> The axiom asserts that, under these assumptions,
+> $$\hat\gamma(\beta,e)=f\circ\tau \quad\text{as morphisms }\operatorname{Spec}\mathbb C[[t]]\to V.$$
+> In words: the formal arc obtained from $\beta$ by Taylor expansion equals the given convergent arc $f$ composed with the map $\operatorname{Spec}\mathbb C[[t]]\to\operatorname{Spec}\mathcal O$ induced by taking Taylor series.
 > 
-> Suppose two hypotheses hold:
-> 1. $\alpha_{b,e}=f$.
-> 2. For all $z$ in some neighbourhood of $0$ in $\mathbb C$, the point of $V$ underlying the $\mathbb C$-point $\kappa^{-1}(a(z))$ equals $\pi(b(z))$. Here $b(z)$ means $b$ applied to $z$ when $|z|<r$, and $b(0)$ otherwise.
-> 
-> The axiom asserts that then $\beta_{b,e}=f\circ\theta$ as morphisms $\operatorname{Spec}\mathbb C[[t]]\to V$.
-> 
-> This conclusion actually follows from hypothesis 1 alone, by functoriality of $\operatorname{Spec}$. Since $\operatorname{Spec}(\tau\circ\varphi)=\theta$ followed by $\operatorname{Spec}(\varphi)$, we get $\beta_{b,e}=\alpha_{b,e}\circ\theta$. Hypothesis 2 and the function $a$ play no role.
+> Two remarks:
+> - Hypothesis (ii) and the function $a$ play no role in the conclusion.
+> - Given (i), the conclusion is just the composition identity $\hat\gamma(\beta,e)=\gamma(\beta,e)\circ\tau$ with $\gamma(\beta,e)$ replaced by $f$. That identity is asserted separately, as its own axiom, in the same development.
 
 ### theorem: Smooth maps into a locally isometrically included Riemannian manifold that are m
 
@@ -13907,29 +13900,43 @@ axiom isHarmonicMap_of_localIsometry_comp_isKSHarmonicOn
 
 Independent reading of the Lean statement:
 
-> Let $M$ and $Y$ be smooth ($C^\infty$) manifolds without boundary, modelled on finite-dimensional real normed spaces $E$ and $F$. Each carries a Riemannian metric on its tangent bundle that varies smoothly, and its given extended metric is the one induced by that Riemannian metric. On $M$ the Riemannian metric is also assumed continuous. $M$ is second countable and carries its Borel $\sigma$-algebra, and integrals over $M$ are taken with respect to its Riemannian volume measure $\mu$.
+> Setting. Let $M$ be a smooth ($C^\infty$) manifold without boundary, modelled on a finite-dimensional real normed space $E$. It carries a smooth Riemannian metric on its tangent bundle (also assumed continuous), and its given extended metric is the Riemannian distance $d_M$. $M$ also has its Borel $\sigma$-algebra and a second-countable topology. Let $\mu$ be the Riemannian volume measure of $M$: the unique measure that agrees with the chart Riemannian volume on the source of each preferred chart.
 > 
-> Let $Z$ be a complete metric space that is CAT(0). In the library this means $Z$ is a geodesic space satisfying the Bruhat–Tits CN inequality: if $m$ is a midpoint of $x$ and $y$, then for every $z$,
-> $$d(z,m)^2 \le \tfrac12\bigl(d(z,x)^2+d(z,y)^2\bigr)-\tfrac14 d(x,y)^2.$$
+> Let $Y$ be a smooth manifold without boundary, modelled on a finite-dimensional real normed space $F$. It carries a smooth Riemannian metric, and its given extended metric is its Riemannian distance $d_Y$.
 > 
-> Let $i : Y \to Z$ be injective and continuous. Assume it is a local isometry with respect to the Riemannian distance $d_Y$ of $Y$: every $y \in Y$ has an open neighbourhood $W$ such that $d_Z(i(a),i(b)) = d_Y(a,b)$ for all $a,b \in W$.
+> Let $(Z,d)$ be a complete metric space that is CAT(0). Here this means $Z$ is a geodesic space satisfying the Bruhat–Tits CN inequality: whenever $m$ is a midpoint of $x,y$, every $z$ satisfies $d(z,m)^2\le \tfrac12\big(d(z,x)^2+d(z,y)^2\big)-\tfrac14 d(x,y)^2$.
 > 
-> Let $f : M \to Y$ be a $C^2$ map. Assume $u = i\circ f : M \to Z$ satisfies the project's "KS-harmonic on all of $M$" condition, which means the following:
+> Hypotheses.
 > 
-> 1. $u$ is continuous.
-> 2. $u$ has locally finite KS energy on $M$, with three parts:
->    - $u$ is $\mu$-a.e. strongly measurable.
->    - For every compact $K$ and every $q \in Z$, $\int_K d(u(x),q)^2\,d\mu < \infty$.
->    - For every compact $K$ there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$, $\int_K \frac{1}{r^2\,\mu(B_r(x))}\int_{B_r(x)} d(u(x),u(y))^2\,d\mu(y)\,d\mu(x) \le C$, where $B_r(x)$ is the open Riemannian ball.
-> 3. For this energy witness: every $x\in M$ has an open neighbourhood $B$ with compact closure such that $E_u(B) \le E_w(B)$. This holds for every map $w : M\to Z$ that has locally finite KS energy on $M$ and agrees with $u$ outside some compact subset of $B$.
+> (1) $i\colon Y\to Z$ is injective and continuous.
 > 
-> Here $E_u(B)=\int_B \max\bigl(0,\ \sum_j \pi_u(x)(e_j,e_j)\bigr)\,d\mu(x)$, where $(e_j)$ is a chosen orthonormal basis of $T_xM$. The form $\pi_u(x)$ comes from an unspecified construction ("ksPullbackTensor", which has no definition). It produces a family of continuous bilinear forms on the tangent spaces, and only its structure fields are known:
->    - it is a.e. symmetric and positive semidefinite;
->    - for every chart, direction $v$ and compact $K$, $\int_K \bigl|\, d\bigl(u(\varphi^{-1}(\varphi(x)+tv)),u(x)\bigr)^2/t^2 - \pi_u(x)(V,V)\bigr|\,d\mu \to 0$ as $t\to 0^+$, where $\varphi$ is the chart and $V$ is the push-forward of $v$ by the differential of $\varphi^{-1}$.
+> (2) $i$ is a local distance isometry. Every $y\in Y$ has an open neighbourhood $W$ such that $d(i(a),i(b))=d_Y(a,b)$ for all $a,b\in W$. Here $d_Y$ is the Riemannian distance of $Y$ as a whole, not the intrinsic distance of $W$.
 > 
-> The same unspecified construction is applied to $w$.
+> (3) $f\colon M\to Y$ is $C^2$.
 > 
-> Conclusion: $f$ is a harmonic map from $M$ to $Y$ in the sense of the library's predicate "IsHarmonicMap". I could not locate that definition. From how it is used, it says that $f$ is $C^2$ and its tension field vanishes at every point of $M$.
+> (4) The composite $u=i\circ f\colon M\to Z$ is "KS-harmonic on all of $M$" in the following sense.
+> 
+> (a) $u$ is continuous.
+> 
+> (b) $u$ has locally finite KS energy on $M$, witnessed by some proof $h$. Concretely: $u$ is $\mu$-a.e. strongly measurable, and for every compact $K\subseteq M$ two things hold. First, $\int_K d(u(x),q)^2\,d\mu(x)<\infty$ for every $q\in Z$. Second, there are a constant $C<\infty$ and a $\delta>0$ such that for all $0<r<\delta$,
+> $$\int_K \frac{\int_{B_r(x)} d(u(x),u(y))^2\,d\mu(y)}{r^2\,\mu(B_r(x))}\,d\mu(x)\le C,$$
+> where $B_r(x)=\{y: d_M(x,y)<r\}$ and the quotient is computed in $[0,\infty]$.
+> 
+> (c) Using that witness $h$: for every $x\in M$ there is an open set $B\ni x$ with compact closure such that $\mathcal E_h(B)\le \mathcal E_{h_w}(B)$ for every competitor. A competitor is a map $w\colon M\to Z$ (not required to be continuous) together with a witness $h_w$ that $w$ has locally finite KS energy on $M$, such that $w=u$ outside some compact $K\subseteq B$.
+> 
+> The energy $\mathcal E_h(B)$ is defined as $\int_B \max\big(0,\operatorname{tr}\pi_h(x)\big)\,d\mu(x)$. Here $\operatorname{tr}$ is the metric trace on $T_xM$: the sum of $\pi_h(x)(e_j,e_j)$ over an orthonormal basis $(e_j)$.
+> 
+> The family $\pi_h=(\pi_h(x))_{x\in M}$ of real bilinear forms on the tangent spaces is supplied by an unspecified construction (the "KS pullback tensor") that has no definition in the development. Nothing is known about it beyond two properties.
+> 
+> - For $\mu$-a.e. $x$, $\pi_h(x)$ is symmetric and positive semidefinite.
+> - A directional limit property. Take a point $a$, the extended chart $e$ at $a$, a vector $v\in E$, and a compact $K$ contained in the source of $e$ and in the preimage under $e$ of the interior of its target. Set $V_x=D(e^{-1})_{e(x)}v$. Then
+> $$\int_K \left|\frac{d\big(u(e^{-1}(e(x)+tv)),\,u(x)\big)^2}{t^2}-\pi_h(x)(V_x,V_x)\right| d\mu(x)\to 0 \quad\text{as } t\to 0^+.$$
+> 
+> So "KS-harmonic" here means local energy minimality with respect to this unspecified tensor. It is not literally the Korevaar–Schoen energy.
+> 
+> Conclusion. $f$ is a harmonic map in the library's sense. That is, $f$ is $C^2$ and its tension field vanishes at every point: $\tau(f)(x)=\sum_j (\nabla df)_x(e_j,e_j)=0$ for all $x\in M$. Here $(e_j)$ is an orthonormal basis of $T_xM$, and $\nabla df$ is the second fundamental form of $f$, built from the Levi-Civita connections.
+> 
+> The $C^2$ part of the conclusion is already hypothesis (3). So the real content of the axiom is the vanishing of the tension field.
 
 ### theorem: Line bundle and canonical section of a smooth hypersurface
 
@@ -13987,30 +13994,32 @@ axiom exists_divisor_line_bundle {E M : Type*} [NormedAddCommGroup E]
 
 Independent reading of the Lean statement:
 
-> Let $E$ be a finite-dimensional complex normed vector space and $M$ a topological space modelled on $E$ with a smooth ($C^\infty$) atlas of type "modelled on $E$ itself, no boundary or corners". All the differentiability below is complex (Fréchet) differentiability read in charts, i.e. holomorphy.
+> Let $E$ be a finite-dimensional complex normed vector space and $M$ a topological space with an atlas of charts modelled on $E$. Assume this atlas makes $M$ a manifold of smoothness class $\top$ for the model $E$ (no boundary or corners). Over $\mathbb{C}$ this means the transition maps are holomorphic. No Hausdorff, second-countability or connectedness assumption is made.
 > 
-> **Local reduced equation.** Take $D\subseteq M$, $U\subseteq M$ and a function $f:M\to\mathbb C$ defined on all of $M$. Say $f$ is a local reduced equation of $D$ on $U$ if all of the following hold:
-> - $U$ is open;
-> - $f$ is holomorphic on $U$;
-> - for every $x\in U$, $f(x)=0$ exactly when $x\in D$;
-> - at every $x\in U\cap D$, the differential $df_x:E\to\mathbb C$ is nonzero.
+> Two auxiliary notions are needed.
 > 
-> Only the values of $f$ on $U$ matter here; $f$ may be arbitrary off $U$.
+> First, call a pair $(U,f)$, with $U\subseteq M$ and $f\colon M\to\mathbb{C}$, a reduced local equation for a set $D\subseteq M$ when all of the following hold:
+> - $U$ is open.
+> - $f$ is holomorphic on $U$, in the sense of manifold complex differentiability on $U$.
+> - For every $x\in U$, $f(x)=0$ if and only if $x\in D$.
+> - At every $x\in U\cap D$, the manifold derivative $d f_x\colon T_xM\cong E\to\mathbb{C}$ is not the zero map.
 > 
-> **Line-bundle atlas.** This means a family of data, with no requirement linking it to any topology on a total space:
-> - for each $x\in M$, a complex vector space $L_x$;
-> - an index set $I$ (in the same universe as $M$) and open sets $U_i\subseteq M$ for $i\in I$ that cover $M$;
-> - for each $i$ and each $x\in U_i$, a $\mathbb C$-linear isomorphism $\phi_{i,x}:\mathbb C\to L_x$ (the frame);
-> - functions $t_{ij}:M\to\mathbb C$ such that each $t_{ij}$ is holomorphic on $U_i\cap U_j$ and nonvanishing there, and for all $x\in U_i\cap U_j$ and $z\in\mathbb C$ we have $\phi_{j,x}(z)=\phi_{i,x}(t_{ij}(x)\,z)$.
+> The values of $f$ outside $U$ are not constrained, but they are part of the data of $f$.
 > 
-> **The axiom.** Let $D\subseteq M$ be closed, and suppose every point $x\in D$ lies in some $U$ on which some $f$ is a local reduced equation of $D$. Then there exist a line-bundle atlas $(L_x,I,U_i,\phi,t)$, an arbitrary choice $\sigma(x)\in L_x$ for each $x\in M$, and functions $f_i:M\to\mathbb C$ for $i\in I$, such that:
-> 1. for every $x\in M$, $\sigma(x)=0$ if and only if $x\in D$;
-> 2. for every $i$, $f_i$ is a local reduced equation of $D$ on $U_i$;
-> 3. for every $i$ and every $x\in U_i$, $\sigma(x)=\phi_{i,x}(f_i(x))$;
-> 4. **every local equation is in the atlas:** for every open set $U$ and every function $g:M\to\mathbb C$ that is a local reduced equation of $D$ on $U$, there is an index $i$ with $U_i=U$ and $f_i=g$. This is equality as functions on all of $M$, not just on $U$. So $I$ must include every pair (set, function) of this kind, including every $g$ on $U=\varnothing$ and every possible change of $g$ off $U$.
-> 5. for all $i,j$ and every $x\in U_i\cap U_j$, $t_{ij}(x)\,f_j(x)=f_i(x)$.
+> Second, a holomorphic line bundle atlas $L$ on $M$ consists of the following data:
+> - For each $x\in M$, a complex vector space $L_x$. No topology on the total space is given.
+> - An index set $I$, in the same universe as $M$.
+> - Open sets $U_i$ for $i\in I$ that cover $M$.
+> - For each $i$ and each $x\in U_i$, a $\mathbb{C}$-linear isomorphism $\phi_{i,x}\colon\mathbb{C}\to L_x$.
+> - Functions $g_{ij}\colon M\to\mathbb{C}$ that are holomorphic on $U_i\cap U_j$ and nowhere zero there, such that $\phi_{j,x}(z)=\phi_{i,x}(g_{ij}(x)\,z)$ for all $x\in U_i\cap U_j$ and $z\in\mathbb{C}$.
 > 
-> The conclusion says nothing about holomorphy of $\sigma$ except through conditions 2 and 3, and nothing about $t_{ij}$ outside $U_i\cap U_j$.
+> The axiom asserts the following. Let $D\subseteq M$ be closed, and suppose every $x\in D$ lies in the open set $U$ of some reduced local equation $(U,f)$ for $D$. Then there exist three things: a holomorphic line bundle atlas $L$ (with fibres $L_x$, index set $I$, domains $U_i$, frames $\phi_{i,x}$ and transition functions $g_{ij}$), a choice $\sigma(x)\in L_x$ for every $x\in M$, and functions $f_i\colon M\to\mathbb{C}$ for $i\in I$. The choice $\sigma$ is an arbitrary function; no regularity of it is asserted separately. These satisfy five conditions:
+> 
+> 1. For every $x\in M$, $\sigma(x)=0$ if and only if $x\in D$.
+> 2. For every $i\in I$, $(U_i,f_i)$ is a reduced local equation for $D$.
+> 3. For every $i$ and every $x\in U_i$, $\sigma(x)=\phi_{i,x}(f_i(x))$.
+> 4. For every reduced local equation $(U,g)$ for $D$, there is an index $i\in I$ with $U_i=U$ and $f_i=g$. Here $f_i=g$ means equality as functions on all of $M$, including outside $U$. So the atlas contains every reduced local equation for $D$ as one of its charts.
+> 5. For all $i,j\in I$ and every $x\in U_i\cap U_j$, $g_{ij}(x)\,f_j(x)=f_i(x)$.
 
 ### theorem: Blow-ups with snc centers preserve simple normal crossings
 
@@ -14114,98 +14123,74 @@ axiom QPCompactification.isBoundaryBlowup_of_snc_steps (C' C : QPCompactificatio
 
 Independent reading of the Lean statement:
 
-> The block contains four axioms. All of them are stated relative to one common setting.
+> Notation and standing setup, which applies to all four axioms. $M$ is a connected complex manifold modelled on a finite-dimensional complex vector space $E$. $S$ is a smooth quasi-projective structure on $M$. This means: an integral scheme $X$ that is smooth and quasi-projective over $\mathbb C$, together with a bijection $\iota$ from $M$ to the set of $\mathbb C$-points of $X$ (sections of $X\to\operatorname{Spec}\mathbb C$). The bijection is compatible with the Zariski topology, the regular functions are holomorphic, and $M$ has local holomorphic coordinates given by regular functions.
 > 
-> **Setting.** $M$ is a connected complex manifold of class $C^\infty$ (holomorphic), modelled on a finite-dimensional complex vector space $E$. $S$ is a "smooth quasi-projective structure" on $M$. This consists of an integral scheme $X$ that is smooth and quasi-projective over $\mathbb C$, together with a bijection $\iota\colon M\to X(\mathbb C)$ onto the $\mathbb C$-points of $X$ (sections of $X\to\operatorname{Spec}\mathbb C$). The bijection is required to satisfy three things:
-> - Preimages of Zariski opens are open in $M$.
-> - Regular functions become holomorphic on $M$.
-> - Every point of $M$ has algebraic holomorphic local coordinates.
+> A compactification $C$ of $S$ consists of the following data.
+> - A reduced scheme $\overline X$, projective over $\mathbb C$, with a schematically dense open immersion $j:X\to\overline X$ over $\mathbb C$.
+> - A closed immersion $\overline X\hookrightarrow\mathbb P^N_{\mathbb C}$ over $\mathbb C$, with homogeneous equations $f_1,\dots,f_r$ that generate the ideal of the image.
+> - A bijection $\kappa_C$ from the $\mathbb C$-points of $\overline X$ onto the complex zero locus $Z_C=V(f_1,\dots,f_r)\subset\mathbb P^N(\mathbb C)$, with the subspace topology. It is compatible with homogeneous coordinates, and the induced map $M\to Z_C$ is an open, dense, holomorphic topological embedding that detects holomorphy.
 > 
-> A $\mathbb C$-point $q$ has an underlying scheme point, written $q^\bullet$ (the image of the closed point).
+> The boundary of $C$ is $Z_C$ minus the image of $M$. For an ideal sheaf $I$ on $\overline X$, write $V_C(I)\subset Z_C$ for the set of $\kappa_C$-images of the $\mathbb C$-points of the closed subscheme $V(I)$. $C$ is called smooth if $\overline X\to\operatorname{Spec}\mathbb C$ is smooth.
 > 
-> A "QP compactification" $C$ of $S$ consists of the following data:
-> - A dense compactification $j\colon X\hookrightarrow\bar X$ of $X$ over $\mathbb C$. Here $j$ is an open immersion and $\bar X$ is reduced and projective over $\mathbb C$.
-> - A closed immersion $\bar X\hookrightarrow\mathbb P^N_{\mathbb C}$ over $\mathbb C$.
-> - Homogeneous polynomials $f_1,\dots,f_r$ that generate the ideal of the embedding.
-> - A bijection $\kappa$ from $\bar X(\mathbb C)$ to the complex zero locus $Z_C=\{f_a=0\}\subset\mathbb P^N(\mathbb C)$. It is compatible with homogeneous coordinates.
+> A reference chart is a "submanifold chart" of $Z_C$. It consists of:
+> - an integer $d\le N$;
+> - an open set $U\subset\mathbb P^N(\mathbb C)$ with a biholomorphism onto an open subset of $\mathbb C^N$ under which $Z_C\cap U$ becomes the locus where the coordinates of index $\ge d$ vanish;
+> - the induced chart from $Z_C\cap U$ to $\mathbb C^d$, given by the first $d$ coordinates.
 > 
-> The interior map $x\mapsto\kappa(j\circ\iota(x))$ is an open, dense, holomorphic topological embedding of $M$ into $Z_C$. It also tests holomorphy of maps into $M$. The space $Z_C$ (with the subspace topology) is called the analytic space of $C$. Its boundary is the complement of the image of $M$.
+> For a finite family $D_1,\dots,D_m$ of subsets of $Z_C$ and a point $x\in Z_C$, an SNC chart at $x$ consists of a reference chart (dimension $d$) and a local homeomorphism $c$ from an open subset of $Z_C$ to $\mathbb C^d$ with these properties:
+> - the domain of $c$ lies inside the reference chart's domain;
+> - $c$ is holomorphic with respect to the reference chart, and its inverse is holomorphic into the ambient coordinates;
+> - $x$ is in the domain and $c(x)=0$;
+> - there is an injection $i$ from $\{j : x\in D_j\}$ into the coordinate indices $\{1,\dots,d\}$ such that, on the domain of $c$, $y\in D_j$ if and only if $c(y)_{i(j)}=0$ for each such $j$;
+> - each $D_j$ that does not contain $x$ is disjoint from the domain of $c$.
 > 
-> For an ideal sheaf $I$ on $\bar X$, write $|I|\subset Z_C$ for the set of $\kappa$-images of the $\mathbb C$-points of the closed subscheme $V(I)$.
+> An SNC boundary of $C$ consists of three things: smoothness of $C$; finitely many closed connected subsets $D_1,\dots,D_m$ of $Z_C$ whose union is exactly the boundary; and an SNC chart for $(D_j)$ at every boundary point.
 > 
-> **Charts.** A *submanifold chart* of $Z_C$ consists of:
-> - an open set $U\subset\mathbb P^N$;
-> - a holomorphic diffeomorphism of $U$ onto an open set of $\mathbb C^N$ that flattens $Z_C\cap U$ to $\{z_{d+1}=\dots=z_N=0\}$;
-> - the induced homeomorphism $Z_C\cap U\to$ an open subset of $\mathbb C^d$ (the first $d$ coordinates).
+> An ideal sheaf $I$ is an SNC blow-up center for $D$ when two conditions hold:
+> - $V(I)$ is smooth over $\mathbb C$;
+> - for every $x\in V_C(I)$ there is an SNC chart $c$ for $(D_j)$ at $x$ and a nonempty set $J$ of coordinate indices such that, on the domain of $c$, $y\in V_C(I)$ if and only if $c(y)_j=0$ for all $j\in J$.
 > 
-> Let $D_1,\dots,D_m$ be subsets of $Z_C$ and $x\in Z_C$. An *SNC chart* for $(D_j)$ at $x$ consists of:
-> - a submanifold chart $\rho$ of dimension $d$;
-> - a homeomorphism $c$ from an open set $W\ni x$ of $Z_C$, with $W$ inside the domain of $\rho$, onto an open set of $\mathbb C^d$;
-> - an injection $i$ from $\{j: x\in D_j\}$ into $\{1,\dots,d\}$.
+> No further relation between $J$ and the coordinates $i(j)$ belonging to the $D_j$ is required.
 > 
-> These must satisfy:
-> - $c(x)=0$.
-> - $c\circ\rho^{-1}$ is holomorphic where defined.
-> - $c^{-1}$ is holomorphic as a map into $\mathbb P^N$.
-> - For each $j$ with $x\in D_j$ and each $y\in W$: $y\in D_j$ if and only if $c(y)_{i(j)}=0$.
-> - If $x\notin D_j$, then $D_j\cap W=\varnothing$.
+> For a map $\pi:Y\to X$ (with $Y$ a topological space), sets $Z,A\subset X$, sets $D_1,\dots,D_m\subset X$ and sets $F_1,\dots,F_n\subset Y$, say that $(F_k)$ is a reduced blow-up transform of $(Z;D)$ under $\pi$ when three conditions hold:
+> - $\bigcup_k F_k=\pi^{-1}(Z\cup\bigcup_j D_j)$;
+> - $\pi^{-1}(Z)$ is a union of some of the $F_k$;
+> - for each $j$, the closure of $\pi^{-1}(D_j\setminus Z)$ is a union of some of the $F_k$.
 > 
-> An *SNC boundary structure* $D$ on $C$ consists of:
-> - the fact that $\bar X$ is smooth over $\mathbb C$;
-> - finitely many closed, connected sets $D_1,\dots,D_m\subset Z_C$ whose union is the boundary;
-> - an SNC chart for $(D_j)$ at every boundary point.
+> **Axiom 1.** Let $C$ be a compactification with an SNC boundary $D$, and suppose $\overline X$ has positive Krull dimension. Then for every closed point $p$ of $\overline X$:
+> - some $\mathbb C$-point of $\overline X$ has underlying point $p$;
+> - the vanishing ideal of $\{p\}$ (the reduced ideal sheaf of the point) is an SNC blow-up center for $D$.
 > 
-> $C$ "has SNC boundary" if such a structure exists.
+> This applies to every closed point $p$, including points not on the boundary.
 > 
-> **SNC blow-up center.** $I$ is an *SNC blow-up center* for $D$ if both of the following hold:
-> 1. $V(I)$ is smooth over $\mathbb C$.
-> 2. For every $x\in|I|$ there exist an SNC chart $(c,W,\dots)$ for $(D_j)$ at $x$ and a nonempty set $J$ of chart coordinates such that $|I|\cap W=\{y\in W: c(y)_k=0\ \forall k\in J\}$.
+> **Axiom 2.** Let $C$ have an SNC boundary $D$ and let $I$ be an SNC blow-up center for $D$. Write $\mathrm{Bl}_I\overline X$ for the blow-up of $\overline X$ along $I$, with blow-down map to $\overline X$. Then:
+> - the composite $\mathrm{Bl}_I\overline X\to\overline X\to\operatorname{Spec}\mathbb C$ is smooth;
+> - there exists a projective target $P$ such that, letting $\pi:Z_P\to Z_C$ be the induced map on complex points, $\pi(y)=\kappa_C\big(\kappa_P^{-1}(y)\text{ pushed forward along } V\to\overline X\big)$, there are $n$ and subsets $F_1,\dots,F_n\subset Z_P$ with two properties:
+>   - $(F_k)$ is a reduced blow-up transform of $(V_C(I);D_1,\dots,D_m)$ under $\pi$;
+>   - $(F_k)$ has SNC components: each $F_k$ is closed and connected, and at every point of $\bigcup_k F_k$ there is an SNC chart, with the same conditions as above, relative to some reference chart of $Z_P$.
 > 
-> Note that $x$ here need not be a boundary point.
+> Here a projective target $P$ consists of a scheme $V$ over $\mathbb C$, a closed immersion $V\hookrightarrow\mathbb P^{N'}$ over $\mathbb C$, homogeneous generating equations, and a coordinate-compatible bijection $\kappa_P$ from the $\mathbb C$-points of $V$ to the complex zero locus $Z_P$. It must come with an isomorphism $e:V\cong\mathrm{Bl}_I\overline X$ such that $V\to\mathrm{Bl}_I\overline X\to\overline X$ is a morphism over $\mathbb C$.
 > 
-> **Reduced blow-up transform.** Let $\pi\colon Y\to X'$ be a map of sets, with $Y$ a topological space. Let $Z\subset X'$, let $D_1,\dots,D_m\subset X'$ and let $F_1,\dots,F_n\subset Y$. The triple is a *reduced blow-up transform* if all three of the following hold:
-> - $\bigcup_k F_k=\pi^{-1}(Z\cup\bigcup_j D_j)$.
-> - $\pi^{-1}(Z)$ is a union of some of the $F_k$.
-> - For each $j$, the "strict transform" $\overline{\pi^{-1}(D_j\setminus Z)}$ is a union of some of the $F_k$.
+> **Axiom 3.** Let $C$ have an SNC boundary $D$. Let $I$ be an SNC blow-up center for $D$ that is boundary-supported, meaning its support is disjoint from $j(X)$. Then:
+> - $I(U)$ is a finitely generated ideal for every affine open $U$;
+> - there exist a compactification $C'$ of the same $S$, an SNC boundary $D'$ of $C'$, and an isomorphism of compactifications $C'\cong\mathrm{Bl}_I(C)$, with these properties. Here $\mathrm{Bl}_I(C)$ is the compactification with ambient scheme $\mathrm{Bl}_I\overline X$, open immersion the canonical lift of $j$, and structure map the blow-down followed by the structure map of $\overline X$. Let $\mu:\overline X'\to\overline X$ be the scheme morphism underlying this isomorphism followed by the blow-down. Then:
+>   - $C'$ is a boundary blow-up of $C$ via $\mu$, meaning $\mu$ underlies a finite composite of compactification morphisms, each of which is, up to isomorphism, the blow-up along a boundary-supported, affine-locally finitely generated ideal sheaf;
+>   - the components of $D'$ form a reduced blow-up transform of $(V_C(I);D_1,\dots,D_m)$ under the induced map $Z_{C'}\to Z_C$, $\kappa_C\circ\mu_*\circ\kappa_{C'}^{-1}$.
 > 
-> **Projective targets.** A *projective target* $P$ is a $\mathbb C$-scheme $V_P$ with the same kind of data as a QP compactification. That is:
-> - a closed immersion over $\mathbb C$ into $\mathbb P^{N_P}$;
-> - generating homogeneous equations;
-> - a coordinate-compatible bijection $\kappa_P$ from $V_P(\mathbb C)$ to the zero locus $Z_P$.
+> **Axiom 4.** Let $C$ and $C'$ be compactifications of $S$ and $\mu:\overline X'\to\overline X$ a morphism of schemes. Suppose:
+> - $C$ has an SNC boundary;
+> - $\mu$ is a finite composite $\overline X'=\overline X_0\to\overline X_1\to\dots\to\overline X_k=\overline X$, with $k\ge0$ and each $\overline X_i$ belonging to a compactification $C_i$ of $S$, in which each step $\overline X_i\to\overline X_{i+1}$ is an SNC boundary blow-up step.
 > 
-> Subsets $F_1,\dots,F_n\subset Z_P$ have *SNC components* if both of the following hold:
-> - Each $F_k$ is closed and connected.
-> - Every point of $\bigcup F_k$ admits an SNC chart in the sense above, with respect to a submanifold chart of $Z_P$.
+> A step $\overline X_i\to\overline X_{i+1}$ is an SNC boundary blow-up step when there exist an SNC boundary $D$ of $C_{i+1}$, an ideal sheaf $I$ that is an SNC blow-up center for $D$, boundary-supported and finitely generated on every affine open, and an isomorphism of compactifications $C_i\cong\mathrm{Bl}_I(C_{i+1})$, such that the step is the scheme morphism underlying this isomorphism followed by the blow-down.
 > 
-> **Axiom 1.** Let $C$ and $D$ be as above. Suppose $\dim\bar X>0$ (topological Krull dimension) and $p\in\bar X$ is a closed point. Then:
-> - there is a $\mathbb C$-point $q$ of $\bar X$ with $q^\bullet=p$;
-> - the vanishing ideal (the reduced ideal sheaf) of $\{p\}$ is an SNC blow-up center for $D$.
+> Then:
+> - $C'$ is smooth, i.e. $\overline X'\to\operatorname{Spec}\mathbb C$ is smooth;
+> - $C'$ has an SNC boundary;
+> - $C'$ is a boundary blow-up of $C$ via $\mu$, in the sense defined in Axiom 3.
 > 
-> **Axiom 2.** Let $I$ be an SNC blow-up center for $D$, and let $\pi_I\colon\mathrm{Bl}_I\bar X\to\bar X$ be the blow-up map. Then:
-> - $\mathrm{Bl}_I\bar X\to\bar X\to\operatorname{Spec}\mathbb C$ is smooth;
-> - there exist a projective target $P$ and an isomorphism of schemes $e\colon V_P\cong\mathrm{Bl}_I\bar X$ with $\pi_I\circ e$ a morphism over $\mathbb C$.
+> Note that each step's definition already requires its target to carry an SNC boundary. So the hypothesis that $C$ has one adds nothing new except when $k=0$.
 > 
-> Define $\pi\colon Z_P\to Z_C$ by $\pi(y)=\kappa\big((\pi_I\circ e)\circ\kappa_P^{-1}(y)\big)$. Then there are finitely many sets $F_1,\dots,F_n\subset Z_P$ with SNC components such that $(\pi,|I|,(D_j),(F_k))$ is a reduced blow-up transform.
-> 
-> **Axiom 3.** Let $I$ be an SNC blow-up center for $D$ that is boundary-supported, i.e. $V(I)\subseteq\bar X\setminus j(X)$. Then:
-> - $I(U)$ is finitely generated on every affine open $U$;
-> - there exist a QP compactification $C'$ of $S$, an SNC boundary structure $D'$ on $C'$, and an isomorphism of compactifications from $C'$ to the blow-up compactification $\mathrm{Bl}_I C$.
-> 
-> Let $\mu\colon\bar X'\to\bar X$ be the scheme morphism underlying the composite $C'\cong\mathrm{Bl}_IC\to C$. Then:
-> - $\mu$ is a boundary blow-up from $C'$ to $C$, meaning it underlies a finite composite of blow-ups of compactifications along finitely generated, boundary-supported ideal sheaves;
-> - with $\mu^{an}=\kappa\circ\mu_*\circ\kappa'^{-1}\colon Z_{C'}\to Z_C$, the quadruple $(\mu^{an},|I|,(D_j),(D'_k))$ is a reduced blow-up transform.
-> 
-> **Axiom 4.** An *SNC boundary blow-up step* $C'\to C$ via $\mu$ means: there exist all of the following:
-> - an SNC boundary structure $D$ on $C$;
-> - an SNC blow-up center $I$ for $D$ that is boundary-supported and finitely generated on affine opens;
-> - an isomorphism of compactifications $C'\cong\mathrm{Bl}_IC$;
-> 
-> and $\mu$ equals the underlying scheme morphism of $C'\cong\mathrm{Bl}_IC\to C$.
-> 
-> Suppose $C$ has SNC boundary, and $\mu\colon\bar X'\to\bar X$ is a finite composite $C'=C_0\to C_1\to\dots\to C_r=C$ of such steps between QP compactifications of $S$ (with $r=0$ allowed, giving the identity). Then:
-> - $\bar X'$ is smooth over $\mathbb C$;
-> - $C'$ has SNC boundary;
-> - $\mu$ is a boundary blow-up from $C'$ to $C$.
+> The meaning of boundary-supported comes from the library, which proves it equivalent to the support of $I$ being disjoint from $j(X)$. The blow-up $\mathrm{Bl}_I\overline X$ and its blow-down map are the library's constructions; I did not read their definitions and take them to be the standard ones.
 
 ### theorem: Stratum distance agrees with the completion distance
 
@@ -14339,43 +14324,50 @@ axiom ksCylinder_sliceEnergy_ae_eq_convex
 
 Independent reading of the Lean statement:
 
-> Both axioms below have the same setting.
+> Both axioms are statements about the following objects.
 > 
-> Let $X$ be a complete CAT(0) metric space and let $I\colon X\to X$ be an isometry (a bijective isometry of $X$ onto itself). Let $a<b$ be extended reals in $[-\infty,+\infty]$. Write $(a,b)=\{t\in\mathbb R: a<t<b\}$ and let $S=\{z\in\mathbb C: a<\operatorname{Re} z<b\}$ be the open vertical strip. Let $F=\{z\in S: 0<\operatorname{Im} z\le 2\pi\}$ be its fundamental domain under $z\mapsto z+2\pi i$. We view $\mathbb C=\mathbb R^2$ as a Riemannian manifold with the metric supplied by the library's default instance; presumably this is the flat Euclidean metric, so the Riemannian volume is Lebesgue measure. Integrals and "almost everywhere" below are with respect to Lebesgue measure.
+> Let $X$ be a complete metric space that the development marks as a CAT(0) space. Let $I : X \to X$ be a surjective isometry, and let $a < b$ be extended reals in $[-\infty,+\infty]$. Define
+> - the interval $J = \{t \in \mathbb{R} : a < t < b\}$,
+> - the strip $S = \{z \in \mathbb{C} : \operatorname{Re} z \in J\}$,
+> - the fundamental strip $S_0 = \{z \in S : 0 < \operatorname{Im} z \le 2\pi\}$.
 > 
-> Let $u\colon\mathbb C\to X$ satisfy two hypotheses.
+> Here $\mathbb{C}$ is the real 2‑dimensional manifold modelled on itself, with its standard flat Riemannian metric and the associated volume, which is Lebesgue measure.
 > 
-> (H) Harmonicity on the strip:
-> - $u$ has locally finite Korevaar–Schoen energy on $S$. That is, $u$ is a.e. strongly measurable on $S$, and for every compact $K\subset S$:
->   - $\int_K d(u(x),q)^2\,dx<\infty$ for every $q\in X$;
->   - there are $C<\infty$ and $\delta>0$ such that for all $0<r<\delta$,
->   $$\int_K \frac{1}{r^2\,|B_r(x)\cap S|}\int_{B_r(x)\cap S} d(u(x),u(y))^2\,dy\,dx\le C.$$
-> - Every $z\in S$ has an open neighbourhood $V\subset S$ on which $u$ agrees with some $w\colon\mathbb C\to X$ that is KS-harmonic on $V$. This means:
->   - $w$ is continuous on all of $\mathbb C$ and has locally finite KS energy on $V$;
->   - every point of $V$ has an open neighbourhood $B$ with compact closure $\overline B\subset V$ such that the KS energy of $w$ on $B$ is at most that of any $w'$ with locally finite energy on $V$ that equals $w$ outside some compact subset of $B$.
+> **Locally finite Korevaar–Schoen energy.** A map $f$ has this on an open set $U$ if:
+> - $f$ is a.e. strongly measurable on $U$;
+> - for every compact $K \subseteq U$ and every $q \in X$, $\int_K d(f(x),q)^2\,dx < \infty$;
+> - for every compact $K \subseteq U$ there are $C < \infty$ and $\delta > 0$ such that for all $0 < r < \delta$,
+> $$\int_K \frac{\int_{B_r(x)\cap U} d(f(x),f(y))^2\,dy}{r^2\,|B_r(x)\cap U|}\,dx \le C.$$
 > 
-> (Q) Equivariance: $u(z+2\pi i n)=I^n(u(z))$ for every $n\in\mathbb Z$ and every $z\in S$.
+> **The pulled-back tensor.** Given finite energy of $u$ on $S$, the development uses a tensor $\pi$ that is unspecified: nothing is defined about it. All that is known is that for each $z$ it is a real bilinear form $\pi_z$ on $\mathbb{C} \cong \mathbb{R}^2$ with two properties:
+> - for a.e. $z \in S$, $\pi_z$ is symmetric and positive semidefinite;
+> - for every vector $v$ and every compact $K \subseteq S$, $\int_K \bigl|\, d(u(x+tv),u(x))^2/t^2 - \pi_x(v,v) \,\bigr|\,dx \to 0$ as $t \to 0^+$.
 > 
-> The directional energy densities depend on an unspecified object. The development assigns to $u$ a "pullback tensor" $p$, giving for each $z\in\mathbb C$ a continuous real bilinear form $p_z$ on $\mathbb C\cong\mathbb R^2$. This $p$ has no definition: it is an arbitrary, unspecified choice. All that is known about it are the properties required of its type:
-> - for a.e. $z\in S$, $p_z$ is symmetric and positive semidefinite;
-> - for every vector $v$ and every compact $K$ inside $S$ (and inside the relevant chart, which here is the identity),
-> $$\int_K\Big|\frac{d(u(x+tv),u(x))^2}{t^2}-p_x(v,v)\Big|\,dx\to0 \quad\text{as } t\to0^+.$$
+> These properties pin down $\pi_x(v,v)$ almost everywhere, but not at every point.
 > 
-> The second property pins $p_x(v,v)$ down only almost everywhere on $S$. For $i\in\{0,1\}$ put $v_0=1$, $v_1=i$ and define $e_i(z)=p_z(v_i,v_i)$; only the a.e. class of $e_i$ on $S$ is determined. The slice energy is
-> $$E_i(t)=\int_{(0,2\pi]} e_i(t+i\psi)\,d\psi,$$
-> with the convention that this integral is $0$ whenever it is not integrable.
+> **KS-harmonic on an open set $V$.** A map $w$ is KS-harmonic on $V$ if:
+> - $w$ is continuous and has locally finite KS energy on $V$;
+> - every point of $V$ has an open neighbourhood $B$ with compact closure contained in $V$ such that $E_w(B) \le E_{w'}(B)$ for every $w'$ with locally finite energy on $V$ that equals $w$ outside some compact subset of $B$.
 > 
-> The first axiom asserts, under (H) and (Q), for each $i\in\{0,1\}$:
+> Here $E_w(B) = \int_B \max(\operatorname{tr}\pi^w_x, 0)\,dx$, and the trace is taken with respect to the unspecified tensor $\pi^w$ attached to $w$. So this harmonicity notion also depends on the unspecified tensor.
 > 
-> (1) For every $n\in\mathbb Z$, $e_i(z+2\pi i n)=e_i(z)$ for almost every $z\in S$.
+> **Hypotheses on $u : \mathbb{C} \to X$.**
+> - $u$ has locally finite KS energy on $S$.
+> - Every $z \in S$ has an open neighbourhood $V \subseteq S$ and a map $w$ that agrees with $u$ on $V$ and is KS-harmonic on $V$.
+> - $u$ is $I$-equivariant: $u(z + 2\pi i n) = I^n(u(z))$ for all $n \in \mathbb{Z}$ and $z \in S$.
 > 
-> (2) $e_i$ is weakly subharmonic on the cylinder, in the following sense:
-> - $e_i$ is locally integrable on $S$;
-> - let $\varphi\colon\mathbb C\to\mathbb R$ be any function that is $C^\infty$, nonnegative, $2\pi i$-periodic (i.e. $\varphi(z+2\pi i)=\varphi(z)$), and whose closed support lies in $\{z:\operatorname{Re} z\in K\}$ for some compact $K\subset(a,b)$. Then
-> $$\int_F e_i\,\Delta\varphi\ \ge 0,$$
-> where $\Delta$ is the Euclidean Laplacian.
+> Fix $v \in \{1, i\}$ and set $e(z) = \pi_z(v,v)$, where $\pi$ is the unspecified tensor attached to $u$.
 > 
-> The second axiom asserts, under (H) and (Q), for each $i\in\{0,1\}$: there is a function $g\colon\mathbb R\to\mathbb R$ that is convex on $(a,b)$ and satisfies $E_i(t)=g(t)$ for almost every $t\in(a,b)$.
+> **First axiom.** It asserts two things:
+> 1. For every $n \in \mathbb{Z}$, $e(z + 2\pi i n) = e(z)$ for a.e. $z \in S$.
+> 2. $e$ is weakly subharmonic on the cylinder in the following sense. First, $e$ is locally integrable on $S$. Second, $\int_{S_0} e\,\Delta\varphi \ge 0$ for every $\varphi : \mathbb{C} \to \mathbb{R}$ such that:
+>    - $\varphi$ is $C^\infty$ and $\varphi \ge 0$;
+>    - $\varphi$ is periodic with period $2\pi i$;
+>    - the closed support of $\varphi$ lies in $\{\operatorname{Re} z \in K\}$ for some compact $K \subseteq J$.
+> 
+>    Here $\Delta$ is the standard Laplacian on $\mathbb{R}^2$.
+> 
+> **Second axiom.** Define the slice energy $s(t) = \int_{(0,2\pi]} e(t + i\psi)\,d\psi$ for $t \in \mathbb{R}$. This is a Bochner integral, so it is taken to be $0$ when $\psi \mapsto e(t+i\psi)$ is not integrable. The axiom asserts that there is a function $g : \mathbb{R} \to \mathbb{R}$ that is convex on $J$ and satisfies $s(t) = g(t)$ for a.e. $t \in J$.
 
 ### theorem: Along the divisor the normal-tube coordinates are complex linear
 
@@ -14392,9 +14384,15 @@ variable {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
 
 /-- A realization of the given unitary product chart by the normal exponential of the
 component inclusion. The radius is measured in the rescaled orthogonal frame. The
-upstream product-chart data does not itself name a Riemannian metric or an exponential. -/
+upstream product-chart data does not itself name a Riemannian metric or an exponential.
+`closedDiskCoordinates` records the small choice of radius in the output of
+`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset`.
+That theorem is in the library source but does not resolve in the imported environment,
+so the relevant output data are spelled out using its `PartialDiffeomorph` carrier.
+Closed-disk smoothness and the neighborhood property are not separate assumptions. -/
 structure UnitaryNormalTube.ExponentialRealization
-    [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
+    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
+    [T2Space A] [SecondCountableTopology A]
     [RiemannianBundle (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ × ℂ) ∞ (ℂ × ℂ)
       (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
@@ -14407,6 +14405,19 @@ structure UnitaryNormalTube.ExponentialRealization
       (show TangentSpace 𝓘(ℝ, ℂ × ℂ) y from Complex.I • (show ℂ × ℂ from w)) = inner ℝ v w
   scale : T.base x → ℝ
   scale_pos : ∀ b, 0 < scale b
+  embedding_closed : IsClosed (range embedding)
+  normalRank : Module.finrank ℝ ℂ = Module.finrank ℝ (ℂ × ℂ) - Module.finrank ℝ ℂ
+  closedDiskCoordinates :
+    letI := embedding.normalSpaceFiberBundle hn normalRank
+    let ν : D → Type := fun b => embedding.NormalSpace b hn
+    letI : RiemannianBundle ν := ⟨embedding.normalRiemannianMetric hn⟩
+    ∃ (Φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
+          (TotalSpace ℂ ν) A ∞)
+      (r : C^∞⟮𝓘(ℝ, ℂ), D; 𝓘(ℝ), ℝ⟯),
+      ⇑Φ = embedding.normalExp hn ∧ (∀ b, 0 < r b) ∧
+      {p : TotalSpace ℂ ν | ‖p.2‖ ≤ r p.proj} ⊆ Φ.source ∧
+      Φ.source ⊆ embedding.normalExpDomain hn ∧
+      ∀ b : T.base x, scale b ≤ r b.1
   normalFrame : ∀ b : T.base x, LinearIsometryEquiv (RingHom.id ℝ) ℂ ((embedding.tangentRange b.1 hn)ᗮ : Submodule ℝ _)
   normalFrame_complex : ∀ (b : T.base x) (w : ℂ),
     (show ℂ × ℂ from (normalFrame b (Complex.I * w) : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1))) =
@@ -14415,24 +14426,12 @@ structure UnitaryNormalTube.ExponentialRealization
     let p : TotalSpace ℂ (fun d => embedding.NormalSpace d hn) :=
       ⟨b.1, embedding.normalClass b.1 hn
         (↑(scale b • normalFrame b w) : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1))⟩
-    p ∈ embedding.normalExpDomain (P := ℂ) hn ∧
-      T.extendedChart x (b.1, w) = embedding.normalExp (P := ℂ) hn p
-
-axiom UnitaryNormalTube.closedProductChart_diffeomorphism
-    (T : UnitaryNormalTube D) (x : D) (Ω : Opens D)
-    (hΩ : (Ω : Set D) ⊆ T.base x) :
-    let F := T.extendedChart x
-    let K := (Ω : Set D) ×ˢ Metric.closedBall (0 : ℂ) 1
-    let V := F '' K
-    Set.BijOn F K V ∧ Set.MapsTo F.symm V K ∧
-      Set.LeftInvOn F.symm F K ∧ Set.RightInvOn F.symm F V ∧
-      ContMDiffOn (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ) ∞ F K ∧
-      ContMDiffOn 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ F.symm V ∧
-      ∀ b ∈ Ω, F (b, 0) = (b : A) ∧ V ∈ 𝓝 (b : A)
+    T.extendedChart x (b.1, w) = embedding.normalExp (P := ℂ) hn p
 
 axiom UnitaryNormalTube.closedProductChart_complexLinearAtZero
     [IsManifold 𝓘(ℂ, ℂ) ⊤ D] [IsManifold 𝓘(ℂ, ℂ × ℂ) ⊤ A]
     [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
+    [T2Space A] [SecondCountableTopology A]
     [RiemannianBundle (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ × ℂ) ∞ (ℂ × ℂ)
       (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
@@ -14498,69 +14497,46 @@ axiom UnitaryNormalTube.closedProductChart_derivatives_bounded
 
 Independent reading of the Lean statement:
 
-> Throughout, $A$ is a topological space with an atlas modelled on $\mathbb C^2=\mathbb C\times\mathbb C$, and $D\subseteq A$ is a subset with its own atlas modelled on $\mathbb C$. Nothing is assumed about how the two atlases fit together unless stated. $T$ is a "unitary normal tube" over $D$. This is a structure, and the only data it supplies that matter here are the following:
+> The development assumes two axioms here, and both are translated below. The first one also uses the auxiliary structure "exponential realization". Neither axiom involves the unspecified object $\mathrm{QPCompactification.normalTubes}$.
 > 
-> - For each $x\in D$ there is an open set $\mathrm{base}(x)\subseteq D$ containing $x$.
-> - There is a radius $\rho>1$.
-> - For each $x$ there is an "extended chart" $F_x$. This is a homeomorphism from the open set $\mathrm{base}(x)\times\{|w|<\rho\}\subseteq D\times\mathbb C$ onto an open subset of $A$. Both $F_x$ and its inverse $F_x^{-1}$ are real $C^\infty$ on their domains, with respect to the given atlases.
+> **Common setting.** $A$ is a topological space with an atlas modelled on $\mathbb C^2=\mathbb C\times\mathbb C$, and $D\subseteq A$ is a subset with an atlas modelled on $\mathbb C$. $T$ is a "unitary normal tube" over $D$. That is a large data structure; the only part used below is its family of extended charts. For each $x\in D$ there is an open set $\mathrm{base}(x)\subseteq D$ containing $x$ and a fixed radius $\rho>1$. The extended chart $\Phi_x$ is a homeomorphism from the open set $\mathrm{base}(x)\times\{|z|<\rho\}\subseteq D\times\mathbb C$ onto an open subset of $A$. It and its inverse are real $C^\infty$, and $\Phi_x(b,0)=b$ for $b\in\mathrm{base}(x)$. Off its domain, $\Phi_x$ (and any inverse map) is just some fixed, unspecified total function.
 > 
-> Outside its target, $F_x^{-1}$ means some fixed but meaningless extension. The block assumes three statements without proof; all three are given below, and the last one, $\texttt{closedProductChart\_derivatives\_bounded}$, is the final declaration.
-> 
-> **First axiom (closed product chart is a diffeomorphism).** Take any tube $T$, any $x\in D$, and any open $\Omega\subseteq D$ with $\Omega\subseteq\mathrm{base}(x)$. Put $F=F_x$, $K=\Omega\times\{|w|\le1\}$ and $V=F(K)$. Then:
-> 
-> - $F$ is a bijection from $K$ onto $V$, and $F^{-1}$ maps $V$ into $K$.
-> - $F^{-1}\circ F$ is the identity on $K$, and $F\circ F^{-1}$ is the identity on $V$.
-> - $F$ is real $C^\infty$ on $K$, where $D\times\mathbb C$ carries the product atlas.
-> - $F^{-1}$ is real $C^\infty$ on $V$.
-> - For every $b\in\Omega$, $F(b,0)=b$ and $V$ is a neighbourhood of $b$ in $A$.
-> 
-> No manifold-compatibility hypotheses are made here.
-> 
-> **The auxiliary structure.** The second axiom uses an "exponential realization" $R$ of $T$ at $x$. It exists only when $A$ is a real $C^\infty$ manifold carrying a smooth Riemannian metric on its tangent bundle. Its data are:
-> 
-> - A real $C^\infty$ embedding $e:D\to A$ that agrees pointwise with the inclusion.
-> - The metric is Hermitian: $\langle iv,iw\rangle=\langle v,w\rangle$ for all tangent vectors $v,w$ at any point, with tangent spaces identified with $\mathbb C^2$.
-> - A function $s:\mathrm{base}(x)\to\mathbb R$ with $s>0$.
-> - For each $b\in\mathrm{base}(x)$, a real linear isometry $\nu_b$ from $\mathbb C$ (standard inner product) onto the orthogonal complement $(\operatorname{im} de_b)^\perp$ of the tangent range of $e$ at $b$. It satisfies $\nu_b(iw)=i\,\nu_b(w)$.
-> - For every $b$ and every $|w|\le1$, the class of $s(b)\nu_b(w)$ in the normal space $T_bA/\operatorname{im}de_b$ lies in the domain of the normal exponential map. Moreover $F_x(b,w)$ equals the normal exponential of that class, that is, the Riemannian exponential at $b$ of its orthogonal representative.
-> 
-> **Second axiom (complex linearity at the zero section).** Assume:
-> 
-> - $D$ is a complex-analytic manifold of dimension 1 and $A$ is a complex-analytic manifold of dimension 2, and both are also real $C^\infty$ manifolds.
-> - $A$ carries a smooth Riemannian metric.
-> - $R$ is an exponential realization of $T$ at $x$.
-> - The inclusion $D\to A$ is complex differentiable.
+> **First axiom (closedProductChart_complexLinearAtZero).** Assume the following.
+> - $D$ and $A$ carry complex-analytic manifold structures (complex charts with analytic transitions), and the same atlases are also real $C^\infty$ manifold structures.
+> - $A$ is Hausdorff and second countable.
+> - The real tangent bundle of $A$ has a smooth Riemannian metric $\langle\cdot,\cdot\rangle$.
+> - $T$ is a unitary normal tube, $x\in D$, and $R$ is an "exponential realization" of $T$ at $x$. This is the following data:
+>   - a real smooth embedding $\iota:D\to A$ with $\iota(b)=b$ for all $b$ and closed image;
+>   - the requirement that the metric is Hermitian, i.e. $\langle iv,iw\rangle=\langle v,w\rangle$ for all tangent vectors $v,w$ (tangent spaces identified with $\mathbb C^2$);
+>   - a positive function $s$ on $\mathrm{base}(x)$;
+>   - a partial diffeomorphism $\Psi$ from the total space of the normal bundle of $\iota$ (with its induced metric) to $A$. It equals the normal exponential map of $\iota$, its source lies in that map's domain, and its source contains $\{p:\|p\|\le r(\pi p)\}$ for some smooth $r:D\to(0,\infty)$ with $s\le r$ on $\mathrm{base}(x)$;
+>   - for each $b\in\mathrm{base}(x)$, a real linear isometry $\nu_b$ from $\mathbb C$ onto the orthogonal complement of $\operatorname{im} d\iota_b$ that satisfies $\nu_b(iw)=i\,\nu_b(w)$;
+>   - the identity $\Phi_x(b,w)=\exp^\perp\big(\text{the normal class of }s(b)\,\nu_b(w)\big)$ for $|w|\le 1$.
+> - The inclusion $D\hookrightarrow A$ is holomorphic.
 > - $b\in\mathrm{base}(x)$.
 > 
-> Let $L$ be the real differential of $F_x$ at $(b,0)$, viewed as a real-linear map $\mathbb C^2\to\mathbb C^2$. Then:
+> Let $L$ be the real differential of $\Phi_x$ at $(b,0)$, written in the standard charts. This is a real-linear map $\mathbb C\times\mathbb C\to\mathbb C\times\mathbb C$. The axiom asserts three things:
+> 1. $L$ is invertible.
+> 2. $L(iv)=iL(v)$ for all $v\in\mathbb C^2$.
+> 3. There is an injective $\mathbb C$-linear map $N:\mathbb C\to\mathbb C^2$ with $N(w)=L(0,w)$ for all $w$, whose image equals the $\langle\cdot,\cdot\rangle$-orthogonal complement (viewed in $\mathbb C^2$) of the image of the differential of $\iota$ at $b$.
 > 
-> - $L$ is invertible.
-> - $L$ is complex linear: $L(iv)=iL(v)$ for all $v$.
-> - There is an injective complex-linear map $N:\mathbb C\to\mathbb C^2$ with $N(w)=L(0,w)$ for all $w$, whose image is exactly the metric orthogonal complement at $b$ of the tangent range of $R$'s embedding at $b$.
+> **Second axiom (closedProductChart_derivatives_bounded).** Again $D$ and $A$ carry both complex-analytic and real $C^\infty$ manifold structures; no metric or Hausdorff hypotheses are used. Assume the following.
+> - $T$ is a unitary normal tube, $x\in D$, and $\Omega\subseteq D$ is open.
+> - $c$ is a partial homeomorphism from an open subset of $D$ onto an open subset of $\mathbb C$, and $c$ and $c^{-1}$ are holomorphic on their domains.
+> - $a$ is a partial homeomorphism from an open subset of $A$ onto an open subset of $\mathbb C^2$, and $a$ and $a^{-1}$ are holomorphic on their domains.
+> - $\overline\Omega$ is compact and $\overline\Omega\subseteq\mathrm{base}(x)\cap\operatorname{dom}c$.
+> - $W\subseteq\operatorname{dom}a$ is compact.
 > 
-> **Third axiom (bounded derivatives in holomorphic coordinates).** Assume $D$ and $A$ are complex-analytic, and also real $C^\infty$, manifolds of dimensions 1 and 2. The data and hypotheses are:
+> Define the following, using the total functions throughout (including the inverses $c^{-1}$, $a^{-1}$, $\Phi_x^{-1}$):
+> - $U=\{(c(p),z): p\in\Omega,\ |z|\le1,\ \Phi_x(p,z)\in W\}\subseteq\mathbb C^2$;
+> - $F(z_1,z_2)=a\big(\Phi_x(c^{-1}(z_1),z_2)\big)$;
+> - $G(w)=(c(q_1),q_2)$, where $(q_1,q_2)=\Phi_x^{-1}(a^{-1}(w))$;
+> - $J(z)=dG_{F(z)}\circ(i\cdot)\circ dF_z$, where $d$ is the real Fréchet derivative, taken to be $0$ wherever the map is not differentiable.
 > 
-> - A tube $T$, a point $x\in D$, and an open set $\Omega\subseteq D$.
-> - A partial homeomorphism $c$ from $D$ to $\mathbb C$, holomorphic on its source, whose inverse is holomorphic on its target.
-> - A partial homeomorphism $a$ from $A$ to $\mathbb C^2$, holomorphic on its source, whose inverse is holomorphic on its target.
-> - $\overline\Omega$ is compact and $\overline\Omega\subseteq\mathrm{base}(x)\cap\operatorname{source}(c)$.
-> - A compact set $W\subseteq\operatorname{source}(a)$.
-> 
-> Define the set
-> $$U=\{(c(p),w): p\in\Omega,\ |w|\le1,\ F_x(p,w)\in W\}\subseteq\mathbb C^2,$$
-> and the maps $\Phi,\Gamma:\mathbb C^2\to\mathbb C^2$ by
-> $$\Phi(z_1,z_2)=a\big(F_x(c^{-1}(z_1),z_2)\big),\qquad \Gamma(u)=\big(c(q_1),q_2\big)\ \text{ where } (q_1,q_2)=F_x^{-1}(a^{-1}(u)).$$
-> These formulas are defined everywhere, with meaningless values outside the natural domains.
-> 
-> For $z\in\mathbb C^2$, let $J(z)$ be the real-linear map $\mathbb C^2\to\mathbb C^2$ given by
-> $$J(z)=D\Gamma(\Phi(z))\circ(i\cdot)\circ D\Phi(z).$$
-> Here $D$ is the real Fréchet derivative of a map $\mathbb C^2\to\mathbb C^2$, taken to be $0$ where the map is not differentiable.
-> 
-> The conclusion: for every $n\in\mathbb N$, each of the following three sets is bounded, where $D^n$ is the $n$-th iterated real Fréchet derivative of the globally defined function:
-> 
-> - $\{D^n\Phi(z): z\in U\}$;
-> - $\{D^n\Gamma(u): u\in\Phi(U)\}$;
-> - $\{D^nJ(z): z\in U\}$.
+> The axiom asserts that for every $n\in\mathbb N$, the $n$-th real iterated Fréchet derivative (as a multilinear map, with the same convention of $0$ at non-differentiable points) satisfies:
+> - $D^nF$ is bounded on $U$;
+> - $D^nG$ is bounded on $F(U)$;
+> - $D^nJ$ is bounded on $U$, where $J$ is viewed as a map into real-linear endomorphisms of $\mathbb C^2$.
 
 ### theorem: Smooth projective varieties are compact complex submanifolds of projective space
 
@@ -14591,25 +14567,44 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensio
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold (𝓘(ℂ, E)) ⊤ M]
   [ConnectedSpace M] {S : SmoothQuasiProjectiveStructure E M}
 
+/- The algebraic input: local homogeneous equations of the expected codimension
+with surjective cone Jacobian at the given complex point. -/
+open TauCeti Projectivization in
+axiom qpSmoothProjective_local_polynomial_rank (C : QPCompactification S) (hs : C.IsSmooth)
+    (x : C.analyticSpace) :
+    ∃ (d : ℕ) (_ : d ≤ C.N) (i : Fin (C.N + 1))
+      (V : TopologicalSpace.Opens (Projectivization ℂ (Fin (C.N + 1) → ℂ)))
+      (p : Fin (C.N - d) → MvPolynomial (Fin (C.N + 1)) ℂ)
+      (degrees : Fin (C.N - d) → ℕ),
+      (d : WithBot ℕ∞) = ringKrullDim (C.Xbar_alg.presheaf.stalk (C.kappa.symm x).point) ∧
+      (∀ j, (p j).IsHomogeneous (degrees j)) ∧
+      C.ambientMap x ∈ V ∧ (V : Set _) ⊆ affineOpen (K := ℂ) i ∧
+      (∀ z ∈ V, z ∈ qpProjectiveZeroLocus C.equations ↔ z ∈ complexProjectiveZeroLocus p) ∧
+      Function.Surjective (jacobiMatrixAt p (C.ambientMap x).rep).mulVec
+
+open TauCeti Projectivization in
+axiom qpProjective_local_slice_chart {n c : ℕ}
+    {Z : Set (Projectivization ℂ (Fin (n + 1) → ℂ))}
+    {L : Projectivization ℂ (Fin (n + 1) → ℂ)} {i : Fin (n + 1)}
+    {p : Fin c → MvPolynomial (Fin (n + 1)) ℂ} {degrees : Fin c → ℕ}
+    (V : TopologicalSpace.Opens (Projectivization ℂ (Fin (n + 1) → ℂ)))
+    (hV : L ∈ V) (hagree : ∀ z ∈ V, z ∈ Z ↔ z ∈ complexProjectiveZeroLocus p)
+    (hp : ∀ j, (p j).IsHomogeneous (degrees j)) (hL : L ∈ complexProjectiveZeroLocus p)
+    (hi : L ∈ affineOpen i) (hrank : Function.Surjective (jacobiMatrixAt p L.rep).mulVec) :
+    let e := (complexProjectiveZeroLocusSliceChart hp hL hi hrank).restrOpen (V : Set _) V.isOpen
+    L ∈ e.source ∧
+      IsSliceChart e
+        ((Set.univ : Set (Fin (n - Fintype.card (Fin c)) → ℂ)) ×ˢ ({0} : Set (Fin c → ℂ))) Z ∧
+      ContMDiffOn 𝓘(ℂ, Fin n → ℂ)
+        𝓘(ℂ, (Fin (n - Fintype.card (Fin c)) → ℂ) × (Fin c → ℂ)) ω e e.source ∧
+      ContMDiffOn 𝓘(ℂ, (Fin (n - Fintype.card (Fin c)) → ℂ) × (Fin c → ℂ))
+        𝓘(ℂ, Fin n → ℂ) ω e.symm e.target
+
 axiom qpSmoothProjective_submanifold (C : QPCompactification S) (hs : C.IsSmooth)
     (x : C.analyticSpace) :
     ∃ c : QPProjectiveSubmanifoldChart C.N (qpProjectiveZeroLocus C.equations),
       C.ambientMap x ∈ c.U ∧
       (c.dim : WithBot ℕ∞) = ringKrullDim (C.Xbar_alg.presheaf.stalk (C.kappa.symm x).point)
-
-axiom qpSmoothProjective_local_polynomial_rank (C : QPCompactification S) (hs : C.IsSmooth)
-    (x : C.analyticSpace) :
-    ∃ (d : ℕ) (_ : d ≤ C.N) (i : Fin (C.N + 1))
-      (V : TopologicalSpace.Opens (Fin C.N → ℂ))
-      (p : Fin (C.N - d) → MvPolynomial (Fin C.N) ℂ),
-      let a := Projectivization.affineOpenPartialHomeomorph (K := ℂ) i
-      let F : (Fin C.N → ℂ) → (Fin (C.N - d) → ℂ) := fun z j => MvPolynomial.eval z (p j)
-      (d : WithBot ℕ∞) = ringKrullDim (C.Xbar_alg.presheaf.stalk (C.kappa.symm x).point) ∧
-      C.ambientMap x ∈ a.source ∧ a (C.ambientMap x) ∈ V ∧ (V : Set _) ⊆ a.target ∧
-      (∀ z ∈ V, a.symm z ∈ qpProjectiveZeroLocus C.equations ↔ F z = 0) ∧
-      Module.finrank ℂ (LinearMap.range
-        (mfderiv (𝓘(ℂ, Fin C.N → ℂ)) (𝓘(ℂ, Fin (C.N - d) → ℂ)) F
-          (a (C.ambientMap x))).toLinearMap) = C.N - d
 
 set_option maxHeartbeats 1600000 in
 axiom qpSmoothProjective_holomorphic_iff (C : QPCompactification S) (hs : C.IsSmooth)
@@ -14623,49 +14618,32 @@ axiom qpSmoothProjective_holomorphic_iff (C : QPCompactification S) (hs : C.IsSm
 
 Independent reading of the Lean statement:
 
-> Setting and notation. $M$ is a connected complex manifold modelled on a finite-dimensional complex normed space $E$. $S$ is a smooth quasi-projective structure on $M$. This means: an integral scheme $X$ that is smooth and quasi-projective over $\operatorname{Spec}\mathbb C$; a bijection $\iota$ from $M$ to the set of $\mathbb C$-points of $X$ (sections of $X\to\operatorname{Spec}\mathbb C$); and the compatibility conditions in the definition (Zariski-open sets pull back to open sets, regular functions pull back to holomorphic functions, local algebraic coordinates exist).
+> Throughout, $\mathbb P^n$ means the projectivization of $\mathbb C^{n+1}$, i.e. the space of complex lines in $\mathbb C^{n+1}$. It has the complex manifold structure modeled on $\mathbb C^n$ that the library supplies; going by the library source, this is the standard atlas of affine charts. "Holomorphic" below means complex-differentiable (or complex-smooth) in the sense of manifolds.
 > 
-> $C$ is compactification data for $S$. It consists of:
-> - a dense compactification $j: X\hookrightarrow \bar X$ (an open immersion over $\mathbb C$), with $\bar X$ reduced and projective over $\mathbb C$;
-> - a closed immersion $\bar X\to\mathbb P^N_{\mathbb C}$ over $\mathbb C$;
-> - homogeneous polynomials $f_1,\dots,f_m\in\mathbb C[x_0,\dots,x_N]$ that generate the ideal of this embedding;
-> - a bijection $\kappa$ from the $\mathbb C$-points of $\bar X$ to $Z=\{[v]\in\mathbb P^N(\mathbb C): f_a(v)=0 \text{ for all } a\}$;
-> - the remaining compatibility fields of the definition.
+> **Setup.** $M$ is a connected complex manifold modeled on a finite-dimensional complex normed space $E$. It comes with a structure $S$ that identifies $M$, as a set, with the $\mathbb C$-points of an integral, smooth, quasi-projective $\mathbb C$-scheme $X$. The identification satisfies some compatibilities: preimages of Zariski opens are open, regular functions are holomorphic, and there are local algebraic coordinates.
 > 
-> $Z$ carries the subspace topology, and "the ambient map" is just the inclusion $Z\subseteq\mathbb P^N(\mathbb C)$. $\mathbb P^n(\mathbb C)$ is a complex manifold through its $n+1$ standard affine charts. The $i$-th chart $a_i$ is defined on $\{v_i\neq 0\}$, has image all of $\mathbb C^n$, and sends $[v]$ to the ratios $v_k/v_i$ ($k\neq i$), listed in increasing order of $k$. "$C$ is smooth" means $\bar X$ is smooth over $\mathbb C$. For $x\in Z$, let $\delta(x)\in\{-\infty\}\cup\mathbb N\cup\{\infty\}$ be the Krull dimension of the local ring of $\bar X$ at the scheme point underlying the $\mathbb C$-point $\kappa^{-1}(x)$.
+> $C$ is a compactification datum for $S$, consisting of:
+> - a dense compactification $X \hookrightarrow \overline X$ with $\overline X$ reduced and projective over $\mathbb C$;
+> - a closed immersion $\overline X \to \mathbb P^N$ over $\mathbb C$;
+> - finitely many homogeneous polynomials $f_1,\dots,f_m \in \mathbb C[x_0,\dots,x_N]$ that generate the ideal of the embedding.
 > 
-> Submanifold chart. For $Z\subseteq\mathbb P^n(\mathbb C)$, a "submanifold chart" for $Z$ consists of:
-> - a natural number $d\le n$;
-> - an open set $U\subseteq\mathbb P^n(\mathbb C)$ and an open set $V\subseteq\mathbb C^n$;
-> - a biholomorphism $\varphi:U\to V$ (a complex $C^\infty$ diffeomorphism, with $U$ an open submanifold);
-> - an open partial homeomorphism $\psi$ from $Z$ to $\mathbb C^d$, whose image is only required to be open.
+> Let $Z = \{f_1=\dots=f_m=0\} \subseteq \mathbb P^N$ be their common zero locus, with the subspace topology; this is $C$'s "analytic space". The datum also contains a bijection from the $\mathbb C$-points of $\overline X$ onto $Z$, plus further compatibility conditions not used here. $C$ is holomorphic on a map $a: B \to Z$ when the composite $B \to Z \hookrightarrow \mathbb P^N$ is complex-differentiable as a map of manifolds.
 > 
-> These must satisfy:
-> - for every $u\in U$: $u\in Z$ if and only if $\varphi(u)_k=0$ for every coordinate index $k$ with $d\le k\le n-1$ (indices $0,\dots,n-1$);
-> - the domain of $\psi$ is exactly $Z\cap U$;
-> - for $z\in Z\cap U$ and $k<d$: $\psi(z)_k=\varphi(z)_k$.
+> **Projective submanifold chart.** Fix $n$ and a subset $Z \subseteq \mathbb P^n$. A chart for $Z$ consists of:
+> - an integer $d \le n$;
+> - an open set $U \subseteq \mathbb P^n$ and an open set $V \subseteq \mathbb C^n$;
+> - a holomorphic (complex $C^\infty$) diffeomorphism $\phi: U \to V$ such that, for $u \in U$, we have $u \in Z$ exactly when the coordinates $\phi(u)_j$ vanish for all $j$ with $d \le j < n$;
+> - a partial homeomorphism $\psi$ from $Z$ to $\mathbb C^d$ with open source and open target, whose source is exactly $Z \cap U$, and which on that source is given by the first $d$ coordinates of $\phi$: $\psi(z) = (\phi(z)_0,\dots,\phi(z)_{d-1})$.
 > 
-> The statement contains three axioms. All three assume that $C$ is smooth.
+> **The axiom.** Assume $\overline X$ is smooth over $\mathbb C$. Let $F$ be any finite-dimensional complex normed space, $B$ any complex manifold modeled on $F$ (no connectedness or other conditions), and $f: B \to Z$ any map. Then the following are equivalent:
 > 
-> Axiom 1. For every $x\in Z$ there is a submanifold chart for $Z\subseteq\mathbb P^N(\mathbb C)$ such that $x\in U$ and its number $d$ equals $\delta(x)$.
+> (i) $f$ is continuous, and for every chart $(d,U,V,\phi,\psi)$ of $Z \subseteq \mathbb P^N$ as above, the map $b \mapsto \psi(f(b)) \in \mathbb C^d$ is complex-differentiable at every point of $f^{-1}(Z \cap U)$, taken within that set.
 > 
-> Axiom 2. For every $x\in Z$ there exist:
-> - a natural number $d\le N$;
-> - an index $i\in\{0,\dots,N\}$;
-> - an open set $V\subseteq\mathbb C^N$;
-> - polynomials $p_1,\dots,p_{N-d}\in\mathbb C[z_1,\dots,z_N]$, which define $F=(p_1,\dots,p_{N-d}):\mathbb C^N\to\mathbb C^{N-d}$.
+> (ii) The composite $B \to Z \hookrightarrow \mathbb P^N$ is complex-differentiable everywhere on $B$, as a map into the complex manifold $\mathbb P^N$.
 > 
-> These satisfy:
-> - $d=\delta(x)$;
-> - the $i$-th homogeneous coordinate of $x$ is nonzero;
-> - $a_i(x)\in V$;
-> - $V$ lies in the image of $a_i$ (automatic, since that image is $\mathbb C^N$);
-> - for every $z\in V$: $a_i^{-1}(z)\in Z$ if and only if $F(z)=0$;
-> - the complex derivative $DF(a_i(x)):\mathbb C^N\to\mathbb C^{N-d}$ has rank exactly $N-d$, so it is surjective.
-> 
-> Axiom 3. Let $B$ be any complex manifold modelled on a finite-dimensional complex normed space, and let $f:B\to Z$ be any map. The following are equivalent:
-> - (a) $f$ is continuous, and for every submanifold chart $(d,U,V,\varphi,\psi)$ for $Z\subseteq\mathbb P^N(\mathbb C)$, the map $b\mapsto\psi(f(b))\in\mathbb C^d$ is holomorphic on $f^{-1}(Z\cap U)$. Here "holomorphic on" means complex-differentiable within that set at each of its points, which includes continuity within the set.
-> - (b) The composite $B\xrightarrow{f}Z\subseteq\mathbb P^N(\mathbb C)$ is holomorphic everywhere, for the standard manifold structure on $\mathbb P^N(\mathbb C)$.
+> Two features of the statement:
+> - Condition (i) quantifies over all such charts, of any dimension $d$. No chart is required to have $d$ equal to the local dimension of $\overline X$.
+> - No such chart is assumed to exist. The existence of charts around each point is a separate axiom in the same file, which this one does not use.
 
 ### theorem: Near a point of negative curvature a Riemannian manifold is locally CAT(−κ)
 
