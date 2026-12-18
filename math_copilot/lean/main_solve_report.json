@@ -365,12 +365,12 @@
       "statement_sha": "b2591f32520100f6"
     }
   ],
-  "store_read_at": 1797548873.2390072,
+  "store_read_at": 1797550732.0740383,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4693 declaration(s) replayed through the kernel in 91s",
+  "final_assembly_kernel": "4695 declaration(s) replayed through the kernel in 89s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4323,
+    "declarations": 4325,
     "count": 366,
     "beyond_standard": [
       {

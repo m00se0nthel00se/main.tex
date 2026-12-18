@@ -1697,6 +1697,14 @@ theorem sectionEnergy_union (p : Mt → M)
     ∃ e : ℝ≥0∞, sectionEnergy I p heq hf hF V = e :=
   ⟨sectionEnergy I p heq hf hF V, rfl⟩
 
+/-- Transport of the energy density along equalities of the region and of the map
+(proof irrelevance of the Sobolev hypothesis). -/
+theorem ksEnergyDensity_congr_region_map {U U' : Set Mt} {f₁ f₂ : Mt → Z} (hU : U = U')
+    (hff : f₁ = f₂) (h₁ : HasLocallyFiniteKSEnergy I U f₁)
+    (h₂ : HasLocallyFiniteKSEnergy I U' f₂) :
+    ksEnergyDensity I h₁ = ksEnergyDensity I h₂ := by
+  subst hU; subst hff; rfl
+
 /-- Deck isometries are smooth diffeomorphisms preserving the Riemannian
 inner product on each tangent space. The domain conformal identity with
 factor one and target isometry invariance give the a.e. identity. -/
@@ -1707,7 +1715,49 @@ theorem ksEnergyDensity_ae_deck_invariant
       (∀ x, φ x = g • x) ∧ ∀ (x : Mt) (v w : TangentSpace I x),
         inner ℝ (mfderiv I I φ x v) (mfderiv I I φ x w) = inner ℝ v w)
     (g : G) :
-    (fun x => ksEnergyDensity I hf (g • x)) =ᵐ[riemannianVolume I Mt] ksEnergyDensity I hf := sorry
+    (fun x => ksEnergyDensity I hf (g • x)) =ᵐ[riemannianVolume I Mt] ksEnergyDensity I hf := by
+  obtain ⟨φ, hφ, hiso⟩ := hdeck g
+  have hfφ : f ∘ ⇑φ = ⇑(ρ g) ∘ f := by
+    funext x
+    simp only [Function.comp_apply, hφ x, heq g x]
+  obtain ⟨hcomp, hcomp_ae⟩ := ksPullbackTensor_comp_domain_conformal I I hf φ (fun _ => (1 : ℝ))
+    (fun _ => one_pos) (fun x v w => by simp only [hiso x v w, one_mul])
+  obtain ⟨hi, hi_ae⟩ := ksPullbackTensor_comp_target_isometry I hf (ρ g)
+  have hU : (⇑φ ⁻¹' Set.univ : Set Mt) = Set.univ := Set.preimage_univ
+  have hdens : ksEnergyDensity I hcomp = ksEnergyDensity I hi :=
+    ksEnergyDensity_congr_region_map I hU hfφ hcomp hi
+  have hμ : (riemannianVolume I Mt).restrict (⇑φ ⁻¹' Set.univ) = riemannianVolume I Mt := by
+    rw [hU, Measure.restrict_univ]
+  rw [hμ] at hcomp_ae
+  rw [Measure.restrict_univ] at hi_ae
+  filter_upwards [hcomp_ae, hi_ae] with x hx1 hx2
+  have hx1' : ksEnergyDensity I hcomp x = ksEnergyDensity I hf (φ x) := by simpa using hx1
+  have hx3 : ksEnergyDensity I hi x = ksEnergyDensity I hf x := by
+    simp only [ksEnergyDensity, hx2]
+  show ksEnergyDensity I hf (g • x) = ksEnergyDensity I hf x
+  calc ksEnergyDensity I hf (g • x) = ksEnergyDensity I hf (φ x) := by rw [hφ x]
+    _ = ksEnergyDensity I hcomp x := hx1'.symm
+    _ = ksEnergyDensity I hi x := by rw [hdens]
+    _ = ksEnergyDensity I hf x := hx3
+
+open scoped Pointwise
+
+/-- Two fundamental domains give the same set integral of a function that is only
+almost everywhere invariant under each group element (Mathlib's
+`IsFundamentalDomain.setLIntegral_eq` asks for everywhere invariance). -/
+theorem isFundamentalDomain_setLIntegral_eq_of_ae_smul_invariant
+    {Γ : Type*} [Group Γ] {α : Type*} [MulAction Γ α] [MeasurableSpace α]
+    {μ : Measure α} [Countable Γ] [MeasurableConstSMul Γ α] [SMulInvariantMeasure Γ α μ]
+    {s t : Set α} (hs : IsFundamentalDomain Γ s μ) (ht : IsFundamentalDomain Γ t μ)
+    (u : α → ℝ≥0∞) (hu : ∀ γ : Γ, (fun x => u (γ • x)) =ᵐ[μ] u) :
+    ∫⁻ x in s, u x ∂μ = ∫⁻ x in t, u x ∂μ :=
+  calc
+    ∫⁻ x in s, u x ∂μ = ∑' γ : Γ, ∫⁻ x in s ∩ γ • t, u x ∂μ := ht.setLIntegral_eq_tsum _ _
+    _ = ∑' γ : Γ, ∫⁻ x in γ • t ∩ s, u (γ⁻¹ • x) ∂μ := by
+      refine tsum_congr fun γ => ?_
+      rw [Set.inter_comm s (γ • t)]
+      exact (lintegral_congr_ae (ae_restrict_of_ae (hu γ⁻¹))).symm
+    _ = ∫⁻ x in t, u x ∂μ := (hs.setLIntegral_eq_tsum' _ _).symm
 
 /-- Independence of the fundamental domain. Replace the density by zero on the
 invariant null set of orbits on which it is not constant. The indicator of the
@@ -1725,7 +1775,30 @@ theorem sectionEnergy_eq_of_fundamentalDomain [MeasurableSpace M]
     {F F' : Set Mt} (hF : IsFundamentalDomain G F (riemannianVolume I Mt))
     (hF' : IsFundamentalDomain G F' (riemannianVolume I Mt))
     {V : Set M} (hV : MeasurableSet V) :
-    sectionEnergy I p heq hf hF V = sectionEnergy I p heq hf hF' V := sorry
+    sectionEnergy I p heq hf hF V = sectionEnergy I p heq hf hF' V := by
+  have hpV : MeasurableSet (p ⁻¹' V) := hp hV
+  let d : Mt → ℝ≥0∞ := (p ⁻¹' V).indicator fun x => ENNReal.ofReal (ksEnergyDensity I hf x)
+  have hd : ∀ g : G, (fun x => d (g • x)) =ᵐ[riemannianVolume I Mt] d := by
+    intro g
+    filter_upwards [ksEnergyDensity_ae_deck_invariant I heq hf hdeck g] with x hx
+    have hx' : ksEnergyDensity I hf (g • x) = ksEnergyDensity I hf x := hx
+    have hmem : g • x ∈ p ⁻¹' V ↔ x ∈ p ⁻¹' V := by
+      show p (g • x) ∈ V ↔ p x ∈ V
+      rw [hpdeck g x]
+    show d (g • x) = d x
+    by_cases hxV : x ∈ p ⁻¹' V
+    · simp only [d, Set.indicator]
+      rw [if_pos (hmem.2 hxV), if_pos hxV, hx']
+    · simp only [d, Set.indicator]
+      rw [if_neg (fun h => hxV (hmem.1 h)), if_neg hxV]
+  have h1 : ∀ S : Set Mt,
+      ksEnergy I hf (p ⁻¹' V ∩ S) = ∫⁻ x in S, d x ∂(riemannianVolume I Mt) := by
+    intro S
+    simp only [ksEnergy, d]
+    exact (setLIntegral_indicator hpV _).symm
+  show ksEnergy I hf (p ⁻¹' V ∩ F) = ksEnergy I hf (p ⁻¹' V ∩ F')
+  rw [h1 F, h1 F']
+  exact isFundamentalDomain_setLIntegral_eq_of_ae_smul_invariant hF hF' d hd
 end
 
 /-! NODE
