@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 50
   },
-  "closed": 16,
+  "closed": 17,
   "goal_denominator": 22,
-  "percent_closed": 72.7,
+  "percent_closed": 77.3,
   "gradable": 22,
-  "percent_of_gradable": 72.7,
+  "percent_of_gradable": 77.3,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 28,
@@ -51,7 +51,7 @@
     },
     {
       "source_id": "def_section_energy_open",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "0f673616693fada9"
@@ -372,12 +372,12 @@
       "statement_sha": "b2591f32520100f6"
     }
   ],
-  "store_read_at": 1797636746.0179195,
+  "store_read_at": 1797676802.73469,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4415 declaration(s) replayed through the kernel in 108s",
+  "final_assembly_kernel": "4418 declaration(s) replayed through the kernel in 99s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4050,
+    "declarations": 4053,
     "count": 361,
     "beyond_standard": [
       {

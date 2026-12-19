@@ -6,7 +6,7 @@ The formalization covers **255** statements: 97 from your document and 158 suppo
 
 **179** of the 255 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-**Proofs: 16/22 goal statements fully proved (72.7%).**
+**Proofs: 17/22 goal statements fully proved (77.3%).**
 
 *Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
 
@@ -121,7 +121,7 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **The truncated energy excess is nondecreasing and converges to J\_0** (`lemma_prose_609c1e573e`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Support and convergence of the cutoffs χ\_N** (`lemma_prose_bd959cfd21`) — lemma, from your paper. **proved: every obligation closed and verified**
 - **Distance between two sections descends** (`lemma_prose_b95425835d`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
-- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Energy of a section over a region, for maps of locally finite energy on an invar** (`def_section_energy_open`) — definition, added to support the formalization. **proved: every obligation closed and verified**
 - **Reduction of the antiholomorphic case to the holomorphic one** (`remark_d6dc6eb3c7`) — lemma, from your paper. **formal statement drafted; not yet verified**
 
 ## Added nodes assumed as background
