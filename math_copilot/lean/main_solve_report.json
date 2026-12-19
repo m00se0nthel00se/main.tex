@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 50
   },
-  "closed": 14,
+  "closed": 16,
   "goal_denominator": 22,
-  "percent_closed": 63.6,
+  "percent_closed": 72.7,
   "gradable": 22,
-  "percent_of_gradable": 63.6,
+  "percent_of_gradable": 72.7,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 28,
@@ -170,7 +170,7 @@
     },
     {
       "source_id": "theorem_modified_bochner",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "99431bfe9dc40198"
@@ -338,7 +338,7 @@
     },
     {
       "source_id": "lemma_rank_three",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "06ce9a019a507684"
@@ -372,12 +372,12 @@
       "statement_sha": "b2591f32520100f6"
     }
   ],
-  "store_read_at": 1797635187.6007335,
+  "store_read_at": 1797636746.0179195,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4279 declaration(s) replayed through the kernel in 81s",
+  "final_assembly_kernel": "4415 declaration(s) replayed through the kernel in 108s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 3914,
+    "declarations": 4050,
     "count": 361,
     "beyond_standard": [
       {

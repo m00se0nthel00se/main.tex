@@ -6,7 +6,7 @@ The formalization covers **255** statements: 97 from your document and 158 suppo
 
 **179** of the 255 statements have a formal Lean statement that has been drafted and verified to elaborate against the Lean library.
 
-**Proofs: 14/22 goal statements fully proved (63.6%).**
+**Proofs: 16/22 goal statements fully proved (72.7%).**
 
 *Some statements have been redrafted since that proving run. The numbers above refer to the earlier draft; below, a proof status is kept only where the statement is unchanged, and changed statements are marked for re-proving.*
 
@@ -38,7 +38,7 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Energy estimates at crossings of the divisor** (`theorem_crossings`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **The harmonic section lies smoothly in one invariant stratum** (`lemma_surface_stratum`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Strongly nonpositive / strongly negative curvature in the sense of Siu** (`definition_siu`) — definition, from your paper. **formalized; no proof obligations remain open**
-- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Modified Bochner identity (Siu–Mochizuki form)** (`theorem_modified_bochner`) — theorem, from your paper. **proved: every obligation closed and verified**
 - **Cutoff estimate for the Bochner boundary term** (`lemma_cutoff`) — lemma, from your paper. **formal statement drafted; not yet verified**
 - **Pluriharmonicity on quasiprojective surfaces** (`proposition_surface_pluri`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Energy estimate on disks transverse to the divisor** (`lemma_transverse_disk`) — lemma, from your paper. **formal statement drafted; not yet verified**
@@ -58,7 +58,7 @@ Every statement carrying its own proof obligations, in blueprint order: what it 
 - **Nonvanishing local-coefficient cohomology forces high rank** (`lemma_highrank`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **Top cohomology of 𝓜' with regular-representation coefficients is nonzero** (`lemma_hol_local_cohomology`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The standing map has real rank at least 4g-5 somewhere** (`lemma_u_is_high_rank`) — lemma, from your paper. **formal statement drafted; not yet verified**
-- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
+- **Siu's pointwise argument at rank at least three** (`lemma_rank_three`) — lemma, from your paper. **proved: every obligation closed and verified**
 - **The holomorphic homotopy equivalence is proper** (`proposition_proper`) — theorem, from your paper. **formal statement drafted; not yet verified**
 - **Maximality plus Kobayashi hyperbolicity gives properness** (`lemma_maxproper`) — lemma, from your paper. **formal statement drafted and verified; the proof has not had a real attempt yet (blocked by open statements it depends on)**
 - **The standing map is an algebraic isomorphism** (`proposition_algebraicmorphism`) — theorem, from your paper. **formal statement drafted; not yet verified**
