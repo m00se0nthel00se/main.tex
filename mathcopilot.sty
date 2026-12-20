@@ -56,6 +56,12 @@
 % statement stands out wherever the paper is read. Escaped like a note.
 \newcommand{\SetAgentMargin}[2]{\csgdef{autof@margin@#1}{#2}}
 
+% Per-label question note (owner, 2026-12-19). At a statement MathCopilot has an open question
+% about (a lower severity than a suspected mistake: nothing is frozen), the server writes
+% \SetAgentQuestion{label}{text}: a plain sentence saying so and the number of the question
+% in the report, set in grey in the margin. Escaped like a note.
+\newcommand{\SetAgentQuestion}[2]{\csgdef{autof@question@#1}{#2}}
+
 % Safely input the status file if it exists. Catcodes for _ and : are neutralised so
 % labels and URLs survive verbatim. The `#L<line>` fragment is assembled here in TeX
 % (via \#) rather than in the .tex file, so the generated file never contains a `#`.
@@ -110,6 +116,16 @@
     \fi
 }
 
+% The margin note of an open question: grey, whatever the marker.
+\newcommand{\mathcopilot@question}[1]{%
+    \ifmmode\else
+        \ifcsdef{autof@question@#1}{%
+            \marginnote{\footnotesize\raggedright\color{gray}%
+                \textbf{MathCopilot:} \csuse{autof@question@#1}}%
+        }{}%
+    \fi
+}
+
 % Optional argument, e.g. \autolabel[background]{X}: options are read by the MathCopilot
 % pipeline (`background` = "this statement may be assumed rather than proved"; `force` =
 % "proceed even though MathCopilot flagged this statement as a suspected error");
@@ -120,6 +136,7 @@
         \ifcsdef{autof@status@#2}{%
             \edef\currentstatus{\csuse{autof@status@#2}}%
             \mathcopilot@render{\currentstatus}{#2}%
+            \mathcopilot@question{#2}%
         }{}%
     \fi
 }
