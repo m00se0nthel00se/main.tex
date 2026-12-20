@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 21,
+  "closed": 22,
   "goal_denominator": 83,
-  "percent_closed": 25.3,
+  "percent_closed": 26.5,
   "gradable": 83,
-  "percent_of_gradable": 25.3,
+  "percent_of_gradable": 26.5,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -464,7 +464,7 @@
     },
     {
       "source_id": "lemma_hol_local_cohomology",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "06f8f074b2a92c60"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797807516.4349692,
+  "store_read_at": 1797809120.5076342,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4953 declaration(s) replayed through the kernel in 95s",
+  "final_assembly_kernel": "4960 declaration(s) replayed through the kernel in 131s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4602,
+    "declarations": 4609,
     "count": 347,
     "beyond_standard": [
       {
