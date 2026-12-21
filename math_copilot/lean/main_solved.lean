@@ -23386,7 +23386,8 @@ theorem curveFinsetUltrafilter_eq (ι : Type*) :
 
 theorem curveFinsetUltrafilter_tail (ι : Type*) (s : Finset ι) :
     {t : Finset ι | s ⊆ t} ∈ (curveFinsetUltrafilter ι : Filter (Finset ι)) := by
-  sorry
+  rw [curveFinsetUltrafilter_eq]
+  exact Ultrafilter.of_le (atTop : Filter (Finset ι)) (eventually_ge_atTop s)
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold (𝓘(ℂ, E)) ⊤ M]
@@ -23535,7 +23536,10 @@ theorem curveUltrafilterObjective_tendsto (c : CurveIndex Q)
     Filter.Tendsto
       (fun s => dist h (curveCompatibleFamily D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ hproper hbase s c) ^ 2)
       (curveFinsetUltrafilter (CurveIndex Q) : Filter (Finset (CurveIndex Q)))
-      (𝓝 (curveUltrafilterObjective D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ hproper hbase c h)) := sorry
+      (𝓝 (curveUltrafilterObjective D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ hproper hbase c h)) :=
+  (curveHarmonic_ultrafilter_minimizer (D c) (U c) (hmetric c) (hdeck c)
+    (curveFinsetUltrafilter (CurveIndex Q))
+    (fun s => curveCompatibleFamily D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ hproper hbase s c)).1 h
 
 /-- On each curve, minimize the ultrafilter limit of squared distances to the chosen sections. -/
 noncomputable def curveUltrafilterSection (c : CurveIndex Q) :
