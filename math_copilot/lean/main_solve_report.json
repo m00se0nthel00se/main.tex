@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 22,
+  "closed": 23,
   "goal_denominator": 83,
-  "percent_closed": 26.5,
+  "percent_closed": 27.7,
   "gradable": 83,
-  "percent_of_gradable": 26.5,
+  "percent_of_gradable": 27.7,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -310,7 +310,7 @@
     },
     {
       "source_id": "lemma_prose_083b0547b6",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "01f38797bb1c3fa8"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797809120.5076342,
+  "store_read_at": 1797832841.6313946,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4960 declaration(s) replayed through the kernel in 131s",
+  "final_assembly_kernel": "4965 declaration(s) replayed through the kernel in 303s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4609,
+    "declarations": 4614,
     "count": 347,
     "beyond_standard": [
       {
