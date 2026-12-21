@@ -341,7 +341,7 @@
       "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "e7b7f5c8291ff88a"
+      "statement_sha": "040fe00432f7f9ee"
     },
     {
       "source_id": "lemma_compatible_family",
@@ -362,7 +362,7 @@
       "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "78928ed35284c392"
+      "statement_sha": "9c506d5eb799916d"
     },
     {
       "source_id": "lemma_disk_lifting",
@@ -603,13 +603,13 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797857151.3466685,
+  "store_read_at": 1797882872.216941,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4970 declaration(s) replayed through the kernel in 124s",
+  "final_assembly_kernel": "4979 declaration(s) replayed through the kernel in 71s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4619,
-    "count": 347,
+    "declarations": 4626,
+    "count": 349,
     "beyond_standard": [
       {
         "name": "Curve.disjoint_symm",

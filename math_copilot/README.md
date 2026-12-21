@@ -2,11 +2,10 @@
 This folder is written by the MathCopilot server on each run; manual edits here are
 overwritten. Files:
 
-- `report.tex` — the formalization report: the status of every statement, each background
-  assumption beside an independent plain-language reading of its Lean, and the risk
-  report. Compiles standalone: `lualatex report.tex` (xelatex also works). It is
-  typeset here before you receive it; in the rare case that it will not compile, the
-  same report is written as `report.md` instead.
+- `report.pdf` — the formalization report: the status of every statement, each background
+  assumption beside an independent plain-language reading of its Lean, and the caveats.
+  The same report, with the latest status and buttons to answer its questions, is on
+  your MathCopilot dashboard.
 - `autoformalization_status.tex` — feeds the status markers next to your `\autolabel`
   marks in the compiled paper. Read automatically by `mathcopilot.sty`; not for humans.
 - `lean/<doc>_blueprint.lean` — the formalized blueprint of your paper: every statement
@@ -23,7 +22,7 @@ overwritten. Files:
       lake build
 
 `<doc>` is the .tex file each blueprint came from; a project with one paper has one of
-each, and a single `report.tex`.
+each, and a single `report.pdf`.
 
 ## Libraries
 
