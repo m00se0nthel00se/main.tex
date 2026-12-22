@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 26,
+  "closed": 27,
   "goal_denominator": 83,
-  "percent_closed": 31.3,
+  "percent_closed": 32.5,
   "gradable": 83,
-  "percent_of_gradable": 31.3,
+  "percent_of_gradable": 32.5,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -499,7 +499,7 @@
     },
     {
       "source_id": "lemma_maxproper",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "e1edc936f47ef650"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797882872.216941,
+  "store_read_at": 1797914679.3309991,
   "final_assembly": "pass",
-  "final_assembly_kernel": "4979 declaration(s) replayed through the kernel in 71s",
+  "final_assembly_kernel": "5017 declaration(s) replayed through the kernel in 77s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4626,
+    "declarations": 4664,
     "count": 349,
     "beyond_standard": [
       {
