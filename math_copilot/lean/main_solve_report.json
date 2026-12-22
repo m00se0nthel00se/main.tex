@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 27,
+  "closed": 28,
   "goal_denominator": 83,
-  "percent_closed": 32.5,
+  "percent_closed": 33.7,
   "gradable": 83,
-  "percent_of_gradable": 32.5,
+  "percent_of_gradable": 33.7,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -429,7 +429,7 @@
     },
     {
       "source_id": "lemma_prose_6c116ae380",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "6dbd5e475bb444a3"
@@ -603,9 +603,9 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797914679.3309991,
+  "store_read_at": 1797919063.5829957,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5017 declaration(s) replayed through the kernel in 77s",
+  "final_assembly_kernel": "5017 declaration(s) replayed through the kernel in 73s",
   "final_assembly_axioms": {
     "status": "axioms",
     "declarations": 4664,
@@ -741,7 +741,10 @@
         "name": "IsPseudoAnosov.ncard_fixedBy",
         "module": "ChallengeDeps",
         "used_by": [
-          "IsPseudoAnosov.ncard_fixedBy"
+          "IsIndependentPseudoAnosovPair.exists_powers_mem_of_finiteIndex",
+          "IsPseudoAnosov.ncard_fixedBy",
+          "mcg_finiteIndex_isSufficientlyLarge",
+          "Subgroup.IsSufficientlyLarge.of_finiteIndex"
         ]
       },
       {
