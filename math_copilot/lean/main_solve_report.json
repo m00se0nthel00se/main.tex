@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 32,
+  "closed": 33,
   "goal_denominator": 83,
-  "percent_closed": 38.6,
+  "percent_closed": 39.8,
   "gradable": 83,
-  "percent_of_gradable": 38.6,
+  "percent_of_gradable": 39.8,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -170,7 +170,7 @@
     },
     {
       "source_id": "lemma_uv_shell",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "bd4796a9a11f6227"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797958347.962538,
+  "store_read_at": 1797961134.5644658,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5085 declaration(s) replayed through the kernel in 72s",
+  "final_assembly_kernel": "5131 declaration(s) replayed through the kernel in 72s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4732,
+    "declarations": 4778,
     "count": 349,
     "beyond_standard": [
       {
