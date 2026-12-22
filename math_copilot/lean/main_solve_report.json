@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 28,
+  "closed": 29,
   "goal_denominator": 83,
-  "percent_closed": 33.7,
+  "percent_closed": 34.9,
   "gradable": 83,
-  "percent_of_gradable": 33.7,
+  "percent_of_gradable": 34.9,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -93,7 +93,7 @@
     },
     {
       "source_id": "theorem_disk_dirichlet",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "b18897f5b64ad19c"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797919063.5829957,
+  "store_read_at": 1797926567.7199519,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5017 declaration(s) replayed through the kernel in 73s",
+  "final_assembly_kernel": "5084 declaration(s) replayed through the kernel in 72s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4664,
+    "declarations": 4731,
     "count": 349,
     "beyond_standard": [
       {
@@ -622,9 +622,11 @@
         "name": "DiskSection.circleEnergy_mul_log_le_energy",
         "module": "ChallengeDeps",
         "used_by": [
-          "DiskSection.circleEnergy_mul_log_le_energy",
-          "diskExhaustion_outerEnergy",
-          "exists_diskSection_prototype"
+          "PrototypeSectionData.collar_compact",
+          "diskDirichlet_exhaustionData",
+          "PrototypeSectionData.sectionMap",
+          "prototypeSection.eq_1",
+          "prototypeSection_agrees_models"
         ]
       },
       {
@@ -645,25 +647,33 @@
         "name": "DiskSection.radial_energy_estimate",
         "module": "ChallengeDeps",
         "used_by": [
-          "DiskSection.radial_energy_estimate"
+          "PrototypeSectionData.collar_compact",
+          "PrototypeSectionData.sectionMap",
+          "prototypeSection.eq_1",
+          "prototypeSection_agrees_models",
+          "PrototypeTubeDiskPatch.cylinderSection._proof_1"
         ]
       },
       {
         "name": "DiskSection.radial_energy_vanishes",
         "module": "ChallengeDeps",
         "used_by": [
-          "DiskSection.radial_energy_vanishes"
+          "PrototypeSectionData.collar_compact",
+          "PrototypeSectionData.sectionMap",
+          "prototypeSection.eq_1",
+          "prototypeSection_agrees_models",
+          "PrototypeTubeDiskPatch.cylinderSection._proof_1"
         ]
       },
       {
         "name": "HasLocallyFiniteKSEnergy.restrict",
         "module": "ChallengeDeps",
         "used_by": [
-          "ksEnergyDensity_restrict",
-          "diskExhaustion_energyLocal",
-          "diskExhaustion_gapNearBottom",
-          "HasLocallyFiniteKSEnergy.restrict",
-          "diskExhaustion_extendComparison"
+          "PrototypeSectionData.collar_compact",
+          "diskDirichlet_exhaustionData",
+          "PrototypeSectionData.sectionMap",
+          "prototypeSection.eq_1",
+          "prototypeSection_agrees_models"
         ]
       },
       {
@@ -712,22 +722,22 @@
         "name": "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean",
         "module": "ChallengeDeps",
         "used_by": [
-          "diskExhaustion_gapNearBottom",
-          "diskExhaustion_limit_from_reference",
-          "diskExhaustion_compareMaps",
-          "IsKSHarmonicOn.subharmonic_dist_euclidean",
-          "diskSection_harmonic_exhaustion"
+          "PrototypeSectionData.collar_compact",
+          "diskDirichlet_exhaustionData",
+          "PrototypeSectionData.sectionMap",
+          "prototypeSection.eq_1",
+          "prototypeSection_agrees_models"
         ]
       },
       {
         "name": "IsKSHarmonicOn.locallyLipschitzOn",
         "module": "ChallengeDeps",
         "used_by": [
-          "IsKSHarmonicOn.locallyLipschitzOn",
-          "diskExhaustion_gapNearBottom",
-          "diskExhaustion_outerEnergy",
-          "diskExhaustion_limit_from_reference",
-          "diskExhaustion_cutoffComparison"
+          "PrototypeSectionData.collar_compact",
+          "diskDirichlet_exhaustionData",
+          "PrototypeSectionData.sectionMap",
+          "prototypeSection.eq_1",
+          "prototypeSection_agrees_models"
         ]
       },
       {
