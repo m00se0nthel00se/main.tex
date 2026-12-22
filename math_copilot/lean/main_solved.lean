@@ -29831,6 +29831,7 @@ end
 -/
 noncomputable section
 open WeilPetersson TauCeti CategoryTheory Manifold
+
 open scoped Manifold
 
 /-- The real left regular representation of the deck group. -/
@@ -29903,7 +29904,10 @@ theorem teichmullerSubgroupProjection_isLocalDiffeomorph {g : ℕ} [Fact (2 ≤ 
     letI := teichmullerChartedSpace g (Fact.out : 2 ≤ g)
     letI := teichmullerSubgroupChartedSpace H
     IsLocalDiffeomorph 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, TeichmullerComplexModel g) ⊤
-      (teichmullerSubgroupProjection H) := sorry
+      (teichmullerSubgroupProjection H) := by
+  letI := teichmullerChartedSpace g (Fact.out : 2 ≤ g)
+  letI := teichmullerIsManifold g (Fact.out : 2 ≤ g)
+  exact isLocalDiffeomorph_quotientMk
 
 /-- The canonical quotient-covering datum used in the local system construction. -/
 abbrev teichmullerSubgroupCovering {g : ℕ} [Fact (2 ≤ g)] (H : Subgroup (MappingClassGroup g))
@@ -29912,7 +29916,10 @@ abbrev teichmullerSubgroupCovering {g : ℕ} [Fact (2 ≤ g)] (H : Subgroup (Map
 
 /-- The source of the quotient covering is simply connected. -/
 theorem teichmullerSubgroupCovering_simplyConnected {g : ℕ} [Fact (2 ≤ g)] :
-    SimplyConnectedSpace (TeichmullerSpace g) := sorry
+    SimplyConnectedSpace (TeichmullerSpace g) := by
+  obtain ⟨e⟩ := teichmuller_contractible g (Fact.out : 2 ≤ g)
+  haveI : ContractibleSpace (TeichmullerSpace g) := e.contractibleSpace
+  infer_instance
 
 /-- The local system on `T/H` associated to the left regular real representation.
 The construction for a torsion-free finite-index `H` does not use its index. -/
@@ -29937,7 +29944,27 @@ theorem teichmullerRegularLocalSystem_fiber {g : ℕ} [Fact (2 ≤ g)]
     letI := (teichmullerSubgroupCovering H).mulActionFiber x.as
     (teichmullerRegularFiberIso H (γ • e)).hom.hom
       ((teichmullerRegularFiberIso H e).inv.hom (MonoidAlgebra.single δ 1)) =
-        MonoidAlgebra.single (γ * δ) 1 := sorry
+        MonoidAlgebra.single (γ * δ) 1 := by
+  letI := (teichmullerSubgroupCovering H).mulActionFiber x.as
+  have key : (teichmullerRegularFiberIso H (γ • e)).hom.hom
+      ((realRegularRep H).coinvariantsTensorMk
+        (Rep.of ((teichmullerSubgroupCovering H).fiberRepresentation ℝ x.as))
+        (MonoidAlgebra.single δ 1) (Finsupp.single e 1)) =
+      (realRegularRep H).ρ γ (MonoidAlgebra.single δ 1) := by
+    let h := teichmullerSubgroupCovering H
+    change (h.associatedLocalSystemFiberIso ℝ (realRegularRep H) (γ • e)).hom.hom _ = _
+    rw [h.associatedLocalSystemFiberIso_hom_coinvariantsTensorMk]
+    have he : h.fiberEquivGroup (γ • e) e = γ⁻¹ :=
+      (h.fiberEquivGroup_eq_iff (γ • e) e γ⁻¹).2 (inv_smul_smul γ (e : TeichmullerSpace g)).symm
+    rw [he, inv_inv, one_smul]
+  have hinv : (teichmullerRegularFiberIso H e).inv.hom (MonoidAlgebra.single δ 1) =
+      (realRegularRep H).coinvariantsTensorMk
+        (Rep.of ((teichmullerSubgroupCovering H).fiberRepresentation ℝ x.as))
+        (MonoidAlgebra.single δ 1) (Finsupp.single e 1) :=
+    IsQuotientCoveringMap.associatedLocalSystemFiberIso_inv_apply (teichmullerSubgroupCovering H) ℝ
+      (realRegularRep H) e _
+  rw [hinv, key]
+  exact Representation.ofMulAction_single γ δ (1 : ℝ)
 
 /-- With the coordinate sheet fixed at `e`, the class of `a ⊗ [γ • e]`
 is sent to `ρ(γ⁻¹) a`. -/
@@ -29960,7 +29987,41 @@ theorem teichmullerRegularFiberIso_coinvariantsTensorMk {g : ℕ} [Fact (2 ≤ g
 /-- The finite-index subgroup `Γ'` is infinite. -/
 theorem teichmullerFiniteIndexSubgroup_infinite {g : ℕ} (hg : 2 ≤ g)
     (H : Subgroup (MappingClassGroup g)) [Subgroup.FiniteIndex H] [IsMulTorsionFree H] :
-    Infinite H := sorry
+    Infinite H := by
+  haveI : Fact (2 ≤ g) := ⟨hg⟩
+  have hinf : Infinite (MappingClassGroup g) := by
+    obtain ⟨a, -, b, -, ha, -⟩ := mcg_top_isSufficientlyLarge (g := g)
+    obtain ⟨c, hc⟩ : ∃ c : ℝ → UniformSpace.Completion (TeichmullerSpace g),
+        Metric.IsAxis (mcgCompletionAction g a) c :=
+      (pseudoAnosov_wp_exists_axis a ha).elim fun γ hγ => ⟨_, hγ⟩
+    have hτ : 0 < Metric.translationLength (mcgCompletionAction g a) :=
+      (pseudoAnosov_wp_isHyperbolic a ha).2
+    obtain ⟨hline, hshift⟩ := hc
+    have hpow : ∀ n : ℕ, ((mcgCompletionAction g a) ^ n) (c 0) =
+        c (0 + n * Metric.translationLength (mcgCompletionAction g a)) := by
+      intro n
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        rw [pow_succ', IsometryEquiv.mul_apply, ih, hshift]
+        congr 1
+        push_cast
+        ring
+    rw [← not_finite_iff_infinite]
+    intro hfin
+    obtain ⟨n, hn, hn1⟩ := isOfFinOrder_iff_pow_eq_one.mp (isOfFinOrder_of_finite a)
+    have h1 : (mcgCompletionAction g a) ^ n = 1 := by rw [← map_pow, hn1, map_one]
+    have h2 := hpow n
+    rw [h1, IsometryEquiv.coe_one, id_eq, zero_add] at h2
+    have h3 := hline 0 (n * Metric.translationLength (mcgCompletionAction g a))
+    have hpos' : (0 : ℝ) < n * Metric.translationLength (mcgCompletionAction g a) := by
+      positivity
+    rw [← h2, dist_self, zero_sub, abs_neg, abs_of_pos hpos'] at h3
+    exact hpos'.ne h3
+  by_contra hfin
+  rw [not_infinite_iff_finite] at hfin
+  exact absurd ((Subgroup.finite_iff_finite_and_finiteIndex H).mpr ⟨hfin, inferInstance⟩)
+    (not_finite_iff_infinite.mpr hinf)
 
 /-- The regular basis consists of point masses permuted by left translation, so the
 regular module of an infinite group is infinite-dimensional. -/
@@ -29980,7 +30041,38 @@ theorem realRegularRep_not_finiteDimensional (G : Type) [Group G] :
 /-- The real coefficient module for `Γ'` is infinite-dimensional. -/
 theorem teichmullerRegularModule_infiniteDimensional {g : ℕ} (hg : 2 ≤ g)
     (H : Subgroup (MappingClassGroup g)) [Subgroup.FiniteIndex H] [IsMulTorsionFree H] :
-    ¬ FiniteDimensional ℝ (realRegularRep H) := sorry
+    ¬ FiniteDimensional ℝ (realRegularRep H) :=
+  (realRegularRep_not_finiteDimensional H).2.2 (teichmullerFiniteIndexSubgroup_infinite hg H)
+
+/-
+
+#check @IsQuotientCoveringMap.associatedLocalSystemFiberIso
+#check @IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_coinvariantsTensorMk
+#check @IsQuotientCoveringMap.fiberEquivGroup_eq_iff
+#check @IsQuotientCoveringMap.associatedLocalSystem
+#check @pseudoAnosov_wp_exists_axis
+#check @pseudoAnosov_wp_isHyperbolic
+#check @isPseudoAnosov_iff
+#check @mcg_top_isSufficientlyLarge
+#check @Metric.IsHyperbolic
+#check @TauCeti.instIsManifoldQuotient
+#check @MulAction.instChartedSpaceQuotient
+#print IsQuotientCoveringMap.associatedLocalSystemFiberIso
+#print Metric.IsAxis
+#print Metric.IsHyperbolic
+#print Metric.IsSemisimple
+#check @IsQuotientCoveringMap.associatedLocalSystemFiberIso_inv_apply
+#check @IsQuotientCoveringMap.associatedLocalSystemFiberIso_inv
+#check @IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_apply
+#check @Rep.coinvariantsTensorMk
+#check @IsQuotientCoveringMap.associatedLocalSystemFiberIso_inv_apply
+#print Metric.IsAxis
+
+#check (Nat.zero_le)
+
+#check Nat.succ_le_iff
+
+-/
 end
 
 /-! NODE
