@@ -26618,7 +26618,9 @@ end
 -/
 noncomputable section
 open Bundle Manifold TauCeti WeilPetersson UniformSpace MulOpposite
+
 open scoped Manifold Bundle
+
 attribute [local instance] wpCompletion_isCATZeroSpace IsometryEquiv.instMulAction
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
@@ -26762,7 +26764,13 @@ theorem curveGluedSection_restrict (c : CurveIndex Q) (x : M) (hc : x ∈ c.val)
       (curveGluedSection D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ hproper hbase K B hn (eP ⟨x, p⟩)) =
     curveAmbientHarmonicValue D U hneP eP heP L hL c
       (curveUltrafilterSection D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ hproper hbase c) ⟨x, hc⟩ z := by
-  sorry
+  intro ρ
+  have h1 := curveGluedSection_apply D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ hproper
+    hbase K B hn x p
+  have h2 := curveUltrafilterSection_compatible D U hmetric hdeck hneP eP heP L hL hq v hend haP Λ hΛ
+    hproper hbase (curveThroughPoint K B hn x).val c x (curveThroughPoint K B hn x).property hc
+    (curveThroughPointLift D U (curveThroughPoint K B hn x).val ⟨x, (curveThroughPoint K B hn x).property⟩) z
+  exact Eq.trans h1 h2
 end
 
 /-! NODE
