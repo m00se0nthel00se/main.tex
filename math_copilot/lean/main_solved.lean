@@ -118,6 +118,7 @@ import PaperLib.AlgebraicGeometry.LineBundle.VeryAmple.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Power
 import PaperLib.AlgebraicGeometry.NoriConnectivityLefschetz.AffineDistanceVanishing
+import TauCeti.Topology.FiberBundle.Pullback
 import TauCeti.AlgebraicGeometry.Blowup.IdealSheaf
 import PaperLib.AlgebraicGeometry.Compactification.BoundaryBlowup
 import PaperLib.Topology.SurfaceMappingClass.HyperbolicRealization
@@ -136,7 +137,7 @@ import TauCeti.RingTheory.CohenMacaulay.RegularSequence
 import TauCeti.RingTheory.KrullDimension.FiniteType
 import TauCeti.RingTheory.Smooth.Jacobian
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.Purity.BlowupProjectivity
-import TauCeti.Topology.FiberBundle.Pullback
+import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
 import PaperLib.Topology.SurfaceMappingClass.IvanovTorelli
 import PaperLib.Geometry.Metric.CATKappa
 import PaperLib.Geometry.Metric.CATKappa.Rescaling
@@ -25168,7 +25169,9 @@ theorem curveHarmonicSections_nonempty_bounded_complete_catZero [Nonempty Z] :
     Nonempty (CurveHarmonicSections D U) ∧
       Bornology.IsBounded (Set.univ : Set (CurveHarmonicSections D U)) ∧
       CompleteSpace (CurveHarmonicSections D U) ∧
-      IsCATZeroSpace (CurveHarmonicSections D U) := by sorry
+      IsCATZeroSpace (CurveHarmonicSections D U) := by
+  obtain ⟨_, sectionMap, _⟩ := (U.harmonicEvaluation_range hmetric hdeck U.baseLift).1
+  exact ⟨⟨sectionMap⟩, U.harmonicSections_bounded_complete_catZero hmetric hdeck⟩
 
 /-- Evaluation at every point of `C` is an isometry with closed convex image.
 The image properties are expressed in the isometric coordinate of a lift. -/
@@ -25179,7 +25182,9 @@ theorem curveHarmonicEvaluation_isometry_closed_convex [Nonempty Z] (x : C)
     Isometry (curveHarmonicEvaluation D U x) ∧
       IsClosed (Set.range (U.fiberEquiv e ∘ curveHarmonicEvaluation D U x)) ∧
       Metric.IsGeodesicallyConvex
-        (Set.range (U.fiberEquiv e ∘ curveHarmonicEvaluation D U x)) := by sorry
+        (Set.range (U.fiberEquiv e ∘ curveHarmonicEvaluation D U x)) := by
+  exact ⟨U.isometry_harmonicEvaluation hmetric hdeck e,
+    (U.harmonicEvaluation_range hmetric hdeck e).2.2⟩
 end
 
 /-! NODE
