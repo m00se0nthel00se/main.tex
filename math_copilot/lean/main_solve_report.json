@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 33,
+  "closed": 32,
   "goal_denominator": 83,
-  "percent_closed": 39.8,
+  "percent_closed": 38.6,
   "gradable": 83,
-  "percent_of_gradable": 39.8,
+  "percent_of_gradable": 38.6,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -44,10 +44,10 @@
     },
     {
       "source_id": "lemma_prose_b95425835d",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "aac5396d0c27586e"
+      "statement_sha": "4e68765f83c10235"
     },
     {
       "source_id": "def_section_energy_open",
@@ -285,7 +285,7 @@
       "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "fef9017e67935b7a"
+      "statement_sha": "8e0fb20416d8fdd4"
     },
     {
       "source_id": "lemma_surface_through_curves",
@@ -306,7 +306,7 @@
       "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "964d7275d84492af"
+      "statement_sha": "fff5ecadbbcd08d8"
     },
     {
       "source_id": "lemma_prose_083b0547b6",
@@ -603,13 +603,13 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797961134.5644658,
+  "store_read_at": 1797993281.409693,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5131 declaration(s) replayed through the kernel in 72s",
+  "final_assembly_kernel": "5199 declaration(s) replayed through the kernel in 68s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4778,
-    "count": 349,
+    "declarations": 4842,
+    "count": 353,
     "beyond_standard": [
       {
         "name": "Curve.disjoint_symm",
