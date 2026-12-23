@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 33,
+  "closed": 34,
   "goal_denominator": 83,
-  "percent_closed": 39.8,
+  "percent_closed": 41.0,
   "gradable": 83,
-  "percent_of_gradable": 39.8,
+  "percent_of_gradable": 41.0,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -534,7 +534,7 @@
     },
     {
       "source_id": "lemma_fiber",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "3ce7412e8ead26ad"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1797997306.8095036,
+  "store_read_at": 1798006627.8934853,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5199 declaration(s) replayed through the kernel in 67s",
+  "final_assembly_kernel": "5207 declaration(s) replayed through the kernel in 71s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4842,
+    "declarations": 4850,
     "count": 353,
     "beyond_standard": [
       {
