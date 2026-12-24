@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 35,
+  "closed": 36,
   "goal_denominator": 83,
-  "percent_closed": 42.2,
+  "percent_closed": 43.4,
   "gradable": 83,
-  "percent_of_gradable": 42.2,
+  "percent_of_gradable": 43.4,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -226,7 +226,7 @@
     },
     {
       "source_id": "lemma_prose_9ae0464f73",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "a11cd19553e52a31"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798015067.1794589,
+  "store_read_at": 1798090678.0828943,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5217 declaration(s) replayed through the kernel in 71s",
+  "final_assembly_kernel": "5297 declaration(s) replayed through the kernel in 72s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4860,
+    "declarations": 4940,
     "count": 353,
     "beyond_standard": [
       {
@@ -640,7 +640,9 @@
         "name": "DiskSection.dirichlet_converse_smaller",
         "module": "ChallengeDeps",
         "used_by": [
-          "DiskSection.dirichlet_converse_smaller"
+          "DiskSection.dirichlet_converse_smaller",
+          "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff_hasSublogarithmicGrowth",
+          "lgHasLogarithmicEnergyGrowth_of_sublogarithmic"
         ]
       },
       {
@@ -670,10 +672,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
+          "LgConformalOn.push",
           "diskDirichlet_exhaustionData",
           "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1",
-          "prototypeSection_agrees_models"
+          "prototypeSection.eq_1"
         ]
       },
       {
