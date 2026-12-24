@@ -6,16 +6,16 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 31,
-  "goal_denominator": 48,
-  "percent_closed": 64.6,
-  "gradable": 48,
-  "percent_of_gradable": 64.6,
+  "closed": 33,
+  "goal_denominator": 46,
+  "percent_closed": 71.7,
+  "gradable": 46,
+  "percent_of_gradable": 71.7,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 35,
+  "author_blocked": 37,
   "author_blocked_nodes": [],
-  "unsettled": 35,
+  "unsettled": 37,
   "pipeline_blocked": 0,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
@@ -268,7 +268,7 @@
     },
     {
       "source_id": "lemma_prose_1bbe43ac30",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "8efde957237ef5e7"
@@ -373,7 +373,7 @@
     },
     {
       "source_id": "lemma_prose_3bf9acde7c",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "52530988531733ac"
@@ -401,7 +401,7 @@
     },
     {
       "source_id": "proposition_unique_curve",
-      "status": "not_attempted",
+      "status": "unsettled_context",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "d667c42cf7b271ee"
@@ -415,7 +415,7 @@
     },
     {
       "source_id": "theorem_unique",
-      "status": "not_attempted",
+      "status": "unsettled_context",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "5598fbd7887c2a5b"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798128252.1189456,
+  "store_read_at": 1798135187.6077404,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5726 declaration(s) replayed through the kernel in 81s",
+  "final_assembly_kernel": "5787 declaration(s) replayed through the kernel in 88s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 5369,
+    "declarations": 5430,
     "count": 353,
     "beyond_standard": [
       {
@@ -703,6 +703,7 @@
         "name": "IsClosedSubvariety.fundamentalGroup_fg",
         "module": "ChallengeDeps",
         "used_by": [
+          "IsClosedSubvariety.proper_pullback_representation",
           "IsClosedSubvariety.fundamentalGroup_fg"
         ]
       },
