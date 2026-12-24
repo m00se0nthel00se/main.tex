@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 36,
+  "closed": 37,
   "goal_denominator": 83,
-  "percent_closed": 43.4,
+  "percent_closed": 44.6,
   "gradable": 83,
-  "percent_of_gradable": 43.4,
+  "percent_of_gradable": 44.6,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -513,7 +513,7 @@
     },
     {
       "source_id": "proposition_hol",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ffcc62f1cdfaf04b"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798090678.0828943,
+  "store_read_at": 1798091551.503335,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5297 declaration(s) replayed through the kernel in 72s",
+  "final_assembly_kernel": "5312 declaration(s) replayed through the kernel in 73s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4940,
+    "declarations": 4955,
     "count": 353,
     "beyond_standard": [
       {
