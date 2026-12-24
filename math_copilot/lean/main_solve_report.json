@@ -7,15 +7,15 @@
     "goal_nodes": 83
   },
   "closed": 39,
-  "goal_denominator": 83,
-  "percent_closed": 47.0,
-  "gradable": 83,
-  "percent_of_gradable": 47.0,
+  "goal_denominator": 81,
+  "percent_closed": 48.1,
+  "gradable": 81,
+  "percent_of_gradable": 48.1,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 0,
+  "author_blocked": 2,
   "author_blocked_nodes": [],
-  "unsettled": 0,
+  "unsettled": 2,
   "pipeline_blocked": 0,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
@@ -100,7 +100,7 @@
     },
     {
       "source_id": "definition_prose_09129439dc",
-      "status": "solved",
+      "status": "unsettled_context",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "af2ded7ae458ebaf"
@@ -205,7 +205,7 @@
     },
     {
       "source_id": "theorem_smooth_points",
-      "status": "not_attempted",
+      "status": "unsettled_context",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "f0a696d8bdf245cb"
@@ -345,7 +345,7 @@
     },
     {
       "source_id": "lemma_compatible_family",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "7e254a08ab415df1"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798146002.4069972,
+  "store_read_at": 1798151425.2851677,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5635 declaration(s) replayed through the kernel in 77s",
+  "final_assembly_kernel": "5637 declaration(s) replayed through the kernel in 86s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 5278,
+    "declarations": 5280,
     "count": 353,
     "beyond_standard": [
       {
