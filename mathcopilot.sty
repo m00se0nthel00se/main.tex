@@ -45,7 +45,7 @@
 % Per-label note store. The server writes \SetAgentNote{label}{text} beside a status when
 % it has something to SAY at the label: at a suspected `mistake`, what MathCopilot believes
 % is wrong with the statement as written, and the author's two ways out (change the text,
-% or mark the label \autolabel[force]); at an `incomplete` proof, why it reads as
+% or explain on the dashboard why it is correct); at an `incomplete` proof, why it reads as
 % unfinished. The text arrives with every TeX special escaped by the server, and
 % abbreviated; it is typeset inline by \autolabel below.
 \newcommand{\SetAgentNote}[2]{\csgdef{autof@note@#1}{#2}}
@@ -127,8 +127,7 @@
 }
 
 % Optional argument, e.g. \autolabel[background]{X}: options are read by the MathCopilot
-% pipeline (`background` = "this statement may be assumed rather than proved"; `force` =
-% "proceed even though MathCopilot flagged this statement as a suspected error");
+% pipeline (`background` = "this statement may be assumed rather than proved");
 % rendering ignores them, so documents stay compilable whatever options they carry.
 \newcommand{\autolabel}[2][]{%
     \label{#2}% First, place the standard label
@@ -150,8 +149,8 @@
 %                             correction to a statement it depends on, said in a note)
 %   mistake     red [!!]      MathCopilot believes the statement is wrong as written in the
 %                             paper, and has frozen it (and everything resting on it) until
-%                             the author changes the text, writes \autolabel[force]{...} or
-%                             answers on the dashboard; the finding is printed beside it, and
+%                             the author changes the text or a clarification answered on the
+%                             dashboard convinces a review; the finding is printed beside it, and
 %                             in one line in the margin with its number in the report
 %   incomplete  orange [...]  the paper's proof reads as unfinished, so the statement is
 %                             formalized and not proved; why is printed beside it
