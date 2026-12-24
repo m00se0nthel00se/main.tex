@@ -6,16 +6,16 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 33,
-  "goal_denominator": 46,
-  "percent_closed": 71.7,
-  "gradable": 46,
-  "percent_of_gradable": 71.7,
+  "closed": 39,
+  "goal_denominator": 83,
+  "percent_closed": 47.0,
+  "gradable": 83,
+  "percent_of_gradable": 47.0,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 37,
+  "author_blocked": 0,
   "author_blocked_nodes": [],
-  "unsettled": 37,
+  "unsettled": 0,
   "pipeline_blocked": 0,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
@@ -163,31 +163,31 @@
     },
     {
       "source_id": "theorem_surface_existence",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "e04b5b69eabb5665"
+      "statement_sha": "4a96a5c68eee2efa"
     },
     {
       "source_id": "lemma_uv_shell",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "bd4796a9a11f6227"
     },
     {
       "source_id": "lemma_prose_442f69e0ad",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "5971ba48958fa9e3"
     },
     {
       "source_id": "theorem_modified_bochner",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "8f25d98c7f1056be"
+      "statement_sha": "c305295e7ef58b7f"
     },
     {
       "source_id": "lemma_prose_bd959cfd21",
@@ -198,21 +198,21 @@
     },
     {
       "source_id": "lemma_surface_stratum",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "1e3d94c040478ceb"
     },
     {
       "source_id": "theorem_smooth_points",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "f0a696d8bdf245cb"
     },
     {
       "source_id": "theorem_crossings",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2f6f7e67b6133321"
@@ -233,14 +233,14 @@
     },
     {
       "source_id": "lemma_prose_006eb180b3",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "598c2996b2e201de"
+      "statement_sha": "967e4e269c83a9bd"
     },
     {
       "source_id": "lemma_cutoff",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "92ed37a6a7310bc4"
@@ -261,10 +261,10 @@
     },
     {
       "source_id": "proposition_surface_pluri",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "f45893f227ae2211"
+      "statement_sha": "f2c53c39a903d746"
     },
     {
       "source_id": "lemma_prose_1bbe43ac30",
@@ -282,7 +282,7 @@
     },
     {
       "source_id": "lemma_transverse_disk",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "8e0fb20416d8fdd4"
@@ -303,7 +303,7 @@
     },
     {
       "source_id": "theorem_surface",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "fff5ecadbbcd08d8"
@@ -317,14 +317,14 @@
     },
     {
       "source_id": "lemma_finite_compat",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "9294b5e60361c60e"
     },
     {
       "source_id": "definition_prose_8e73408c32",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "7423b9fd7b7ca729"
@@ -345,7 +345,7 @@
     },
     {
       "source_id": "lemma_compatible_family",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "7e254a08ab415df1"
@@ -359,7 +359,7 @@
     },
     {
       "source_id": "definition_prose_246ccb3a97",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "9c506d5eb799916d"
@@ -380,7 +380,7 @@
     },
     {
       "source_id": "proposition_global_regularity",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "c50ffbb580ef36b7"
@@ -394,35 +394,35 @@
     },
     {
       "source_id": "lemma_all_disks",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "a22d00f7e3afbccc"
     },
     {
       "source_id": "proposition_unique_curve",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "d667c42cf7b271ee"
     },
     {
       "source_id": "theorem_existence_wp",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ce4b2b70e6136297"
     },
     {
       "source_id": "theorem_unique",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "5598fbd7887c2a5b"
     },
     {
       "source_id": "proposition_existence",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "d724b7efa953712f"
@@ -436,7 +436,7 @@
     },
     {
       "source_id": "introtheorem_pluriharmonic",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "118ab66dc82506d3"
@@ -450,7 +450,7 @@
     },
     {
       "source_id": "definition_prose_e6be7f1618",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "54a8d1896dc101ec"
@@ -478,7 +478,7 @@
     },
     {
       "source_id": "lemma_prose_3d8145da4a",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2e87cf919115f0db"
@@ -492,7 +492,7 @@
     },
     {
       "source_id": "lemma_u_is_high_rank",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ff3544d20727541d"
@@ -506,14 +506,14 @@
     },
     {
       "source_id": "remark_d6dc6eb3c7",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "4a236b35ed687e10"
     },
     {
       "source_id": "proposition_hol",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ffcc62f1cdfaf04b"
@@ -527,63 +527,63 @@
     },
     {
       "source_id": "proposition_proper",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "11a05bf421f22051"
     },
     {
       "source_id": "lemma_fiber",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "3ce7412e8ead26ad"
     },
     {
       "source_id": "lemma_borel",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "a680c3f328fa23cb"
     },
     {
       "source_id": "lemma_fullrank",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "54e955fe44f94316"
     },
     {
       "source_id": "proposition_fsa",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "f395bedc2e9987e0"
     },
     {
       "source_id": "lemma_moduli_maximal",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "6f14266d7aaee5f0"
     },
     {
       "source_id": "proposition_algebraicmorphism",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "1640a29f474d08a1"
     },
     {
       "source_id": "proposition_necessary",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2a0aaa7318303496"
     },
     {
       "source_id": "introtheorem_hr",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "bd957014262c7ba0"
@@ -597,18 +597,18 @@
     },
     {
       "source_id": "introcorollary_characterization",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798135187.6077404,
+  "store_read_at": 1798146002.4069972,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5787 declaration(s) replayed through the kernel in 88s",
+  "final_assembly_kernel": "5635 declaration(s) replayed through the kernel in 77s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 5430,
+    "declarations": 5278,
     "count": 353,
     "beyond_standard": [
       {
