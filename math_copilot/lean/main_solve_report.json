@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 38,
+  "closed": 39,
   "goal_denominator": 83,
-  "percent_closed": 45.8,
+  "percent_closed": 47.0,
   "gradable": 83,
-  "percent_of_gradable": 45.8,
+  "percent_of_gradable": 47.0,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -100,7 +100,7 @@
     },
     {
       "source_id": "definition_prose_09129439dc",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "28839b328c77cfbb"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798159766.456276,
+  "store_read_at": 1798166288.3506382,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5196 declaration(s) replayed through the kernel in 74s",
+  "final_assembly_kernel": "5228 declaration(s) replayed through the kernel in 68s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4839,
+    "declarations": 4871,
     "count": 353,
     "beyond_standard": [
       {
