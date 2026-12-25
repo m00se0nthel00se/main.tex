@@ -6,16 +6,16 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 40,
-  "goal_denominator": 76,
-  "percent_closed": 52.6,
-  "gradable": 76,
-  "percent_of_gradable": 52.6,
+  "closed": 43,
+  "goal_denominator": 83,
+  "percent_closed": 51.8,
+  "gradable": 83,
+  "percent_of_gradable": 51.8,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 7,
+  "author_blocked": 0,
   "author_blocked_nodes": [],
-  "unsettled": 7,
+  "unsettled": 0,
   "pipeline_blocked": 0,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
@@ -478,7 +478,7 @@
     },
     {
       "source_id": "lemma_prose_3d8145da4a",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2e87cf919115f0db"
@@ -513,7 +513,7 @@
     },
     {
       "source_id": "proposition_hol",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ffcc62f1cdfaf04b"
@@ -534,17 +534,17 @@
     },
     {
       "source_id": "lemma_fiber",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "3ce7412e8ead26ad"
     },
     {
       "source_id": "lemma_borel",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "a680c3f328fa23cb"
+      "statement_sha": "6e68e3fbd230164c"
     },
     {
       "source_id": "lemma_fullrank",
@@ -555,35 +555,35 @@
     },
     {
       "source_id": "proposition_fsa",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "f395bedc2e9987e0"
     },
     {
       "source_id": "lemma_moduli_maximal",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "6f14266d7aaee5f0"
     },
     {
       "source_id": "proposition_algebraicmorphism",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "1640a29f474d08a1"
     },
     {
       "source_id": "proposition_necessary",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2a0aaa7318303496"
     },
     {
       "source_id": "introtheorem_hr",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "bd957014262c7ba0"
@@ -597,19 +597,19 @@
     },
     {
       "source_id": "introcorollary_characterization",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798196757.063386,
+  "store_read_at": 1798201907.5460906,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5831 declaration(s) replayed through the kernel in 83s",
+  "final_assembly_kernel": "5877 declaration(s) replayed through the kernel in 79s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 5476,
-    "count": 350,
+    "declarations": 5521,
+    "count": 352,
     "beyond_standard": [
       {
         "name": "Curve.disjoint_symm",

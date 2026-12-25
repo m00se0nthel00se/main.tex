@@ -201,6 +201,12 @@ import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 import TauCeti.Geometry.Manifold.DifferentialForm.Quotient
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
 import PaperLib.Geometry.Complex.KobayashiIsometry
+import TauCeti.AlgebraicTopology.Homotopy.Whitehead
+import TauCeti.Topology.CWComplex.Classical.CWType
+import TauCeti.Topology.Homotopy.HomotopyGroup.Covering
+import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
+import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 import PaperLib.Geometry.Complex.Analytic.AnalyticSet
 import PaperLib.AlgebraicGeometry.WeilRestriction.ComplexToReal
 import PaperLib.Geometry.Complex.KobayashiRoyden
@@ -211,12 +217,17 @@ import PaperLib.NumberTheory.Automorphic.SiegelThreefold.PrincipallyPolarizedMod
 import PaperLib.AlgebraicGeometry.HodgeStructure.SiegelSpace.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import PaperLib.Topology.Homeomorph.CompactOpen
+import TauCeti.Geometry.Manifold.RegularValue.Rank
+import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Geometry.Manifold.SmoothSingular.DeRham
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 import TauCeti.Algebra.Homology.Kronecker
 import PaperLib.AlgebraicGeometry.Morphisms.MiracleFlatness
+import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import TauCeti.RingTheory.AdicRing.Basic
 import PaperLib.AlgebraicGeometry.Stack.StableCurves
 import TauCeti.AlgebraicGeometry.Normalization.Finite
 import PaperLib.AlgebraicGeometry.K3Surface.FiniteProjective
@@ -232,6 +243,10 @@ import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
 import PaperLib.AlgebraicGeometry.ProjectiveEmbeddings.VeryAmple
 import PaperLib.AlgebraicGeometry.Cohomology.DifferentialsBaseChange
+import PaperLib.AlgebraicGeometry.Stack.SmoothAtlas
+import TauCeti.AlgebraicGeometry.Cohomology.Basic
+import TauCeti.AlgebraicGeometry.Cohomology.Genus
+import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
 import TauCeti.AlgebraicTopology.SimplicialComplex.Basic
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Complement
@@ -30595,7 +30610,7 @@ end
 /-! NODE
   \title: Energy estimates near smooth points of the divisor
   \source_id: theorem_smooth_points
-  \inputs: ["poincareTube_shell_annulus", "SmoothShellPatch", "SmoothShellPatch.point", "SmoothShellPatch.annulus", "SmoothShellPatch.model", "harmonicSection_local_shell_upper", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "exists_harmonicSection_surface", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "PrototypeTubeDiskPatch", "PrototypeTubeDiskPatch.disk", "PrototypeTubeDiskPatch.cylinderSection", "prototypeSection_uniform_normalExcess", "prototypeSection_weighted_parallelEnergy", "crossingCoordinate", "crossingBaseRegion", "crossingBaseRegion_isOpen", "crossingBidisk_isOpen", "crossingLogPolarFrame", "CrossingAxisParametrizations.area\u2081", "CrossingAxisParametrizations.area\u2082", "crossingEnergyDensity_estimate", "crossingShell_estimates", "crossingShellModelAsymptotic", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle"]
+  \inputs: ["poincareTube_shell_annulus", "SmoothShellPatch", "SmoothShellPatch.point", "SmoothShellPatch.annulus", "SmoothShellPatch.model", "harmonicSection_local_shell_upper", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "exists_harmonicSection_surface", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "PrototypeTubeDiskPatch", "PrototypeTubeDiskPatch.disk", "PrototypeTubeDiskPatch.cylinderSection", "prototypeSection_uniform_normalExcess", "prototypeSection_weighted_parallelEnergy", "crossingCoordinate", "crossingBaseRegion", "crossingBaseRegion_isOpen", "crossingBidisk_isOpen", "crossingLogPolarFrame", "CrossingAxisParametrizations.area\u2081", "CrossingAxisParametrizations.area\u2082", "crossingEnergyDensity_estimate", "crossingShell_estimates", "crossingShellModelAsymptotic"]
   \type: theorem
   \natural: Write $e_\perp=e_\perp(u)$, $e_\parallel=e_\parallel(u)$ and $F=F(u;p,t)$, and let $\Omega$ be a disk whose closure lies in a coordinate disk of $\Sigma_j^\circ$ over which the normal bundle is trivialized. For $t_0$ sufficiently large, \[ \int_\Omega\int_{t_0}^\infty F\,dt\,dA<\infty,\qquad\int_{\Omega\times(t_0,\infty)\times\Sp^1}\frac{e_\parallel+e_\perp}{t^2}\,dA\,dt\,d\theta<\infty . \] Both estimates also hold in a smaller holomorphic chart $(w,\zeta=e^{-s+i\alpha})$ with $\Sigma_j=\{\zeta=0\}$, using $(w,s,\alpha)$ in place of $(p,t,\theta)$. Moreover, for almost every $w$ there is $C(w)<\infty$ with \[ 0\leq E^{u(w,\cdot)}[\{l<s<h\}]-\mathsf E_j(h-l)\leq C(w),\qquad s_0\leq l<h . \] [context: Section surface-existence setting with Σ ≠ ∅; e_⊥, e_∥, F are computed for f = u in a unitary trivialization (definition_prose_72f392f8cd).]
   \NL_proof: Apply Lemma~\ref{lem:shell-annulus}(iii) with $f=u$ on $\Omega\times\D_{e^{-T},e^{-t_0}}$ and compare with \eqref{eq:local-shell-upper}. This gives \[ \int_\Omega\int_{t_0}^TF\,dt\,dA+\int_{\Omega\times(t_0,T)\times\Sp^1}t^{-2}e_\parallel\,dA\,dt\,d\theta\leq C \] independently of $T$. Let $T\to\infty$; integrating $t^{-2}(\mathsf E_j+F)$ gives the estimate for $t^{-2}e_\perp$. In the holomorphic chart, choose $p=w$ on the divisor. Since the normal differential is complex linear and invertible along the divisor, $\zeta=\eta/a_0(p)+O(|\eta|^2)$, so \[ w=p+O(e^{-t}),\qquad s=t+\log|a_0(p)|+O(e^{-t}),\qquad\alpha=\theta-\arg a_0(p)+O(e^{-t}), \] with first derivatives of the errors $O(e^{-t})$ and Jacobian $1+O(e^{-t})$. With primes for the energies in the holomorphic chart, $|e'_\perp-e_\perp|\leq Ce^{-t}(e_\parallel+e_\perp)$ and $e'_\parallel\leq C(e_\parallel+e_\perp)$. Since $s=t+O(1)$, the weighted estimate follows. For the unweighted one, take a cutoff $\xi(w)$ equal to one on the smaller patch. In the integral of $\xi(w)e'_\perp$ over $s_0<s<T$, replacing the Jacobian, the energy and the cutoff by $1$, $e_\perp$ and $\xi(p)$ costs at most $C\int e^{-t}(e_\parallel+e_\perp)\,dV_0<\infty$, and shifting the ends by a bounded amount costs $O(1)$. Hence the integral is at most $\mathsf E_j(T-s_0)\int\xi\,dA+O(1)$. Subtracting the leading term and letting $T\to\infty$, the nonnegativity of the circle excess and Fubini give a finite total excess for almost every $w$, hence the last bound.
@@ -42513,6 +42528,15 @@ noncomputable section
 open Manifold TauCeti WeilPetersson Topology
 open scoped Manifold
 
+theorem hrStandingMap_cwType {M E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] : CWType M := by
+  obtain ⟨K, topology, cells, hausdorff, _, ⟨equiv⟩⟩ :=
+    exists_countable_cw_homotopyEquiv_of_complexManifold (E := E) (M := M)
+  letI := topology
+  exact ⟨⟨K, topology, hausdorff, Set.univ, cells,
+    ⟨equiv.trans (Homeomorph.Set.univ K).symm.toHomotopyEquiv⟩⟩⟩
+
 /-- The standing descended map is a homotopy equivalence when the source has
 contractible universal cover. Its induced fundamental-group map identifies the
 same deck group on both sides, and the target cover is Teichmüller space. -/
@@ -42527,7 +42551,61 @@ theorem hrPluriharmonicDescent_exists_homotopyEquiv
     (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
     ∃ e : ContinuousMap.HomotopyEquiv (GrowthQuotient H X) (hrTeichQuotient H),
       e.toFun = (hrPluriharmonicDescent H S x).map := by
-  sorry
+  let sourceCover : IsQuotientCoveringMap (growthProjection H X) H := hrSourceCovering H
+  let targetCover : IsQuotientCoveringMap (hrTeichProjection H) H := hrTeichCovering H
+  let teichHomeomorph := (teichmuller_contractible g (Fact.out : 2 ≤ g)).some
+  letI : ContractibleSpace (TeichmullerSpace g) := teichHomeomorph.contractibleSpace
+  letI : PathConnectedSpace (GrowthQuotient H X) :=
+    sourceCover.surjective.pathConnectedSpace sourceCover.continuous
+  letI : PathConnectedSpace (hrTeichQuotient H) :=
+    targetCover.surjective.pathConnectedSpace targetCover.continuous
+  let descended := hrPluriharmonicDescent H S x
+  let liftPoint : {t : TeichmullerSpace g //
+      hrTeichProjection H t = descended.map (growthProjection H X x)} :=
+    ⟨descended.lift x, (congrFun descended.commutes x).symm⟩
+  have weak : descended.map.IsWeakHomotopyEquivalence := by
+    apply ContinuousMap.isWeakHomotopyEquivalence_of_forall_bijective_succ
+      (x := growthProjection H X x) rfl
+    intro degree
+    cases degree with
+    | zero =>
+      apply (HomotopyGroup.bijective_map_iff_bijective_mapOfEq descended.map rfl).2
+      let sourceDeck := sourceCover.fundamentalGroupEquiv ⟨x, rfl⟩
+      let targetDeck := targetCover.fundamentalGroupEquiv liftPoint
+      have commute : ⇑targetDeck ∘ FundamentalGroup.map descended.map (growthProjection H X x)
+          = ⇑sourceDeck :=
+        funext fun loop ↦ descended.fundamentalGroup_identity loop liftPoint rfl
+      have bijective := (targetDeck.bijective.of_comp_iff'
+        (FundamentalGroup.map descended.map (growthProjection H X x))).1
+        (commute ▸ sourceDeck.bijective)
+      simpa [FundamentalGroup.mapOfEq] using bijective
+    | succ degree =>
+      letI : Subsingleton (HomotopyGroup (Fin (degree + 2)) (GrowthQuotient H X)
+          (growthProjection H X x)) :=
+        (sourceCover.isCoveringMap.homotopyGroupPiMulEquiv x degree).symm.injective.subsingleton
+      letI : Subsingleton (HomotopyGroup (Fin (degree + 2)) (hrTeichQuotient H)
+          (descended.map (growthProjection H X x))) := by
+        rw [← liftPoint.property]
+        exact (targetCover.isCoveringMap.homotopyGroupPiMulEquiv liftPoint.val degree).symm.injective.subsingleton
+      exact Function.bijective_of_subsingleton' _
+  letI : SecondCountableTopology (GrowthQuotient H X) := by
+    obtain ⟨dim, embed, hembed, _⟩ := S.exists_kahler_form
+    letI : SecondCountableTopology (ComplexProjectiveSpace dim) := by
+      change SecondCountableTopology (Quotient (MulAction.orbitRel
+        (Metric.sphere (0 : ℂ) 1) (Metric.sphere (0 : EuclideanSpace ℂ (Fin (dim + 1))) 1)))
+      exact ContinuousConstSMul.secondCountableTopology
+    exact hembed.secondCountableTopology
+  letI : SecondCountableTopology (TeichmullerSpace g) := teichHomeomorph.secondCountableTopology
+  letI : SecondCountableTopology (hrTeichQuotient H) :=
+    targetCover.isOpenQuotientMap.secondCountableTopology
+  letI : ProperlyDiscontinuousSMul H (TeichmullerSpace g) := hrTeichProper (H := H)
+  letI : ContinuousConstSMul H (TeichmullerSpace g) := targetCover.toContinuousConstSMul
+  letI : IsCancelSMul H (TeichmullerSpace g) := targetCover.isCancelSMul
+  letI : LocallyCompactSpace (TeichmullerSpace g) := hrTeichLocallyCompact
+  letI := hrTeichQuotientComplex (H := H)
+  letI : CWType (GrowthQuotient H X) := hrStandingMap_cwType (E := E)
+  letI : CWType (hrTeichQuotient H) := hrStandingMap_cwType (E := TeichmullerComplexModel g)
+  exact ⟨weak.homotopyEquiv, weak.homotopyEquiv_toFun⟩
 end
 
 /-! NODE
@@ -44516,6 +44594,451 @@ open scoped Manifold
 
 attribute [local instance] hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact
 
+section
+open Bundle UniformSpace MulOpposite
+open scoped ContDiff
+
+attribute [local instance] IsometryEquiv.instMulAction hrTeichComplex hrTeichComplexAction
+  hrTeichMetricOne
+
+theorem propositionHol_diskGrowth_congr {Z : Type*} [MetricSpace Z] [CompleteSpace Z]
+    [IsCATZeroSpace Z] {A B : Z ≃ᵢ Z} (h : A = B) (s : DiskSection 1 A)
+    (t : DiskSection 1 B) (he : s.toFun = t.toFun) :
+    s.HasLogarithmicEnergyGrowth ↔ t.HasLogarithmicEnergyGrowth := by
+  subst B
+  have hst : s = t := by
+    cases s
+    cases t
+    cases he
+    rfl
+  rw [hst]
+
+theorem propositionHol_smooth_lift {g : ℕ} [Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (base : X) :
+    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, TeichmullerComplexModel g) ∞
+      (hrPluriharmonicDescent H S base).lift := by
+  let M := GrowthQuotient H X
+  let p : X → M := growthProjection H X
+  let hp : IsQuotientCoveringMap p H := hrSourceCovering H
+  let b := p base
+  let e : p ⁻¹' {b} := ⟨base, rfl⟩
+  let G := FundamentalGroup M b
+  let α : G ≃* H := (hp.fundamentalGroupEquiv e).trans (MulEquiv.inv' H).symm
+  letI : MulAction G X := MulAction.compHom X α.toMonoidHom
+  have hq : IsQuotientCoveringMap p G := by
+    refine ⟨hp.toIsQuotientMap, ⟨fun γ ↦ hp.continuous_const_smul (α γ)⟩, ?_, ?_⟩
+    · intro y z
+      rw [hp.apply_eq_iff_mem_orbit]
+      constructor
+      · rintro ⟨δ, hδ⟩
+        exact ⟨α.symm δ, by change α (α.symm δ) • z = y; rw [α.apply_symm_apply]; exact hδ⟩
+      · rintro ⟨γ, hγ⟩
+        exact ⟨α γ, hγ⟩
+    · intro y
+      obtain ⟨U, hU, hdisj⟩ := hp.disjoint y
+      exact ⟨U, hU, fun γ hγ ↦ α.injective ((hdisj (α γ) hγ).trans α.map_one.symm)⟩
+  have hend (γ : G) : hq.fundamentalGroupEquiv e γ = op γ⁻¹ := by
+    apply hq.fundamentalGroupToMulOpposite_apply_eq_iff.mpr
+    change α γ⁻¹ • base = _
+    rw [show α γ⁻¹ = (hp.fundamentalGroupEquiv e γ).unop by simp [α]]
+    exact hp.unop_fundamentalGroupToMulOpposite_smul (e := e) (γ := γ)
+  let ρ := hrBasedRepresentation H base
+  letI := wpCompletion_isCATZeroSpace g
+  have hpHol : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p := isLocalDiffeomorph_quotientMk
+  let quotientMap := curveOrbitQuotientDescend hq
+  obtain ⟨v, hv, hvPluri, hvEq, hvGrowth⟩ :=
+    exists_wp_equivariant_pluriharmonic_map_of_sufficientlyLarge S ρ
+      (hrBasedRepresentation_isSufficientlyLarge H base) hpHol hq e hend
+  let R := (mcgWPIsometryHom g).comp ρ
+  let r := growthDeckRepresentation hp e R
+  let ρbar := (mcgCompletionAction g).comp ρ
+  let rbar := growthDeckRepresentation hp e ρbar
+  have hr (δ : H) : r δ = R (α.symm δ) := rfl
+  have hrbar (δ : H) : rbar δ = ρbar (α.symm δ) := rfl
+  let w : MulActionHom (⇑r) X (TeichmullerSpace g) :=
+    { toFun := v
+      map_smul' := fun δ y ↦ by
+        change v (δ • y) = r δ (v y)
+        rw [hr]
+        calc
+          v (δ • y) = v ((α.symm δ) • y) := by
+            change v (δ • y) = v (α (α.symm δ) • y)
+            rw [α.apply_symm_apply]
+          _ = R (α.symm δ) (v y) := v.map_smul' (α.symm δ) y }
+  have hwEq : IsRhoEquivariant rbar (fun y ↦ Completion.coe' (w y)) := by
+    intro δ y
+    rw [hrbar]
+    change Completion.coe' (v (δ • y)) = ρbar (α.symm δ) (Completion.coe' (v y))
+    simpa only [Function.comp_apply, show ∀ y : X, (α.symm δ : G) • y = δ • y from
+      fun y ↦ congrArg (· • y) (α.apply_symm_apply δ)] using hvEq (α.symm δ) y
+  have hwGrowth : IsRhoEquivariant.HasLogarithmicEnergyGrowth hp e ρbar S
+      (hrSemisimpleMonodromy H base S) hwEq := by
+    intro f hf he L
+    have hπ : Function.Injective quotientMap := by
+      intro y z
+      refine Quotient.inductionOn₂ y z (fun y z hyz ↦ ?_)
+      exact Quotient.sound (MulAction.orbitRel_apply.mpr (hq.apply_eq_iff_mem_orbit.mp hyz))
+    have hπQ : IsQuotientMap quotientMap :=
+      IsQuotientMap.of_comp isQuotientMap_quotient_mk'.continuous quotientMap.continuous
+        hq.toIsQuotientMap
+    let iso : GrowthQuotient G X ≃ₜ M :=
+      (Equiv.ofBijective quotientMap ⟨hπ, hπQ.surjective⟩).toHomeomorphOfContinuousOpen
+        quotientMap.continuous
+        (IsOpenMap.of_comp isQuotientMap_quotient_mk'.continuous Quotient.mk_surjective
+          hq.isOpenQuotientMap.isOpenMap)
+    let f' := iso.symm.toContinuousMap.comp f
+    have hf' : ⇑quotientMap ∘ ⇑f' = ⇑f := funext fun z ↦ iso.apply_symm_apply (f z)
+    let L' : PuncturedDiskLift f' :=
+      { toContinuousMap := L.toContinuousMap
+        projects := by
+          funext z
+          apply hπ
+          exact (congrFun L.projects z).trans (congrFun hf' _).symm }
+    let hq' := curveOrbitQuotientCover hq
+    let δ := localMonodromy hp zero_lt_one f L.baseLift
+    let γ := localMonodromy hq' zero_lt_one f' L'.baseLift
+    have hγ : γ = α.symm δ := by
+      apply (localMonodromy_eq_iff_shift hq' zero_lt_one f' L'.baseLift
+        L'.toContinuousMap L'.projects rfl _).mpr
+      intro z
+      change L.toContinuousMap (localMonodromyShift z) = α (α.symm δ) • L.toContinuousMap z
+      rw [α.apply_symm_apply]
+      exact (localMonodromy_eq_iff_shift hp zero_lt_one f L.baseLift
+        L.toContinuousMap L.projects rfl δ).mp rfl z
+    apply (propositionHol_diskGrowth_congr ((hrbar δ).trans (congrArg ρbar hγ.symm))
+      (L.pullbackSection hp rbar hwEq) (L'.pullbackSection hq' ρbar hvEq) rfl).mpr
+    exact hvGrowth f' (hf' ▸ hf) (hf' ▸ he) L'
+  have hUnique := existsUnique_wp_equivariant_pluriharmonic_map hp S b e ρ
+    (hrBasedRepresentation_isSufficientlyLarge H base)
+  have hchoice : (hrChosenLift H S base : X → TeichmullerSpace g) = w := by
+    exact congrArg (fun u : MulActionHom (⇑r) X (TeichmullerSpace g) ↦ ⇑u)
+      (hUnique.unique hUnique.exists.choose_spec ⟨hvPluri, hwGrowth⟩)
+  rw [(hrPluriharmonicDescent H S base).lift_eq_chosen, hchoice]
+  exact hv
+
+end
+
+section
+open Bundle
+open scoped ContDiff TauCeti.ComplexManifold
+
+theorem propositionHol_orthonormalBasis {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (core : InnerProductSpace.Core ℂ E) {n : ℕ}
+    (hdim : Module.finrank ℂ E = n) :
+    ∃ basis : Module.Basis (Fin n) ℂ E,
+      ∀ i j, core.inner (basis i) (basis j) = if i = j then 1 else 0 := by
+  letI : Module ℂ E := inferInstance
+  let preCore : PreInnerProductSpace.Core ℂ E := inferInstance
+  letI := core.toNormedAddCommGroup
+  letI := InnerProductSpace.ofCore preCore
+  let basis := (stdOrthonormalBasis ℂ E).reindex (finCongr hdim)
+  exact ⟨basis.toBasis, basis.inner_eq_ite⟩
+
+theorem propositionHol_exists_kahler_coordinates {E M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ, E) ⊤ M] (form : SmoothTwoForm 𝓘(ℝ, E) M)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M))
+    (point : M) {n : ℕ} (hdim : Module.finrank ℂ E = n) :
+    ∃ coord : E ≃L[ℂ] (Fin n → ℂ), ∀ i j : Fin n,
+      let vec := fun idx : Fin n ↦ coord.symm (Pi.single idx 1)
+      form.eval₂ point (vec i) (vec j) = 0 ∧
+        form.eval₂ point (vec i) (Complex.I • vec j) = if i = j then 1 else 0 := by
+  let B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ := SmoothForm.bilinFormAt form point
+  have hB (left right : E) : B left right = form.eval₂ point left right :=
+    SmoothForm.bilinFormAt_apply form point left right
+  have hskew (left right : E) : B left right = -B right left := by
+    rw [hB, hB]
+    exact SmoothBundleForm.eval₂_swap form point left right
+  have hinv (left right : E) : B (Complex.I • left) (Complex.I • right) = B left right := by
+    rw [hB, hB]
+    exact hform.compatible.invariant point left right
+  have hpos (vec : E) (hvec : vec ≠ 0) : 0 < B vec (Complex.I • vec) := by
+    rw [hB]
+    exact hform.compatible.tames point vec hvec
+  have hcross (left right : E) : B (Complex.I • left) right = -B left (Complex.I • right) := by
+    have he := hinv left (Complex.I • right)
+    rw [smul_smul, Complex.I_mul_I, neg_one_smul, map_neg] at he
+    linarith
+  have hscale (scalar : ℂ) (left right : E) :
+      B (scalar • left) right =
+        scalar.re * B left right + scalar.im * B (Complex.I • left) right := by
+    rw [← Complex.re_smul_add_im_smul scalar left, map_add, map_smul, map_smul]
+    rfl
+  let innerForm (left right : E) : ℂ := ⟨B left (Complex.I • right), B left right⟩
+  let core : InnerProductSpace.Core ℂ E :=
+    { inner := innerForm
+      conj_inner_symm := fun left right ↦ by
+        change (starRingEnd ℂ) (innerForm right left) = innerForm left right
+        apply Complex.ext
+        · change B right (Complex.I • left) = B left (Complex.I • right)
+          rw [hskew right (Complex.I • left), hcross, neg_neg]
+        · change -B right left = B left right
+          exact (hskew left right).symm
+      re_inner_nonneg := fun vec ↦ by
+        change 0 ≤ B vec (Complex.I • vec)
+        by_cases he : vec = 0
+        · simp [he]
+        · exact (hpos vec he).le
+      add_left := fun left right arg ↦ by
+        apply Complex.ext <;> simp [innerForm, map_add, LinearMap.add_apply]
+      smul_left := fun left right scalar ↦ by
+        change innerForm (scalar • left) right = (starRingEnd ℂ) scalar * innerForm left right
+        apply Complex.ext
+        · change B (scalar • left) (Complex.I • right) =
+            scalar.re * B left (Complex.I • right) - (-scalar.im) * B left right
+          rw [hscale, hinv]
+          ring
+        · change B (scalar • left) right =
+            scalar.re * B left right + (-scalar.im) * B left (Complex.I • right)
+          rw [hscale, hcross]
+          ring
+      definite := fun vec he ↦ by
+        by_contra hne
+        exact (hpos vec hne).ne' (congrArg Complex.re he) }
+  obtain ⟨basis, hbasis⟩ := propositionHol_orthonormalBasis core hdim
+  let coord := basis.equivFun.toContinuousLinearEquiv
+  have hvec (idx : Fin n) : coord.symm (Pi.single idx 1) = basis idx := by
+    apply coord.injective
+    rw [coord.apply_symm_apply]
+    funext j
+    change (Pi.single idx 1 : Fin n → ℂ) j = basis.equivFun (basis idx) j
+    rw [Module.Basis.equivFun_self]
+    simp [Pi.single, Function.update_apply, eq_comm]
+  refine ⟨coord, fun i j ↦ ?_⟩
+  dsimp only
+  rw [hvec, hvec]
+  have hij := hbasis i j
+  change innerForm (basis i) (basis j) = _ at hij
+  rw [← hB, ← hB]
+  constructor
+  · simpa only [innerForm, apply_ite, Complex.one_im,
+      Complex.zero_im, ite_self] using congrArg Complex.im hij
+  · simpa only [innerForm, apply_ite, Complex.one_re,
+      Complex.zero_re] using congrArg Complex.re hij
+
+theorem propositionHol_mfderiv_smul {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N] [ChartedSpace F N]
+    {f : M → N} {point : M} (hf : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, F) f point)
+    (scalar : ℂ) (vec : E) :
+    let derivative : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point
+    derivative (scalar • vec) = scalar • derivative vec := by
+  let realDerivative : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point
+  let complexDerivative : E →L[ℂ] F := mfderiv 𝓘(ℂ, E) 𝓘(ℂ, F) f point
+  change realDerivative (scalar • vec) = scalar • realDerivative vec
+  have h : realDerivative = complexDerivative.restrictScalars ℝ := by
+    ext arg
+    exact DFunLike.congr_fun (hf.mfderiv_restrictScalars ℝ) arg
+  rw [h]
+  exact map_smul complexDerivative scalar vec
+
+theorem propositionHol_kahler_pullback {E M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℂ, E) ⊤ N]
+    {p : M → N} (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p)
+    (form : SmoothTwoForm 𝓘(ℝ, E) N)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E N)) :
+    SmoothTwoForm.IsKahler (I := 𝓘(ℝ, E)) (M := M)
+      (SmoothForm.mpullback p ((hp.restrictScalars ℝ).contMDiff.of_le le_top) form)
+      (SmoothAlmostComplexStructure.ofComplexManifold E M) := by
+  apply SmoothTwoForm.isKahler_ofComplexManifold_iff.mpr
+  refine ⟨hform.isClosed.mpullback _ _, ⟨?_, ?_⟩⟩
+  · intro point left right
+    let leftVec : E := left
+    let rightVec : E := right
+    let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p point
+    have hD (vec : E) : D (Complex.I • vec) = Complex.I • D vec :=
+      propositionHol_mfderiv_smul ((hp point).mdifferentiableAt (by simp)) _ _
+    rw [SmoothForm.eval₂_mpullback, SmoothForm.eval₂_mpullback]
+    change form.eval₂ (p point) (D (Complex.I • leftVec)) (D (Complex.I • rightVec)) =
+      form.eval₂ (p point) (D leftVec) (D rightVec)
+    rw [hD, hD]
+    exact hform.compatible.invariant (p point) (D leftVec) (D rightVec)
+  · intro point vec hvec
+    let modelVec : E := vec
+    let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p point
+    let equiv : E ≃L[ℝ] E := ((hp.restrictScalars ℝ) point).mfderivToContinuousLinearEquiv (by simp)
+    have hdvec : D modelVec ≠ 0 := fun he ↦
+      hvec (equiv.injective (he.trans equiv.map_zero.symm))
+    have hD : D (Complex.I • modelVec) = Complex.I • D modelVec :=
+      propositionHol_mfderiv_smul ((hp point).mdifferentiableAt (by simp)) _ _
+    rw [SmoothForm.eval₂_mpullback]
+    change 0 < form.eval₂ (p point) (D modelVec) (D (Complex.I • modelVec))
+    rw [hD]
+    exact hform.compatible.tames (p point) (D modelVec) hdvec
+
+theorem propositionHol_isOpen_nonzero_part {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f) (bar : Bool) :
+    IsOpen {point | siuDifferentialPart (E := E) (F := F) bar
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point) ≠ 0} := by
+  rw [isOpen_iff_mem_nhds]
+  intro point hpoint
+  let L (q : M) : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f q
+  let coord := inTangentCoordinates 𝓘(ℝ, E) 𝓘(ℝ, F) id f L point
+  let scalar := if bar then Complex.I else -Complex.I
+  obtain ⟨vec, hvec⟩ : ∃ vec, siuDifferentialPart bar (L point) vec ≠ 0 := by
+    by_contra! hall
+    exact hpoint (funext hall)
+  have hc : ContinuousAt coord point :=
+    ((hf point).mfderiv_const (m := 0) (by simp)).continuousAt
+  have hcont : ContinuousAt
+      (fun q ↦ coord q vec + scalar • coord q (Complex.I • vec)) point :=
+    (hc.clm_apply continuousAt_const).add (continuousAt_const.smul (hc.clm_apply continuousAt_const))
+  have hne : coord point vec + scalar • coord point (Complex.I • vec) ≠ 0 := by
+    rw [show coord point = L point from
+      TauCeti.Manifold.inTangentCoordinates_eq_self_of_eq id f L rfl rfl]
+    intro hzero
+    apply hvec
+    change (2⁻¹ : ℂ) • (L point vec + scalar • L point (Complex.I • vec)) = 0
+    rw [hzero, smul_zero]
+  have hSource := (chartAt E point).open_source.mem_nhds (mem_chart_source E point)
+  have hTarget := hf.continuous.continuousAt.preimage_mem_nhds
+    ((chartAt F (f point)).open_source.mem_nhds (mem_chart_source F (f point)))
+  filter_upwards [hcont.eventually_ne hne, hSource, hTarget] with q hq hsrc htgt
+  intro hzero
+  apply hq
+  have htgt' : f q ∈ (chartAt F (f point)).source := htgt
+  let A := tangentCoordChange 𝓘(ℝ, E) point q q
+  let B := tangentCoordChange 𝓘(ℝ, F) (f q) (f point) (f q)
+  have hCoord : coord q = B ∘L L q ∘L A := inTangentCoordinates_eq id f L hsrc htgt'
+  have hA : A (Complex.I • vec) = Complex.I • A vec :=
+    tangentCoordChange_smul ℝ (𝕜' := ℂ) ⟨hsrc, mem_chart_source E q⟩ _ _
+  have hB (arg : F) : B (scalar • arg) = scalar • B arg :=
+    tangentCoordChange_smul ℝ (𝕜' := ℂ) ⟨mem_chart_source F (f q), htgt'⟩ _ _
+  have hpart : L q (A vec) + scalar • L q (Complex.I • A vec) = 0 := by
+    have he := congrFun hzero (A vec)
+    change (2⁻¹ : ℂ) • (L q (A vec) + scalar • L q (Complex.I • A vec)) = 0 at he
+    exact (smul_eq_zero.mp he).resolve_left (by norm_num)
+  simp only [hCoord, ContinuousLinearMap.comp_apply, hA, ← hB, ← map_add, hpart, map_zero]
+
+theorem propositionHol_siu_conclusion {E F M N : Type*} {m : ℕ}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    [RiemannianBundle (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ, F) 1 F (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
+    (form : SmoothTwoForm 𝓘(ℝ, E) M)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M))
+    (targetForm : SmoothTwoForm 𝓘(ℝ, F) N)
+    (htarget : IsSiuKahlerMetric (RiemannianBundle.g (E := fun y : N ↦ TangentSpace 𝓘(ℝ, F) y))
+      targetForm)
+    (basis : F ≃L[ℂ] (Fin m → ℂ))
+    (hneg : ∀ y, IsSiuStronglyNegativeAt
+      (RiemannianBundle.g (E := fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)) basis y)
+    {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f)
+    (hpluri : IsKahlerPluriharmonicMap (E := E) (F := F) f)
+    (hrank : ∃ point, 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f point) :
+    MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) f ∨ Complex.IsAntiholomorphic E M F N f := by
+  obtain ⟨point, hpt⟩ := hrank
+  have hdimR := hpt.trans (mfderivRank_le_finrank_source (f := f) (x := point)
+    (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, F)))
+  have hdim := Module.finrank_mul_finrank ℝ ℂ E
+  rw [Complex.finrank_real_complex] at hdim
+  obtain ⟨dim, hdimE⟩ : ∃ dim, Module.finrank ℂ E = dim + 2 :=
+    ⟨Module.finrank ℂ E - 2, by omega⟩
+  let L (q : M) : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f q
+  let U := {q | 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f q}
+  have hU : IsOpen U := isOpen_setOf_le_mfderivRank hf (by simp) 3
+  have hpointwise (q : M) (hq : q ∈ U) :
+      siuDifferentialPart false (L q) = 0 ∨ siuDifferentialPart true (L q) = 0 := by
+    obtain ⟨coord, hcoord⟩ := propositionHol_exists_kahler_coordinates form hform q hdimE
+    exact siu_partial_or_partialBar_eq_zero_of_density_eq_zero form hform _ targetForm htarget
+      f hf coord basis q hcoord (hneg (f q))
+      (siu_curvatureDensity_eq_zero_of_pluriharmonic form hform targetForm htarget
+        f hf hpluri coord basis q) hq
+  have hmetric : KahlerFormInducesMetric targetForm := by
+    intro y left right
+    exact htarget.2 y left right
+  by_cases hnonzero : siuDifferentialPart false (L point) ≠ 0
+  · let V := U ∩ {q | siuDifferentialPart false (L q) ≠ 0}
+    have hV : IsOpen V := hU.inter (propositionHol_isOpen_nonzero_part hf false)
+    left
+    refine (pluriharmonic_partialBar_unique_continuation targetForm htarget.1 hmetric
+      hpluri hV ⟨point, hpt, hnonzero⟩ ?_).2
+    intro q hq vec
+    exact congrFun ((hpointwise q hq.1).resolve_left hq.2) vec
+  · have hother : siuDifferentialPart true (L point) ≠ 0 := by
+      push_neg at hnonzero
+      intro hfalse
+      have hL : L point = 0 := by
+        ext vec
+        have hpos := congrFun hnonzero vec
+        have hneg := congrFun hfalse vec
+        change (2⁻¹ : ℂ) • (L point vec + (-Complex.I) • L point (Complex.I • vec)) = 0 at hpos
+        change (2⁻¹ : ℂ) • (L point vec + Complex.I • L point (Complex.I • vec)) = 0 at hneg
+        have hadd := congrArg₂ (· + ·) hpos hneg
+        rw [← smul_add] at hadd
+        have hsum := (smul_eq_zero.mp (hadd.trans (add_zero _))).resolve_left (by norm_num)
+        rw [neg_smul] at hsum
+        have hdouble : L point vec + L point vec = 0 := by
+          convert hsum using 1 <;> abel
+        rwa [← two_smul ℂ, smul_eq_zero, or_iff_right (by norm_num : (2 : ℂ) ≠ 0)] at hdouble
+      have hzero : mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f point = 0 := by
+        simp [mfderivRank_def, show mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point = 0 from hL]
+      omega
+    let V := U ∩ {q | siuDifferentialPart true (L q) ≠ 0}
+    have hV : IsOpen V := hU.inter (propositionHol_isOpen_nonzero_part hf true)
+    right
+    refine (pluriharmonic_partial_unique_continuation targetForm htarget.1 hmetric
+      hpluri hV ⟨point, hpt, hother⟩ ?_).2
+    intro q hq vec
+    let modelVec : E := vec
+    have he := congrFun ((hpointwise q hq.1).resolve_right hq.2) modelVec
+    change (2⁻¹ : ℂ) • (L q modelVec + (-Complex.I) • L q (Complex.I • modelVec)) = 0 at he
+    change (2⁻¹ : ℂ) • (L q modelVec - Complex.I • L q (Complex.I • modelVec)) = 0
+    simpa only [neg_smul, sub_eq_add_neg] using he
+
+theorem propositionHol_descend_antiholomorphic {E F M M' N N' : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    [TopologicalSpace N] [ChartedSpace F N] [TopologicalSpace N'] [ChartedSpace F N']
+    {p : M → M'} {q : N → N'} {f : M → N} {u : M' → N'}
+    (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p) (hsurj : Function.Surjective p)
+    (hq : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q)
+    (hu : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, F) u) (hf : Complex.IsAntiholomorphic E M F N f)
+    (hcomm : u ∘ p = q ∘ f) : Complex.IsAntiholomorphic E M' F N' u := by
+  intro point
+  obtain ⟨lift, rfl⟩ := hsurj point
+  have hpC := (hp lift).mdifferentiableAt (by simp)
+  have hpR := hpC.restrictScalars ℝ
+  let Dp : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p lift
+  let Dq : F →L[ℝ] F := mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F) q (f lift)
+  let Df : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f lift
+  let Du : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) u (p lift)
+  have hD : Function.Surjective Dp :=
+    ((hp.restrictScalars ℝ).mfderivToContinuousLinearEquiv (by simp) lift).surjective
+  have hchain (arg : E) : Du (Dp arg) = Dq (Df arg) := by
+    let deriv (fn : M → N') : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) fn lift
+    calc
+      Du (Dp arg) = deriv (u ∘ p) arg :=
+        (DFunLike.congr_fun (mfderiv_comp lift (hu (p lift)) hpR) arg).symm
+      _ = deriv (q ∘ f) arg := congrArg (fun fn ↦ deriv fn arg) hcomm
+      _ = Dq (Df arg) :=
+        DFunLike.congr_fun (mfderiv_comp lift ((hq (f lift)).restrictScalars ℝ) (hf lift).1) arg
+  refine ⟨hu (p lift), fun vec ↦ ?_⟩
+  obtain ⟨arg, rfl⟩ := hD vec
+  change Du (Complex.I • Dp arg) = -(Complex.I • Du (Dp arg))
+  have hanti : Df (Complex.I • arg) = -(Complex.I • Df arg) := (hf lift).2 arg
+  have hDp : Dp (Complex.I • arg) = Complex.I • Dp arg := propositionHol_mfderiv_smul hpC _ _
+  have hDq (vec : F) : Dq (Complex.I • vec) = Complex.I • Dq vec :=
+    propositionHol_mfderiv_smul (hq (f lift)) _ _
+  rw [← hDp, hchain, hanti, map_neg, hDq, ← hchain]
+
+end
+
+open scoped ContDiff TauCeti.ComplexManifold
+
 /-- The standing pluriharmonic descent is a homotopy equivalence and is either
 holomorphic or conjugate holomorphic, with the same type for its lift. -/
 theorem hrPluriharmonicDescent_holomorphic_or_antiholomorphic {g : ℕ} [Fact (2 ≤ g)]
@@ -44534,7 +45057,59 @@ theorem hrPluriharmonicDescent_holomorphic_or_antiholomorphic {g : ℕ} [Fact (2
       (Complex.IsAntiholomorphic E (GrowthQuotient H X) (TeichmullerComplexModel g)
           (hrTeichQuotient H) (⇑u.map) ∧
         Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g) u.lift)) := by
-  sorry
+  dsimp only
+  refine ⟨hrPluriharmonicDescent_exists_homotopyEquiv H S x, ?_⟩
+  let u := hrPluriharmonicDescent H S x
+  let F := TeichmullerComplexModel g
+  let p := growthProjection H X
+  let q := hrTeichProjection H
+  have hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p := isLocalDiffeomorph_quotientMk
+  have hq : IsLocalDiffeomorph 𝓘(ℂ, F) 𝓘(ℂ, F) ⊤ q := hrTeichProjection_localBiholomorphism H
+  have hps : Function.Surjective p := Quotient.mk_surjective
+  have hcomm : ⇑u.map ∘ p = q ∘ u.lift := hrPluriharmonicDescent_commutes H S x
+  have hpR := hp.restrictScalars ℝ
+  have hqR := hq.restrictScalars ℝ
+  have hsmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ u.lift := propositionHol_smooth_lift H S x
+  have hmapSmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ (⇑u.map) := by
+    apply (hpR.contMDiff_comp_iff hps le_top).mp
+    rw [hcomm]
+    exact (hqR.contMDiff.of_le le_top).comp hsmooth
+  obtain ⟨point, hpt⟩ := hrPluriharmonicDescent_exists_high_real_rank H S x
+  obtain ⟨lift, rfl⟩ := hps point
+  have hrank_eq : mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) (⇑u.map) (p lift) =
+      mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) u.lift lift := by
+    rw [← mfderivRank_comp_of_surjective (hmapSmooth.mdifferentiable (by simp) (p lift))
+      ((hpR lift).mdifferentiableAt (by simp))
+      (hpR.mfderivToContinuousLinearEquiv (by simp) lift).surjective, hcomm]
+    exact mfderivRank_comp_of_injective ((hqR (u.lift lift)).mdifferentiableAt (by simp))
+      (hsmooth.mdifferentiable (by simp) lift)
+      (hqR.mfderivToContinuousLinearEquiv (by simp) (u.lift lift)).injective
+  have hrank : 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) u.lift lift := by
+    rw [← hrank_eq]
+    exact (show 3 ≤ 4 * g - 5 from by have := Fact.out (p := 2 ≤ g); omega).trans hpt
+  obtain ⟨_, _, _, _, _, _, _, form, _, _, hform⟩ := S.exists_kahler_form
+  let formLift : SmoothTwoForm 𝓘(ℝ, E) X := SmoothForm.mpullback p (hpR.contMDiff.of_le le_top) form
+  have hformLift : formLift.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X) :=
+    propositionHol_kahler_pullback hp form hform
+  letI := hrTeichComplex (g := g)
+  letI := hrTeichMetricOne (g := g)
+  obtain ⟨targetForm, htargetForm, htargetMetric⟩ := wp_isKahler g
+  have htarget : IsSiuKahlerMetric (Bundle.RiemannianBundle.g
+      (E := fun y : TeichmullerSpace g ↦ TangentSpace 𝓘(ℝ, F) y)) targetForm :=
+    ⟨htargetForm, htargetMetric⟩
+  have hqHol : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q := hq.contMDiff.mdifferentiable (by simp)
+  rcases propositionHol_siu_conclusion (f := u.lift) formLift hformLift targetForm htarget
+      (EuclideanSpace.equiv (Fin (3 * g - 3)) ℂ) (wp_siuStronglyNegative g) hsmooth
+      (hrPluriharmonicDescent_lift_pluriharmonic H S x) ⟨lift, hrank⟩ with hhol | hanti
+  · refine Or.inl ⟨?_, hhol⟩
+    have hcomp : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) (⇑u.map ∘ p) := by
+      rw [hcomm]
+      exact hqHol.comp hhol
+    intro point
+    obtain ⟨lift, rfl⟩ := hps point
+    exact ((hp lift).mdifferentiableAt_comp_iff (by simp)).mp (hcomp lift)
+  · exact Or.inr ⟨propositionHol_descend_antiholomorphic hp hps hqHol
+      (hmapSmooth.mdifferentiable (by simp)) hanti hcomm, hanti⟩
 end
 
 /-! NODE
@@ -45129,6 +45704,211 @@ noncomputable section
 open Manifold TauCeti WeilPetersson Topology
 open scoped Manifold
 
+section FiberHomology
+
+open CategoryTheory
+
+/-- A map with constant value kills positive-degree real singular homology: it factors
+through a one-point space. -/
+theorem fiberConst_realSingularHomology_map_eq_zero {V N : Type} [TopologicalSpace V]
+    [TopologicalSpace N] (f : TopCat.of V ⟶ TopCat.of N) (y : N) (hf : ∀ v : V, f v = y)
+    {n : ℕ} (hn : n ≠ 0) (c : (realSingularHomology n).obj (TopCat.of V)) :
+    (realSingularHomology n).map f c = 0 := by
+  let p : TopCat.of V ⟶ TopCat.of PUnit.{1} :=
+    TopCat.ofHom (ContinuousMap.const V PUnit.unit)
+  let s : TopCat.of PUnit.{1} ⟶ TopCat.of N := TopCat.ofHom (ContinuousMap.const PUnit y)
+  have hfac : f = p ≫ s := by
+    ext v
+    exact hf v
+  have hzero : Limits.IsZero ((realSingularHomology n).obj (TopCat.of PUnit.{1})) :=
+    AlgebraicTopology.isZero_singularHomologyFunctor_of_totallyDisconnectedSpace _ n _ _ hn
+  have hp : (realSingularHomology n).map p = 0 := hzero.eq_of_tgt _ _
+  rw [hfac, Functor.map_comp, hp, Limits.zero_comp]
+  rfl
+
+/-- Homotopy equivalences are injective on real singular homology. -/
+theorem fiberHomotopyEquiv_realSingularHomology_injective {M N : Type} [TopologicalSpace M]
+    [TopologicalSpace N] (e : ContinuousMap.HomotopyEquiv M N) (n : ℕ) :
+    Function.Injective ((realSingularHomology n).map (TopCat.ofHom e.toFun)) := by
+  have h : IsIso ((realSingularHomology n).map (TopCat.ofHom e.toFun)) := by
+    have hiso := (e.singularHomologyIso (ModuleCat.of ℝ ℝ) n).isIso_hom
+    rwa [e.singularHomologyIso_hom] at hiso
+  exact (ConcreteCategory.bijective_of_isIso
+    ((realSingularHomology n).map (TopCat.ofHom e.toFun))).1
+
+end FiberHomology
+
+section FiberComponents
+
+open PaperLib.Geometry.Complex.Analytic
+
+/-- A compact irreducible analytic set is one of its own irreducible components. -/
+theorem fiberIrreducible_mem_own_components {E M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ, E) ⊤ M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) {C : Set M}
+    (hC : IsMComplexAnalyticSet E C) (hne : C.Nonempty) (hc : IsCompact C)
+    (hirr : ∀ A B : Set M, IsMComplexAnalyticSet E A → IsMComplexAnalyticSet E B →
+      C = A ∪ B → C = A ∨ C = B) :
+    C ∈ (analyticDimensionData e hC).comp := by
+  have hsUnion := sUnion_analyticComponents e hC
+  have hfin : (analyticDimensionData e hC).comp.Finite := by
+    have h := (analyticComponents_locallyFinite e hC).finite_nonempty_inter_compact hc
+    rw [← Set.finite_coe_iff]
+    refine Set.finite_univ_iff.mp (h.subset fun D _ => ?_)
+    obtain ⟨z, hz⟩ := (analyticComponent_analytic_nonempty e hC D.property).2
+    refine ⟨z, hz, ?_⟩
+    rw [← hsUnion]
+    exact ⟨D.val, D.property, hz⟩
+  have key : ∀ T : Set (Set M), T.Finite → T ⊆ (analyticDimensionData e hC).comp →
+      C = ⋃₀ T → C ∈ T := by
+    intro T hT
+    induction T, hT using Set.Finite.induction_on with
+    | empty =>
+      intro _ h
+      rw [Set.sUnion_empty] at h
+      exact absurd h hne.ne_empty
+    | @insert D T _ hT ih =>
+      intro hsub h
+      rw [Set.sUnion_insert] at h
+      have hD := (analyticComponent_analytic_nonempty e hC (hsub (Set.mem_insert D T))).1
+      have hU : IsMComplexAnalyticSet E (⋃₀ T) := by
+        rw [Set.sUnion_eq_biUnion]
+        exact IsMComplexAnalyticSet.biUnion hT fun B hB =>
+          (analyticComponent_analytic_nonempty e hC (hsub (Set.mem_insert_of_mem D hB))).1
+      rcases hirr D (⋃₀ T) hD hU h with h' | h'
+      · exact h' ▸ Set.mem_insert C T
+      · exact Set.mem_insert_of_mem D (ih (fun B hB => hsub (Set.mem_insert_of_mem D hB)) h')
+  exact key _ hfin subset_rfl hsUnion.symm
+
+/-- A proper holomorphic homotopy equivalence from a quasiprojective manifold has finite
+fibers: a positive-dimensional component of a fiber would have a nonzero fundamental class
+killed by the map. -/
+theorem fiberFinite_of_proper_holomorphic_homotopyEquiv {E F M N : Type}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [ConnectedSpace M]
+    [TopologicalSpace N] [T2Space N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    (S : SmoothQuasiProjectiveStructure E M) {f : M → N}
+    (hf : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) f) (hp : IsProperMap f)
+    (e : ContinuousMap.HomotopyEquiv M N) (he : ⇑e.toFun = f) (y : N) :
+    (f ⁻¹' ({y} : Set N)).Finite := by
+  let e₀ : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) :=
+    ContinuousLinearEquiv.ofFinrankEq (by simp)
+  have hdim : (analyticDimensionData e₀ (proper_holomorphic_fiber_isAnalytic hf y)).dim = 0 := by
+    by_contra hpos
+    obtain ⟨⟨C, hC⟩, hCpos⟩ := (proper_holomorphic_fiber_dim_pos_iff hp hf y e₀).mp
+      (Nat.pos_of_ne_zero hpos)
+    obtain ⟨hCsub, hCne, hCc, hCan, hCirr⟩ :=
+      (proper_holomorphic_fiber_components hp hf y e₀).2 C hC
+    have hown := fiberIrreducible_mem_own_components e₀ hCan hCne hCc hCirr
+    obtain ⟨-, -, -, -, -, -, -, form, -, -, hform⟩ := S.exists_kahler_form
+    obtain ⟨c, -, -, hcne⟩ := analytic_subvariety_fundamental_class form hform e₀ C hCan hCc
+      hown _ rfl hCpos
+    refine hcne (fiberHomotopyEquiv_realSingularHomology_injective e _ ?_)
+    rw [map_zero, ← CategoryTheory.ConcreteCategory.comp_apply,
+      ← CategoryTheory.Functor.map_comp]
+    refine fiberConst_realSingularHomology_map_eq_zero _ y (fun v => ?_) (by omega) c
+    change e.toFun v.val = y
+    rw [he]
+    exact hCsub v.property
+  rcases (f ⁻¹' ({y} : Set N)).eq_empty_or_nonempty with h | h
+  · rw [h]
+    exact Set.finite_empty
+  · have hdisc := proper_holomorphic_fiber_discrete_finite_of_dim_zero hp hf y h e₀ hdim
+    exact (hp.isCompact_preimage isCompact_singleton).finite ⟨hdisc⟩
+
+end FiberComponents
+
+section FiberLift
+
+/-- Finite fibers for a proper homotopy equivalence of a quotient whose lift is holomorphic. The
+only complex structure on the source is the one descended from `X`, so this applies verbatim to
+the conjugate structure. -/
+theorem fiberFinite_of_holomorphic_lift {G E F X Y N : Type} [Group G]
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction G X] [ProperlyDiscontinuousSMul G X] [ContinuousConstSMul G X]
+    [IsCancelSMul G X] [T2Space X] [LocallyCompactSpace X] [ConnectedSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ G X]
+    [TopologicalSpace Y] [ChartedSpace F Y]
+    [TopologicalSpace N] [T2Space N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient G X))
+    {q : Y → N} (hq : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q)
+    {L : X → Y} (hL : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) L)
+    {u : GrowthQuotient G X → N} (hcomm : u ∘ growthProjection G X = q ∘ L)
+    (hp : IsProperMap u) (e : ContinuousMap.HomotopyEquiv (GrowthQuotient G X) N)
+    (he : ⇑e.toFun = u) (y : N) :
+    (u ⁻¹' ({y} : Set N)).Finite := by
+  have hu : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) u := by
+    intro m
+    obtain ⟨s, hs, hsec⟩ := maxproper_local_section (E := E)
+      (isLocalDiffeomorph_quotientMk (G := G) (M := X) (I := 𝓘(ℂ, E)) (n := ⊤))
+      Quotient.mk_surjective m
+    refine ((hq (L (s m))).comp m ((hL (s m)).comp m hs)).congr_of_eventuallyEq ?_
+    filter_upwards [hsec] with m' hm'
+    exact (congrArg u hm').symm.trans (congrFun hcomm (s m'))
+  exact fiberFinite_of_proper_holomorphic_homotopyEquiv S hu hp e he y
+
+end FiberLift
+
+section FiberAntiholomorphic
+
+attribute [local instance] hrTeichComplex hrTeichCompletionCAT hrTeichProper hrTeichContinuous
+  hrTeichFree hrTeichLocallyCompact hrTeichComplexAction hrTeichQuotientComplex
+
+/-- The antiholomorphic case, by passing to the conjugate complex structure on the source. -/
+theorem fiberFinite_of_antiholomorphic_lift {g : ℕ} [Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
+    (C : QPCompactification S)
+    (hanti : Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g)
+      (hrPluriharmonicDescent H S x).lift)
+    (hp : IsProperMap (⇑(hrPluriharmonicDescent H S x).map))
+    (e : ContinuousMap.HomotopyEquiv (GrowthQuotient H X) (hrTeichQuotient H))
+    (he : e.toFun = (hrPluriharmonicDescent H S x).map) (y : hrTeichQuotient H) :
+    Set.Finite ((⇑(hrPluriharmonicDescent H S x).map) ⁻¹' ({y} : Set (hrTeichQuotient H))) := by
+  obtain ⟨-, Sbar, -⟩ := conjugate_source_maximality_and_growth S C x
+    (hrCompletionRepresentation H x) (hrSemisimpleMonodromy H x S)
+  have hL := (mdifferentiable_conjugate_source_iff (E := E) (F := TeichmullerComplexModel g)
+    (hrPluriharmonicDescent H S x).lift).mpr hanti
+  have hq : MDifferentiable 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, TeichmullerComplexModel g)
+      (hrTeichProjection H) :=
+    (hrTeichProjection_localBiholomorphism H).contMDiff.mdifferentiable (by simp)
+  exact @fiberFinite_of_holomorphic_lift H E (TeichmullerComplexModel g) X (TeichmullerSpace g)
+    (hrTeichQuotient H) _ _ _ _ _ _ _ _ (conjugateComplexStructure E X).chartedSpace
+    (conjugateComplexStructure E X).isManifold _ _ _ _ _ _ _
+    (conjugate_deck_action (G := H) (E := E) (X := X)) _ _ _ _ _ _ Sbar _ hq _ hL _
+    (hrPluriharmonicDescent_commutes H S x) hp e (congrArg DFunLike.coe he) y
+
+end FiberAntiholomorphic
+
+attribute [local instance] hrTeichComplex hrTeichProper hrTeichContinuous hrTeichFree
+  hrTeichLocallyCompact hrTeichQuotientComplex in
+/-- The standing pluriharmonic descent has finite fibers, given properness and a homotopy
+equivalence. -/
+theorem fiberFinite_hrPluriharmonicDescent {g : ℕ} [Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
+    (C : QPCompactification S)
+    (hp : IsProperMap (⇑(hrPluriharmonicDescent H S x).map)) (y : hrTeichQuotient H) :
+    Set.Finite ((⇑(hrPluriharmonicDescent H S x).map) ⁻¹' ({y} : Set (hrTeichQuotient H))) := by
+  obtain ⟨⟨e, he⟩, ⟨hhol, -⟩ | ⟨-, hanti⟩⟩ :=
+    hrPluriharmonicDescent_holomorphic_or_antiholomorphic H S x
+  · exact fiberFinite_of_proper_holomorphic_homotopyEquiv S hhol hp e (congrArg DFunLike.coe he) y
+  · exact fiberFinite_of_antiholomorphic_lift H S x C hanti hp e he y
+
 /-- The standing pluriharmonic descent has finite fibers. -/
 theorem hrPluriharmonicDescent_finite_fibers {g : ℕ} [Fact (2 ≤ g)]
     (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
@@ -45141,7 +45921,8 @@ theorem hrPluriharmonicDescent_finite_fibers {g : ℕ} [Fact (2 ≤ g)]
     (C : QPCompactification S) (hMax : C.IsMaximal (hrBasedRepresentation H x))
     (y : hrTeichQuotient H) :
     Set.Finite ((⇑(hrPluriharmonicDescent H S x).map) ⁻¹' ({y} : Set (hrTeichQuotient H))) := by
-  sorry
+  exact fiberFinite_hrPluriharmonicDescent H S x C
+    (hrPluriharmonicDescent_isProperMap H S x C hMax) y
 end
 
 /-! NODE
@@ -45301,6 +46082,79 @@ theorem_as_axiom IsAlgebraicMap.isProper_of_analytification {X Y : Type} {A : Co
     [IsQuasiProjective (B.scheme ↘ Spec (.of ℂ))]
     (hp : IsProperMap (ha.schemeLift.hom.analytificationMap (K := ℂ))) :
     IsProper ha.schemeLift.hom
+end
+
+/-! NODE
+  \title: Holomorphic maps into M' are algebraic
+  \source_id: lemma_borel
+  \inputs: ["IsBorelHyperbolic", "IsAlgebraicMap.mdifferentiable_of_quasiProjective", "IsBorelHyperbolic.isAlgebraicMap", "mcgOuterOnAut", "mcgOuterOnAut_ker", "mcgPeripheralOuterHom", "mcgPeripheralOuterHom_injective", "level3Subgroup", "level3Subgroup_normal", "level3Subgroup_finiteIndex", "level3Subgroup_isNormal", "level3Subgroup_hasFiniteIndex", "level3Subgroup_isMulTorsionFree", "riemann_existence_topological", "riemann_existence", "riemann_existence_full_faithfulness", "riemann_existence_unique", "siegelLevelThreeSubgroup", "siegelLevelThreeReindex", "siegelLevelThreeReindex_mem", "siegelLevelThreeTorsionFree", "siegelLevelThreeReal", "siegelLevelThreeAction", "siegelLevelThreeStabilizerInclusion", "siegelLevelThreeStabilizerInclusion_injective", "siegelLevelThreeFiniteStabilizer", "siegelSymmetricSubmodule", "SiegelModel", "siegelModelNormedAddCommGroup", "siegelModelNormedSpace", "siegelModelFiniteDimensional", "siegelPeriodSet", "siegelPeriodSet_isOpen", "siegelPeriodOpen", "siegelPeriodEquiv", "siegelUpperHalfSpaceTopology", "siegelPeriodHomeomorph", "siegelUpperHalfSpaceCharts", "siegelUpperHalfSpaceManifold", "siegelUpperHalfSpaceHausdorff", "siegelUpperHalfSpaceLocallyCompact", "siegelUpperHalfSpaceConnected", "siegelLevelThreeHolomorphicAction", "siegelLevelThreeContinuousAction", "siegelLevelThreeProperlyDiscontinuous", "siegelLevelThreeFree", "SiegelLevelThree", "siegelLevelThreeProjection", "siegelLevelThreeConnected", "siegelLevelThreeQuasiProjective", "levelThreeTorelliSubgroupProperties", "IsTorelliPeriodMatrix", "levelThreeTorelli", "AlgebraicMapLift.complexFiber", "levelThreeTorelli_fiber_ncard_le_two", "siegelLevelThree_isBorelHyperbolic", "IsBorelHyperbolic.of_quasiFiniteMap", "IsBorelHyperbolic.of_surjective_finite_etale", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "IsFiniteMap", "IsFiniteMap.isAlgebraicMap", "isFiniteMap_iff", "IsEtaleMap", "IsEtaleMap.isAlgebraicMap", "isEtaleMap_iff", "hrPluriharmonicDescent_holomorphic_or_antiholomorphic", "mdifferentiable_conjugate_source_iff", "conjugate_source_biholomorph_is_anti", "conjugate_deck_action", "conjugate_source_maximality_and_growth", "diskSection_reflection_logarithmic_growth", "hrTeichComplex", "hrTeichMetricOne", "hrTeichCompletionCAT", "hrTeichSimplyConnected", "hrTeichProper", "hrTeichContinuous", "hrTeichFree", "hrTeichLocallyCompact", "hrTeichComplexAction", "hrTeichRealAction", "hrTeichQuotient", "hrTeichProjection", "hrTeichCovering", "hrTeichQuotientComplex", "hrTeichQuotientMetric", "hrTeichQuotientBundle", "hrTeichQuotientMetricOne", "hrTeichProjection_localBiholomorphism", "hrWPForm", "hrWPForm_invariant", "hrTeichQuotientForm", "hrTeichQuotientForm_isKahler", "hrSourceCovering", "hrBasedRepresentation", "hrBasedRepresentation_isSufficientlyLarge", "hrCompletionRepresentation", "hrSemisimpleMonodromy", "hrChosenLift", "HRPluriharmonicDescent", "hrPluriharmonicDescent", "hrPluriharmonicDescent_equivariant", "hrPluriharmonicDescent_commutes", "hrPluriharmonicDescent_lift_pluriharmonic", "mcg_properlyDiscontinuousSMul", "mcg_smul_mdifferentiable", "IsQuasiFiniteMap", "IsQuasiFiniteMap.isAlgebraicMap", "isQuasiFiniteMap_iff", "isQuasiFiniteMap_iff_finite_preimage_singleton", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "growthComplexPseudoMetric", "GrowthDiscAt", "GrowthDisc", "growthComplexNormedSpace", "growthComplexModel", "growthDiscChartsAt", "growthDiscCharts", "growthDiscManifoldAt", "growthDiscManifold", "growthPuncturedDiscChartsAt", "growthPuncturedDiscCharts", "IsHolomorphicPuncturedGrowthDiscAt", "IsHolomorphicPuncturedGrowthDisc", "growthDiscInclusionAt", "growthDiscInclusion", "growthDiscCenterAt", "growthDiscRestrictAt", "growthPuncturedDiscRestrictAt", "QPCompactification.IsHolomorphicGrowthDiscAt", "QPCompactification.IsHolomorphicGrowthDisc", "QPCompactification.IsGrowthDiscExtensionAt", "QPCompactification.IsGrowthDiscExtension", "QPCompactification.GrowthDiscLiftAt", "HasNoEssentialSingularity", "hasNoEssentialSingularity_iff", "GrowthQuotient", "growthProjection", "PuncturedDiskLift", "PuncturedDiskLift.baseLift", "growthDiskLogCoordinate", "IsRhoEquivariant", "PuncturedDiskLift.pullbackSection", "PuncturedDiskLift.pullbackSection_changeLift", "PuncturedDiskLift.pullbackSection_growth_iff", "growthDeckRepresentation", "HasSemisimpleLocalMonodromies", "IsRhoEquivariant.HasSublogarithmicGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth.pullback", "realRegularRep", "teichmullerSubgroupQuotient", "teichmullerSubgroupProperlyDiscontinuous", "teichmullerSubgroupIsCancelSMul", "teichmullerSubgroupSmoothAction", "teichmullerSubgroupContinuousAction", "teichmullerSubgroupLocallyCompact", "teichmullerSubgroupChartedSpace", "teichmullerSubgroupProjection", "teichmullerSubgroupIsManifold", "teichmullerSubgroupProjection_isLocalDiffeomorph", "teichmullerSubgroupCovering", "teichmullerSubgroupCovering_simplyConnected", "teichmullerRegularLocalSystem", "teichmullerRegularFiberIso", "teichmullerRegularLocalSystem_fiber", "teichmullerRegularFiberIso_coinvariantsTensorMk", "teichmullerFiniteIndexSubgroup_infinite", "realRegularRep_not_finiteDimensional", "teichmullerRegularModule_infiniteDimensional"]
+  \type: lemma
+  \natural: Any holomorphic map from a quasiprojective variety to $\MM'$ is algebraic. In particular, $u$ is algebraic. Algebraicity of $u$ is needed to apply the Euler characteristic rigidity theorem of \cite{AMP}, whose proof uses algebraic methods. [context: Render with these Lean carriers (fixed by the plan): inlib_level3_torsion_free ↦ TauCeti.SurfaceGroup.Orientable.normal_finiteIndex_isMulTorsionFree_comap_principalCongruenceSubgroupZMod, TauCeti.SurfaceGroup.Orientable.isMulTorsionFree_comap_principalCongruenceSubgroupZMod; inlib_lqf_ratpoints ↦ AlgebraicGeometry.locallyQuasiFinite_of_finite_preimage_ratPoints; inlib_orbit_fiber_count ↦ TauCeti.stabilizerOrbitRelQuotientEquivOrbitRelMapFiber; inlib_quotient_intermediate_covering ↦ IsQuotientCoveringMap.isCoveringMap_of_comp, TauCeti.isLocalDiffeomorph_quotientMk; inlib_sp_level3_torsion_free ↦ PaperLib.Algebra.KTheory.MinkowskiTorsion.isMulTorsionFree_congruenceKernelGL_int]
+  \NL_proof: Let $\Gamma(3)\subset\Gamma$ be the kernel of the action of $\Gamma$ on $H_1(S;\Z/3)$, and put $\Gamma''=\Gamma'\cap\Gamma(3)$, a torsion-free subgroup of finite index in $\Gamma'$. Then $\MM''=\TT/\Gamma''$ is a smooth quasiprojective variety, and the natural maps \[ \MM''\longrightarrow\MM_g[3]=\TT/\Gamma(3),\qquad \MM''\longrightarrow\MM' \] are finite \'etale by the Riemann existence theorem \cite[Expos\'e~XII, Theorem~5.1]{SGA1}. Let $\mathcal A_g[3]=\mathrm{Sp}(2g,\Z)(3)\backslash\mathfrak h_g$ be the moduli space of principally polarized abelian varieties with level-$3$ structure, and let $\tau_3:\MM_g[3]\to\mathcal A_g[3]$ be the Torelli map with level structure. Composed with the finite map $\mathcal A_g[3]\to\mathcal A_g$, it equals the composite of the finite map $\MM_g[3]\to\MM_g$ with the Torelli map $\MM_g\to\mathcal A_g$, which is quasi-finite by the Torelli theorem. Hence $\tau_3$ is quasi-finite, and so is the composite $\MM''\to\mathcal A_g[3]$. The principal congruence subgroup $\mathrm{Sp}(2g,\Z)(3)$ is torsion-free, so by Borel's algebraicity theorem \cite[Theorem~3.10]{borel-algebraicity} every holomorphic map from a quasiprojective variety to $\mathcal A_g[3]$ is algebraic; that is, $\mathcal A_g[3]$ is Borel hyperbolic. Since $\MM''\to\mathcal A_g[3]$ is quasi-finite, $\MM''$ is Borel hyperbolic by \cite[Theorem~1.4]{JK}. (Borel's theorem does not apply to the coarse moduli space $\mathcal A_g$, which is not Borel hyperbolic: for a fixed principally polarized abelian variety $B$ of dimension $g-1$, the products $E\times B$ give a nonconstant algebraic map $\mathcal A_1\simeq\mathbb A^1\to\mathcal A_g$, and its composition with $z\mapsto e^z$ is not algebraic.) The map $\MM''\to\MM'$ is finite \'etale and surjective, so $\MM'$ is Borel hyperbolic by \cite[Theorem~1.5]{JK}.
+-/
+noncomputable section
+open WeilPetersson TauCeti Manifold Topology
+open scoped Manifold ContDiff
+
+/-- The Fricke quotient topology on the moduli cover. -/
+abbrev moduliCoverTopology {g : ℕ} (H : Subgroup (MappingClassGroup g)) :
+    TopologicalSpace (teichmullerSubgroupQuotient H) :=
+  @instTopologicalSpaceQuotient (TeichmullerSpace g) (MulAction.orbitRel H (TeichmullerSpace g))
+    (instTopologicalSpaceTeichmullerSpace g)
+
+/-- The H-entry of the compatible family, retaining the instances in that family's type. -/
+noncomputable abbrev moduliQuasiProjectiveStructure {g : ℕ} [hg : Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [hi : H.FiniteIndex] [ht : IsMulTorsionFree H] :=
+  let Q := (exists_compatible_moduliQuasiProjectiveStructures g hg.out).choose
+  @Q H hi ht
+
+/-- The normed additive structure used by the compatible family of moduli covers. -/
+noncomputable abbrev moduliCoverModelNormedAddCommGroup (g : ℕ) :
+    NormedAddCommGroup (TeichmullerComplexModel g) :=
+  @PiLp.normedAddCommGroup 2 (Fin (3 * g - 3)) (fun _ => ℂ)
+    fact_one_le_two_ennreal (Fin.fintype _) (fun _ => Complex.instNormedAddCommGroup)
+
+/-- The complex normed space structure used by the compatible family of moduli covers. -/
+noncomputable abbrev moduliCoverModelNormedSpace (g : ℕ) :
+    NormedSpace ℂ (TeichmullerComplexModel g) :=
+  @PiLp.normedSpace 2 ℂ (Fin (3 * g - 3)) (fun _ => ℂ)
+    fact_one_le_two_ennreal (Fin.fintype _) Complex.instNormedField
+    (fun _ => (instCommCStarAlgebraComplex.toNormedCommRing).toSeminormedCommRing.toNonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.toSeminormedAddCommGroup)
+    (fun _ => instCommCStarAlgebraComplex.toNonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra.toNormedSpace)
+
+/-- The moduli cover is Borel hyperbolic: holomorphic maps from smooth quasiprojective
+varieties to this cover are algebraic. -/
+theorem moduliCover_isBorelHyperbolic {g : ℕ} [hg : Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [hi : H.FiniteIndex] [ht : IsMulTorsionFree H] :
+    @IsBorelHyperbolic (TeichmullerComplexModel g) (teichmullerSubgroupQuotient H)
+      (moduliCoverModelNormedAddCommGroup g) (moduliCoverModelNormedSpace g) _
+      (moduliCoverTopology H) (@teichmullerSubgroupChartedSpace g hg H ht)
+      (@teichmullerSubgroupIsManifold g hg H ht) (@teichmullerSubgroupConnectedSpace g hg H)
+      (@moduliQuasiProjectiveStructure g hg H hi ht) := by sorry
+
+/-- In the holomorphic case, including after reduction by conjugation, the standing map
+is algebraic for the given source structure and the compatible target structure. -/
+theorem hrPluriharmonicDescent_isAlgebraicMap {g : ℕ} [hg : Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [ht : IsMulTorsionFree H] [hi : H.FiniteIndex]
+    {E X : Type} [nE : NormedAddCommGroup E] [sE : NormedSpace ℂ E] [dE : FiniteDimensional ℂ E]
+    [tX : TopologicalSpace X] [cX : ChartedSpace E X] [mX : IsManifold 𝓘(ℂ, E) ⊤ X]
+    [aX : MulAction H X] [pX : ProperlyDiscontinuousSMul H X] [csX : ContinuousConstSMul H X]
+    [fX : IsCancelSMul H X] [hX : T2Space X] [lX : LocallyCompactSpace X]
+    [scX : SimplyConnectedSpace X] [sX : ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
+    letI := moduliCoverTopology H
+    letI := @teichmullerSubgroupChartedSpace g hg H ht
+    letI := moduliCoverModelNormedAddCommGroup g
+    letI := moduliCoverModelNormedSpace g
+    let u : GrowthQuotient H X → teichmullerSubgroupQuotient H :=
+      (@hrPluriharmonicDescent g hg H ht E X nE sE dE tX cX mX aX pX csX fX hX lX scX sX hi S x).map.toFun
+    MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) u →
+    IsAlgebraicMap (ComplexAlgebraicModel.ofQuasiProjective S)
+      (@ComplexAlgebraicModel.ofQuasiProjective (TeichmullerComplexModel g) (teichmullerSubgroupQuotient H)
+        (moduliCoverModelNormedAddCommGroup g) (moduliCoverModelNormedSpace g) _
+        (moduliCoverTopology H) (@teichmullerSubgroupChartedSpace g hg H ht)
+        (@teichmullerSubgroupIsManifold g hg H ht) (@teichmullerSubgroupConnectedSpace g hg H)
+        (@moduliQuasiProjectiveStructure g hg H hi ht)) u := by sorry
 end
 
 /-! NODE
@@ -45690,6 +46544,82 @@ theorem_as_axiom smoothGenusModuli_universalCurve_properties (g : ℕ) (hg : 2 �
 end
 
 /-! NODE
+  \title: Stable reduction for disks in the normalized compactification
+  \source_id: fact_stable_reduction
+  \inputs: ["stableFamilyDisk", "StableFamilyChart", "IsStableFamilySmoothAt", "StableFamilyNodeChart", "IsStableFamilyFiber", "StableFamilyReference", "stableFamilyMeridian", "StableFamily", "StableFamily.monodromy", "StableFamily.monodromyClass", "StableFamily.exponent", "DiskConvergentRing", "diskConvergentSpec", "diskConvergentSpecOver", "disk_analytification_universal", "disk_analytification_functorial", "disk_analytification_affine", "disk_analytification_basicOpen", "HolomorphicDiskRepresentative", "HolomorphicDiskRepresentative.center", "HolomorphicDiskRepresentative.eval", "diskSectionFunction", "DiskStalkComparison", "disk_stalk_comparison", "HolomorphicDiskRepresentative.schemeArc", "disk_germ_comparison_over", "disk_germ_comparison_injective", "holomorphicDiskSetoid", "HolomorphicDiskGerm", "diskGermToArc", "disk_germ_comparison", "disk_germ_comparison_affine", "disk_germ_comparison_comp", "disk_germ_comparison_punctured", "diskTaylorSpecMap", "HolomorphicDiskRepresentative.formalArc", "disk_germ_comparison_formal", "disk_convergent_isFractionRing", "DiskProjectiveTarget", "QPCompactification.diskProjectiveTarget", "DiskProjectiveTarget.complexPoints", "disk_analytification_projective_points", "DiskProjectiveTarget.IsHolomorphicRepresentative", "ProjectiveDiskGerm", "DiskProjectiveTarget.Arc", "DiskProjectiveTarget.Matches", "disk_germ_comparison_projective", "disk_germ_comparison_center", "disk_germ_comparison_projective_comp", "disk_germ_comparison_projective_punctured", "disk_germ_comparison_projective_formal"]
+  \type: theorem
+  \natural: Let R = ℂ{t} (or ℂ[[t]]) with fraction field K. (a) Stable reduction (DM Cor. 2.7): every smooth proper geometrically irreducible curve of genus g ≥ 2 over K acquires a stable model over the normalization of R in some finite extension L/K. (Not part of this assumption: every finite extension of K lies in some K(t^{1/N}), so that one may take L = K(t^{1/N}). In characteristic zero L = K(α) by Field.exists_primitive_element; for ℂ[[t]], TauCeti.LaurentSeries.exists_isRoot_map_expand gives a root of the minimal polynomial of α after the substitution t ↦ t^N, so L embeds in K(t^{1/N}); for ℂ{t}, after scaling α to clear poles and shrinking the disk so that the discriminant has no zero on the punctured disk, TauCeti.Polynomial.exists_analyticOnNhd_prod_X_sub_C_powerSubstitution_ball gives analytic roots after t = s^N; in_library inlib_puiseux.) (b) Separatedness (DM Thm 1.11: Isom of stable curves is finite and unramified, hence proper and separated): an isomorphism between the generic fibers of two stable curves over R extends uniquely to an isomorphism over R. (Not part of this assumption: (b) is a library consequence. The relative Isom functor of two stable genus-g curves over Spec R is represented by a scheme finite over Spec R, the diagonal of the stack of stable curves being finite, PaperLib.AlgebraicGeometry.Stack.hasFiniteDiagonal_stableCurves with n = 0; a finite morphism is proper, and AlgebraicGeometry.IsProper.eq_valuativeCriterion gives existence and uniqueness of the extension of the K-point, in_library inlib_stable_curves_finite_diagonal.) (Not part of this assumption: the analytic consequence for a holomorphic punctured disk in the moduli cover, a stable family on a smaller disk which after the base change s ↦ s^N agrees on the punctured disk with the pulled-back family, has monodromy γ^N and has central fiber the stable curve of the boundary point, which has a node. This is the paper's own step in the proof of lemma_moduli_maximal, derived there from (a) and (b) by spreading out the finitely presented stable model and generic isomorphism over a small disk.) [context: Render with these Lean carriers (fixed by the plan): inlib_puiseux ↦ TauCeti.LaurentSeries.exists_isRoot_map_expand, TauCeti.Polynomial.exists_analyticOnNhd_prod_X_sub_C_powerSubstitution_ball, Field.exists_primitive_element; inlib_stable_curves_finite_diagonal ↦ PaperLib.AlgebraicGeometry.Stack.hasFiniteDiagonal_stableCurves, AlgebraicGeometry.IsProper.eq_valuativeCriterion]
+  \NL_proof: 
+-/
+noncomputable section
+open AlgebraicGeometry CategoryTheory Limits Opposite WeilPetersson TopologicalSpace
+open PaperLib.AlgebraicGeometry.Stack PaperLib.AlgebraicGeometry.ComplexAnalyticSpace
+open PaperLib.CategoryTheory.Pseudofunctor
+open TauCeti.AlgebraicGeometry (InvertibleSheaf Unramified)
+open scoped unitInterval
+
+/-- The convergent (`false`) and formal (`true`) complex disk rings. -/
+abbrev StableReductionBase : Bool → Type
+  | false => DiskConvergentRing
+  | true => PowerSeries ℂ
+
+instance stableReductionBaseCommRing (formal : Bool) : CommRing (StableReductionBase formal) := by
+  cases formal <;> unfold StableReductionBase <;> infer_instance
+
+instance stableReductionBaseIsDomain (formal : Bool) : IsDomain (StableReductionBase formal) := by
+  cases formal <;> unfold StableReductionBase <;> infer_instance
+
+noncomputable def stableReductionParameter : (formal : Bool) → StableReductionBase formal
+  | false => TauCeti.analyticGerms.uniformizer (0 : ℂ)
+  | true => PowerSeries.X
+
+/-- The finite extension is generated by an `N`-th root of the disk parameter. -/
+def IsDiskRootExtension (formal : Bool) (N : ℕ) (L : Type) [Field L]
+    [Algebra (FractionRing (StableReductionBase formal)) L] : Prop :=
+  let R := StableReductionBase formal
+  let K := FractionRing R
+  ∃ s : L, s ^ N = algebraMap K L (algebraMap R K (stableReductionParameter formal)) ∧
+    Algebra.adjoin K ({s} : Set L) = ⊤
+
+theorem_as_axiom stable_reduction (g : ℕ) (hg : 2 ≤ g) (formal : Bool)
+    (X : Scheme) (p : X ⟶ Spec (.of (FractionRing (StableReductionBase formal))))
+    (hs : Smooth p) (hp : IsProper p) (hi : GeometricallyIrreducible p)
+    (hdim : topologicalKrullDim X = 1)
+    (hgenus : let K := FractionRing (StableReductionBase formal)
+      letI : X.Over (Spec (.of K)) := ⟨p⟩
+      ∃ h : FiniteDimensional K
+        (TauCeti.AlgebraicGeometry.Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1),
+        @Scheme.genus K _ X _ h = g) :
+    let R := StableReductionBase formal
+    let K := FractionRing R
+    ∃ (L : Type) (_ : Field L) (_ : Algebra K L)
+      (_ : FiniteDimensional K L),
+      (letI : Algebra R L := ((algebraMap K L).comp (algebraMap R K)).toAlgebra
+       let A := integralClosure R L
+       ∃ Y : StablePointedFamily g 0 (Spec (.of A)),
+         Nonempty ((Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap K L)))).obj (Over.mk p) ≅
+           (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap A L)))).obj (Over.mk Y.obj.toBase)))
+
+/-- The library's unique extension property, in its representable form: a generic
+point of the relative Isom scheme over a valuation ring has a unique lift.
+The finite representative comes from the zero-pointed stable-curve diagonal;
+its properness supplies the valuative criterion. This is not a stable-reduction assumption. -/
+noncomputable abbrev stable_reduction_isomorphism_extension (g : ℕ) (hstab : 2 < 2 * g + 0)
+    {S : Scheme} (x y : (stableCurvesStack g 0).obj (.mk (op S))) :
+    let h := (hasFiniteDiagonal_stableCurves g 0 hstab).exists_finite_totalHom x y
+    let e := (Classical.choose_spec h).choose
+    ValuativeCriterion (yoneda.preimage (e.hom ≫ totalHomProj (stableCurvesStack g 0) x y)) := by
+  dsimp only
+  let h := (hasFiniteDiagonal_stableCurves g 0 hstab).exists_finite_totalHom x y
+  let e := (Classical.choose_spec h).choose
+  let f := yoneda.preimage (e.hom ≫ totalHomProj (stableCurvesStack g 0) x y)
+  letI : IsFinite f := (Classical.choose_spec h).choose_spec
+  have hf : IsProper f := inferInstance
+  rw [IsProper.eq_valuativeCriterion] at hf
+  exact hf.1.1.1
+end
+
+/-! NODE
   \title: Arapura–Mese–Patel rigidity of covers of moduli spaces
   \source_id: fact_amp
   \inputs: ["IsFiniteMap", "IsFiniteMap.isAlgebraicMap", "isFiniteMap_iff", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "realRegularRep", "teichmullerSubgroupQuotient", "teichmullerSubgroupProperlyDiscontinuous", "teichmullerSubgroupIsCancelSMul", "teichmullerSubgroupSmoothAction", "teichmullerSubgroupContinuousAction", "teichmullerSubgroupLocallyCompact", "teichmullerSubgroupChartedSpace", "teichmullerSubgroupProjection", "teichmullerSubgroupIsManifold", "teichmullerSubgroupProjection_isLocalDiffeomorph", "teichmullerSubgroupCovering", "teichmullerSubgroupCovering_simplyConnected", "teichmullerRegularLocalSystem", "teichmullerRegularFiberIso", "teichmullerRegularLocalSystem_fiber", "teichmullerRegularFiberIso_coinvariantsTensorMk", "teichmullerFiniteIndexSubgroup_infinite", "realRegularRep_not_finiteDimensional", "teichmullerRegularModule_infiniteDimensional"]
@@ -45740,6 +46670,49 @@ theorem_as_axiom finite_moduli_cover_map_isIso_of_eulerChar_eq {g : ℕ} (hg : 2
         @TauCeti.eulerChar (teichmullerSubgroupQuotient H) _
           (SmoothQuasiProjectiveStructure.finiteCWType QY) →
       CategoryTheory.IsIso (IsAlgebraicMap.schemeLift (IsFiniteMap.isAlgebraicMap hf)).hom
+end
+
+/-! NODE
+  \title: The standing map is a finite surjective algebraic morphism
+  \source_id: proposition_fsa
+  \inputs: ["hrPluriharmonicDescent_finite_fibers", "hrPluriharmonicDescent_surjective", "moduliCoverTopology", "moduliQuasiProjectiveStructure", "moduliCoverModelNormedAddCommGroup", "moduliCoverModelNormedSpace", "moduliCover_isBorelHyperbolic", "hrPluriharmonicDescent_isAlgebraicMap", "hrPluriharmonicDescent_isProperMap", "IsAlgebraicMap.isProper_of_analytification", "IsFiniteMap", "IsFiniteMap.isAlgebraicMap", "isFiniteMap_iff", "hrTeichComplex", "hrTeichMetricOne", "hrTeichCompletionCAT", "hrTeichSimplyConnected", "hrTeichProper", "hrTeichContinuous", "hrTeichFree", "hrTeichLocallyCompact", "hrTeichComplexAction", "hrTeichRealAction", "hrTeichQuotient", "hrTeichProjection", "hrTeichCovering", "hrTeichQuotientComplex", "hrTeichQuotientMetric", "hrTeichQuotientBundle", "hrTeichQuotientMetricOne", "hrTeichProjection_localBiholomorphism", "hrWPForm", "hrWPForm_invariant", "hrTeichQuotientForm", "hrTeichQuotientForm_isKahler", "hrSourceCovering", "hrBasedRepresentation", "hrBasedRepresentation_isSufficientlyLarge", "hrCompletionRepresentation", "hrSemisimpleMonodromy", "hrChosenLift", "HRPluriharmonicDescent", "hrPluriharmonicDescent", "hrPluriharmonicDescent_equivariant", "hrPluriharmonicDescent_commutes", "hrPluriharmonicDescent_lift_pluriharmonic", "mdifferentiable_conjugate_source_iff", "conjugate_source_biholomorph_is_anti", "conjugate_deck_action", "conjugate_source_maximality_and_growth", "diskSection_reflection_logarithmic_growth", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "growthComplexPseudoMetric", "GrowthDiscAt", "GrowthDisc", "growthComplexNormedSpace", "growthComplexModel", "growthDiscChartsAt", "growthDiscCharts", "growthDiscManifoldAt", "growthDiscManifold", "growthPuncturedDiscChartsAt", "growthPuncturedDiscCharts", "IsHolomorphicPuncturedGrowthDiscAt", "IsHolomorphicPuncturedGrowthDisc", "growthDiscInclusionAt", "growthDiscInclusion", "growthDiscCenterAt", "growthDiscRestrictAt", "growthPuncturedDiscRestrictAt", "QPCompactification.IsHolomorphicGrowthDiscAt", "QPCompactification.IsHolomorphicGrowthDisc", "QPCompactification.IsGrowthDiscExtensionAt", "QPCompactification.IsGrowthDiscExtension", "QPCompactification.GrowthDiscLiftAt", "HasNoEssentialSingularity", "hasNoEssentialSingularity_iff", "GrowthQuotient", "growthProjection", "PuncturedDiskLift", "PuncturedDiskLift.baseLift", "growthDiskLogCoordinate", "IsRhoEquivariant", "PuncturedDiskLift.pullbackSection", "PuncturedDiskLift.pullbackSection_changeLift", "PuncturedDiskLift.pullbackSection_growth_iff", "growthDeckRepresentation", "HasSemisimpleLocalMonodromies", "IsRhoEquivariant.HasSublogarithmicGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth.pullback", "maximalityDiskCenter", "AnalyticBoundaryDisk", "AnalyticBoundaryDisk.restriction", "IsMaximalForAnalyticInclusion", "QPCompactification.BoundaryDisk", "QPCompactification.IsMaximal", "isMaximalForAnalyticInclusion_comp_iff", "maximalityDeckRepresentation", "isMaximalForAnalyticInclusion_deck_iff", "realRegularRep", "teichmullerSubgroupQuotient", "teichmullerSubgroupProperlyDiscontinuous", "teichmullerSubgroupIsCancelSMul", "teichmullerSubgroupSmoothAction", "teichmullerSubgroupContinuousAction", "teichmullerSubgroupLocallyCompact", "teichmullerSubgroupChartedSpace", "teichmullerSubgroupProjection", "teichmullerSubgroupIsManifold", "teichmullerSubgroupProjection_isLocalDiffeomorph", "teichmullerSubgroupCovering", "teichmullerSubgroupCovering_simplyConnected", "teichmullerRegularLocalSystem", "teichmullerRegularFiberIso", "teichmullerRegularLocalSystem_fiber", "teichmullerRegularFiberIso_coinvariantsTensorMk", "teichmullerFiniteIndexSubgroup_infinite", "realRegularRep_not_finiteDimensional", "teichmullerRegularModule_infiniteDimensional", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures"]
+  \type: theorem
+  \natural: The map $u$ is a finite surjective algebraic morphism. [context: Standing assumptions of Section phtoh (the hypotheses of Theorem HR). Render with these Lean carriers (fixed by the plan): inlib_proper_quasi_finite_finite ↦ AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite; inlib_surjective_closed_points ↦ AlgebraicGeometry.Scheme.Hom.isConstructible_image, Topology.IsConstructible.subset_iff_inter_closedPoints_subset]
+  \NL_proof: Lemmas~\ref{fiber}, \ref{fullrank}, and \ref{lem:Borel} imply that $u$ is a surjective algebraic morphism with finite fibers. Its analytic properness implies algebraic properness by \cite[Expos\'e~XII, Proposition~3.2(v)]{SGA1}. A proper morphism with finite fibers is finite.
+-/
+noncomputable section
+open Manifold TauCeti WeilPetersson Topology AlgebraicGeometry
+open scoped Manifold
+
+attribute [local instance] hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact
+
+/-- In the holomorphic presentation of the standing HR data (after conjugating
+ the source when necessary), the descent is induced by a finite surjective
+ morphism of the given algebraic models. The proper–locally-quasi-finite
+ finiteness criterion is `AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite`;
+ scheme surjectivity can be checked on closed points using
+ `AlgebraicGeometry.Scheme.Hom.isConstructible_image` and
+ `Topology.IsConstructible.subset_iff_inter_closedPoints_subset`. -/
+theorem hrPluriharmonicDescent_finite_surjective {g : ℕ} [hg : Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [H.FiniteIndex]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
+    (C : QPCompactification S) (hMax : C.IsMaximal (hrBasedRepresentation H x))
+    (hDim : 3 * g - 3 ≤ Module.finrank ℂ E)
+    (hu : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g)
+      (⇑(hrPluriharmonicDescent H S x).map)) :
+    letI := @teichmullerSubgroupChartedSpace g hg
+    letI := @teichmullerSubgroupIsManifold g hg
+    letI := @teichmullerSubgroupConnectedSpace g hg
+    ∃ ha : IsAlgebraicMap (.ofQuasiProjective S)
+        (.ofQuasiProjective (moduliQuasiProjectiveStructure H))
+        (⇑(hrPluriharmonicDescent H S x).map),
+      IsFinite ha.schemeLift.hom ∧ Surjective ha.schemeLift.hom := by
+  sorry
 end
 
 /-! NODE
@@ -45908,6 +46881,57 @@ theorem moduliCover_isMaximal (g : ℕ) (hg : 2 ≤ g) :
 end
 
 /-! NODE
+  \title: The standing map is an algebraic isomorphism
+  \source_id: proposition_algebraicmorphism
+  \inputs: ["hrPluriharmonicDescent_finite_surjective", "SmoothQuasiProjectiveStructure.exists_triangulatedComplement", "SmoothQuasiProjectiveStructure.finiteCWType", "finite_moduli_cover_map_isIso_of_eulerChar_eq", "hrPluriharmonicDescent_exists_homotopyEquiv", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures", "hrTeichComplex", "hrTeichMetricOne", "hrTeichCompletionCAT", "hrTeichSimplyConnected", "hrTeichProper", "hrTeichContinuous", "hrTeichFree", "hrTeichLocallyCompact", "hrTeichComplexAction", "hrTeichRealAction", "hrTeichQuotient", "hrTeichProjection", "hrTeichCovering", "hrTeichQuotientComplex", "hrTeichQuotientMetric", "hrTeichQuotientBundle", "hrTeichQuotientMetricOne", "hrTeichProjection_localBiholomorphism", "hrWPForm", "hrWPForm_invariant", "hrTeichQuotientForm", "hrTeichQuotientForm_isKahler", "hrSourceCovering", "hrBasedRepresentation", "hrBasedRepresentation_isSufficientlyLarge", "hrCompletionRepresentation", "hrSemisimpleMonodromy", "hrChosenLift", "HRPluriharmonicDescent", "hrPluriharmonicDescent", "hrPluriharmonicDescent_equivariant", "hrPluriharmonicDescent_commutes", "hrPluriharmonicDescent_lift_pluriharmonic", "SmoothQuasiProjectiveStructure.exists_smooth_snc_compactification", "QPCompactification.exists_smooth_snc_boundaryBlowup", "QPCompactification.IsSmoothCenterBoundaryBlowupStep", "QPCompactification.IsSmoothCenterBoundaryBlowup", "QPCompactification.exists_boundaryBlowup_resolving_morphism", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "mdifferentiable_conjugate_source_iff", "conjugate_source_biholomorph_is_anti", "conjugate_deck_action", "conjugate_source_maximality_and_growth", "diskSection_reflection_logarithmic_growth", "IsFiniteMap", "IsFiniteMap.isAlgebraicMap", "isFiniteMap_iff", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "growthComplexPseudoMetric", "GrowthDiscAt", "GrowthDisc", "growthComplexNormedSpace", "growthComplexModel", "growthDiscChartsAt", "growthDiscCharts", "growthDiscManifoldAt", "growthDiscManifold", "growthPuncturedDiscChartsAt", "growthPuncturedDiscCharts", "IsHolomorphicPuncturedGrowthDiscAt", "IsHolomorphicPuncturedGrowthDisc", "growthDiscInclusionAt", "growthDiscInclusion", "growthDiscCenterAt", "growthDiscRestrictAt", "growthPuncturedDiscRestrictAt", "QPCompactification.IsHolomorphicGrowthDiscAt", "QPCompactification.IsHolomorphicGrowthDisc", "QPCompactification.IsGrowthDiscExtensionAt", "QPCompactification.IsGrowthDiscExtension", "QPCompactification.GrowthDiscLiftAt", "HasNoEssentialSingularity", "hasNoEssentialSingularity_iff", "GrowthQuotient", "growthProjection", "PuncturedDiskLift", "PuncturedDiskLift.baseLift", "growthDiskLogCoordinate", "IsRhoEquivariant", "PuncturedDiskLift.pullbackSection", "PuncturedDiskLift.pullbackSection_changeLift", "PuncturedDiskLift.pullbackSection_growth_iff", "growthDeckRepresentation", "HasSemisimpleLocalMonodromies", "IsRhoEquivariant.HasSublogarithmicGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth.pullback", "maximalityDiskCenter", "AnalyticBoundaryDisk", "AnalyticBoundaryDisk.restriction", "IsMaximalForAnalyticInclusion", "QPCompactification.BoundaryDisk", "QPCompactification.IsMaximal", "isMaximalForAnalyticInclusion_comp_iff", "maximalityDeckRepresentation", "isMaximalForAnalyticInclusion_deck_iff", "realRegularRep", "teichmullerSubgroupQuotient", "teichmullerSubgroupProperlyDiscontinuous", "teichmullerSubgroupIsCancelSMul", "teichmullerSubgroupSmoothAction", "teichmullerSubgroupContinuousAction", "teichmullerSubgroupLocallyCompact", "teichmullerSubgroupChartedSpace", "teichmullerSubgroupProjection", "teichmullerSubgroupIsManifold", "teichmullerSubgroupProjection_isLocalDiffeomorph", "teichmullerSubgroupCovering", "teichmullerSubgroupCovering_simplyConnected", "teichmullerRegularLocalSystem", "teichmullerRegularFiberIso", "teichmullerRegularLocalSystem_fiber", "teichmullerRegularFiberIso_coinvariantsTensorMk", "teichmullerFiniteIndexSubgroup_infinite", "realRegularRep_not_finiteDimensional", "teichmullerRegularModule_infiniteDimensional", "moduliCoverTopology", "moduliQuasiProjectiveStructure", "moduliCoverModelNormedAddCommGroup", "moduliCoverModelNormedSpace", "moduliCover_isBorelHyperbolic", "hrPluriharmonicDescent_isAlgebraicMap"]
+  \type: theorem
+  \natural: The map $u$ is an algebraic isomorphism. In particular, $u$ is a biholomorphism. [context: Standing assumptions of Section phtoh (the hypotheses of Theorem HR). Render with these Lean carriers (fixed by the plan): inlib_euler_homotopy ↦ ContinuousMap.HomotopyEquiv.eulerChar_eq; inlib_finite_cw_complement ↦ AbstractSimplicialComplex.instFiniteCWTypeComplement, Homeomorph.finiteCWType, ContinuousMap.HomotopyEquiv.finiteCWType; inlib_projective_triangulation ↦ AlgebraicGeometry.exists_triangulation_complexProjectiveZeroLoci; voc_biholomorphism ↦ Diffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E') M N ⊤]
+  \NL_proof: By Proposition~\ref{prop:fsa}, $u$ is a finite surjective algebraic morphism. Since $u$ is a homotopy equivalence, \[ \chi(M)=\chi(\MM'). \] By \cite[Corollary~1.6]{AMP}, $u$ is an algebraic isomorphism and hence a biholomorphism.
+-/
+noncomputable section
+open Manifold TauCeti WeilPetersson Topology AlgebraicGeometry CategoryTheory
+open scoped Manifold
+
+attribute [local instance] hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact
+
+variable {g : ℕ} [hg : Fact (2 ≤ g)]
+  (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [H.FiniteIndex]
+  {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+  [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+  [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+  [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+
+/-- In the holomorphic presentation, the standing descent is induced by an
+isomorphism of the given quasiprojective models over `ℂ`. -/
+theorem hrPluriharmonicDescent_isAlgebraicIso
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
+    (C : QPCompactification S) (hMax : C.IsMaximal (hrBasedRepresentation H x))
+    (hDim : 3 * g - 3 ≤ Module.finrank ℂ E)
+    (hu : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g)
+      (⇑(hrPluriharmonicDescent H S x).map)) :
+    letI := @teichmullerSubgroupChartedSpace g hg
+    letI := @teichmullerSubgroupIsManifold g hg
+    letI := @teichmullerSubgroupConnectedSpace g hg
+    ∃ ha : IsAlgebraicMap (.ofQuasiProjective S)
+        (.ofQuasiProjective (moduliQuasiProjectiveStructure H))
+        (⇑(hrPluriharmonicDescent H S x).map),
+      IsIso ha.schemeLift.hom := by sorry
+
+/-- The standing descent in the holomorphic presentation is a biholomorphism. -/
+theorem hrPluriharmonicDescent_exists_biholomorphism
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
+    (C : QPCompactification S) (hMax : C.IsMaximal (hrBasedRepresentation H x))
+    (hDim : 3 * g - 3 ≤ Module.finrank ℂ E)
+    (hu : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g)
+      (⇑(hrPluriharmonicDescent H S x).map)) :
+    ∃ e : Diffeomorph (modelWithCornersSelf ℂ E)
+        (modelWithCornersSelf ℂ (TeichmullerComplexModel g))
+        (GrowthQuotient H X) (hrTeichQuotient H) ⊤,
+      (⇑e) = (⇑(hrPluriharmonicDescent H S x).map) := by sorry
+end
+
+/-! NODE
   \title: Proper actions bound the action dimension
   \source_id: fact_actdim_le
   \inputs: ["AdmitsProperContractibleManifoldAction", "actdim"]
@@ -45976,7 +47000,7 @@ end
 /-! NODE
   \title: Maximality is necessary
   \source_id: proposition_necessary
-  \inputs: ["maximalityDiskCenter", "AnalyticBoundaryDisk", "AnalyticBoundaryDisk.restriction", "IsMaximalForAnalyticInclusion", "QPCompactification.BoundaryDisk", "QPCompactification.IsMaximal", "isMaximalForAnalyticInclusion_comp_iff", "maximalityDeckRepresentation", "isMaximalForAnalyticInclusion_deck_iff", "moduliCover_isMaximal", "moduliQuasiProjectiveStructure", "moduliCover_isBorelHyperbolic", "hrPluriharmonicDescent_isAlgebraicMap", "diskLiftingComplexField", "diskLiftingComplexNormedSpace", "diskLiftingComplexFiniteDimensional", "diskLiftingComplexMetric", "diskLiftingComplexTopology", "diskLiftingComplexChart", "diskLiftingOpenChart", "diskLiftingOpenManifold", "unitDiskOpen", "puncturedUnitDiskOpen", "puncturedUnitDiskPoint", "holomorphic_disk_boundary_blowup_lift", "algebraic_map_extends_holomorphic_punctured_disk", "QPCompactification.isMaximal_independent", "ConjugateComplexStructure", "conjugateComplexStructure", "mdifferentiable_into_conjugateComplexStructure", "complexConjugationSpec", "QPComplexPoint.conjugate", "complexConjugateScheme_affine", "QPComplexPoint.conjugate_fst", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures", "teichmuller_contractible", "LocalMonodromyDisc", "localMeridianPoint", "localPositiveMeridian", "localMeridianClass", "localMonodromy", "localMonodromy_eq_unop", "LocalMonodromyHalfPlane", "localMonodromyExp", "localMonodromyLogPoint", "localMonodromyShift", "localMonodromy_eq_iff_shift", "localMonodromy_change_lift", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "mcg_properlyDiscontinuousSMul", "mcg_smul_mdifferentiable", "TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "IsQuasiFiniteMap", "IsQuasiFiniteMap.isAlgebraicMap", "isQuasiFiniteMap_iff", "isQuasiFiniteMap_iff_finite_preimage_singleton"]
+  \inputs: ["maximalityDiskCenter", "AnalyticBoundaryDisk", "AnalyticBoundaryDisk.restriction", "IsMaximalForAnalyticInclusion", "QPCompactification.BoundaryDisk", "QPCompactification.IsMaximal", "isMaximalForAnalyticInclusion_comp_iff", "maximalityDeckRepresentation", "isMaximalForAnalyticInclusion_deck_iff", "moduliCover_isMaximal", "moduliCoverTopology", "moduliQuasiProjectiveStructure", "moduliCoverModelNormedAddCommGroup", "moduliCoverModelNormedSpace", "moduliCover_isBorelHyperbolic", "hrPluriharmonicDescent_isAlgebraicMap", "diskLiftingComplexField", "diskLiftingComplexNormedSpace", "diskLiftingComplexFiniteDimensional", "diskLiftingComplexMetric", "diskLiftingComplexTopology", "diskLiftingComplexChart", "diskLiftingOpenChart", "diskLiftingOpenManifold", "unitDiskOpen", "puncturedUnitDiskOpen", "puncturedUnitDiskPoint", "holomorphic_disk_boundary_blowup_lift", "algebraic_map_extends_holomorphic_punctured_disk", "QPCompactification.isMaximal_independent", "ConjugateComplexStructure", "conjugateComplexStructure", "mdifferentiable_into_conjugateComplexStructure", "complexConjugationSpec", "QPComplexPoint.conjugate", "complexConjugateScheme_affine", "QPComplexPoint.conjugate_fst", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures", "teichmuller_contractible", "LocalMonodromyDisc", "localMeridianPoint", "localPositiveMeridian", "localMeridianClass", "localMonodromy", "localMonodromy_eq_unop", "LocalMonodromyHalfPlane", "localMonodromyExp", "localMonodromyLogPoint", "localMonodromyShift", "localMonodromy_eq_iff_shift", "localMonodromy_change_lift", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "mcg_properlyDiscontinuousSMul", "mcg_smul_mdifferentiable", "TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "IsQuasiFiniteMap", "IsQuasiFiniteMap.isAlgebraicMap", "isQuasiFiniteMap_iff", "isQuasiFiniteMap_iff_finite_preimage_singleton"]
   \type: theorem
   \natural: Let $\Gamma'\subset\Gamma$ be a torsion-free subgroup of finite index, let $\widetilde M$ be a complex manifold with a free properly discontinuous action of $\Gamma'$ by biholomorphisms, and suppose that $M=\widetilde M/\Gamma'$ is a smooth quasiprojective variety. If there is a $\Gamma'$-equivariant biholomorphism or anti-biholomorphism $\Phi:\widetilde M\to\TT$, then the pair $(M,\operatorname{id}_{\pi_1(M)})$ is maximal. [context: Render with these Lean carriers (fixed by the plan): inlib_injective_dominant_birational ↦ AlgebraicGeometry.Scheme.Hom.exists_dense_isIso_morphismRestrict_of_injOn_closedPoints; inlib_lift_deck_hom ↦ PaperLib.Topology.CoveringOrbitConfigurationSpace.liftDeckHom, PaperLib.Topology.CoveringOrbitConfigurationSpace.liftDeckHom_smul, PaperLib.Topology.CoveringOrbitConfigurationSpace.liftDeckHom_unique; inlib_normalization_iso ↦ AlgebraicGeometry.Scheme.Hom.isIso_fromNormalization_iff, AlgebraicGeometry.IsAffineOpen.isIntegrallyClosed, TauCeti.AlgebraicGeometry.isIso_morphismRestrict_fromNormalization_of_isIntegrallyClosed; inlib_orbit_fiber_count ↦ TauCeti.stabilizerOrbitRelQuotientEquivOrbitRelMapFiber; inlib_quasi_finite_closed_points ↦ AlgebraicGeometry.locallyQuasiFinite_of_finite_preimage_closedPoints, AlgebraicGeometry.locallyQuasiFinite_of_finite_preimage_closedPoints_over_field; inlib_quotient_cover_pi1 ↦ isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul, IsQuotientCoveringMap.fundamentalGroupToMulOpposite_injective, IsQuotientCoveringMap.fundamentalGroupToMulOpposite_surjective, IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_mk_eq, IsQuotientCoveringMap.fundamentalGroupToMulOpposite_toPermFiber; inlib_quotient_intermediate_covering ↦ IsQuotientCoveringMap.isCoveringMap_of_comp, TauCeti.isLocalDiffeomorph_quotientMk; inlib_quotient_local_biholomorphism ↦ MulAction.instChartedSpaceQuotient, TauCeti.instIsManifoldQuotient, TauCeti.isLocalDiffeomorph_quotientMk; inlib_quotient_monodromy ↦ IsQuotientCoveringMap.fundamentalGroupToMulOpposite, IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_iff; inlib_zmt ↦ AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization; voc_antiholomorphic ↦ Complex.IsAntiholomorphic E M E' N f; voc_biholomorphism ↦ Diffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E') M N ⊤]
   \NL_proof: \emph{Reduction to the holomorphic case.} If $\Phi$ is anti-holomorphic, replace $\widetilde M$ and $M$ by their conjugate complex manifolds. The conjugate of $M$ is again a smooth quasiprojective variety, compactified by the conjugate of a compactification $\overline M$ of $M$. A holomorphic disk in the conjugate structure is an antiholomorphic disk in the original one; precomposing with $z\mapsto\bar z$ gives a holomorphic disk with the same center and inverse local monodromy. Hence $M$ is maximal if and only if its conjugate is, and we may assume that $\Phi$ is holomorphic. \emph{The quotient map is an algebraic isomorphism.} Since $\Phi$ is $\Gamma'$-equivariant, it descends to a biholomorphism $F:M\to\MM'=\TT/\Gamma'$, and under the identifications of $\pi_1(M)$ and $\pi_1(\MM')$ with $\Gamma'$, the induced map $F_*$ is the identity, up to conjugation coming from the choice of basepoints. By Lemma~\ref{lem:Borel}, $F$ is an algebraic morphism. It is bijective, hence quasi-finite and, in characteristic zero, birational. Since $\MM'$ is smooth, hence normal, Zariski's main theorem \cite[Chapter~III, \S9, form~I]{mumford-red} shows that $F$ is an open immersion, and as it is surjective, $F$ is an isomorphism of varieties. In particular, $F^{-1}$ is algebraic. \emph{Boundary disks.} Let $\overline M$ be a projective compactification of $M$, and let $a:\D\to\overline M$ be holomorphic with $a(\D^*)\subset M$ and $a(0)\in\overline M\setminus M$. By Lemma~\ref{lem:disk-lifting}, $F\circ a|_{\D^*}$ extends to a holomorphic map $b:\D\to\overline{\MM'}$ into a projective compactification of $\MM'$. Suppose that $b(0)=q\in\MM'$. Then $a(t)=F^{-1}(b(t))\to F^{-1}(q)$ in $M$, and hence in $\overline M$, as $t\to0$. Since also $a(t)\to a(0)$, we get $a(0)=F^{-1}(q)\in M$, a contradiction. Thus $b(0)\in\overline{\MM'}\setminus\MM'$. \emph{Monodromy.} By Lemma~\ref{lem:moduli-maximal}, and since maximality does not depend on the compactification, $(b|_{\D^*})_*(1)\neq1$ in $\pi_1(\MM')\simeq\Gamma'$. As $b|_{\D^*}=F\circ a|_{\D^*}$ and $F_*$ is the identity of $\Gamma'$ up to conjugation, $(a|_{\D^*})_*(1)\neq1$. Hence $(M,\operatorname{id}_{\pi_1(M)})$ is maximal.
@@ -46017,7 +47041,7 @@ end
 /-! NODE
   \title: Holomorphic rigidity of Teichmüller space
   \source_id: introtheorem_hr
-  \inputs: ["TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "maximalityDiskCenter", "AnalyticBoundaryDisk", "AnalyticBoundaryDisk.restriction", "IsMaximalForAnalyticInclusion", "QPCompactification.BoundaryDisk", "QPCompactification.IsMaximal", "isMaximalForAnalyticInclusion_comp_iff", "maximalityDeckRepresentation", "isMaximalForAnalyticInclusion_deck_iff", "ConjugateComplexStructure", "conjugateComplexStructure", "mdifferentiable_into_conjugateComplexStructure", "complexConjugationSpec", "QPComplexPoint.conjugate", "complexConjugateScheme_affine", "QPComplexPoint.conjugate_fst", "hrTeichComplex", "hrTeichMetricOne", "hrTeichCompletionCAT", "hrTeichSimplyConnected", "hrTeichProper", "hrTeichContinuous", "hrTeichFree", "hrTeichLocallyCompact", "hrTeichComplexAction", "hrTeichRealAction", "hrTeichQuotient", "hrTeichProjection", "hrTeichCovering", "hrTeichQuotientComplex", "hrTeichQuotientMetric", "hrTeichQuotientBundle", "hrTeichQuotientMetricOne", "hrTeichProjection_localBiholomorphism", "hrWPForm", "hrWPForm_invariant", "hrTeichQuotientForm", "hrTeichQuotientForm_isKahler", "hrSourceCovering", "hrBasedRepresentation", "hrBasedRepresentation_isSufficientlyLarge", "hrCompletionRepresentation", "hrSemisimpleMonodromy", "hrChosenLift", "HRPluriharmonicDescent", "hrPluriharmonicDescent", "hrPluriharmonicDescent_equivariant", "hrPluriharmonicDescent_commutes", "hrPluriharmonicDescent_lift_pluriharmonic", "hrPluriharmonicDescent_holomorphic_or_antiholomorphic", "hrPluriharmonicDescent_isAlgebraicIso", "hrPluriharmonicDescent_exists_biholomorphism", "wp_pluriharmonic_eq_of_logarithmic_growth", "diskLiftingComplexField", "diskLiftingComplexNormedSpace", "diskLiftingComplexFiniteDimensional", "diskLiftingComplexMetric", "diskLiftingComplexTopology", "diskLiftingComplexChart", "diskLiftingOpenChart", "diskLiftingOpenManifold", "unitDiskOpen", "puncturedUnitDiskOpen", "puncturedUnitDiskPoint", "holomorphic_disk_boundary_blowup_lift", "algebraic_map_extends_holomorphic_punctured_disk", "moduliQuasiProjectiveStructure", "moduliCover_isBorelHyperbolic", "hrPluriharmonicDescent_isAlgebraicMap", "IsIndependentPseudoAnosovPair.exists_powers_mem_of_finiteIndex", "Subgroup.IsSufficientlyLarge.of_finiteIndex", "mcg_finiteIndex_isSufficientlyLarge", "growthComplexPseudoMetric", "GrowthDiscAt", "GrowthDisc", "growthComplexNormedSpace", "growthComplexModel", "growthDiscChartsAt", "growthDiscCharts", "growthDiscManifoldAt", "growthDiscManifold", "growthPuncturedDiscChartsAt", "growthPuncturedDiscCharts", "IsHolomorphicPuncturedGrowthDiscAt", "IsHolomorphicPuncturedGrowthDisc", "growthDiscInclusionAt", "growthDiscInclusion", "growthDiscCenterAt", "growthDiscRestrictAt", "growthPuncturedDiscRestrictAt", "QPCompactification.IsHolomorphicGrowthDiscAt", "QPCompactification.IsHolomorphicGrowthDisc", "QPCompactification.IsGrowthDiscExtensionAt", "QPCompactification.IsGrowthDiscExtension", "QPCompactification.GrowthDiscLiftAt", "HasNoEssentialSingularity", "hasNoEssentialSingularity_iff", "GrowthQuotient", "growthProjection", "PuncturedDiskLift", "PuncturedDiskLift.baseLift", "growthDiskLogCoordinate", "IsRhoEquivariant", "PuncturedDiskLift.pullbackSection", "PuncturedDiskLift.pullbackSection_changeLift", "PuncturedDiskLift.pullbackSection_growth_iff", "growthDeckRepresentation", "HasSemisimpleLocalMonodromies", "IsRhoEquivariant.HasSublogarithmicGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth.pullback", "riemann_existence_topological", "riemann_existence", "riemann_existence_full_faithfulness", "riemann_existence_unique", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures", "wp_smul_isometry", "wp_smul_contMDiff", "wp_smul_preserves_metric", "IsKahlerPluriharmonicMap", "IsPluriharmonicMap.isHarmonicMap_comp", "pluriharmonicWirtinger", "pluriharmonicDifferential", "pluriharmonicPullbackConnection", "pluriharmonicCovariantDerivative", "pluriharmonicMixedDerivative", "PluriharmonicMixedDerivativeVanishesOn", "pluriharmonicFormPairing", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "mcg_smul_mdifferentiable", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "mdifferentiable_conjugate_source_iff", "conjugate_source_biholomorph_is_anti", "conjugate_deck_action", "conjugate_source_maximality_and_growth", "diskSection_reflection_logarithmic_growth", "PullbackConnectionCoordinates", "PullbackFormCoeffs", "pullbackRealChristoffel", "pullbackDirectionDerivative", "pullbackSelectDirection", "pullbackDifferential", "pullbackCovExterior", "pullbackDc", "pullbackDDc", "pullbackMixed", "pullbackFormEval", "pullbackWedgePowerEval", "pullbackConnectionCoordinates", "kahlerChartTwoForm", "KahlerFormInducesMetric", "PluriharmonicHermitianMetric", "kahler_harmonic_iff_ddc_wedge", "pullback_ddc_type_one_one", "kahler_harmonic_of_pluriharmonic", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "mcg_properlyDiscontinuousSMul", "teichmuller_contractible", "SmoothQuasiProjectiveStructure.exists_smooth_snc_compactification", "QPCompactification.exists_smooth_snc_boundaryBlowup", "QPCompactification.IsSmoothCenterBoundaryBlowupStep", "QPCompactification.IsSmoothCenterBoundaryBlowup", "QPCompactification.exists_boundaryBlowup_resolving_morphism", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "IsBorelHyperbolic", "IsAlgebraicMap.mdifferentiable_of_quasiProjective", "IsBorelHyperbolic.isAlgebraicMap", "wpCompletion_isCATZeroSpace", "mcgCompletionAction_isElliptic_or_isHyperbolic", "mcgCompletionAction_isSemisimple", "wp_isKahler", "wp_siuStronglyNegative", "wpSectionalNegativityPredicate", "wp_sectionalCurvature_neg", "ksEuclideanUnitBallVolume", "ksSphereApproxEnergy", "ksSphereApproxEnergy_weakLimit", "ksFlowApproxEnergy", "ksFlowApproxEnergy_weakLimit", "ksTrace_transverseLimit", "ksTrace_l2_stable"]
+  \inputs: ["TeichmullerComplexModel", "TeichmullerReferenceSurface", "teichmullerReferenceProj", "IsTeichmullerUniformization", "teichmullerBersLowerAction", "TeichmullerMarkedRiemannSpace", "teichmullerBersLower", "IsTeichmullerBersDifferential", "IsTeichmullerBersSchwarzian", "TeichmullerComplexStructure", "teichmullerComplexStructure", "teichmullerChartedSpace", "teichmullerIsManifold", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "maximalityDiskCenter", "AnalyticBoundaryDisk", "AnalyticBoundaryDisk.restriction", "IsMaximalForAnalyticInclusion", "QPCompactification.BoundaryDisk", "QPCompactification.IsMaximal", "isMaximalForAnalyticInclusion_comp_iff", "maximalityDeckRepresentation", "isMaximalForAnalyticInclusion_deck_iff", "ConjugateComplexStructure", "conjugateComplexStructure", "mdifferentiable_into_conjugateComplexStructure", "complexConjugationSpec", "QPComplexPoint.conjugate", "complexConjugateScheme_affine", "QPComplexPoint.conjugate_fst", "hrTeichComplex", "hrTeichMetricOne", "hrTeichCompletionCAT", "hrTeichSimplyConnected", "hrTeichProper", "hrTeichContinuous", "hrTeichFree", "hrTeichLocallyCompact", "hrTeichComplexAction", "hrTeichRealAction", "hrTeichQuotient", "hrTeichProjection", "hrTeichCovering", "hrTeichQuotientComplex", "hrTeichQuotientMetric", "hrTeichQuotientBundle", "hrTeichQuotientMetricOne", "hrTeichProjection_localBiholomorphism", "hrWPForm", "hrWPForm_invariant", "hrTeichQuotientForm", "hrTeichQuotientForm_isKahler", "hrSourceCovering", "hrBasedRepresentation", "hrBasedRepresentation_isSufficientlyLarge", "hrCompletionRepresentation", "hrSemisimpleMonodromy", "hrChosenLift", "HRPluriharmonicDescent", "hrPluriharmonicDescent", "hrPluriharmonicDescent_equivariant", "hrPluriharmonicDescent_commutes", "hrPluriharmonicDescent_lift_pluriharmonic", "hrPluriharmonicDescent_holomorphic_or_antiholomorphic", "hrPluriharmonicDescent_isAlgebraicIso", "hrPluriharmonicDescent_exists_biholomorphism", "wp_pluriharmonic_eq_of_logarithmic_growth", "diskLiftingComplexField", "diskLiftingComplexNormedSpace", "diskLiftingComplexFiniteDimensional", "diskLiftingComplexMetric", "diskLiftingComplexTopology", "diskLiftingComplexChart", "diskLiftingOpenChart", "diskLiftingOpenManifold", "unitDiskOpen", "puncturedUnitDiskOpen", "puncturedUnitDiskPoint", "holomorphic_disk_boundary_blowup_lift", "algebraic_map_extends_holomorphic_punctured_disk", "moduliCoverTopology", "moduliQuasiProjectiveStructure", "moduliCoverModelNormedAddCommGroup", "moduliCoverModelNormedSpace", "moduliCover_isBorelHyperbolic", "hrPluriharmonicDescent_isAlgebraicMap", "IsIndependentPseudoAnosovPair.exists_powers_mem_of_finiteIndex", "Subgroup.IsSufficientlyLarge.of_finiteIndex", "mcg_finiteIndex_isSufficientlyLarge", "growthComplexPseudoMetric", "GrowthDiscAt", "GrowthDisc", "growthComplexNormedSpace", "growthComplexModel", "growthDiscChartsAt", "growthDiscCharts", "growthDiscManifoldAt", "growthDiscManifold", "growthPuncturedDiscChartsAt", "growthPuncturedDiscCharts", "IsHolomorphicPuncturedGrowthDiscAt", "IsHolomorphicPuncturedGrowthDisc", "growthDiscInclusionAt", "growthDiscInclusion", "growthDiscCenterAt", "growthDiscRestrictAt", "growthPuncturedDiscRestrictAt", "QPCompactification.IsHolomorphicGrowthDiscAt", "QPCompactification.IsHolomorphicGrowthDisc", "QPCompactification.IsGrowthDiscExtensionAt", "QPCompactification.IsGrowthDiscExtension", "QPCompactification.GrowthDiscLiftAt", "HasNoEssentialSingularity", "hasNoEssentialSingularity_iff", "GrowthQuotient", "growthProjection", "PuncturedDiskLift", "PuncturedDiskLift.baseLift", "growthDiskLogCoordinate", "IsRhoEquivariant", "PuncturedDiskLift.pullbackSection", "PuncturedDiskLift.pullbackSection_changeLift", "PuncturedDiskLift.pullbackSection_growth_iff", "growthDeckRepresentation", "HasSemisimpleLocalMonodromies", "IsRhoEquivariant.HasSublogarithmicGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth", "IsRhoEquivariant.HasLogarithmicEnergyGrowth.pullback", "riemann_existence_topological", "riemann_existence", "riemann_existence_full_faithfulness", "riemann_existence_unique", "teichmullerSubgroupOrbitProjection", "teichmullerSubgroupConnectedSpace", "exists_compatible_moduliQuasiProjectiveStructures", "wp_smul_isometry", "wp_smul_contMDiff", "wp_smul_preserves_metric", "IsKahlerPluriharmonicMap", "IsPluriharmonicMap.isHarmonicMap_comp", "pluriharmonicWirtinger", "pluriharmonicDifferential", "pluriharmonicPullbackConnection", "pluriharmonicCovariantDerivative", "pluriharmonicMixedDerivative", "PluriharmonicMixedDerivativeVanishesOn", "pluriharmonicFormPairing", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "mcg_smul_mdifferentiable", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "mdifferentiable_conjugate_source_iff", "conjugate_source_biholomorph_is_anti", "conjugate_deck_action", "conjugate_source_maximality_and_growth", "diskSection_reflection_logarithmic_growth", "PullbackConnectionCoordinates", "PullbackFormCoeffs", "pullbackRealChristoffel", "pullbackDirectionDerivative", "pullbackSelectDirection", "pullbackDifferential", "pullbackCovExterior", "pullbackDc", "pullbackDDc", "pullbackMixed", "pullbackFormEval", "pullbackWedgePowerEval", "pullbackConnectionCoordinates", "kahlerChartTwoForm", "KahlerFormInducesMetric", "PluriharmonicHermitianMetric", "kahler_harmonic_iff_ddc_wedge", "pullback_ddc_type_one_one", "kahler_harmonic_of_pluriharmonic", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "ComplexAlgebraicModel", "ComplexAlgebraicModel.ofQuasiProjective", "ComplexAlgebraicModel.ofCompactification", "ComplexAlgebraicModel.iotaClosedPoints", "AlgebraicMapLift", "IsAlgebraicMap", "IsAlgebraicMap.schemeLift", "isAlgebraicMap_id", "IsAlgebraicMap.schemeLift_spec", "mcg_properlyDiscontinuousSMul", "teichmuller_contractible", "SmoothQuasiProjectiveStructure.exists_smooth_snc_compactification", "QPCompactification.exists_smooth_snc_boundaryBlowup", "QPCompactification.IsSmoothCenterBoundaryBlowupStep", "QPCompactification.IsSmoothCenterBoundaryBlowup", "QPCompactification.exists_boundaryBlowup_resolving_morphism", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "IsBorelHyperbolic", "IsAlgebraicMap.mdifferentiable_of_quasiProjective", "IsBorelHyperbolic.isAlgebraicMap", "wpCompletion_isCATZeroSpace", "mcgCompletionAction_isElliptic_or_isHyperbolic", "mcgCompletionAction_isSemisimple", "wp_isKahler", "wp_siuStronglyNegative", "wpSectionalNegativityPredicate", "wp_sectionalCurvature_neg", "ksEuclideanUnitBallVolume", "ksSphereApproxEnergy", "ksSphereApproxEnergy_weakLimit", "ksFlowApproxEnergy", "ksFlowApproxEnergy_weakLimit", "ksTrace_transverseLimit", "ksTrace_l2_stable"]
   \type: theorem
   \natural: Let $S$ be a closed oriented surface of genus $g\geq2$. Assume the following: \begin{itemize} \item[(i)] The mapping class group $\Gamma$ acts properly discontinuously by biholomorphisms on a contractible K\"ahler manifold $\widetilde M$. \item[(ii)] For some torsion-free finite-index subgroup $\Gamma'\subset\Gamma$, the quotient $M=\widetilde M/\Gamma'$ is a smooth quasiprojective variety. We identify $\pi_1(M)$ with $\Gamma'$ using this covering. \item[(iii)] $\dim_{\mathbb C}M \geq 3g-3$. \item[(iv)] The pair $(M,\operatorname{id}_{\pi_1(M)})$ is maximal. \end{itemize} Then there is a $\Gamma$-equivariant biholomorphism or anti-biholomorphism from $\widetilde M$ to the Teichm\"uller space $\TT$ of $S$. [context: S is a closed oriented surface of genus g ≥ 2, Γ = Mod(S) is modeled by WeilPetersson.MappingClassGroup g acting on WeilPetersson.TeichmullerSpace g, and T carries the complex structure of def_teich_complex. Render with these Lean carriers (fixed by the plan): inlib_elimination_indeterminacy ↦ AlgebraicGeometry.exists_projective_eliminationOfIndeterminacy_of_charZero; inlib_free_restricted_action ↦ ProperlyDiscontinuousSMul.finite_stabilizer, IsOfFinOrder.eq_one'; inlib_orbit_fiber_count ↦ TauCeti.stabilizerOrbitRelQuotientEquivOrbitRelMapFiber; inlib_quotient_intermediate_covering ↦ IsQuotientCoveringMap.isCoveringMap_of_comp, TauCeti.isLocalDiffeomorph_quotientMk; inlib_translation_length_inv_conj ↦ Metric.translationLength_inv, Metric.translationLength_conj; voc_antiholomorphic ↦ Complex.IsAntiholomorphic E M E' N f; voc_biholomorphism ↦ Diffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E') M N ⊤; voc_complex_manifold ↦ [TopologicalSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] with E a finite-dimensional complex normed space; voc_contractible ↦ ContractibleSpace X; voc_finite_index ↦ Subgroup.FiniteIndex H; voc_kahler_form ↦ TauCeti.SmoothTwoForm.IsKahler ω (TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M) for ω : TauCeti.SmoothTwoForm I(ℝ, E) M on a complex manifold M modelled on E (the preferred TauCeti declaration, form first, explicit almost complex structure); voc_mcg ↦ WeilPetersson.MappingClassGroup g with WeilPetersson.instMulActionMappingClassGroupTeichmuller g; voc_normal_core ↦ Subgroup.normalCore H; voc_properly_discontinuous ↦ ProperlyDiscontinuousSMul G X; voc_teichmuller ↦ WeilPetersson.TeichmullerSpace g; voc_torsion_free ↦ IsMulTorsionFree G]
   \NL_proof: By Proposition~\ref{prop:algebraicmorphism}, $u:M\to\MM'$ is a biholomorphism. Its lift $\widetilde u:\widetilde M\to\TT$ is a $\Gamma'$-equivariant biholomorphism. It remains to prove equivariance under the full group $\Gamma=\Mod(S)$. Let \[ H=\bigcap_{\gamma\in\Gamma}\gamma\Gamma'\gamma^{-1} \] be the normal core of $\Gamma'$. It is normal in $\Gamma$, has finite-index, and is torsion-free because $H\subset\Gamma'$. The finite covers \[ M_H=\widetilde M/H,\qquad \MM_H=\TT/H \] are smooth quasiprojective varieties. The map $u_H:M_H\to \MM_H$ induced by $\widetilde u$ is the biholomorphism of the finite \'etale covers corresponding to $H$ under $u$. Identifying the bases by the algebraic isomorphism $u$, full faithfulness in \cite[Expos\'e~XII, Theorem~5.1]{SGA1} makes this an algebraic isomorphism of finite \'etale covers. For $\gamma\in\Gamma$, the normality of $H$ implies we can define \[ a_\gamma:M_H\longrightarrow M_H, \qquad a_\gamma([x]_H)=[\gamma x]_H. \] Moreover, $a_\gamma$ is a holomorphic automorphism because the action of $\gamma$ on $\widetilde M$ is biholomorphic, and its inverse is $a_{\gamma^{-1}}$. By Lemma~\ref{lem:Borel}, $\MM_H$ is Borel hyperbolic, so $u_H\circ a_\gamma$ is algebraic. Since $u_H^{-1}$ is algebraic, $a_\gamma$ is algebraic as well. Consider \[ U_\gamma(x)=\gamma^{-1}\widetilde u(\gamma x). \] For $h\in H$, normality and $H$-equivariance of $\widetilde u$ give \[ U_\gamma(hx) =\gamma^{-1}(\gamma h\gamma^{-1})\widetilde u(\gamma x) =hU_\gamma(x). \] Thus $U_\gamma$ is equivariant for the same inclusion $H\hookrightarrow\Gamma$ as $\widetilde u$. The map $u_H$ has logarithmic energy growth on $M_H$, by pullback from $M$. Let \[ b:\D^*\longrightarrow M_H \] be a holomorphic map from the punctured disk that extends to a projective compactification of $M_H$. Since $a_\gamma$ is algebraic, it induces a rational self-map of a projective compactification of $M_H$. Resolve its indeterminacy by blow-ups with centers in the boundary. Lemma~\ref{lem:disk-lifting} lifts the extension of $b$ through these blow-ups, and composing with the resolved map shows that \[ a_\gamma\circ b:\D^*\longrightarrow M_H \] also extends holomorphically to a projective compactification of $M_H$. The logarithmic energy estimate for $u_H$ therefore applies to $a_\gamma\circ b$. Since the action of $\gamma^{-1}$ on $\mathcal T$ is isometric, the same estimate holds for $U_\gamma$ along $b$. Hence $U_\gamma$ has logarithmic energy growth. Both maps are pluriharmonic. The subgroup $H$ is sufficiently large, so Theorem~\ref{thm:unique} implies $U_\gamma=\widetilde u$. Therefore \[ \widetilde u(\gamma x)=\gamma \widetilde u(x), \ \ \forall \gamma\in \Gamma. \]
