@@ -30,6 +30,10 @@ import TauCeti.Geometry.Manifold.Complex.LeviForm
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Fiber
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Differential
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Riemannian.Noncompact
+import TauCeti.Analysis.Complex.LeviForm
+import TauCeti.Geometry.Manifold.Complex.Orientation
+import TauCeti.RingTheory.Coherent.Basic
+import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import PaperLib.Geometry.Hyperbolic.WeilPetersson.Defs
 import PaperLib.Dynamics.Teichmuller.QuasiconformalModuli
 import PaperLib.Analysis.Complex.Schwarzian.Basic
@@ -42,7 +46,6 @@ import TauCeti.Analysis.Sobolev.Poincare.W1p0
 import PaperLib.AlgebraicGeometry.Cohomology.KollarHodgeMetric
 import PaperLib.Geometry.Complex.HolomorphicChernForm
 import PaperLib.AlgebraicGeometry.Cohomology.KollarBundleForm
-import TauCeti.Geometry.Manifold.Complex.Orientation
 import PaperLib.Analysis.Complex.Fuchsian.AutomorphicForm
 import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
@@ -69,24 +72,16 @@ import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 import TauCeti.Geometry.Manifold.TwoForm.Basic
 import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 import TauCeti.GroupTheory.SurfaceGroup.Basic
-import TauCeti.RingTheory.Coherent.Basic
-import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
 import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
-import TauCeti.Analysis.Calculus.ContDiff.Differentiable
-import TauCeti.Analysis.Complex.LeviForm
-import TauCeti.Geometry.Manifold.ContMDiff.Subtype
-import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
+import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Basic
+import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
-import TauCeti.Geometry.Manifold.Measure
-import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
-import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
-import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
-import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
-import TauCeti.LinearAlgebra.Complex.LeviForm
-import TauCeti.LinearAlgebra.Projectivization.ZeroLocus
+import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import PaperLib.Geometry.Metric.Hadamard
 import PaperLib.Geometry.RiemannianMetric.ConeTransport.BiLipAction
 import PaperLib.Dynamics.Ergodic.SmoothPesin.RiemannianSurface
@@ -94,15 +89,11 @@ import PaperLib.Geometry.Lie.ComplexGroup.ProductCarriers
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import TauCeti.Topology.MetricSpace.Length
-import TauCeti.Geometry.Manifold.ExtChartAt
-import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
-import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Measure
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.RestrictScalars
 import PaperLib.Geometry.Riemannian.PullbackConnection
-import TauCeti.Geometry.Manifold.DifferentialForm.ExtDeriv
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 import PaperLib.AlgebraicGeometry.Analytification.ProjectiveSpace
 import PaperLib.RingTheory.LocalRing.Cotangent
@@ -180,7 +171,6 @@ import PaperLib.Topology.Sheaves.FineSheaf
 import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic
 import TauCeti.AlgebraicTopology.LocalCoefficient
 import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
-import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Basic
 import TauCeti.AlgebraicTopology.Homotopy.SphereWedge
 import TauCeti.AlgebraicTopology.Singular.Reduced
@@ -200,6 +190,10 @@ import PaperLib.NumberTheory.Automorphic.SiegelThreefold.PrincipallyPolarizedMod
 import PaperLib.AlgebraicGeometry.HodgeStructure.SiegelSpace.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import PaperLib.Topology.Homeomorph.CompactOpen
+import TauCeti.Geometry.Manifold.RegularValue.Rank
+import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Geometry.Manifold.SmoothSingular.DeRham
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
@@ -12290,7 +12284,8 @@ theorem PoincareTubeScalars.kappa_eq (D : PoincareTubeScalars)
     (u : ℂ) : D.kappa u = (leviForm (fun z => Real.log (D.b (z, 0))) u 1 1).re := rfl
 
 /-- A relatively compact product patch and a local holomorphic frame of the
-actual divisor line used in the height. The frame is an index of its atlas. -/
+actual divisor line used in the height. The closure of the base avoids the crossing
+points, but it need not avoid the sources of the crossing bidisk charts. -/
 structure PoincareTubeCoordinates (K : C.PoincareKahler P) (j : Fin B.numComponents)
     (Ω : Set ℂ) where
   isOpen_base : IsOpen Ω
@@ -12305,10 +12300,7 @@ structure PoincareTubeCoordinates (K : C.PoincareKahler P) (j : Fin B.numCompone
   base_tube : letI := N.ambientCharts; letI := N.componentCharts j
     chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j))
   base_smooth : ∀ u ∈ Ω, chart.symm u ∈ B.smoothComponent j
-  away_crossings : letI := N.ambientCharts
-    ∀ p : B.crossings,
-      Disjoint ((Subtype.val : B.component j → C.analyticSpace) '' (chart.symm '' Ω))
-        (N.crossingChart p).chart.source
+  closure_base_smooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j))
   frameIndex : letI := N.ambientCharts
     (P.sectionNorm j).line.Index
   patchRadius : ℝ
@@ -12326,6 +12318,45 @@ structure PoincareTubeCoordinates (K : C.PoincareKahler P) (j : Fin B.numCompone
         (K.curvePair j).metric.inner x (d v) (d w) = lambda u * (star v * w).re
 
 variable {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
+
+/-- On a prescribed base patch contained at radius zero in a single frame domain,
+shrink only the normal radius to obtain product coordinates for the Poincaré data. -/
+theorem PoincareTubeCoordinates.exists_of_base (K : C.PoincareKahler P)
+    (j : Fin B.numComponents) (Ω : Set ℂ) (center : B.component j)
+    (chart : OpenPartialHomeomorph (B.component j) ℂ)
+    (_hopen : IsOpen Ω) (_hcompact : IsCompact (closure Ω))
+    (_hholo : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
+    (_hinv : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
+    (_htarget : closure Ω ⊆ chart.target)
+    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
+      chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j)))
+    (_hsmooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j)))
+    (i : letI := N.ambientCharts; (P.sectionNorm j).line.Index)
+    (_hframe : letI := N.ambientCharts
+      (fun u : ℂ => (chart.symm u : C.analyticSpace)) '' closure Ω ⊆
+        (P.sectionNorm j).line.domain i) :
+    ∃ D : PoincareTubeCoordinates K j Ω,
+      D.center = center ∧ D.chart = chart ∧ D.frameIndex = i := sorry
+
+/-- Local availability in the given base chart and tube trivialization. The disks
+can be taken arbitrarily small, so patches not contained in one frame domain can
+be refined without excising any crossing chart sources. -/
+theorem PoincareTubeCoordinates.exists_on_small_disks (K : C.PoincareKahler P)
+    (j : Fin B.numComponents) (center : B.component j)
+    (chart : OpenPartialHomeomorph (B.component j) ℂ)
+    (_hholo : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
+    (_hinv : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
+    (u : ℂ) (_hu : u ∈ chart.target)
+    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
+      chart.symm u ∈ (N.tube j).base center)
+    (_hsmooth : chart.symm u ∈ B.smoothComponent j) (η : ℝ) (_hη : 0 < η) :
+    ∃ s : ℝ, 0 < s ∧ s < η ∧
+      ∃ D : PoincareTubeCoordinates K j (Metric.ball u s),
+        D.center = center ∧ D.chart = chart := sorry
 
 /-- The product map in the two complex coordinates. -/
 noncomputable def PoincareTubeCoordinates.point (D : PoincareTubeCoordinates K j Ω)
@@ -12367,291 +12398,6 @@ noncomputable abbrev PoincareTubeCoordinates.kappa (D : PoincareTubeCoordinates 
 noncomputable abbrev PoincareTubeCoordinates.A (D : PoincareTubeCoordinates K j Ω) := D.scalars.A
 noncomputable abbrev PoincareTubeCoordinates.ell (D : PoincareTubeCoordinates K j Ω) := D.scalars.ell
 
-open Set Filter
-
-set_option maxHeartbeats 1500000 in
-theorem PoincareTubeCoordinates.patch_regular_09129439dc (D : PoincareTubeCoordinates K j Ω) :
-    ∃ U : Set (ℂ × ℂ), IsOpen U ∧
-      closure Ω ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius ⊆ U ∧
-      ContDiffOn ℝ ∞ D.zetaInCoordinates U ∧ ContDiffOn ℝ ∞ D.scalars.weight U ∧
-      (∀ p ∈ U, 0 < D.scalars.weight p) ∧
-      ∀ u : ℂ, (u, (0 : ℂ)) ∈ U →
-        D.zetaInCoordinates (u, 0) = 0 ∧
-        fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1) ≠ 0 ∧
-        ∀ v : ℂ × ℂ, fderiv ℝ D.zetaInCoordinates (u, 0) v =
-          fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1) * v.2 := by
-  letI := N.ambientCharts
-  letI := N.ambientComplex
-  letI := N.ambientReal
-  letI := N.componentCharts j
-  letI := N.componentComplex j
-  letI := N.componentReal j
-  let tube := N.tube j
-  let T := tube.productChart D.center
-  let H := P.sectionNorm j
-  let frameDom := H.line.domain D.frameIndex
-  let eqn := H.equation D.frameIndex
-  let wt := H.weight D.frameIndex
-  let f := D.zetaInCoordinates
-  have hred : IsReducedHypersurfaceEquation (B.component j) frameDom eqn := H.reduced _
-  obtain ⟨hdom, heqn, hzero, hnonzero⟩ := hred
-  let V := D.chart.target ∩ D.chart.symm ⁻¹' (tube.base D.center : Set (B.component j))
-  have hV : IsOpen V := D.chart.symm.continuousOn.isOpen_inter_preimage
-    D.chart.open_target (tube.base D.center).isOpen
-  let U₀ := V ×ˢ Metric.ball (0 : ℂ) 1
-  have hU₀ : IsOpen U₀ := hV.prod Metric.isOpen_ball
-  let baseCoord : ℂ × ℂ → B.component j × ℂ := fun p => (D.chart.symm p.1, p.2)
-  have hbaseC : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ D.chart.symm D.chart.target :=
-    D.holo_inv.contMDiffOn D.chart.open_target
-  have hbaseR : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ D.chart.symm D.chart.target := by
-    simpa only [modelWithCornersSelf_restrictScalars] using hbaseC.restrictScalars ℝ
-  have hcoord : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ baseCoord U₀ := by
-    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    have hfst : MapsTo Prod.fst U₀ D.chart.target := fun _ hp => hp.1.1
-    exact (hbaseR.comp contMDiff_fst.contMDiffOn hfst).prodMk contMDiff_snd.contMDiffOn
-  have hT : MapsTo baseCoord U₀ T.source := by
-    intro p hp
-    rw [tube.source_eq]
-    exact ⟨hp.1.2, hp.2⟩
-  have hpoint : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ D.point U₀ :=
-    (tube.smooth_product D.center).comp hcoord hT
-  let U := U₀ ∩ D.point ⁻¹' frameDom
-  have hU : IsOpen U := hpoint.continuousOn.isOpen_inter_preimage hU₀ hdom
-  have hsub : closure Ω ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius ⊆ U := by
-    intro p hp
-    refine ⟨⟨⟨D.base_target hp.1, D.base_tube ⟨p.1, hp.1, rfl⟩⟩, ?_⟩,
-      D.frame_covers ⟨p, hp, rfl⟩⟩
-    exact Metric.closedBall_subset_ball D.patchRadius_lt_one hp.2
-  have hpointU := hpoint.mono (inter_subset_left (s := U₀) (t := D.point ⁻¹' frameDom))
-  have heqnR : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) ∞ eqn frameDom := by
-    simpa only [modelWithCornersSelf_restrictScalars] using
-      (heqn.contMDiffOn (n := ∞) hdom).restrictScalars ℝ
-  have hf : ContDiffOn ℝ ∞ f U := contMDiffOn_iff_contDiffOn.mp
-    (heqnR.comp hpointU fun _ hp => hp.2)
-  have hwt : ContDiffOn ℝ ∞ D.scalars.weight U := contMDiffOn_iff_contDiffOn.mp
-    ((H.weight_smooth D.frameIndex).comp hpointU fun _ hp => hp.2)
-  refine ⟨U, hU, hsub, hf, hwt, (fun p hp => H.weight_pos _ _ hp.2), ?_⟩
-  intro u hu
-  let b := D.chart.symm u
-  have hb : b ∈ tube.base D.center := hu.1.1.2
-  have hbpoint : D.point (u, 0) = (b : C.analyticSpace) := tube.zero_section _ _ hb
-  have hbdom : (b : C.analyticSpace) ∈ frameDom := hbpoint ▸ hu.2
-  have hfb : f (u, 0) = 0 := by
-    change eqn (D.point (u, 0)) = 0
-    rw [hbpoint]
-    exact (hzero _ hbdom).2 b.2
-  let val : B.component j → C.analyticSpace := Subtype.val
-  have hval : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b := N.component_holo j b
-  have hder : MDifferentiableAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b) :=
-    heqn.mdifferentiableAt (hdom.mem_nhds hbdom)
-  let A : (ℂ × ℂ) →L[ℂ] ℂ := mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b)
-  let tangent : Submodule ℂ (ℂ × ℂ) :=
-    LinearMap.range (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b).toLinearMap
-  have hcompZero : eqn ∘ val =ᶠ[𝓝 b] fun _ => (0 : ℂ) := by
-    filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
-      (hdom.mem_nhds hbdom)] with c hc
-    exact (hzero _ hc).2 c.2
-  have hker : tangent ≤ LinearMap.ker A.toLinearMap := by
-    rintro _ ⟨w, rfl⟩
-    change mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b)
-      (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b w) = 0
-    rw [← ContinuousLinearMap.comp_apply, ← mfderiv_comp b hder hval, hcompZero.mfderiv_eq]
-    simp
-  let Q := tangent.liftQ A.toLinearMap hker
-  let line : ℂ →ₗ[ℂ] ℂ := Q.comp (tube.frame D.center ⟨b, hb⟩).toLinearMap
-  have hline (z : ℂ) : line z = line 1 * z := by
-    calc
-      line z = line (z • (1 : ℂ)) := by simp
-      _ = line 1 * z := by rw [map_smul, smul_eq_mul, mul_comm]
-  have hlineNZ : line 1 ≠ 0 := by
-    intro hz
-    have hA : A ≠ 0 := hnonzero _ ⟨hbdom, b.2⟩
-    apply hA
-    apply ContinuousLinearMap.ext
-    intro v
-    obtain ⟨z, hz'⟩ := (tube.frame D.center ⟨b, hb⟩).surjective (tangent.mkQ v)
-    change Q (tangent.mkQ v) = 0
-    rw [← hz']
-    change line z = 0
-    rw [hline, hz, zero_mul]
-  have hfd := hf.differentiableOn (by simp) |>.differentiableAt (hU.mem_nhds hu)
-  have hslice (z : ℂ) : fderiv ℝ f (u, 0) (0, z) = line z := by
-    have hTV : (b, (0 : ℂ)) ∈ T.source := hT hu.1
-    have hTd := (tube.smooth_product D.center).contMDiffAt (T.open_source.mem_nhds hTV)
-      |>.mdifferentiableAt (by simp)
-    let slice : ℂ → B.component j × ℂ := fun w => (b, w)
-    have hsliceD : HasMFDerivAt 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) slice 0
-        ((0 : ℂ →L[ℝ] ℂ).prod (ContinuousLinearMap.id ℝ ℂ)) :=
-      (hasMFDerivAt_const (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, ℂ)) b (0 : ℂ)).prodMk
-        (hasMFDerivAt_id (I := 𝓘(ℝ, ℂ)) (0 : ℂ))
-    have hder' : MDifferentiableAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (T (slice 0)) := by
-      rw [show T (slice 0) = val b from hbpoint]
-      exact hder
-    have hchain := (hder'.restrictScalars ℝ).hasMFDerivAt.comp 0
-      (hTd.hasMFDerivAt.comp 0 hsliceD)
-    have hvertical : HasFDerivAt (fun w : ℂ => f (u, w))
-        ((fderiv ℝ f (u, 0)).comp (ContinuousLinearMap.inr ℝ ℂ ℂ)) 0 := by
-      have h := hfd.hasFDerivAt.comp (0 : ℂ)
-        ((hasFDerivAt_const u (0 : ℂ) (𝕜 := ℝ)).prodMk (hasFDerivAt_id (𝕜 := ℝ) (0 : ℂ)))
-      exact h
-    have hh := hchain.mfderiv
-    change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun w : ℂ => f (u, w)) 0 = _ at hh
-    rw [mfderiv_eq_fderiv, hvertical.fderiv] at hh
-    have heq : fderiv ℝ f (u, 0) (0, z) =
-      mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) eqn (val b)
-        (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ) T (b, 0) (0, z)) := by
-      rw [← show (T (slice 0)) = val b from hbpoint]
-      exact DFunLike.congr_fun hh z
-    rw [heq]
-    have hrestrict := DFunLike.congr_fun (hder.mfderiv_restrictScalars ℝ)
-      (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ) T (b, 0) (0, z))
-    refine hrestrict.trans ?_
-    change Q (tangent.mkQ (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
-      T (b, 0) (0, z))) = Q (tube.frame D.center ⟨b, hb⟩ z)
-    rw [tube.frame_eq_derivative]
-    rfl
-  have hhorizontal (w : ℂ) : fderiv ℝ f (u, 0) (w, 0) = 0 := by
-    have hsmooth : HasFDerivAt (fun v : ℂ => f (v, 0))
-        ((fderiv ℝ f (u, 0)).comp (ContinuousLinearMap.inl ℝ ℂ ℂ)) u := by
-      exact hfd.hasFDerivAt.comp u
-        ((hasFDerivAt_id (𝕜 := ℝ) u).prodMk (hasFDerivAt_const (0 : ℂ) u (𝕜 := ℝ)))
-    have hloc : (fun v : ℂ => f (v, 0)) =ᶠ[𝓝 u] fun _ => (0 : ℂ) := by
-      filter_upwards [(continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds
-        (hU.mem_nhds hu)] with v hv
-      have he := tube.zero_section D.center (D.chart.symm v) hv.1.1.2
-      change D.point (v, 0) = (D.chart.symm v : C.analyticSpace) at he
-      exact (hzero _ hv.2).2 (he.symm ▸ (D.chart.symm v).2)
-    simpa using DFunLike.congr_fun (hsmooth.fderiv.symm.trans
-      (hloc.fderiv_eq.trans (fderiv_const_apply (𝕜 := ℝ) (x := u) (c := (0 : ℂ))))) w
-  refine ⟨hfb, by rwa [hslice], ?_⟩
-  intro v
-  have hv : v = (v.1, 0) + (0, v.2) := by simp
-  conv_lhs => rw [hv, map_add, hhorizontal, zero_add, hslice, hline]
-  rw [hslice]
-
-theorem tubeCompactBound_09129439dc {X : Type*} [TopologicalSpace X]
-    {S : Set X} (hS : IsCompact S) {g : X → ℝ} (hg : ContinuousOn g S) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ S, g p ≤ L := by
-  obtain ⟨L, hL⟩ := (hS.image_of_continuousOn hg).bddAbove
-  exact ⟨max 0 L, le_max_left _ _, fun p hp => (hL ⟨p, hp, rfl⟩).trans (le_max_right _ _)⟩
-
-theorem tubeVerticalBound_09129439dc {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {S : Set ℂ} (hS : IsCompact S) {R : ℝ} {U : Set (ℂ × ℂ)} (hU : IsOpen U)
-    (hsub : S ×ˢ Metric.closedBall (0 : ℂ) R ⊆ U) {g : ℂ × ℂ → F}
-    (hg : ContDiffOn ℝ ∞ g U) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ u ∈ S, ∀ z ∈ Metric.closedBall (0 : ℂ) R,
-      ∀ w ∈ Metric.closedBall (0 : ℂ) R, ‖g (u, z) - g (u, w)‖ ≤ L * ‖z - w‖ := by
-  obtain ⟨L, hL, hbound⟩ := tubeCompactBound_09129439dc
-    (hS.prod (isCompact_closedBall (0 : ℂ) R))
-    ((hg.continuousOn_fderiv_of_isOpen hU (by simp)).norm.mono hsub)
-  refine ⟨L, hL, fun u hu z hz w hw => ?_⟩
-  let fiber := {u} ×ˢ Metric.closedBall (0 : ℂ) R
-  have hconv : Convex ℝ fiber := (convex_singleton u).prod (convex_closedBall _ _)
-  have hfib : fiber ⊆ S ×ˢ Metric.closedBall (0 : ℂ) R :=
-    prod_mono (singleton_subset_iff.mpr hu) Subset.rfl
-  have h := Convex.norm_image_sub_le_of_norm_fderiv_le
-    (fun p hp => (hg.differentiableOn (by simp)).differentiableAt (hU.mem_nhds (hsub (hfib hp))))
-    (fun p hp => hbound p (hfib hp)) hconv
-    (show (u, w) ∈ fiber from ⟨rfl, hw⟩) (show (u, z) ∈ fiber from ⟨rfl, hz⟩)
-  simpa [Prod.norm_def] using h
-
-noncomputable def PoincareTubeCoordinates.normalSlope_09129439dc
-    (D : PoincareTubeCoordinates K j Ω) (u : ℂ) : ℂ :=
-  fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1)
-
-theorem PoincareTubeCoordinates.a₀_eq_09129439dc (D : PoincareTubeCoordinates K j Ω) (u : ℂ) :
-    D.a₀ u = (D.normalSlope_09129439dc u)⁻¹ := by
-  rw [PoincareTubeCoordinates.a₀, mfderiv_eq_fderiv]
-  rfl
-
-theorem PoincareTubeCoordinates.taylor_control_09129439dc (D : PoincareTubeCoordinates K j Ω) :
-    (∃ W : Set ℂ, IsOpen W ∧ closure Ω ⊆ W ∧ ContDiffOn ℝ ∞ D.a₀ W ∧
-      ContinuousOn D.A W) ∧
-    ∃ m L : ℝ, 0 < m ∧ 0 ≤ L ∧
-      (∀ u ∈ closure Ω, m ≤ ‖D.normalSlope_09129439dc u‖ ∧
-        D.zetaInCoordinates (u, 0) = 0 ∧
-        ∀ v : ℂ × ℂ, fderiv ℝ D.zetaInCoordinates (u, 0) v =
-          D.normalSlope_09129439dc u * v.2) ∧
-      ∀ u ∈ closure Ω, ∀ z ∈ Metric.closedBall (0 : ℂ) D.patchRadius,
-        ‖fderiv ℝ D.zetaInCoordinates (u, z) - fderiv ℝ D.zetaInCoordinates (u, 0)‖ ≤ L * ‖z‖ ∧
-        ‖D.zetaInCoordinates (u, z) - D.normalSlope_09129439dc u * z‖ ≤ L * ‖z‖ ^ 2 := by
-  obtain ⟨U, hU, hsub, hf, hw, hwpos, hzero⟩ := D.patch_regular_09129439dc
-  have hz : (0 : ℂ) ∈ Metric.closedBall (0 : ℂ) D.patchRadius :=
-    Metric.mem_closedBall_self D.patchRadius_pos.le
-  let W := (fun u : ℂ => (u, (0 : ℂ))) ⁻¹' U
-  have hW : IsOpen W := hU.preimage (continuous_id.prodMk continuous_const)
-  have hWsub : closure Ω ⊆ W := fun u hu => hsub ⟨hu, hz⟩
-  have hdf : ContDiffOn ℝ ∞ (fderiv ℝ D.zetaInCoordinates) U := hf.fderiv_of_isOpen hU (by simp)
-  have hsl : ContDiffOn ℝ ∞ D.normalSlope_09129439dc W :=
-    (hdf.comp (contDiff_id.prodMk contDiff_const).contDiffOn (fun _ hp => hp)).clm_apply
-      contDiff_const.contDiffOn
-  have hslNZ : ∀ u ∈ W, D.normalSlope_09129439dc u ≠ 0 := fun u hu => (hzero u hu).2.1
-  have ha : ContDiffOn ℝ ∞ D.a₀ W := by
-    rw [show D.a₀ = fun u => (D.normalSlope_09129439dc u)⁻¹ from funext D.a₀_eq_09129439dc]
-    exact hsl.inv hslNZ
-  have haNZ : ∀ u ∈ W, D.a₀ u ≠ 0 := fun u hu => by
-    rw [D.a₀_eq_09129439dc]
-    exact inv_ne_zero (hslNZ u hu)
-  have hw₀ : ContinuousOn (fun u : ℂ => D.scalars.weight (u, 0)) W :=
-    hw.continuousOn.comp (continuous_id.prodMk continuous_const).continuousOn (fun _ hp => hp)
-  have hA : ContinuousOn D.A W := by
-    change ContinuousOn (fun u : ℂ => P.c₀ + Real.log (Complex.normSq (D.a₀ u)) +
-      Real.log ((D.scalars.weight (u, 0))⁻¹)) W
-    exact (continuousOn_const.add ((Complex.continuous_normSq.comp_continuousOn ha.continuousOn).log
-      (fun u hu => (Complex.normSq_pos.mpr (haNZ u hu)).ne'))).add
-        ((hw₀.inv₀ (fun u hu => (hwpos (u, 0) hu).ne')).log
-          (fun u hu => inv_ne_zero (hwpos (u, 0) hu).ne'))
-  refine ⟨⟨W, hW, hWsub, ha, hA⟩, ?_⟩
-  have hm : ∃ m : ℝ, 0 < m ∧ ∀ u ∈ closure Ω, m ≤ ‖D.normalSlope_09129439dc u‖ := by
-    by_cases hne : (closure Ω).Nonempty
-    · obtain ⟨u, hu, hmin⟩ := D.compact_base.exists_isMinOn hne (hsl.continuousOn.norm.mono hWsub)
-      exact ⟨_, norm_pos_iff.mpr (hslNZ u (hWsub hu)), fun v hv => hmin hv⟩
-    · exact ⟨1, zero_lt_one, fun u hu => (hne ⟨u, hu⟩).elim⟩
-  obtain ⟨m, hmpos, hm⟩ := hm
-  obtain ⟨L, hL, hgrad⟩ := tubeVerticalBound_09129439dc D.compact_base hU hsub hdf
-  refine ⟨m, L, hmpos, hL, fun u hu => ⟨hm u hu, (hzero u (hWsub hu)).1,
-    (hzero u (hWsub hu)).2.2⟩, ?_⟩
-  intro u hu z hz'
-  let p : ℂ × ℂ := (u, z)
-  let q : ℂ × ℂ := (u, 0)
-  let g := D.zetaInCoordinates
-  have hnorm : ‖p - q‖ = ‖z‖ := by simp [p, q, Prod.norm_def]
-  refine ⟨by simpa using hgrad u hu z hz' 0 hz, ?_⟩
-  have hseg : segment ℝ q p ⊆ {u} ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius :=
-    ((convex_singleton u).prod (convex_closedBall _ _)).segment_subset ⟨rfl, hz⟩ ⟨rfl, hz'⟩
-  let rem : ℂ × ℂ → ℂ := fun v => g v - fderiv ℝ g q v
-  have hder (v : ℂ × ℂ) (hv : v ∈ segment ℝ q p) :
-      HasFDerivAt rem (fderiv ℝ g v - fderiv ℝ g q) v :=
-    ((hf.differentiableOn (by simp)).differentiableAt
-      (hU.mem_nhds (hsub ⟨(mem_singleton_iff.mp (hseg hv).1).symm ▸ hu, (hseg hv).2⟩)))
-      |>.hasFDerivAt.sub (fderiv ℝ g q).hasFDerivAt
-  have hbound (v : ℂ × ℂ) (hv : v ∈ segment ℝ q p) :
-      ‖fderiv ℝ g v - fderiv ℝ g q‖ ≤ L * ‖z‖ := by
-    obtain ⟨hv₁, hv₂⟩ := hseg hv
-    have hveq : v.1 = u := mem_singleton_iff.mp hv₁
-    have heq : v = (u, v.2) := Prod.ext hveq rfl
-    have hd : ‖v.2‖ ≤ ‖z‖ := by
-      have h := norm_sub_le_of_mem_segment hv
-      have hq : ‖v - q‖ = ‖v.2‖ := by
-        change max ‖v.1 - u‖ ‖v.2 - 0‖ = ‖v.2‖
-        simp [hveq]
-      rwa [hnorm, hq] at h
-    calc
-      ‖fderiv ℝ g v - fderiv ℝ g q‖ ≤ L * ‖v.2‖ := by
-        have h := hgrad u hu v.2 hv₂ 0 hz
-        simpa [show (u, v.2) = v from heq.symm, q, g] using h
-      _ ≤ L * ‖z‖ := mul_le_mul_of_nonneg_left hd hL
-  have h := (convex_segment q p).norm_image_sub_le_of_norm_hasFDerivWithin_le
-    (fun v hv => (hder v hv).hasFDerivWithinAt) hbound
-    (left_mem_segment ℝ q p) (right_mem_segment ℝ q p)
-  have hrem : rem p - rem q = g p - D.normalSlope_09129439dc u * z := by
-    change g p - fderiv ℝ D.zetaInCoordinates (u, 0) p -
-      (D.zetaInCoordinates (u, 0) - fderiv ℝ D.zetaInCoordinates (u, 0) q) = _
-    rw [(hzero u (hWsub hu)).2.2 p, (hzero u (hWsub hu)).2.2 q, (hzero u (hWsub hu)).1]
-    simp [p, q, PoincareTubeCoordinates.normalSlope_09129439dc]
-  rw [hrem, hnorm, mul_assoc, ← pow_two] at h
-  exact h
-
 /-- First-order expansion of the reduced equation, using its complex-linear
 normal differential at the zero section. -/
 theorem PoincareTubeCoordinates.expansion (D : PoincareTubeCoordinates K j Ω) :
@@ -12659,87 +12405,7 @@ theorem PoincareTubeCoordinates.expansion (D : PoincareTubeCoordinates K j Ω) :
     (∀ u ∈ closure Ω, D.a₀ u ≠ 0) ∧
     ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) D.patchRadius,
       D.zetaInCoordinates p = p.2 * (1 + D.ε p) / D.a₀ p.1 ∧
-      ‖D.ε p‖ ≤ L * ‖p.2‖ := by
-  obtain ⟨⟨W, hW, hsub, ha, _⟩, m, L, hm, hL, hcoeff, hTaylor⟩ := D.taylor_control_09129439dc
-  have hslope (u : ℂ) (hu : u ∈ closure Ω) : D.normalSlope_09129439dc u ≠ 0 :=
-    norm_pos_iff.mp (hm.trans_le (hcoeff u hu).1)
-  have hanonzero (u : ℂ) (hu : u ∈ closure Ω) : D.a₀ u ≠ 0 := by
-    rw [D.a₀_eq_09129439dc]
-    exact inv_ne_zero (hslope u hu)
-  refine ⟨⟨W, hW, hsub, ha⟩, hanonzero, L / m, div_nonneg hL hm.le, ?_⟩
-  rintro ⟨u, z⟩ ⟨hu, hz⟩
-  have hu' := subset_closure hu
-  have hT := (hTaylor u hu' z (Metric.ball_subset_closedBall hz)).2
-  by_cases hn : z = 0
-  · subst z
-    simpa [PoincareTubeCoordinates.ε] using (hcoeff u hu').2.1
-  · have hr : D.ε (u, z) = (D.zetaInCoordinates (u, z) -
-        D.normalSlope_09129439dc u * z) / (D.normalSlope_09129439dc u * z) := by
-      simp only [PoincareTubeCoordinates.ε, hn, ite_false, D.a₀_eq_09129439dc]
-      field_simp [hslope u hu', hn]
-    constructor
-    · rw [hr, D.a₀_eq_09129439dc]
-      field_simp [hslope u hu', hn]
-      ring
-    · rw [hr, norm_div, norm_mul]
-      apply (div_le_iff₀ (mul_pos (norm_pos_iff.mpr (hslope u hu')) (norm_pos_iff.mpr hn))).2
-      refine hT.trans ?_
-      calc
-        L * ‖z‖ ^ 2 = L / m * ‖z‖ * (m * ‖z‖) := by field_simp
-        _ ≤ L / m * ‖z‖ * (‖D.normalSlope_09129439dc u‖ * ‖z‖) := by
-          gcongr
-          exact (hcoeff u hu').1
-
-theorem tubeSmallRadius_09129439dc {R m L : ℝ} (hR : 0 < R) (hm : 0 < m) (hL : 0 ≤ L) :
-    ∃ r : ℝ, 0 < r ∧ r ≤ R ∧ ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ r → L * ρ ≤ m / 2 := by
-  have hp : 0 < 2 * (L + 1) := by positivity
-  refine ⟨min R (m / (2 * (L + 1))), lt_min hR (div_pos hm hp), min_le_left _ _, ?_⟩
-  intro ρ hρ hr
-  have h := (le_div_iff₀ hp).mp (hr.trans (min_le_right R _))
-  linarith
-
-theorem tubeRealLinearCoeffs_09129439dc (G : (ℂ × ℂ) →L[ℝ] ℂ) (L : ℝ)
-    (hG : ∀ v, ‖G v‖ ≤ L * ‖v‖) :
-    ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
-      ∀ v : ℂ × ℂ, G v = a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := by
-  let A := G (1, 0)
-  let B := G (Complex.I, 0)
-  let D := G (0, 1)
-  let E := G (0, Complex.I)
-  have hA : ‖A‖ ≤ L := by simpa [A, Prod.norm_def] using hG (1, 0)
-  have hB : ‖B‖ ≤ L := by simpa [B, Prod.norm_def] using hG (Complex.I, 0)
-  have hD : ‖D‖ ≤ L := by simpa [D, Prod.norm_def] using hG (0, 1)
-  have hE : ‖E‖ ≤ L := by simpa [E, Prod.norm_def] using hG (0, Complex.I)
-  have hplus (a b : ℂ) (ha : ‖a‖ ≤ L) (hb : ‖b‖ ≤ L) : ‖(a + Complex.I * b) / 2‖ ≤ L := by
-    rw [norm_div, show ‖(2 : ℂ)‖ = 2 by norm_num]
-    have h := norm_add_le a (Complex.I * b)
-    rw [norm_mul, Complex.norm_I, one_mul] at h
-    linarith
-  have hminus (a b : ℂ) (ha : ‖a‖ ≤ L) (hb : ‖b‖ ≤ L) : ‖(a - Complex.I * b) / 2‖ ≤ L := by
-    simpa [sub_eq_add_neg] using hplus a (-b) ha (by simpa using hb)
-  refine ⟨(A - Complex.I * B) / 2, (A + Complex.I * B) / 2,
-    (D - Complex.I * E) / 2, (D + Complex.I * E) / 2,
-    hminus A B hA hB, hplus A B hA hB, hminus D E hD hE, hplus D E hD hE, ?_⟩
-  intro v
-  have hv : v = v.1.re • ((1, 0) : ℂ × ℂ) + v.1.im • (Complex.I, 0) +
-      v.2.re • (0, 1) + v.2.im • (0, Complex.I) := by
-    apply Prod.ext
-    · simp [Complex.real_smul]
-    · simp [Complex.real_smul]
-  have hmap : G v = (v.1.re : ℂ) * A + (v.1.im : ℂ) * B +
-      (v.2.re : ℂ) * D + (v.2.im : ℂ) * E := by
-    conv_lhs => rw [hv]
-    simp only [map_add, map_smul, Complex.real_smul, A, B, D, E]
-  have hstar (z : ℂ) : star z = (z.re : ℂ) - z.im * Complex.I := by
-    apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
-  have hcombine (a b z : ℂ) :
-      (a - Complex.I * b) / 2 * z + (a + Complex.I * b) / 2 * star z =
-        (z.re : ℂ) * a + (z.im : ℂ) * b := by
-    rw [hstar z]
-    conv_lhs => arg 1; arg 2; rw [← Complex.re_add_im z]
-    linear_combination (-(z.im : ℂ) * b) * Complex.I_mul_I
-  rw [hmap]
-  linear_combination -(hcombine A B v.1) - (hcombine D E v.2)
+      ‖D.ε p‖ ≤ L * ‖p.2‖ := sorry
 
 /-- The difference of logarithmic differentials has bounded coefficients
 in the real product frame near the divisor. -/
@@ -12749,62 +12415,7 @@ theorem PoincareTubeCoordinates.logDeriv_bounded (D : PoincareTubeCoordinates K 
         let f := D.zetaInCoordinates
         ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
           ∀ v : ℂ × ℂ, (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) f p v) / f p - v.2 / p.2 =
-            a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := by
-  obtain ⟨_, m, L, hm, hL, hcoeff, hTaylor⟩ := D.taylor_control_09129439dc
-  obtain ⟨R, hR, hRle, hsmall⟩ := tubeSmallRadius_09129439dc D.patchRadius_pos hm hL
-  refine ⟨R, 4 * L / m, hR, hRle, by positivity, ?_⟩
-  intro p hp hz
-  dsimp only
-  let f := D.zetaInCoordinates
-  let q : ℂ × ℂ := (p.1, 0)
-  let slope := D.normalSlope_09129439dc p.1
-  let r : ℝ := ‖p.2‖
-  have hr : 0 < r := norm_pos_iff.mpr hz
-  have hrR : r < R := by simpa [Metric.mem_ball, dist_eq_norm] using hp.2
-  have hu := subset_closure hp.1
-  have hpatch : p.2 ∈ Metric.closedBall (0 : ℂ) D.patchRadius := by
-    simpa [Metric.mem_closedBall, dist_eq_norm] using hrR.le.trans hRle
-  have ⟨hgrad, hrem⟩ := hTaylor p.1 hu p.2 hpatch
-  have hlower : m / 2 * r ≤ ‖f p‖ := by
-    have hh : ‖slope * p.2‖ ≤ ‖f p‖ + ‖f p - slope * p.2‖ := by
-      simpa [norm_sub_rev, add_comm] using norm_sub_le (f p) (f p - slope * p.2)
-    rw [norm_mul] at hh
-    have h₁ := mul_le_mul_of_nonneg_right (hcoeff p.1 hu).1 hr.le
-    have h₂ := mul_le_mul_of_nonneg_right (hsmall r hr.le hrR.le) hr.le
-    change ‖f p - slope * p.2‖ ≤ L * r ^ 2 at hrem
-    change m * r ≤ ‖slope‖ * r at h₁
-    change ‖slope‖ * r ≤ ‖f p‖ + ‖f p - slope * p.2‖ at hh
-    rw [mul_assoc, ← pow_two] at h₂
-    linarith
-  have hfpos : 0 < ‖f p‖ := (mul_pos (by positivity) hr).trans_le hlower
-  have hfne := norm_pos_iff.mp hfpos
-  let G : (ℂ × ℂ) →L[ℝ] ℂ := (f p)⁻¹ • fderiv ℝ f p - (p.2)⁻¹ • ContinuousLinearMap.snd ℝ ℂ ℂ
-  have hG (v : ℂ × ℂ) : G v = fderiv ℝ f p v / f p - v.2 / p.2 := by
-    simp [G, div_eq_mul_inv, mul_comm]
-  have hsplit (v : ℂ × ℂ) : G v =
-      ((fderiv ℝ f p - fderiv ℝ f q) v + (slope * p.2 - f p) / p.2 * v.2) / f p := by
-    rw [hG, sub_apply, (hcoeff p.1 hu).2.2 v]
-    field_simp [hfne, hz]
-    ring
-  have hbound (v : ℂ × ℂ) : ‖G v‖ ≤ (4 * L / m) * ‖v‖ := by
-    rw [hsplit, norm_div]
-    apply (div_le_iff₀ hfpos).2
-    have hterm : ‖(slope * p.2 - f p) / p.2 * v.2‖ ≤ L * r * ‖v‖ := by
-      rw [norm_mul, norm_div, norm_sub_rev]
-      refine mul_le_mul ?_ (norm_snd_le v) (norm_nonneg _) (by positivity)
-      apply (div_le_iff₀ hr).2
-      simpa [pow_two, mul_assoc] using hrem
-    calc
-      ‖(fderiv ℝ f p - fderiv ℝ f q) v + (slope * p.2 - f p) / p.2 * v.2‖ ≤
-          (L * r) * ‖v‖ + (L * r) * ‖v‖ := (norm_add_le _ _).trans
-        (add_le_add (((fderiv ℝ f p - fderiv ℝ f q).le_opNorm v).trans
-          (mul_le_mul_of_nonneg_right hgrad (norm_nonneg _))) hterm)
-      _ = (4 * L / m) * ‖v‖ * (m / 2 * r) := by field_simp; ring
-      _ ≤ (4 * L / m) * ‖v‖ * ‖f p‖ := mul_le_mul_of_nonneg_left hlower (by positivity)
-  obtain ⟨a, b, d, e, ha, hb, hd, he, heq⟩ := tubeRealLinearCoeffs_09129439dc G _ hbound
-  refine ⟨a, b, d, e, ha, hb, hd, he, fun v => ?_⟩
-  rw [mfderiv_eq_fderiv]
-  exact (hG v).symm.trans (heq v)
+            a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := sorry
 
 /-- In punctured product coordinates the logarithmic coordinate is `log (1/r)`. -/
 noncomputable def poincareTubeLogRadius (z : ℂ) : ℝ := Real.log (1 / ‖z‖)
@@ -12820,128 +12431,18 @@ noncomputable def poincareTubeReferenceMeasure (Ω : Set ℂ) : Measure NormalTu
 /-- `(i/2) ∂∂̄ log b` on the zero section is `κ dx ∧ dy`. -/
 theorem PoincareTubeCoordinates.levi_logBaseB (D : PoincareTubeCoordinates K j Ω)
     (u : ℂ) (_hu : u ∈ Ω) (v w : ℂ) :
-    poincareLeviTwoFormValue D.logBaseB u v w = D.kappa u * (v.re * w.im - v.im * w.re) := by
-  unfold poincareLeviTwoFormValue
-  rw [manifoldLeviForm_eq_leviForm]
-  let form := leviForm D.logBaseB u
-  change (form v w).im = (form 1 1).re * (v.re * w.im - v.im * w.re)
-  have hform : form v w = (star v * w) * form 1 1 := by
-    calc
-      form v w = form (v • (1 : ℂ)) (w • (1 : ℂ)) := by simp
-      _ = (star v * w) * form 1 1 := by
-        have hfirst : form (v • (1 : ℂ)) = star v • form 1 := form.map_smulₛₗ v 1
-        rw [hfirst, LinearMap.smul_apply, map_smul]
-        simp only [smul_eq_mul, mul_assoc]
-  have hreal : (form 1 1).im = 0 := by
-    obtain ⟨U, hU, hsub, _, hw, hwpos, _⟩ := D.patch_regular_09129439dc
-    let W := (fun v : ℂ => (v, (0 : ℂ))) ⁻¹' U
-    have hW : IsOpen W := hU.preimage (continuous_id.prodMk continuous_const)
-    have huW : u ∈ W := hsub ⟨subset_closure _hu, Metric.mem_closedBall_self D.patchRadius_pos.le⟩
-    have hweight : ContDiffOn ℝ ∞ (fun v : ℂ => D.scalars.weight (v, 0)) W :=
-      hw.comp (contDiff_id.prodMk contDiff_const).contDiffOn fun _ hp => hp
-    have hlog : ContDiffOn ℝ ∞ D.logBaseB W := by
-      change ContDiffOn ℝ ∞ (fun v : ℂ => Real.log ((D.scalars.weight (v, 0))⁻¹)) W
-      exact (hweight.inv (fun v hv => (hwpos (v, 0) hv).ne')).log
-        (fun v hv => inv_ne_zero (hwpos (v, 0) hv).ne')
-    have hc : ContDiffAt ℝ 2 D.logBaseB u := (hlog.contDiffAt (hW.mem_nhds huW)).of_le (by simp)
-    dsimp only [form]
-    rw [leviForm_apply_self hc]
-    exact Complex.ofReal_im _
-  rw [hform, Complex.mul_im, hreal, mul_zero, zero_add, Complex.mul_im, Complex.star_def,
-    Complex.conj_re, Complex.conj_im]
-  ring
-
-theorem tubeLogBound_09129439dc {y : ℝ} (hy : (1 / 2 : ℝ) ≤ y) :
-    |Real.log y| ≤ 2 * |y - 1| := by
-  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-    (f := Real.log) (f' := fun v : ℝ => v⁻¹) (C := 2)
-    (fun v hv => by
-      have hv' : (1 / 2 : ℝ) ≤ v := hv
-      exact (Real.hasDerivAt_log (by linarith)).hasDerivWithinAt)
-    (fun v hv => by
-      have hv' : (1 / 2 : ℝ) ≤ v := hv
-      have hp : 0 < v := by linarith
-      rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp), inv_eq_one_div, div_le_iff₀ hp]
-      linarith)
-    (convex_Ici (1 / 2 : ℝ)) (show (1 : ℝ) ∈ Ici (1 / 2 : ℝ) by norm_num) hy
-  simpa [Real.norm_eq_abs] using h
+    poincareLeviTwoFormValue D.logBaseB u v w = D.kappa u * (v.re * w.im - v.im * w.re) := sorry
 
 /-- The height expansion, uniformly over the base patch, at sufficiently small positive radius. -/
 theorem PoincareTubeCoordinates.height_expansion (D : PoincareTubeCoordinates K j Ω) :
     ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
       ∀ (x : M) (u : ℂ) (z : ℂ), u ∈ Ω → 0 < ‖z‖ → ‖z‖ < R →
         D.point (u, z) = C.inclusion x →
-        |P.T j x - D.ell u (poincareTubeLogRadius z)| ≤ L * ‖z‖ := by
-  obtain ⟨_, hanz, L, hL, hexp⟩ := D.expansion
-  obtain ⟨U, hU, hsub, _, hw, hwpos, _⟩ := D.patch_regular_09129439dc
-  let wt := D.scalars.weight
-  have hlogw : ContDiffOn ℝ ∞ (fun p => Real.log (wt p)) U :=
-    hw.log (fun p hp => (hwpos p hp).ne')
-  obtain ⟨Lw, hLw, hlog⟩ := tubeVerticalBound_09129439dc D.compact_base hU hsub hlogw
-  obtain ⟨R, hR, hRp, hsmall⟩ := tubeSmallRadius_09129439dc D.patchRadius_pos zero_lt_one hL
-  refine ⟨R, 4 * L + Lw, hR, hRp, by positivity, ?_⟩
-  intro x u z hu hz hzr hx
-  have hu' := subset_closure hu
-  have hzball : z ∈ Metric.ball (0 : ℂ) D.patchRadius := by
-    simpa [Metric.mem_ball, dist_eq_norm] using hzr.trans_le hRp
-  have hzclosed := Metric.ball_subset_closedBall hzball
-  have hz₀ := Metric.mem_closedBall_self (x := (0 : ℂ)) D.patchRadius_pos.le
-  obtain ⟨heq, herr⟩ := hexp (u, z) ⟨hu, hzball⟩
-  let eps := D.ε (u, z)
-  let a := D.a₀ u
-  have ha : a ≠ 0 := hanz u hu'
-  have her : ‖eps‖ ≤ L * ‖z‖ := herr
-  have hehalf : ‖eps‖ ≤ 1 / 2 := her.trans (hsmall _ hz.le hzr.le)
-  have hnorm : |‖1 + eps‖ - 1| ≤ ‖eps‖ := by
-    simpa using abs_norm_sub_norm_le (1 + eps) (1 : ℂ)
-  have hhalf : (1 / 2 : ℝ) ≤ ‖1 + eps‖ := by
-    have h := (abs_le.mp hnorm).1
-    linarith
-  have heps : 1 + eps ≠ 0 := norm_pos_iff.mp (by linarith)
-  have hlogeps : |Real.log ‖1 + eps‖| ≤ 2 * (L * ‖z‖) :=
-    (tubeLogBound_09129439dc hhalf).trans (mul_le_mul_of_nonneg_left (hnorm.trans her) (by norm_num))
-  letI := N.ambientCharts
-  let H := P.sectionNorm j
-  have hframe : D.point (u, z) ∈ H.line.domain D.frameIndex := D.frame_covers ⟨(u, z), ⟨hu', hzclosed⟩, rfl⟩
-  have hwt : 0 < wt (u, z) := hwpos _ (hsub ⟨hu', hzclosed⟩)
-  have hT : P.T j x = P.c₀ - Real.log (Complex.normSq (z * (1 + eps) / a) * wt (u, z)) := by
-    unfold QPCompactification.PoincareKahlerInput.T poincareLogHeight
-    rw [← hx, H.normSq_eq D.frameIndex _ hframe]
-    change P.c₀ - Real.log (Complex.normSq (D.zetaInCoordinates (u, z)) * wt (u, z)) = _
-    rw [heq]
-  have hnormz : (Complex.normSq z) ≠ 0 := (Complex.normSq_pos.mpr (norm_pos_iff.mp hz)).ne'
-  have hnorme : (Complex.normSq (1 + eps)) ≠ 0 := (Complex.normSq_pos.mpr heps).ne'
-  have hnorma : (Complex.normSq a) ≠ 0 := (Complex.normSq_pos.mpr ha).ne'
-  have hform : P.T j x - D.ell u (poincareTubeLogRadius z) =
-      -(2 * Real.log ‖1 + eps‖) - (Real.log (wt (u, z)) - Real.log (wt (u, 0))) := by
-    rw [hT, Complex.normSq_div, Complex.normSq_mul, Real.log_mul (div_ne_zero (mul_ne_zero hnormz hnorme) hnorma) hwt.ne',
-      Real.log_div (mul_ne_zero hnormz hnorme) hnorma, Real.log_mul hnormz hnorme,
-      Complex.normSq_eq_norm_sq z, Complex.normSq_eq_norm_sq (1 + eps), Real.log_pow, Real.log_pow]
-    change _ - (2 * Real.log (1 / ‖z‖) +
-      (P.c₀ + Real.log (Complex.normSq a) + Real.log (wt (u, 0))⁻¹)) = _
-    rw [one_div, Real.log_inv, Real.log_inv]
-    push_cast
-    ring
-  have hwtlog : |Real.log (wt (u, z)) - Real.log (wt (u, 0))| ≤ Lw * ‖z‖ := by
-    simpa [wt, Real.norm_eq_abs] using hlog u hu' z hzclosed 0 hz₀
-  rw [hform]
-  calc
-    |-(2 * Real.log ‖1 + eps‖) - (Real.log (wt (u, z)) - Real.log (wt (u, 0)))| ≤
-        2 * |Real.log ‖1 + eps‖| + |Real.log (wt (u, z)) - Real.log (wt (u, 0))| := by
-      simpa only [Real.norm_eq_abs, abs_neg, abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num)]
-        using norm_sub_le (-(2 * Real.log ‖1 + eps‖))
-          (Real.log (wt (u, z)) - Real.log (wt (u, 0)))
-    _ ≤ (4 * L + Lw) * ‖z‖ := by linarith
+        |P.T j x - D.ell u (poincareTubeLogRadius z)| ≤ L * ‖z‖ := sorry
 
 /-- On the relatively compact base the shifted height is uniformly comparable to `t`. -/
 theorem PoincareTubeCoordinates.ell_bounds (D : PoincareTubeCoordinates K j Ω) :
-    ∃ t₀ : ℝ, ∀ u ∈ Ω, ∀ t ≥ t₀, t ≤ D.ell u t ∧ D.ell u t ≤ 3 * t := by
-  obtain ⟨⟨W, _, hsub, _, hA⟩, _⟩ := D.taylor_control_09129439dc
-  obtain ⟨L, _, hL⟩ := tubeCompactBound_09129439dc D.compact_base (hA.abs.mono hsub)
-  refine ⟨L, fun u hu t ht => ?_⟩
-  have hb := abs_le.mp (hL u (subset_closure hu))
-  change t ≤ 2 * t + D.A u ∧ 2 * t + D.A u ≤ 3 * t
-  constructor <;> linarith
+    ∃ t₀ : ℝ, ∀ u ∈ Ω, ∀ t ≥ t₀, t ≤ D.ell u t ∧ D.ell u t ≤ 3 * t := sorry
 end
 
 /-! NODE
@@ -13239,7 +12740,7 @@ end
 /-! NODE
   \title: Energy density near a smooth point of the divisor
   \source_id: lemma_smooth_density
-  \inputs: ["PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary"]
+  \inputs: ["PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary"]
   \type: lemma
   \natural: There are $r_0\in(0,R]$ and $c,C>0$ such that on $\Omega\times\{0<r<r_0\}$, for every section $f$ with locally finite energy, almost everywhere \[ \Bigl(\lambda-\frac\kappa\ell-\frac C{\ell^2}\Bigr)e_\perp(f)+\frac c{\ell^2}e_\parallel(f)\leq\frac{|\nabla f|^2\,d\mathrm{vol}_g}{dV_0}\leq\Bigl(\lambda-\frac\kappa\ell+\frac C{\ell^2}\Bigr)e_\perp(f)+\frac C{\ell^2}e_\parallel(f), \] and $\lambda-\kappa/\ell-C/\ell^2\geq\lambda/2$. [context: Appendix shell setting: product coordinates z^1 = x+iy along Σ_j and z^2 = re^{iθ}, t = log(1/r), frame X_1..X_4, dV_0 = dA dt dθ, g_{Σ_j} = λ|dz^1|^2, κ, A, ℓ as in definition_prose_09129439dc. Render with these Lean carriers (fixed by the plan): voc_riemannian_volume ↦ TauCeti.riemannianVolume I M]
   \NL_proof: Off $\Sigma_j$, $\log|\sigma_j|^{-2}_{h_j}=-\log|\zeta|^2+\log b$ and $\partial\bar\partial\log|\zeta|^2=0$, so the $j$th summand of $\omega$ is \[ \frac i2\,\frac{\varpi\wedge\bar\varpi}{T_j^2}-\frac i2\,\frac{\partial\bar\partial\log b}{T_j},\qquad\varpi=\frac{d\zeta}\zeta-\partial\log b . \] The rest of $\omega$ is smooth and restricts to the K\"ahler form of $g_{\Sigma_j}$ on $\Sigma_j$. Write $g$ in the frame $X_1,\dots,X_4$ with tangential block $S_0$, mixed block $B$ and normal block $N$. Since $\varpi(X_3)=1+O(r)$, $\varpi(X_4)=i+O(r)$ and $\varpi(X_1),\varpi(X_2)$ are bounded, while a smooth tensor has normal entries $O(r^2)$, mixed entries $O(r)$ and tangential entries equal to their values on $\Sigma_j$ up to $O(r)$, we get \[ S_0=\Bigl(\lambda-\frac\kappa\ell\Bigr)I+O(\ell^{-2}),\qquad B=O(\ell^{-2}),\qquad N=\ell^{-2}\bigl(I+O(r\ell^2)\bigr). \] The Schur complement $S=S_0-BN^{-1}B^{\mathsf T}$ satisfies $S=(\lambda-\kappa/\ell)I+O(\ell^{-2})$, and $d\mathrm{vol}_g=(\det N)^{1/2}(\det S)^{1/2}dV_0$ with $(\det S)^{1/2}=\lambda-\kappa/\ell+O(\ell^{-2})$. Let $Y_k=X_k-\sum_m(BN^{-1})_{km}X_{m+2}$, $k=1,2$, be the $g$-orthogonal projections of $X_1,X_2$ onto the complement of $\mathrm{span}\{X_3,X_4\}$; the coefficients are bounded. Then \[ |\nabla f|^2=\operatorname{tr}(N^{-1}\Pi_N)+\operatorname{tr}(S^{-1}\Pi_Y), \] where $\Pi_N=(\pi_f(X_a,X_b))_{a,b=3,4}$, with trace $e_\perp(f)$, and $\Pi_Y=(\pi_f(Y_k,Y_l))_{k,l=1,2}$. Since $(\det N)^{1/2}N^{-1}=I+O(r\ell^2)$ and $r\ell^2=O(\ell^{-2})$, the normal term contributes $(\lambda-\kappa/\ell+O(\ell^{-2}))e_\perp(f)$. The tangential term is comparable to $\ell^{-2}(|f_*Y_1|^2+|f_*Y_2|^2)$, and the seminorm property gives $\frac12|f_*X_k|^2-Ce_\perp(f)\leq|f_*Y_k|^2\leq2|f_*X_k|^2+Ce_\perp(f)$. Adding the two terms proves the lemma, after shrinking $r_0$.
@@ -13305,2872 +12806,6 @@ noncomputable def PoincareTubeCoordinates.shellEnergyDensity
   ((D.shellVolume r θ₀).rnDeriv (poincareTubeReferenceMeasure Ω) q).toReal *
     ∑ i : Fin 4, ∑ k : Fin 4, G⁻¹ i k * tensor (poincareTubeFrame i) (poincareTubeFrame k)
 
-theorem smoothDensity_projection_norm (point : NormalTubeCylinder) :
-    ‖(normalTubeCylinderProjection point).2‖ = Real.exp (-point 2) := by
-  simp [normalTubeCylinderProjection, Complex.norm_exp, Complex.mul_re]
-
-theorem smoothDensity_projection_log (point : NormalTubeCylinder) :
-    poincareTubeLogRadius (normalTubeCylinderProjection point).2 = point 2 := by
-  rw [poincareTubeLogRadius, smoothDensity_projection_norm, one_div, ← Real.exp_neg, neg_neg,
-    Real.log_exp]
-
-theorem smoothDensity_shell_depth {radius threshold : ℝ} (hradius : radius ≤ Real.exp (-threshold))
-    {point : NormalTubeCylinder} (hpoint : point ∈ poincareTubeShell Ω radius) :
-    threshold < point 2 := by
-  have hnorm : ‖(normalTubeCylinderProjection point).2‖ < radius := hpoint.2.2
-  rw [smoothDensity_projection_norm] at hnorm
-  have hlt := Real.exp_lt_exp.mp (hnorm.trans_le hradius)
-  linarith
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_chooseRadius (D : PoincareTubeCoordinates K j Ω) {radius : ℝ}
-    (hradius : 0 < radius) {lower bound constant : ℝ} (hlower : 0 < lower)
-    (hconstant : 0 < constant)
-    (hmetric : ∀ u ∈ Ω, lower ≤ D.lambda u) (hcurvature : ∀ u ∈ Ω, |D.kappa u| ≤ bound) :
-    ∃ r₀ : ℝ, 0 < r₀ ∧ r₀ ≤ radius ∧
-      ∀ q ∈ poincareTubeShell Ω r₀,
-        let u := (normalTubeCylinderProjection q).1
-        D.lambda u - D.kappa u / D.ell u (q 2) - constant / (D.ell u (q 2)) ^ 2 ≥
-          D.lambda u / 2 := by
-  obtain ⟨threshold, hthreshold⟩ := D.ell_bounds
-  let cutoff := max threshold (max 1 (4 * (bound + constant) / lower))
-  refine ⟨min radius (Real.exp (-cutoff)), lt_min hradius (Real.exp_pos _), min_le_left .., ?_⟩
-  intro point hpoint
-  dsimp only
-  let u := (normalTubeCylinderProjection point).1
-  have hu : u ∈ Ω := hpoint.1.1
-  have hdepth := smoothDensity_shell_depth (min_le_right radius (Real.exp (-cutoff))) hpoint
-  have hle : cutoff ≤ D.ell u (point 2) := hdepth.le.trans
-    (hthreshold u hu _ ((le_max_left ..).trans hdepth.le)).1
-  have hone : 1 ≤ D.ell u (point 2) :=
-    ((le_max_left 1 _).trans (le_max_right threshold _)).trans hle
-  have hpos : 0 < D.ell u (point 2) := zero_lt_one.trans_le hone
-  have hlarge : 4 * (bound + constant) ≤ lower * D.ell u (point 2) := by
-    have hscale := ((le_max_right 1 (4 * (bound + constant) / lower)).trans
-      (le_max_right threshold _)).trans hle
-    linarith [(div_le_iff₀ hlower).mp hscale]
-  have hκ : D.kappa u / D.ell u (point 2) ≤ bound / D.ell u (point 2) :=
-    div_le_div_of_nonneg_right ((le_abs_self _).trans (hcurvature u hu)) hpos.le
-  have hsquare : D.ell u (point 2) ≤ D.ell u (point 2) ^ 2 := by nlinarith
-  have hC : constant / (D.ell u (point 2)) ^ 2 ≤ constant / D.ell u (point 2) :=
-    div_le_div_of_nonneg_left hconstant.le hpos hsquare
-  have herror : (bound + constant) / D.ell u (point 2) ≤ lower / 4 := by
-    apply (div_le_iff₀ hpos).mpr
-    nlinarith
-  rw [add_div] at herror
-  change D.lambda u - _ - _ ≥ D.lambda u / 2
-  linarith [hmetric u hu]
-
-open Set Filter
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_base_closure (D : PoincareTubeCoordinates K j Ω) :
-    ∀ u ∈ closure Ω, D.chart.symm u ∈ B.smoothComponent j := by
-  letI := N.ambientCharts
-  let basePoint : ℂ → C.analyticSpace := fun u ↦ (D.chart.symm u).val
-  have hcont : ContinuousOn basePoint (closure Ω) :=
-    continuous_subtype_val.comp_continuousOn (D.chart.continuousOn_symm.mono D.base_target)
-  intro u hu
-  change D.chart.symm u ∉ ⋃ other : {other : Fin B.numComponents // other ≠ j},
-    (Subtype.val : B.component j → C.analyticSpace) ⁻¹' B.component other.1
-  rw [mem_iUnion]
-  rintro ⟨other, hother⟩
-  let crossing : B.crossings := ⟨basePoint u, other, j, other.2, hother, (D.chart.symm u).2⟩
-  have hdisj : Disjoint (basePoint '' Ω) (N.crossingChart crossing).chart.source := by
-    rw [show basePoint '' Ω = (Subtype.val : B.component j → C.analyticSpace) ''
-      (D.chart.symm '' Ω) from (image_image _ _ _).symm]
-    exact D.away_crossings crossing
-  exact disjoint_left.mp (hdisj.closure_left (N.crossingChart crossing).chart.open_source)
-    (hcont.image_closure (mem_image_of_mem _ hu)) (N.crossingChart crossing).center_mem
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_productChart (D : PoincareTubeCoordinates K j Ω) :
-    OpenPartialHomeomorph (ℂ × ℂ) C.analyticSpace :=
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  (D.chart.symm.prod (OpenPartialHomeomorph.refl ℂ)).trans ((N.tube j).productChart D.center)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_product_source (D : PoincareTubeCoordinates K j Ω) :
-    closure Ω ×ˢ Metric.ball (0 : ℂ) 1 ⊆ (smoothDensity_productChart D).source := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  intro point hpoint
-  have hb := D.base_tube (mem_image_of_mem (⇑D.chart.symm) hpoint.1)
-  change (point ∈ (D.chart.symm.prod (OpenPartialHomeomorph.refl ℂ)).source ∧
-    (D.chart.symm point.1, point.2) ∈ ((N.tube j).productChart D.center).source)
-  simp only [OpenPartialHomeomorph.prod_source, OpenPartialHomeomorph.symm_source,
-    OpenPartialHomeomorph.refl_source, mem_prod, mem_univ, and_true,
-    (N.tube j).source_eq]
-  exact ⟨D.base_target hpoint.1, hb, hpoint.2⟩
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_point_smooth (D : PoincareTubeCoordinates K j Ω) :
-    letI := N.ambientCharts
-    ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ D.point (smoothDensity_productChart D).source := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  letI := N.componentComplex j
-  have hbase : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ D.chart.symm D.chart.target := by
-    have hcomplex : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ D.chart.symm D.chart.target :=
-      D.holo_inv.contMDiffOn D.chart.open_target
-    simpa using hcomplex.restrictScalars ℝ
-  have hp : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞
-      (fun p : ℂ × ℂ ↦ (D.chart.symm p.1, p.2)) (D.chart.target ×ˢ univ) := by
-    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact hbase.prodMap contMDiff_id.contMDiffOn
-  exact ((N.tube j).smooth_product D.center).comp (hp.mono fun _ hp ↦ hp.1) fun _ hp ↦ hp.2
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_small_product (D : PoincareTubeCoordinates K j Ω) :
-    ∃ radius : ℝ, 0 < radius ∧ radius ≤ D.patchRadius ∧
-      ∀ u ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < radius → D.point (u, z) ∈ range C.inclusion := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  let tube := N.tube j
-  let others : Set C.analyticSpace :=
-    ⋃ other : {other : Fin B.numComponents // other ≠ j}, B.component other.1
-  let good : Set (ℂ × ℂ) := (smoothDensity_productChart D).source ∩ D.point ⁻¹' othersᶜ
-  have hothers : IsClosed others :=
-    isClosed_iUnion_of_finite fun other : {other : Fin B.numComponents // other ≠ j} ↦
-      B.component_closed other.1
-  have hgood : IsOpen good :=
-    (smoothDensity_productChart D).isOpen_inter_preimage hothers.isOpen_compl
-  have hprod : closure Ω ×ˢ ({0} : Set ℂ) ⊆ good := by
-    rintro ⟨u, z⟩ ⟨hu, hz⟩
-    have hz' : z = 0 := hz
-    subst z
-    refine ⟨smoothDensity_product_source D ⟨hu, Metric.mem_ball_self zero_lt_one⟩, ?_⟩
-    have hb : D.chart.symm u ∈ tube.base D.center := D.base_tube (mem_image_of_mem _ hu)
-    have hpoint : D.point (u, 0) = (D.chart.symm u).val := tube.zero_section D.center _ hb
-    rw [mem_preimage, hpoint]
-    change (D.chart.symm u).val ∉ others
-    intro hothers
-    obtain ⟨other, hother⟩ := mem_iUnion.mp hothers
-    exact (smoothDensity_base_closure D u hu : D.chart.symm u ∉ _) (mem_iUnion.mpr ⟨other, hother⟩)
-  obtain ⟨δ, hδ, hthick⟩ :=
-    (D.compact_base.prod (isCompact_singleton (x := (0 : ℂ)))).exists_thickening_subset_open
-      hgood hprod
-  obtain ⟨_, m, L, hm, hL, hnormal, htaylor⟩ := D.taylor_control_09129439dc
-  obtain ⟨radius, hradius, hrad, hLr⟩ :=
-    tubeSmallRadius_09129439dc (lt_min hδ D.patchRadius_pos) hm hL
-  have hradδ := hrad.trans (min_le_left δ D.patchRadius)
-  have hradD := hrad.trans (min_le_right δ D.patchRadius)
-  refine ⟨radius, hradius, hradD, ?_⟩
-  intro u hu z hz hnorm
-  have hpt : (u, z) ∈ good := hthick <| Metric.mem_thickening_iff.mpr
-    ⟨(u, 0), ⟨hu, rfl⟩, by simpa [Prod.dist_eq, dist_zero_right] using hnorm.trans_le hradδ⟩
-  have hball : z ∈ Metric.closedBall (0 : ℂ) D.patchRadius := by
-    simpa [Metric.mem_closedBall, dist_zero_right] using hnorm.le.trans hradD
-  have hne : D.zetaInCoordinates (u, z) ≠ 0 := by
-    intro hzero
-    have h := (htaylor u hu z hball).2
-    rw [hzero, zero_sub, norm_neg, norm_mul, pow_two] at h
-    have hzn : 0 < ‖z‖ := norm_pos_iff.mpr hz
-    exact (not_le_of_gt (by linarith : m / 2 < m))
-      ((hnormal u hu).1.trans (((le_of_mul_le_mul_right (by simpa [mul_assoc] using h) hzn)).trans
-        (hLr ‖z‖ hzn.le hnorm.le)))
-  have hframe := D.frame_covers (mem_image_of_mem _ (show (u, z) ∈ _ from ⟨hu, hball⟩))
-  have hj : D.point (u, z) ∉ B.component j := fun hj ↦ hne <|
-    ((P.sectionNorm j).reduced D.frameIndex).2.2.1 _ hframe |>.mpr hj
-  by_contra hout
-  have hboundary : D.point (u, z) ∈ C.boundary := hout
-  rw [B.boundary_eq, mem_iUnion] at hboundary
-  obtain ⟨other, hother⟩ := hboundary
-  by_cases heq : other = j
-  · exact hj (heq ▸ hother)
-  · exact hpt.2 (mem_iUnion.mpr ⟨⟨other, heq⟩, hother⟩)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_kappa_bounded (D : PoincareTubeCoordinates K j Ω) :
-    ∃ bound : ℝ, 0 ≤ bound ∧ ∀ u ∈ Ω, |D.kappa u| ≤ bound := by
-  obtain ⟨U, hU, hsub, _, hweight, hpos, _⟩ := D.patch_regular_09129439dc
-  let W := (fun u : ℂ ↦ (u, (0 : ℂ))) ⁻¹' U
-  have hW : IsOpen W := hU.preimage (by fun_prop)
-  have hWsub : closure Ω ⊆ W := fun u hu ↦ hsub
-    ⟨hu, Metric.mem_closedBall_self D.patchRadius_pos.le⟩
-  have hb : ContDiffOn ℝ ∞ D.logBaseB W := by
-    have hw : ContDiffOn ℝ ∞ (fun u : ℂ ↦ D.scalars.weight (u, 0)) W :=
-      hweight.comp (by fun_prop) fun _ hu ↦ hu
-    have hne : ∀ u ∈ W, D.scalars.weight (u, 0) ≠ 0 := fun u hu ↦ (hpos (u, 0) hu).ne'
-    exact (hw.inv hne).log fun u hu ↦ inv_ne_zero (hne u hu)
-  have hderiv : ContDiffOn ℝ 0 (fderiv ℝ (fderiv ℝ D.logBaseB)) W :=
-    (hb.fderiv_of_isOpen hW (show (1 : ℕ∞ω) + 1 ≤ ∞ by simp)).fderiv_of_isOpen hW (by simp)
-  have hκ : ContinuousOn D.kappa W := by
-    rw [show D.kappa = (fun u : ℂ ↦
-      (fderiv ℝ (fderiv ℝ D.logBaseB) u 1 1 +
-        fderiv ℝ (fderiv ℝ D.logBaseB) u (Complex.I • (1 : ℂ)) (Complex.I • (1 : ℂ))) / 4) by
-      funext u
-      exact TauCeti.re_leviForm_apply D.logBaseB u 1 1]
-    exact (((hderiv.continuousOn.clm_apply continuousOn_const).clm_apply
-      continuousOn_const).add ((hderiv.continuousOn.clm_apply continuousOn_const).clm_apply
-      continuousOn_const)).div_const 4
-  obtain ⟨bound, hbound, hupper⟩ := tubeCompactBound_09129439dc D.compact_base
-    (hκ.abs.mono hWsub)
-  exact ⟨bound, hbound, fun u hu ↦ hupper u (subset_closure hu)⟩
-
-theorem smoothDensity_pullbackMetric_smooth
-    {F V X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace X] [ChartedSpace V X]
-    [IsManifold 𝓘(ℝ, V) ∞ X]
-    (metric : ContMDiffRiemannianMetric 𝓘(ℝ, V) ∞ V (TangentSpace 𝓘(ℝ, V) : X → Type _))
-    {W : Set F} (hW : IsOpen W) {f : F → X} (hf : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ f W)
-    (first second : F) :
-    ContDiffOn ℝ ∞ (fun x ↦ metric.inner (f x)
-      (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f x first) (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f x second)) W := by
-  have hlift (direction : F) : ContMDiffOn 𝓘(ℝ, F) (𝓘(ℝ, V).tangent) ∞
-      (fun x : F ↦ (⟨f x, mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f x direction⟩ :
-        TangentBundle 𝓘(ℝ, V) X)) W := by
-    intro x hx
-    let lift : F → TangentBundle 𝓘(ℝ, F) F :=
-      fun y ↦ (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, F)).symm (y, direction)
-    have hlift : ContMDiff 𝓘(ℝ, F) (𝓘(ℝ, F).tangent) ∞ lift :=
-      contMDiff_tangentBundleModelSpaceHomeomorph_symm_prodMk_const 𝓘(ℝ, F) direction ∞
-    have hfx : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ f (lift x).1 := hf.contMDiffAt (hW.mem_nhds hx)
-    have htangent : ContMDiffAt (𝓘(ℝ, F).tangent) (𝓘(ℝ, V).tangent) ∞
-        (tangentMap 𝓘(ℝ, F) 𝓘(ℝ, V) f) (lift x) := hfx.contMDiffAt_tangentMap (by simp)
-    exact (htangent.comp x hlift.contMDiffAt).contMDiffWithinAt
-  intro x hx
-  have hpair := (metric.contMDiff.comp_contMDiffOn hf).clm_bundle_apply₂
-    (F₁ := V) (F₂ := V) (F₃ := ℝ) (E₃ := Bundle.Trivial X ℝ) (hlift first) (hlift second)
-  exact (contMDiffWithinAt_iff_contDiffWithinAt.mp
-    ((contMDiffWithinAt_totalSpace_iff.mp (hpair x hx)).2))
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_lambda_lower (D : PoincareTubeCoordinates K j Ω) :
-    ∃ lower : ℝ, 0 < lower ∧ ∀ u ∈ Ω, lower ≤ D.lambda u := by
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let := N.componentReal j
-  by_cases hbase : (closure Ω).Nonempty
-  swap
-  · exact ⟨1, zero_lt_one, fun u hu ↦ (hbase ⟨u, subset_closure hu⟩).elim⟩
-  obtain ⟨center, hcenter⟩ := hbase
-  have hcomp : Nonempty (B.smoothComponent j) :=
-    ⟨⟨D.chart.symm center, smoothDensity_base_closure D center hcenter⟩⟩
-  let chart := D.chart.subtypeRestr hcomp
-  have htarget : closure Ω ⊆ chart.target := by
-    intro u hu
-    have hu' := D.base_target hu
-    let p : B.smoothComponent j := ⟨D.chart.symm u, smoothDensity_base_closure D u hu⟩
-    have hp : p.val ∈ D.chart.source := D.chart.map_target hu'
-    simpa only [show D.chart p.val = u from D.chart.right_inv hu'] using
-      D.chart.map_subtype_source hcomp hp
-  have hval : EqOn (Subtype.val ∘ chart.symm : ℂ → B.component j) D.chart.symm chart.target := by
-    intro u hu
-    have hp := chart.map_target hu
-    apply D.chart.injOn (show (chart.symm u).val ∈ D.chart.source from by
-      simpa only [chart, OpenPartialHomeomorph.subtypeRestr_source, mem_preimage] using hp)
-      (D.chart.map_target (D.chart.subtypeRestr_target_subset hcomp hu))
-    exact (chart.right_inv hu).trans (D.chart.right_inv (D.chart.subtypeRestr_target_subset hcomp hu)).symm
-  have hinv : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ chart.symm chart.target := by
-    have hc : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ D.chart.symm D.chart.target :=
-      D.holo_inv.contMDiffOn D.chart.open_target
-    have hr : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ D.chart.symm D.chart.target := by
-      simpa using hc.restrictScalars ℝ
-    intro u hu
-    apply (ContMDiffWithinAt.subtypeVal_comp_iff (B.smoothComponent j) chart.symm _ u).mp
-    exact ((hr.mono (D.chart.subtypeRestr_target_subset hcomp)).congr hval) u hu
-  have hforward : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ chart chart.source := by
-    have hc : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ D.chart D.chart.source :=
-      D.holo.contMDiffOn D.chart.open_source
-    have hr : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ D.chart D.chart.source := by
-      simpa using hc.restrictScalars ℝ
-    have hmaps : MapsTo (Subtype.val : B.smoothComponent j → B.component j)
-        chart.source D.chart.source := by
-      intro x hx
-      rwa [OpenPartialHomeomorph.subtypeRestr_source] at hx
-    exact hr.comp contMDiff_subtype_val.contMDiffOn hmaps
-  let derivative (u : ℂ) := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) chart.symm u (1 : ℂ)
-  let coefficient (u : ℂ) := (K.curvePair j).metric.inner (chart.symm u) (derivative u) (derivative u)
-  have hcont := smoothDensity_pullbackMetric_smooth (K.curvePair j).metric
-    chart.open_target hinv (1 : ℂ) (1 : ℂ)
-  have hcontinuous : ContinuousOn coefficient (closure Ω) := hcont.continuousOn.mono htarget
-  have hpositive : ∀ u ∈ closure Ω, 0 < coefficient u := by
-    intro u hu
-    have hmem := htarget hu
-    have hf := hforward.contMDiffAt (chart.open_source.mem_nhds (chart.map_target hmem))
-    have hforward' := hf.mdifferentiableAt (by simp)
-    have hinv' := (hinv.contMDiffAt (chart.open_target.mem_nhds hmem)).mdifferentiableAt (by simp)
-    have hinverse := chart.mfderiv_apply_mfderiv_symm_apply hmem hforward' hinv' (1 : ℂ)
-    apply (K.curvePair j).metric.pos
-    intro hzero
-    change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) chart.symm u (1 : ℂ) = 0 at hzero
-    rw [hzero, map_zero] at hinverse
-    exact one_ne_zero (α := ℂ) hinverse.symm
-  have hcoeff : ∀ u ∈ Ω, coefficient u = D.lambda u := by
-    intro u hu
-    have hmem := htarget (subset_closure hu)
-    have hdiff : derivative u = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) D.chart.symm u (1 : ℂ) := by
-      change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) chart.symm u (1 : ℂ) = _
-      rw [← TauCeti.Manifold.mfderiv_subtype_val_comp_apply (J := 𝓘(ℝ, ℂ))
-        (I := 𝓘(ℝ, ℂ)) (f := chart.symm) (x := u) (1 : ℂ)]
-      exact DFunLike.congr_fun (Filter.eventuallyEq_of_mem (chart.open_target.mem_nhds hmem)
-        hval).mfderiv_eq _
-    simpa [coefficient, hdiff] using (D.metric_eq u hu (chart.symm u) (hval hmem)).2 1 1
-  obtain ⟨best, hbest, hmin⟩ := D.compact_base.exists_isMinOn ⟨center, hcenter⟩ hcontinuous
-  refine ⟨coefficient best, hpositive best hbest, fun u hu ↦ ?_⟩
-  rw [← hcoeff u hu]
-  exact hmin (subset_closure hu)
-
-theorem smoothDensity_projection_smooth :
-    ContDiff ℝ ∞ normalTubeCylinderProjection := by
-  unfold normalTubeCylinderProjection
-  have component (index : Fin 4) : ContDiff ℝ ∞ (fun p : NormalTubeCylinder ↦ p index) :=
-    (EuclideanSpace.proj (𝕜 := ℝ) index : NormalTubeCylinder →L[ℝ] ℝ).contDiff
-  have complexComponent (index : Fin 4) : ContDiff ℝ ∞
-      (fun p : NormalTubeCylinder ↦ (p index : ℂ)) :=
-    Complex.ofRealCLM.contDiff.comp (component index)
-  have hb : ContDiff ℝ ∞ (fun p : NormalTubeCylinder ↦ (⟨p 0, p 1⟩ : ℂ)) := by
-    have heq : (fun p : NormalTubeCylinder ↦ (⟨p 0, p 1⟩ : ℂ)) =
-        fun p ↦ (p 0 : ℂ) + (p 1 : ℂ) * Complex.I := by
-      funext p
-      apply Complex.ext <;> simp
-    rw [heq]
-    exact (complexComponent 0).add ((complexComponent 1).mul contDiff_const)
-  exact hb.prodMk (((complexComponent 2).neg.add
-    ((complexComponent 3).mul contDiff_const)).cexp)
-
-theorem smoothDensity_projection_injOn (radius angle : ℝ) :
-    InjOn normalTubeCylinderProjection (poincareTubeShellChart Ω radius angle) := by
-  intro left hl right hr heq
-  have hfirst := congrArg Prod.fst heq
-  have hsecond := congrArg Prod.snd heq
-  have hzero : left 0 = right 0 := congrArg Complex.re hfirst
-  have hone : left 1 = right 1 := congrArg Complex.im hfirst
-  have htwo : left 2 = right 2 := neg_injective <| Real.exp_injective <| by
-    simpa only [smoothDensity_projection_norm] using congrArg norm hsecond
-  obtain ⟨integer, hexp⟩ := Complex.exp_eq_exp_iff_exists_int.mp hsecond
-  have heqangle : left 3 = right 3 + (integer : ℝ) * (2 * Real.pi) := by
-    simpa [Complex.add_im, Complex.mul_im, Complex.mul_re] using congrArg Complex.im hexp
-  have ha1 : angle < left 3 := hl.2.1
-  have ha2 : left 3 < angle + 2 * Real.pi := hl.2.2
-  have hb1 : angle < right 3 := hr.2.1
-  have hb2 : right 3 < angle + 2 * Real.pi := hr.2.2
-  have hp : (0 : ℝ) < 2 * Real.pi := by positivity
-  have hupper : (integer : ℝ) < 1 := by
-    by_contra! h
-    linarith [mul_le_mul_of_nonneg_right h hp.le]
-  have hlower : (-1 : ℝ) < integer := by
-    by_contra! h
-    linarith [mul_le_mul_of_nonneg_right h hp.le]
-  have hinteger : integer = 0 := by
-    have h₁ : integer < 1 := by exact_mod_cast hupper
-    have h₂ : -1 < integer := by exact_mod_cast hlower
-    omega
-  have hthree : left 3 = right 3 := by simpa [hinteger] using heqangle
-  ext index
-  fin_cases index <;> assumption
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_inverseInterior_smooth :
-    letI := N.ambientCharts
-    ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, E) ∞ (Function.invFun C.inclusion) (range C.inclusion) := by
-  classical
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let interior : TopologicalSpace.Opens C.analyticSpace := ⟨range C.inclusion, C.interior_open⟩
-  let inverse : interior → M := fun x ↦ Function.invFun C.inclusion x.val
-  have hEq : C.inclusion ∘ inverse = (Subtype.val : interior → C.analyticSpace) := by
-    funext x
-    exact Function.invFun_eq x.property
-  have hholo : MDifferentiable 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, E) inverse := by
-    apply (C.interior_test_holomorphic inverse).mpr
-    change MDifferentiable 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, Fin C.N → ℂ)
-      (C.ambientMap ∘ (C.inclusion ∘ inverse))
-    rw [hEq]
-    exact (N.analytic_compatibility _).mp ((contMDiff_subtype_val (n := 1)).mdifferentiable one_ne_zero)
-  have hr : ContMDiff 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, E) ∞ inverse := by
-    have hh : ContMDiff 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, E) ∞ inverse := hholo.contMDiff
-    simpa using hh.restrictScalars ℝ
-  intro x hx
-  exact ((contMDiffAt_subtype_iff (U := interior) (x := ⟨x, hx⟩)).mp
-    hr.contMDiffAt).contMDiffWithinAt
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_openPoint_smooth_injOn (D : PoincareTubeCoordinates K j Ω) {r : ℝ}
-    (hr : r ≤ D.patchRadius)
-    (hinside : ∀ u ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < r → D.point (u, z) ∈ range C.inclusion)
-    (angle : ℝ) :
-    ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) ∞ D.openPoint (poincareTubeShell Ω r) ∧
-      InjOn D.openPoint (poincareTubeShellChart Ω r angle) := by
-  let := N.ambientCharts
-  have hsource : MapsTo normalTubeCylinderProjection (poincareTubeShell Ω r)
-      (smoothDensity_productChart D).source := by
-    intro q hq
-    apply smoothDensity_product_source D
-    refine ⟨subset_closure hq.1.1, ?_⟩
-    simpa only [Metric.mem_ball, dist_zero_right] using
-      hq.2.2.trans (hr.trans_lt D.patchRadius_lt_one)
-  have hmaps : MapsTo (D.point ∘ normalTubeCylinderProjection) (poincareTubeShell Ω r)
-      (range C.inclusion) := by
-    intro q hq
-    exact hinside _ (subset_closure hq.1.1) _ (norm_pos_iff.mp hq.2.1) hq.2.2
-  refine ⟨smoothDensity_inverseInterior_smooth.comp
-    ((smoothDensity_point_smooth D).comp smoothDensity_projection_smooth.contMDiff.contMDiffOn hsource)
-    hmaps, ?_⟩
-  intro left hleft right hright heq
-  have hleft' := Function.invFun_eq (hmaps hleft.1)
-  have hright' := Function.invFun_eq (hmaps hright.1)
-  apply smoothDensity_projection_injOn r angle hleft hright
-  apply (smoothDensity_productChart D).injOn (hsource hleft.1) (hsource hright.1)
-  exact hleft'.symm.trans ((congrArg C.inclusion heq).trans hright')
-
-theorem smoothDensity_shell_open (hΩ : IsOpen Ω) (radius : ℝ) :
-    IsOpen (poincareTubeShell Ω radius) := by
-  let pr := normalTubeCylinderProjection
-  have hpr : Continuous pr := smoothDensity_projection_smooth.continuous
-  have hbase : IsOpen {q | (pr q).1 ∈ Ω} := hΩ.preimage hpr.fst
-  have ht : Continuous (fun q : NormalTubeCylinder ↦ q 2) :=
-    (EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).continuous
-  have hn : Continuous (fun q : NormalTubeCylinder ↦ ‖(pr q).2‖) := hpr.snd.norm
-  have htime : IsOpen {q : NormalTubeCylinder | 0 < q 2} := isOpen_lt continuous_const ht
-  have hpos : IsOpen {q : NormalTubeCylinder | 0 < ‖(pr q).2‖} :=
-    isOpen_lt continuous_const hn
-  have hlt : IsOpen {q : NormalTubeCylinder | ‖(pr q).2‖ < radius} :=
-    isOpen_lt hn continuous_const
-  exact (hbase.inter htime).inter (hpos.inter hlt)
-
-theorem smoothDensity_shellChart_open (hΩ : IsOpen Ω) (radius angle : ℝ) :
-    IsOpen (poincareTubeShellChart Ω radius angle) := by
-  have ht : Continuous (fun q : NormalTubeCylinder ↦ q 3) :=
-    (EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4)).continuous
-  exact (smoothDensity_shell_open hΩ radius).inter
-    ((isOpen_lt continuous_const ht).inter (isOpen_lt ht continuous_const))
-
-noncomputable def smoothDensity_complexCoordinate (index : Fin 4) : NormalTubeCylinder →L[ℝ] ℂ :=
-  Complex.ofRealCLM.comp (EuclideanSpace.proj index)
-
-theorem smoothDensity_projection_deriv (q v : NormalTubeCylinder) :
-    (show ℂ × ℂ from mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, ℂ × ℂ)
-      normalTubeCylinderProjection q v) =
-      ((v 0 : ℂ) + (v 1 : ℂ) * Complex.I,
-        (normalTubeCylinderProjection q).2 * (-(v 2 : ℂ) + (v 3 : ℂ) * Complex.I)) := by
-  let base := smoothDensity_complexCoordinate 0 + Complex.I • smoothDensity_complexCoordinate 1
-  let logarithm := -smoothDensity_complexCoordinate 2 +
-    Complex.I • smoothDensity_complexCoordinate 3
-  have hbase (point : NormalTubeCylinder) :
-      base point = (normalTubeCylinderProjection point).1 := by
-    apply Complex.ext <;> simp [base, smoothDensity_complexCoordinate,
-      normalTubeCylinderProjection, mul_comm]
-  have hlog (point : NormalTubeCylinder) :
-      logarithm point = -(point 2 : ℂ) + (point 3 : ℂ) * Complex.I := by
-    simp [logarithm, smoothDensity_complexCoordinate, mul_comm]
-  have hderiv := base.hasFDerivAt.prodMk
-    ((Complex.hasStrictFDerivAt_exp_real (logarithm q)).hasFDerivAt.comp q logarithm.hasFDerivAt)
-  have heq : (fun point : NormalTubeCylinder ↦ (base point, Complex.exp (logarithm point))) =
-      normalTubeCylinderProjection := by
-    funext point
-    exact Prod.ext (hbase point) (congrArg Complex.exp (hlog point))
-  have hderiv' : HasFDerivAt normalTubeCylinderProjection
-      (base.prod ((Complex.exp (logarithm q) • 1) ∘L logarithm)) q := heq ▸ hderiv
-  have hD : (show NormalTubeCylinder →L[ℝ] ℂ × ℂ from mfderiv 𝓘(ℝ, NormalTubeCylinder)
-      𝓘(ℝ, ℂ × ℂ) normalTubeCylinderProjection q) =
-      fderiv ℝ normalTubeCylinderProjection q := mfderiv_eq_fderiv
-  have hDv := DFunLike.congr_fun (hD.trans hderiv'.fderiv) v
-  refine hDv.trans ?_
-  change (base v, Complex.exp (logarithm q) * logarithm v) = _
-  rw [← hlog v]
-  exact Prod.ext (by simp [base, smoothDensity_complexCoordinate, mul_comm])
-    (by rw [← heq])
-
-theorem smoothDensity_projection_frame (q : NormalTubeCylinder) :
-    (fun i ↦ (show ℂ × ℂ from mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, ℂ × ℂ)
-      normalTubeCylinderProjection q (poincareTubeFrame i))) =
-    ![(1, 0), (Complex.I, 0), (0, (normalTubeCylinderProjection q).2),
-      (0, (normalTubeCylinderProjection q).2 * Complex.I)] := by
-  funext index
-  rw [smoothDensity_projection_deriv]
-  fin_cases index <;> simp [poincareTubeFrame, PiLp.single_apply]
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_inclusion_holo :
-    letI := N.ambientCharts
-    MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, ℂ × ℂ) C.inclusion := by
-  let := N.ambientCharts
-  exact (N.analytic_compatibility _).mpr C.interior_holomorphic
-
-theorem smoothDensity_mfderiv_complex {F V X Y : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [TopologicalSpace X] [ChartedSpace F X] [TopologicalSpace Y] [ChartedSpace V Y]
-    {f : X → Y} {point : X} (h : MDifferentiableAt 𝓘(ℂ, F) 𝓘(ℂ, V) f point) (v : F) :
-    (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f point (Complex.I • v)) =
-      Complex.I • (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f point v) := by
-  have hreal (w : F) : (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f point w) =
-      (show V from mfderiv 𝓘(ℂ, F) 𝓘(ℂ, V) f point w) :=
-    (h.mfderiv_restrictScalarsSelf_apply ℝ w).symm
-  rw [hreal, hreal]
-  exact (mfderiv 𝓘(ℂ, F) 𝓘(ℂ, V) f point).map_smul Complex.I v
-
-theorem smoothDensity_tangentLift {F V X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace X] [ChartedSpace V X]
-    [IsManifold 𝓘(ℝ, V) ∞ X] {f : F → X} {point : F}
-    (hf : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ f point) (direction : F) :
-    ContMDiffAt 𝓘(ℝ, F) (𝓘(ℝ, V).tangent) ∞
-      (fun x : F ↦ (⟨f x, mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f x direction⟩ :
-        TangentBundle 𝓘(ℝ, V) X)) point := by
-  let lift : F → TangentBundle 𝓘(ℝ, F) F :=
-    fun y ↦ (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, F)).symm (y, direction)
-  have hlift : ContMDiff 𝓘(ℝ, F) (𝓘(ℝ, F).tangent) ∞ lift :=
-    contMDiff_tangentBundleModelSpaceHomeomorph_symm_prodMk_const 𝓘(ℝ, F) direction ∞
-  have hfx : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ f (lift point).1 := hf
-  exact (hfx.contMDiffAt_tangentMap (by simp)).comp point hlift.contMDiffAt
-
-theorem smoothDensity_smulTangentLift {F V X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup V] [NormedSpace ℂ V] [TopologicalSpace X] [ChartedSpace V X]
-    [IsManifold 𝓘(ℂ, V) ∞ X] {f : F → X} {point : F}
-    (hf : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ f point) (direction : F) :
-    ContMDiffAt 𝓘(ℝ, F) (𝓘(ℝ, V).tangent) ∞
-      (fun x : F ↦ (⟨f x, (show V from Complex.I •
-        (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f x direction))⟩ :
-        TangentBundle 𝓘(ℝ, V) X)) point := by
-  let J := SmoothAlmostComplexStructure.ofComplexManifold V X
-  have hJ := J.toEndomorphism.contMDiff.contMDiffAt.comp point hf
-  have hlift := smoothDensity_tangentLift hf direction
-  have h := hJ.clm_bundle_apply hlift
-  convert h using 1
-  funext y
-  congr 1
-
-theorem smoothDensity_smoothTwoForm_pullback {F V X : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] [NormedAddCommGroup V] [NormedSpace ℂ V] [TopologicalSpace X]
-    [ChartedSpace V X] [IsManifold 𝓘(ℂ, V) ∞ X] {f : F → X} {W : Set F} (hW : IsOpen W)
-    (hf : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ f W) (form : SmoothTwoForm 𝓘(ℝ, V) X)
-    (first second : F) :
-    ContDiffOn ℝ ∞ (fun p ↦ form.eval₂ (f p)
-      (mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p first)
-      (show TangentSpace 𝓘(ℝ, V) (f p) from
-        Complex.I • (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p second))) W := by
-  let U : TopologicalSpace.Opens F := ⟨W, hW⟩
-  let firstField (p : U) : TangentSpace 𝓘(ℝ, V) (f p) :=
-    mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p first
-  let secondField (p : U) : TangentSpace 𝓘(ℝ, V) (f p) :=
-    Complex.I • (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p second)
-  have hA : ContMDiff 𝓘(ℝ, F) (𝓘(ℝ, V).tangent) ∞
-      (fun p : U ↦ (⟨f p, firstField p⟩ : TangentBundle 𝓘(ℝ, V) X)) :=
-    fun p ↦ contMDiffAt_subtype_iff.mpr
-      (smoothDensity_tangentLift (hf.contMDiffAt (hW.mem_nhds p.property)) first)
-  have hB : ContMDiff 𝓘(ℝ, F) (𝓘(ℝ, V).tangent) ∞
-      (fun p : U ↦ (⟨f p, secondField p⟩ : TangentBundle 𝓘(ℝ, V) X)) :=
-    fun p ↦ contMDiffAt_subtype_iff.mpr
-      (smoothDensity_smulTangentLift (hf.contMDiffAt (hW.mem_nhds p.property)) second)
-  have h := form.contMDiff_apply hA hB
-  intro point hp
-  apply contMDiffWithinAt_iff_contDiffWithinAt.mp
-  apply ContMDiffAt.contMDiffWithinAt
-  exact (contMDiffAt_subtype_iff (U := U) (x := ⟨point, hp⟩)).mp (h (⟨point, hp⟩ : U))
-
-theorem smoothDensity_height_smooth {V X : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [FiniteDimensional ℂ V] [TopologicalSpace X] [ChartedSpace V X] [IsManifold 𝓘(ℂ, V) ∞ X]
-    {divisor : Set X} (H : PoincareSectionNorm (F := V) divisor) (constant : ℝ)
-    {point : X} (hpoint : point ∉ divisor) :
-    ContMDiffAt 𝓘(ℝ, V) 𝓘(ℝ, ℝ) ∞ (poincareLogHeight constant H.normSq) point := by
-  obtain ⟨index, hindex⟩ := H.line.covers point
-  have hdom := (H.line.isOpen_domain index).mem_nhds hindex
-  have hcomplex := (H.reduced index).2.1.contMDiffOn (n := ∞) (H.line.isOpen_domain index)
-  have heq : ContMDiffAt 𝓘(ℝ, V) 𝓘(ℝ, ℂ) ∞ (H.equation index) point := by
-    simpa using (hcomplex.contMDiffAt hdom).restrictScalars ℝ
-  have hn := (H.weight_smooth index).contMDiffAt hdom
-  have hnormSq : ContDiff ℝ ∞ Complex.normSq := by
-    change ContDiff ℝ ∞ (fun z : ℂ ↦ z.re * z.re + z.im * z.im)
-    exact (Complex.reCLM.contDiff.mul Complex.reCLM.contDiff).add
-      (Complex.imCLM.contDiff.mul Complex.imCLM.contDiff)
-  have hproduct := (hnormSq.contMDiff.contMDiffAt.comp point heq).mul hn
-  have hne : Complex.normSq (H.equation index point) * H.weight index point ≠ 0 :=
-    mul_ne_zero (Complex.normSq_pos.mpr (fun h ↦ hpoint
-      (((H.reduced index).2.2.1 point hindex).mp h))).ne' (H.weight_pos index point hindex).ne'
-  have hlog := ((Real.contDiffAt_log (n := ∞)).mpr hne).contMDiffAt.comp point hproduct
-  have hlocal := (contMDiffAt_const (c := constant)).sub hlog
-  apply hlocal.congr_of_eventuallyEq
-  exact Filter.mem_of_superset hdom fun x hx ↦ by
-    change poincareLogHeight constant H.normSq x = constant - Real.log
-      (Complex.normSq (H.equation index x) * H.weight index x)
-    rw [poincareLogHeight, H.normSq_eq _ _ hx]
-
-theorem smoothDensity_height_deriv {F V X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup V] [NormedSpace ℂ V] [TopologicalSpace X] [ChartedSpace V X]
-    [IsManifold 𝓘(ℂ, V) ∞ X] {f : F → X} {W : Set F} (hW : IsOpen W)
-    (hf : ContMDiffOn 𝓘(ℝ, F) 𝓘(ℝ, V) ∞ f W) {height : X → ℝ}
-    (hheight : ∀ p ∈ W, ContMDiffAt 𝓘(ℝ, V) 𝓘(ℝ, ℝ) ∞ height (f p))
-    (direction : F) (rotated : Bool) :
-    ContDiffOn ℝ ∞ (fun p ↦ (show ℝ from
-      mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) height (f p) (if rotated then
-        (show V from Complex.I • (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p direction))
-          else mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p direction))) W := by
-  intro p hp
-  let lift (p : F) : TangentBundle 𝓘(ℝ, V) X :=
-    ⟨f p, if rotated then
-        (show V from Complex.I • (show V from mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p direction))
-      else mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f p direction⟩
-  have hf' := hf.contMDiffAt (hW.mem_nhds hp)
-  have hlift : ContMDiffAt 𝓘(ℝ, F) (𝓘(ℝ, V).tangent) ∞ lift p := by
-    cases rotated
-    · exact smoothDensity_tangentLift hf' direction
-    · exact smoothDensity_smulTangentLift hf' direction
-  have ht : ContMDiffAt (𝓘(ℝ, V).tangent) (𝓘(ℝ, ℝ).tangent) ∞
-      (tangentMap 𝓘(ℝ, V) 𝓘(ℝ, ℝ) height) (lift p) :=
-    (hheight p hp).contMDiffAt_tangentMap (by simp)
-  have h := (contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)).contMDiffAt.comp p
-    (ht.comp p hlift)
-  exact (contMDiffAt_iff_contDiffAt.mp h).contDiffWithinAt
-
-theorem smoothDensity_dlogNorm {z : ℂ} (hz : z ≠ 0) :
-    HasFDerivAt (fun w : ℂ ↦ Real.log (Complex.normSq w))
-      ((2 : ℝ) • (Complex.reCLM.comp ((z⁻¹ : ℂ) • ContinuousLinearMap.id ℝ ℂ))) z := by
-  have heq := (Complex.reCLM.hasFDerivAt.mul Complex.reCLM.hasFDerivAt).add
-    (Complex.imCLM.hasFDerivAt.mul Complex.imCLM.hasFDerivAt) (x := z)
-  have h := heq.log (Complex.normSq_pos.mpr hz).ne'
-  convert h using 1
-  · rfl
-  · ext w
-    change 2 * (z⁻¹ * w).re = _
-    rw [mul_comm z⁻¹ w, ← div_eq_mul_inv, Complex.div_re]
-    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply, smul_eq_mul,
-      Pi.add_apply, Pi.mul_apply, Complex.reCLM_apply, Complex.imCLM_apply,
-      ← Complex.normSq_apply, div_eq_mul_inv]
-    ring
-
-theorem smoothDensity_height_deriv_frame {V X : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [FiniteDimensional ℂ V] [TopologicalSpace X] [ChartedSpace V X] [IsManifold 𝓘(ℂ, V) ∞ X]
-    {divisor : Set X} (H : PoincareSectionNorm (F := V) divisor) (constant : ℝ)
-    {point : X} {index : H.line.Index} (hindex : point ∈ H.line.domain index)
-    (hpoint : point ∉ divisor) (v : V) :
-    let h := poincareLogHeight constant H.normSq
-    let z := H.equation index
-    let w := Real.log ∘ H.weight index
-    let dh : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) h point
-    let dz : V →L[ℝ] ℂ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℂ) z point
-    let dw : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) w point
-    (⟨-dh v / 2, dh (Complex.I • v) / 2⟩ : ℂ) = dz v / z point +
-      (⟨dw v / 2, -dw (Complex.I • v) / 2⟩ : ℂ) := by
-  dsimp only
-  let z := H.equation index
-  let w := Real.log ∘ H.weight index
-  have hdom := (H.line.isOpen_domain index).mem_nhds hindex
-  have hz : MDifferentiableAt 𝓘(ℂ, V) 𝓘(ℂ, ℂ) z point :=
-    (H.reduced index).2.1.mdifferentiableAt hdom
-  have hzr : MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, ℂ) z point := by
-    simpa using hz.restrictScalars ℝ
-  have hweight := (H.weight_smooth index).contMDiffAt hdom
-  have hw : MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, ℝ) w point :=
-    ((((Real.contDiffAt_log (n := ∞)).mpr (H.weight_pos index point hindex).ne').contMDiffAt.comp
-      point hweight).mdifferentiableAt (by simp))
-  have hne : z point ≠ 0 := fun h ↦ hpoint (((H.reduced index).2.2.1 _ hindex).mp h)
-  let g : X → ℝ := (fun t : ℂ ↦ Real.log (Complex.normSq t)) ∘ z
-  have hgz := smoothDensity_dlogNorm hne
-  have hg : MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, ℝ) g point :=
-    hgz.differentiableAt.mdifferentiableAt.comp point hzr
-  have heev : poincareLogHeight constant H.normSq =ᶠ[𝓝 point]
-      (fun x ↦ constant - g x - w x) := by
-    have hneev : ∀ᶠ x in 𝓝 point, z x ≠ 0 := hzr.continuousAt.eventually_ne hne
-    filter_upwards [hdom, hneev] with x hx hzx
-    rw [poincareLogHeight, H.normSq_eq _ _ hx, Real.log_mul
-      (Complex.normSq_pos.mpr hzx).ne' (H.weight_pos _ _ hx).ne']
-    change constant - (Real.log (Complex.normSq (z x)) + w x) = constant - g x - w x
-    have : g x = Real.log (Complex.normSq (z x)) := rfl
-    rw [this]
-    ring
-  let dz : V →L[ℝ] ℂ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℂ) z point
-  let dw : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) w point
-  have hcalc (direction : V) : (show ℝ from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ)
-      (poincareLogHeight constant H.normSq) point direction) =
-      -(2 * (dz direction / z point).re) - dw direction := by
-    have hderiv (direction : V) : (show ℝ from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) g point direction) =
-        2 * (dz direction / z point).re := by
-      refine (mfderiv_comp_apply point hgz.differentiableAt.mdifferentiableAt hzr direction).trans ?_
-      have hh : (show ℂ →L[ℝ] ℝ from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ)
-          (fun t : ℂ ↦ Real.log (Complex.normSq t)) (z point)) =
-          (2 : ℝ) • (Complex.reCLM.comp ((z point)⁻¹ • ContinuousLinearMap.id ℝ ℂ)) :=
-        (show _ = fderiv ℝ (fun t : ℂ ↦ Real.log (Complex.normSq t)) (z point) from
-          mfderiv_eq_fderiv).trans hgz.fderiv
-      change _ = 2 * (dz direction / z point).re
-      rw [show (dz direction / z point : ℂ) = (z point)⁻¹ * dz direction by
-        rw [div_eq_mul_inv, mul_comm]]
-      exact DFunLike.congr_fun hh (dz direction)
-    have hlocal : (show V →L[ℝ] ℝ from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ)
-        (poincareLogHeight constant H.normSq) point) =
-        mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) (((fun _ : X ↦ constant) - g) - w) point := by
-      exact heev.mfderiv_eq
-    have hlocal' := DFunLike.congr_fun hlocal direction
-    rw [mfderiv_sub (mdifferentiableAt_const.sub hg) hw,
-      mfderiv_sub mdifferentiableAt_const hg, mfderiv_const] at hlocal'
-    exact hlocal'.trans (by
-      change 0 - (show ℝ from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) g point direction) - dw direction = _
-      rw [hderiv, zero_sub])
-  let dh : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) (poincareLogHeight constant H.normSq) point
-  change (⟨-dh v / 2, dh (Complex.I • v) / 2⟩ : ℂ) = dz v / z point +
-    (⟨dw v / 2, -dw (Complex.I • v) / 2⟩ : ℂ)
-  have hh (direction : V) : dh direction = -(2 * (dz direction / z point).re) - dw direction := hcalc direction
-  rw [hh v, hh (Complex.I • v)]
-  have hI : dz (Complex.I • v) = Complex.I * dz v := smoothDensity_mfderiv_complex hz v
-  rw [hI]
-  apply Complex.ext
-  · simp only [Complex.add_re]; ring
-  · simp only [Complex.add_im, mul_div_assoc, Complex.mul_re, Complex.I_re, Complex.I_im,
-      zero_mul, one_mul, zero_sub]
-    ring
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_shell_chain (D : PoincareTubeCoordinates K j Ω) {radius : ℝ}
-    (hr : radius ≤ D.patchRadius)
-    (hinside : ∀ u ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < radius → D.point (u, z) ∈ range C.inclusion)
-    {q : NormalTubeCylinder} (hq : q ∈ poincareTubeShell Ω radius) (v : NormalTubeCylinder) :
-    letI := N.ambientCharts
-    let x := D.openPoint q
-    let p := normalTubeCylinderProjection q
-    C.inclusion x = D.point p ∧
-      (show ℂ × ℂ from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) C.inclusion x
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q v)) =
-      (show ℂ × ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, ℂ × ℂ) normalTubeCylinderProjection q v)) := by
-  let := N.ambientCharts
-  let x := D.openPoint q
-  let p := normalTubeCylinderProjection q
-  have hdeq : EqOn (C.inclusion ∘ D.openPoint) (D.point ∘ normalTubeCylinderProjection)
-      (poincareTubeShell Ω radius) := by
-    intro y hy
-    exact Function.invFun_eq (hinside _ (subset_closure hy.1.1) _ (norm_pos_iff.mp hy.2.1) hy.2.2)
-  refine ⟨hdeq hq, ?_⟩
-  have hU := (smoothDensity_shell_open D.isOpen_base radius).mem_nhds hq
-  have hEq := Filter.eventuallyEq_of_mem hU hdeq
-  have hdiff : MDifferentiableAt 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q :=
-    (((smoothDensity_openPoint_smooth_injOn D hr hinside 0).1).contMDiffAt hU).mdifferentiableAt
-      (by simp)
-  have hincl : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) C.inclusion x := by
-    simpa using ((smoothDensity_inclusion_holo (N := N)).mdifferentiableAt (x := x)).restrictScalars ℝ
-  have hball : p.2 ∈ Metric.ball (0 : ℂ) 1 := by
-    have hbound : ‖p.2‖ < 1 := hq.2.2.trans (hr.trans_lt D.patchRadius_lt_one)
-    simpa only [Metric.mem_ball, dist_zero_right] using hbound
-  have hsource := smoothDensity_product_source D (show p ∈ closure Ω ×ˢ Metric.ball (0 : ℂ) 1 from
-    ⟨subset_closure hq.1.1, hball⟩)
-  have hpoint : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p := by
-    have hs : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ D.point (smoothDensity_productChart D).source :=
-      smoothDensity_point_smooth D
-    exact (hs.contMDiffAt ((smoothDensity_productChart D).open_source.mem_nhds hsource)).mdifferentiableAt
-      (by simp)
-  have hpr := (smoothDensity_projection_smooth.differentiable (by simp)).differentiableAt
-    (x := q) |>.mdifferentiableAt
-  exact (mfderiv_comp_apply q hincl hdiff v).symm.trans
-    ((DFunLike.congr_fun hEq.mfderiv_eq v).trans (mfderiv_comp_apply q hpoint hpr v))
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_ambientHeight (P : C.PoincareKahlerInput N)
-    (index : Fin B.numComponents) : C.analyticSpace → ℝ :=
-  letI := N.ambientCharts
-  poincareLogHeight P.c₀ (P.sectionNorm index).normSq
-
-noncomputable def smoothDensity_heightVector {V X : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [TopologicalSpace X] [ChartedSpace V X] (h : X → ℝ) (x : X) (v : V) : ℂ :=
-  let d : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) h x
-  ⟨-d v / 2, d (Complex.I • v) / 2⟩
-
-def smoothDensity_complexDot (v w : ℂ) : ℝ := v.re * w.re + v.im * w.im
-
-theorem smoothDensity_logLevi {V X : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [TopologicalSpace X] [ChartedSpace V X] [IsManifold 𝓘(ℂ, V) ∞ X]
-    {height : X → ℝ} {point : X} (hh : ContMDiffAt 𝓘(ℝ, V) 𝓘(ℝ, ℝ) 2 height point)
-    (hpos : 0 < height point) (v w : V) :
-    -poincareLeviTwoFormValue (Real.log ∘ height) point v (Complex.I • w) =
-      smoothDensity_complexDot (smoothDensity_heightVector height point v)
-        (smoothDensity_heightVector height point w) / (height point) ^ 2 -
-      poincareLeviTwoFormValue height point v (Complex.I • w) / height point := by
-  let d : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) height point
-  let c : StrongDual ℂ V := StrongDual.extendRCLike (𝕜 := ℂ) (F := V)
-    (mvfderiv 𝓘(ℝ, V) height point)
-  have hcFormula (u : V) : c u = (d u : ℂ) - Complex.I * ((d (Complex.I • u) : ℝ) : ℂ) := rfl
-  have hcre (u : V) : (c u).re = d u := by
-    rw [hcFormula]; simp [Complex.mul_re]
-  have hcim (u : V) : (c u).im = -d (Complex.I • u) := by
-    rw [hcFormula]; simp [Complex.mul_im]
-  have hcI : c (Complex.I • w) = Complex.I * c w := c.map_smul Complex.I w
-  have hsecond : iteratedDeriv 2 Real.log (height point) = -((height point) ^ 2)⁻¹ := by
-    rw [show (2 : ℕ) = 1 + 1 from rfl, iteratedDeriv_succ, iteratedDeriv_one,
-      Real.deriv_log', deriv_inv]
-  have heq := manifoldLeviForm_scalar_comp_apply
-    ((Real.contDiffAt_log (n := 2)).mpr hpos.ne') hh v (Complex.I • w)
-  rw [Real.deriv_log, hsecond] at heq
-  change _ = _ + (_ : ℂ) * ((4 : ℂ)⁻¹ * (star (c v) * c (Complex.I • w))) at heq
-  rw [hcI] at heq
-  have hfour : ((4 : ℂ)⁻¹).re = (4 : ℝ)⁻¹ := by norm_num [Complex.inv_re]
-  have hfour' : ((4 : ℂ)⁻¹).im = 0 := by norm_num [Complex.inv_im]
-  have him := congrArg Complex.im heq
-  simp only [Complex.add_im, Complex.mul_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.star_def, Complex.conj_re, Complex.conj_im, Complex.I_re, Complex.I_im,
-    zero_mul, mul_zero, mul_one, one_mul, zero_add, add_zero, sub_zero, zero_sub,
-    hcre, hcim, hfour, hfour'] at him
-  change -(manifoldLeviForm V (Real.log ∘ height) point v (Complex.I • w)).im =
-    ((-d v / 2) * (-d w / 2) + (d (Complex.I • v) / 2) * (d (Complex.I • w) / 2)) /
-      (height point)^2 - (manifoldLeviForm V height point v (Complex.I • w)).im / height point
-  rw [him]
-  ring
-
-theorem smoothDensity_levi_pullback {V F X Y : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace X] [ChartedSpace V X]
-    [TopologicalSpace Y] [ChartedSpace F Y] {g : X → Y} {value : Y → ℝ} {point : X}
-    (hg : ContMDiffAt 𝓘(ℂ, V) 𝓘(ℂ, F) 2 g point)
-    (hv : ContMDiffAt 𝓘(ℝ, F) 𝓘(ℝ, ℝ) 2 value (g point)) (v w : V) :
-    poincareLeviTwoFormValue (value ∘ g) point v w = poincareLeviTwoFormValue value (g point)
-      (show F from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, F) g point v)
-      (show F from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, F) g point w) := by
-  have hd (u : V) : (show F from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, F) g point u) =
-      (show F from mfderiv 𝓘(ℂ, V) 𝓘(ℂ, F) g point u) :=
-    ((hg.mdifferentiableAt (by norm_num)).mfderiv_restrictScalarsSelf_apply ℝ u).symm
-  rw [hd v, hd w]
-  exact congrArg Complex.im (manifoldLeviForm_comp_apply hv hg v w)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_ambient_metric_formula (K : C.PoincareKahler P) (x : M) (v w : E) :
-    letI := N.ambientCharts
-    letI := N.ambientReal
-    let y := C.inclusion x
-    let di := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) C.inclusion x
-    let v' : ℂ × ℂ := di v
-    let w' : ℂ × ℂ := di w
-    K.openData.pair.metric.inner x v w = K.openData.multiple *
-      poincareTwoFormValue P.background y v' (Complex.I • w') +
-      ∑ index, (smoothDensity_complexDot
-          (smoothDensity_heightVector (V := ℂ × ℂ) (smoothDensity_ambientHeight P index) y v')
-          (smoothDensity_heightVector (V := ℂ × ℂ) (smoothDensity_ambientHeight P index) y w') /
-            (smoothDensity_ambientHeight P index y) ^ 2 -
-          poincareTwoFormValue (K.curvature index) y v' (Complex.I • w') /
-            smoothDensity_ambientHeight P index y) := by
-  let := N.ambientCharts
-  let := N.ambientReal
-  let := N.ambientComplex
-  dsimp only
-  let y := C.inclusion x
-  let di : E →L[ℝ] (ℂ × ℂ) := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) C.inclusion x
-  have hci := (smoothDensity_inclusion_holo (N := N)).mdifferentiableAt (x := x)
-  have hC (v : E) : di (Complex.I • v) = Complex.I • di v := smoothDensity_mfderiv_complex hci v
-  have hreal : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) C.inclusion x := by
-    simpa using hci.restrictScalars ℝ
-  let dT (index) : E →L[ℝ] ℝ := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (P.T index) x
-  let dH (index) : (ℂ × ℂ) →L[ℝ] ℝ := mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ)
-    (smoothDensity_ambientHeight P index) y
-  have hd (index) (direction : E) : dT index direction = dH index (di direction) := by
-    have hy : y ∉ B.component index := by
-      intro hy
-      apply (show y ∉ C.boundary from fun hy ↦ hy (mem_range_self x))
-      rw [B.boundary_eq]
-      exact mem_iUnion.mpr ⟨index, hy⟩
-    exact mfderiv_comp_apply x
-      ((smoothDensity_height_smooth (P.sectionNorm index) P.c₀ hy).mdifferentiableAt (by simp))
-      hreal direction
-  have hI : Complex.I • (Complex.I • w) = -w := by
-    rw [smul_smul, Complex.I_mul_I, neg_smul, one_smul]
-  rw [K.openData.pair.metric_eq, K.openData.formula]
-  change K.openData.multiple * poincareTwoFormValue P.background y (di v) (di (Complex.I • w)) -
-      ∑ index, poincareLeviTwoFormValue (fun z : M ↦ Real.log (P.T index z)) x v (Complex.I • w) = _
-  rw [sub_eq_add_neg, ← Finset.sum_neg_distrib, hC w]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro index _
-  have hsplit := K.correction_split index x v (Complex.I • w)
-  change _ = (dT index (Complex.I • v) * dT index (Complex.I • w) -
-    dT index v * dT index (Complex.I • (Complex.I • w))) / (4 * (P.T index x)^2) -
-    poincareTwoFormValue (K.curvature index) y (di v) (di (Complex.I • w)) / P.T index x at hsplit
-  rw [hI, map_neg, hd index v, hd index w, hd index (Complex.I • v), hd index (Complex.I • w)] at hsplit
-  rw [hC v, hC w, show P.T index x = smoothDensity_ambientHeight P index y from rfl] at hsplit
-  refine hsplit.trans ?_
-  change _ = (-(dH index (di v)) / 2 * (-(dH index (di w)) / 2) +
-      dH index (Complex.I • di v) / 2 * (dH index (Complex.I • di w) / 2)) /
-      (smoothDensity_ambientHeight P index y) ^ 2 -
-    poincareTwoFormValue (K.curvature index) y (di v) (Complex.I • di w) /
-      smoothDensity_ambientHeight P index y
-  ring
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_ambientRegular (K : C.PoincareKahler P)
-    (j : Fin B.numComponents) (y : C.analyticSpace) (v w : ℂ × ℂ) : ℝ :=
-  letI := N.ambientCharts
-  letI := N.ambientReal
-  K.openData.multiple * poincareTwoFormValue P.background y v (Complex.I • w) +
-    ∑ index ∈ Finset.univ.erase j,
-      (smoothDensity_complexDot
-        (smoothDensity_heightVector (smoothDensity_ambientHeight P index) y v)
-        (smoothDensity_heightVector (smoothDensity_ambientHeight P index) y w) /
-          smoothDensity_ambientHeight P index y ^ 2 -
-        poincareTwoFormValue (K.curvature index) y v (Complex.I • w) /
-          smoothDensity_ambientHeight P index y)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_regular_contDiff (D : PoincareTubeCoordinates K j Ω)
-    {W : Set (ℂ × ℂ)} (hW : IsOpen W) (hsub : W ⊆ (smoothDensity_productChart D).source)
-    (havoid : ∀ p ∈ W, ∀ index ≠ j, D.point p ∉ B.component index) (v w : ℂ × ℂ) :
-    letI := N.ambientCharts
-    ContDiffOn ℝ ∞ (fun p ↦ smoothDensity_ambientRegular K j (D.point p)
-      (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p v)
-      (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p w)) W := by
-  let := N.ambientCharts
-  let := N.ambientReal
-  let := N.ambientComplex
-  let diff (p : ℂ × ℂ) : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) :=
-    mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p
-  have hpoint := (smoothDensity_point_smooth D).mono hsub
-  have hform (form : SmoothTwoForm 𝓘(ℝ, ℂ × ℂ) C.analyticSpace) :
-      ContDiffOn ℝ ∞ (fun p ↦ poincareTwoFormValue form (D.point p) (diff p v)
-        (Complex.I • diff p w)) W := by
-    exact smoothDensity_smoothTwoForm_pullback hW hpoint form v w
-  dsimp only [smoothDensity_ambientRegular]
-  refine (contDiffOn_const.mul (hform P.background)).add (ContDiffOn.sum ?_)
-  intro index hindex
-  have hne : index ≠ j := Finset.ne_of_mem_erase hindex
-  let height := smoothDensity_ambientHeight P index
-  have hh (p) (hp : p ∈ W) : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ height (D.point p) :=
-    smoothDensity_height_smooth (P.sectionNorm index) P.c₀ (havoid p hp index hne)
-  have hval : ContDiffOn ℝ ∞ (fun p ↦ height (D.point p)) W :=
-    fun p hp ↦ ((contMDiffAt_iff_contDiffAt.mp ((hh p hp).comp p
-      (hpoint.contMDiffAt (hW.mem_nhds hp))))).contDiffWithinAt
-  have hhne (p) (hp : p ∈ W) : height (D.point p) ≠ 0 :=
-    (zero_lt_one.trans_le (P.height_ge_one index (D.point p) (havoid p hp index hne))).ne'
-  have hderiv (direction : ℂ × ℂ) (rotated : Bool) :=
-    smoothDensity_height_deriv hW hpoint hh direction rotated
-  have hre (direction : ℂ × ℂ) : ContDiffOn ℝ ∞ (fun p ↦
-      (smoothDensity_heightVector height (D.point p) (diff p direction)).re) W :=
-    ((hderiv direction false).neg).div_const 2
-  have him (direction : ℂ × ℂ) : ContDiffOn ℝ ∞ (fun p ↦
-      (smoothDensity_heightVector height (D.point p) (diff p direction)).im) W :=
-    (hderiv direction true).div_const 2
-  have hdot := ((hre v).mul (hre w)).add ((him v).mul (him w))
-  exact (hdot.div (hval.pow 2) (fun p hp ↦ pow_ne_zero _ (hhne p hp))).sub
-    ((hform (K.curvature index)).div hval hhne)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_zeroParam (D : PoincareTubeCoordinates K j Ω) {u : ℂ} (hu : u ∈ Ω) :
-    letI := N.ambientCharts
-    letI := N.componentCharts j
-    ∃ p : ℂ → B.smoothComponent j, ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ p u ∧
-      (Subtype.val ∘ p : ℂ → B.component j) =ᶠ[𝓝 u] D.chart.symm ∧
-      (B.smoothComponentInclusion j ∘ p) =ᶠ[𝓝 u] (fun y ↦ D.point (y, 0)) := by
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let x : B.smoothComponent j := ⟨D.chart.symm u, D.base_smooth u hu⟩
-  let chart := D.chart.subtypeRestr (show Nonempty (B.smoothComponent j) from ⟨x⟩)
-  have htarget (y : ℂ) (hy : y ∈ Ω) : y ∈ chart.target := by
-    have hy' := D.base_target (subset_closure hy)
-    let a : B.smoothComponent j := ⟨D.chart.symm y, D.base_smooth y hy⟩
-    have ha : a.val ∈ D.chart.source := D.chart.map_target hy'
-    simpa only [show D.chart a.val = y from D.chart.right_inv hy'] using
-      D.chart.map_subtype_source (show Nonempty (B.smoothComponent j) from ⟨x⟩) ha
-  have hval : EqOn (Subtype.val ∘ chart.symm : ℂ → B.component j) D.chart.symm chart.target := by
-    intro y hy
-    have hy' := D.chart.subtypeRestr_target_subset (show Nonempty (B.smoothComponent j) from ⟨x⟩) hy
-    apply D.chart.injOn (show (chart.symm y).val ∈ D.chart.source from by
-      simpa only [chart, OpenPartialHomeomorph.subtypeRestr_source, mem_preimage] using chart.map_target hy)
-      (D.chart.map_target hy')
-    exact (chart.right_inv hy).trans (D.chart.right_inv hy').symm
-  refine ⟨chart.symm, ?_, eventuallyEq_of_mem (chart.open_target.mem_nhds (htarget u hu)) hval, ?_⟩
-  · apply (ContMDiffAt.subtypeVal_comp_iff (B.smoothComponent j) chart.symm u).mp
-    exact (((D.holo_inv.contMDiffOn (n := ∞) D.chart.open_target).mono
-      (D.chart.subtypeRestr_target_subset ⟨x⟩)).congr hval).contMDiffAt
-      (chart.open_target.mem_nhds (htarget u hu))
-  · filter_upwards [D.isOpen_base.mem_nhds hu] with y hy
-    have hbase : D.chart.symm y ∈ (N.tube j).base D.center :=
-      D.base_tube (mem_image_of_mem _ (subset_closure hy))
-    change ((chart.symm y).val : C.analyticSpace) = (N.tube j).productChart D.center (D.chart.symm y, 0)
-    rw [show (chart.symm y).val = D.chart.symm y from hval (htarget y hy),
-      (N.tube j).zero_section D.center _ hbase]
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_zeroBlocks (D : PoincareTubeCoordinates K j Ω) {u : ℂ} (hu : u ∈ Ω)
-    (v w : ℂ) :
-    letI := N.ambientCharts
-    letI := N.ambientReal
-    let y := D.point (u, 0)
-    let d (a : ℂ) : ℂ × ℂ := mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point (u, 0) (a, 0)
-    smoothDensity_ambientRegular K j y (d v) (d w) = D.lambda u * (star v * w).re ∧
-      poincareTwoFormValue (K.curvature j) y (d v) (Complex.I • d w) =
-        D.kappa u * (star v * w).re := by
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let := N.ambientReal
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let := N.componentReal j
-  obtain ⟨param, hparam, hval, hzero⟩ := smoothDensity_zeroParam D hu
-  let k := B.smoothComponentInclusion j
-  let x := param u
-  let y := D.point (u, 0)
-  let a (v : ℂ) : ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) param u v
-  let d (v : ℂ) : ℂ × ℂ := mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point (u, 0) (v, 0)
-  let dk : ℂ →L[ℝ] (ℂ × ℂ) := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) k x
-  have hky : k x = y := hzero.eq_of_nhds
-  have hk : MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) k :=
-    (N.component_holo j).comp ((contMDiff_subtype_val (n := 1)).mdifferentiable one_ne_zero)
-  have hk2 : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) 2 k x :=
-    (hk.mdifferentiableOn.contMDiffOn isOpen_univ).contMDiffAt (by simp)
-  have hkr : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) k x := by
-    simpa using hk.mdifferentiableAt.restrictScalars ℝ (x := x)
-  have hpr : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) param u := by
-    simpa using (hparam.restrictScalars ℝ).mdifferentiableAt (by simp)
-  have hmem := smoothDensity_product_source D (show (u, (0 : ℂ)) ∈ _ from
-    ⟨subset_closure hu, Metric.mem_ball_self zero_lt_one⟩)
-  have hpt := (smoothDensity_point_smooth D).contMDiffAt
-    ((smoothDensity_productChart D).open_source.mem_nhds hmem)
-  let i : ℂ →L[ℝ] (ℂ × ℂ) := ContinuousLinearMap.inl ℝ ℂ ℂ
-  have hdiff (v : ℂ) : dk (a v) = d v := by
-    have h₁ := mfderiv_comp_apply u hkr hpr v
-    have h₂ := mfderiv_comp_apply u (hpt.mdifferentiableAt (by simp))
-      i.differentiableAt.mdifferentiableAt v
-    have h₃ := DFunLike.congr_fun (show
-      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) (k ∘ param) u =
-        mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) (D.point ∘ i) u from hzero.mfderiv_eq) v
-    have h₄ : (show ℂ × ℂ from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) i u v) = (v, 0) :=
-      DFunLike.congr_fun i.hasFDerivAt.hasMFDerivAt.mfderiv v
-    exact h₁.symm.trans (h₃.trans (h₂.trans (congrArg
-      (fun velocity : ℂ × ℂ ↦ (show ℂ × ℂ from
-        mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point (i u) velocity)) h₄)))
-  have hI (w : ℂ) : dk (Complex.I • w) = Complex.I • dk w :=
-    smoothDensity_mfderiv_complex hk.mdifferentiableAt w
-  have hmet : (K.curvePair j).metric.inner x (a v) (a w) = D.lambda u * (star v * w).re := by
-    have hdiff' (v : ℂ) : a v = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) D.chart.symm u v :=
-      (TauCeti.Manifold.mfderiv_subtype_val_comp_apply (J := 𝓘(ℝ, ℂ))
-        (I := 𝓘(ℝ, ℂ)) (f := param) (x := u) v).symm.trans (DFunLike.congr_fun hval.mfderiv_eq v)
-    rw [hdiff' v, hdiff' w]
-    exact (D.metric_eq u hu x hval.eq_of_nhds).2 v w
-  have hone (index : Fin B.numComponents) (hne : index ≠ j) : y ∉ B.component index := by
-    rw [← hky]
-    exact fun hm ↦ x.property (mem_iUnion.mpr ⟨⟨index, hne⟩, hm⟩)
-  change smoothDensity_ambientRegular K j y (d v) (d w) = _ ∧
-    poincareTwoFormValue (K.curvature j) y (d v) (Complex.I • d w) = _
-  constructor
-  · rw [← hmet, (K.curvePair j).metric_eq, K.curve_formula]
-    change _ = K.openData.multiple * poincareTwoFormValue P.background (k x)
-      (dk (a v)) (dk (Complex.I • a w)) - ∑ index ∈ Finset.univ.erase j,
-      poincareLeviTwoFormValue (fun z ↦ Real.log ((smoothDensity_ambientHeight P index) (k z)))
-        x (a v) (Complex.I • a w)
-    rw [sub_eq_add_neg, ← Finset.sum_neg_distrib, hI, hdiff v, hdiff w, hky]
-    unfold smoothDensity_ambientRegular
-    congr 1
-    apply Finset.sum_congr rfl
-    intro index hi
-    have hne := hone index (Finset.ne_of_mem_erase hi)
-    let H := smoothDensity_ambientHeight P index
-    have hs : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ H y :=
-      smoothDensity_height_smooth (P.sectionNorm index) P.c₀ hne
-    have hs' : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) 2 (Real.log ∘ H) (k x) := by
-      rw [hky]
-      exact (((Real.contDiffAt_log (n := 2)).mpr
-        (zero_lt_one.trans_le (P.height_ge_one index y hne)).ne').contMDiffAt.comp y
-        (hs.of_le (by simp)))
-    have hpull := smoothDensity_levi_pullback hk2 hs' (a v) (Complex.I • a w)
-    change _ = poincareLeviTwoFormValue (Real.log ∘ H) (k x) (dk (a v)) (dk (Complex.I • a w)) at hpull
-    rw [hI, hdiff v, hdiff w, hky] at hpull
-    change _ = -poincareLeviTwoFormValue ((Real.log ∘ H) ∘ k) x (a v) (Complex.I • a w)
-    rw [hpull, smoothDensity_logLevi (hs.of_le (by simp)) (zero_lt_one.trans_le
-      (P.height_ge_one index y hne)), K.curvature_eq index y hne]
-    rfl
-  · let H := P.sectionNorm j
-    have hc : y ∈ H.line.domain D.frameIndex := D.frame_covers (mem_image_of_mem _
-      (show (u, (0 : ℂ)) ∈ _ from ⟨subset_closure hu, Metric.mem_closedBall_self D.patchRadius_pos.le⟩))
-    let W := Real.log ∘ H.weight D.frameIndex
-    have hw : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) 2 W y :=
-      ((Real.contDiffAt_log (n := 2)).mpr (H.weight_pos _ y hc).ne').contMDiffAt.comp y
-        (((H.weight_smooth _).contMDiffAt ((H.line.isOpen_domain _).mem_nhds hc)).of_le (by simp))
-    have hkparam : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) 2 (k ∘ param) u :=
-      hk2.comp u (hparam.of_le (by simp))
-    have hda (v : ℂ) : (show ℂ × ℂ from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) (k ∘ param) u v) = d v :=
-      (mfderiv_comp_apply u hkr hpr v).trans (hdiff v)
-    have hdI : d (Complex.I • w) = Complex.I • d w :=
-      (hda _).symm.trans ((smoothDensity_mfderiv_complex
-        (hkparam.mdifferentiableAt (by norm_num)) w).trans (congrArg _ (hda w)))
-    have hw' : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) 2 W ((k ∘ param) u) := by
-      change ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) 2 W (k x)
-      rwa [hky]
-    have hpull := smoothDensity_levi_pullback hkparam hw' v (Complex.I • w)
-    rw [hda v, hda (Complex.I • w), hdI] at hpull
-    change poincareLeviTwoFormValue (W ∘ k ∘ param) u v (Complex.I • w) =
-      poincareLeviTwoFormValue W (k x) (d v) (Complex.I • d w) at hpull
-    rw [hky] at hpull
-    have heq : W ∘ k ∘ param =ᶠ[𝓝 u] -D.logBaseB := by
-      filter_upwards [hzero] with u' hu'
-      change Real.log (H.weight D.frameIndex (k (param u'))) = -Real.log ((D.scalars.weight (u', 0))⁻¹)
-      rw [Real.log_inv, neg_neg]
-      exact congrArg (fun z ↦ Real.log (H.weight D.frameIndex z)) hu'
-    rw [K.curvature_local_frame j D.frameIndex y hc, ← hpull]
-    unfold poincareLeviTwoFormValue
-    rw [manifoldLeviForm_congr_of_eventuallyEq heq, manifoldLeviForm_neg, LinearMap.neg_apply,
-      LinearMap.neg_apply, Complex.neg_im, neg_neg, ← poincareLeviTwoFormValue, D.levi_logBaseB u hu]
-    simp [Complex.star_def, Complex.mul_re, Complex.mul_im] <;> ring
-
-noncomputable def smoothDensity_formBilin {V X : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [TopologicalSpace X] [ChartedSpace V X] [IsManifold 𝓘(ℝ, V) ∞ X]
-    (form : SmoothTwoForm 𝓘(ℝ, V) X) (y : X) : LinearMap.BilinForm ℝ V :=
-  LinearMap.mk₂ ℝ (fun v w ↦ form.eval₂ y v (Complex.I • w))
-    (fun _ _ _ ↦ SmoothBundleForm.eval₂_add_left ..)
-    (fun _ _ _ ↦ SmoothBundleForm.eval₂_smul_left ..)
-    (fun v w z ↦ by
-      simp only [smul_add]; exact SmoothBundleForm.eval₂_add_right form y v _ _)
-    (fun c v w ↦ by
-      rw [smul_comm Complex.I c w]; exact SmoothBundleForm.eval₂_smul_right form y c v _)
-
-noncomputable def smoothDensity_heightLinear {V X : Type} [NormedAddCommGroup V] [NormedSpace ℂ V]
-    [TopologicalSpace X] [ChartedSpace V X] (height : X → ℝ) (y : X) : V →ₗ[ℝ] ℂ where
-  toFun := smoothDensity_heightVector height y
-  map_add' v w := by
-    let d : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) height y
-    apply Complex.ext
-    · change -d (v + w) / 2 = -d v / 2 + -d w / 2
-      rw [map_add]; ring
-    · change d (Complex.I • (v + w)) / 2 = d (Complex.I • v) / 2 + d (Complex.I • w) / 2
-      rw [smul_add, map_add]; ring
-  map_smul' c v := by
-    let d : V →L[ℝ] ℝ := mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) height y
-    rw [RingHom.id_apply]
-    apply Complex.ext
-    · change -d (c • v) / 2 = (c • (⟨-d v / 2, d (Complex.I • v) / 2⟩ : ℂ)).re
-      rw [map_smul]
-      simp [Complex.real_smul, Complex.mul_re]; ring
-    · change d (Complex.I • (c • v)) / 2 = (c • (⟨-d v / 2, d (Complex.I • v) / 2⟩ : ℂ)).im
-      rw [smul_comm Complex.I c v, map_smul]
-      simp [Complex.real_smul, Complex.mul_im]; ring
-
-noncomputable def smoothDensity_dotBilin : LinearMap.BilinForm ℝ ℂ :=
-  LinearMap.mk₂ ℝ smoothDensity_complexDot
-    (fun _ _ _ ↦ by simp only [smoothDensity_complexDot, Complex.add_re, Complex.add_im]; ring)
-    (fun _ _ _ ↦ by simp only [smoothDensity_complexDot, Complex.real_smul, Complex.mul_re,
-      Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, smul_eq_mul]; ring)
-    (fun _ _ _ ↦ by simp only [smoothDensity_complexDot, Complex.add_re, Complex.add_im]; ring)
-    (fun _ _ _ ↦ by simp only [smoothDensity_complexDot, Complex.real_smul, Complex.mul_re,
-      Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, smul_eq_mul]; ring)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_regularBilin (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    (y : C.analyticSpace) : LinearMap.BilinForm ℝ (ℂ × ℂ) :=
-  letI := N.ambientCharts
-  letI := N.ambientReal
-  K.openData.multiple • smoothDensity_formBilin P.background y +
-    ∑ index ∈ Finset.univ.erase j,
-      let H := smoothDensity_ambientHeight P index
-      let a := smoothDensity_heightLinear H y
-      (H y ^ 2)⁻¹ • smoothDensity_dotBilin.comp a a -
-        (H y)⁻¹ • smoothDensity_formBilin (K.curvature index) y
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_regularBilin_apply (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    (y : C.analyticSpace) (v w : ℂ × ℂ) :
-    smoothDensity_regularBilin K j y v w = smoothDensity_ambientRegular K j y v w := by
-  let := N.ambientCharts
-  let := N.ambientReal
-  simp only [smoothDensity_regularBilin, smoothDensity_ambientRegular, LinearMap.add_apply,
-    LinearMap.sum_apply, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul,
-    smoothDensity_formBilin, LinearMap.mk₂_apply, smoothDensity_dotBilin,
-    LinearMap.BilinForm.comp_apply, smoothDensity_heightLinear, LinearMap.coe_mk,
-    AddHom.coe_mk, poincareTwoFormValue, SmoothBundleForm.eval₂, div_eq_mul_inv, mul_comm]
-
-noncomputable def smoothDensity_productFrame : Fin 4 → (ℂ × ℂ) :=
-  ![(1, 0), (Complex.I, 0), (0, 1), (0, Complex.I)]
-
-def smoothDensity_productCoeff (v : ℂ × ℂ) : Fin 4 → ℝ :=
-  ![v.1.re, v.1.im, v.2.re, v.2.im]
-
-theorem smoothDensity_product_decompose (v : ℂ × ℂ) :
-    ∑ i, smoothDensity_productCoeff v i • smoothDensity_productFrame i = v := by
-  simp only [Fin.sum_univ_four, smoothDensity_productCoeff, smoothDensity_productFrame,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three]
-  apply Prod.ext
-  all_goals
-    apply Complex.ext <;> simp [Complex.real_smul, Complex.mul_re, Complex.mul_im]
-
-theorem smoothDensity_productCoeff_le (v : ℂ × ℂ) (i : Fin 4) :
-    |smoothDensity_productCoeff v i| ≤ ‖v‖ := by
-  fin_cases i
-  · exact (Complex.abs_re_le_norm v.1).trans (norm_fst_le v)
-  · exact (Complex.abs_im_le_norm v.1).trans (norm_fst_le v)
-  · exact (Complex.abs_re_le_norm v.2).trans (norm_snd_le v)
-  · exact (Complex.abs_im_le_norm v.2).trans (norm_snd_le v)
-
-theorem smoothDensity_bilinear_norm {b : LinearMap.BilinForm ℝ (ℂ × ℂ)} {L : ℝ}
-    (hb : ∀ i k : Fin 4, |b (smoothDensity_productFrame i) (smoothDensity_productFrame k)| ≤ L)
-    (v w : ℂ × ℂ) : |b v w| ≤ 16 * L * ‖v‖ * ‖w‖ := by
-  have hproof (i k : Fin 4) : |smoothDensity_productCoeff v i *
-      (smoothDensity_productCoeff w k * b (smoothDensity_productFrame i) (smoothDensity_productFrame k))|
-        ≤ ‖v‖ * (‖w‖ * L) := by
-    simp only [abs_mul]
-    exact mul_le_mul (smoothDensity_productCoeff_le _ _)
-      (mul_le_mul (smoothDensity_productCoeff_le _ _) (hb i k) (abs_nonneg _) (norm_nonneg _))
-      (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (norm_nonneg _)
-  have hEq : b v w = ∑ i : Fin 4, ∑ k : Fin 4, smoothDensity_productCoeff v i *
-      (smoothDensity_productCoeff w k * b (smoothDensity_productFrame i) (smoothDensity_productFrame k)) := by
-    nth_rw 1 [← smoothDensity_product_decompose v, ← smoothDensity_product_decompose w]
-    simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul,
-      Finset.mul_sum]
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun k _ ↦ by ring
-  rw [hEq]
-  calc
-    _ ≤ ∑ i : Fin 4, ∑ k : Fin 4, |smoothDensity_productCoeff v i *
-        (smoothDensity_productCoeff w k * b (smoothDensity_productFrame i) (smoothDensity_productFrame k))| :=
-      (Finset.abs_sum_le_sum_abs ..).trans (Finset.sum_le_sum fun i _ ↦ Finset.abs_sum_le_sum_abs ..)
-    _ ≤ ∑ _i : Fin 4, ∑ _k : Fin 4, ‖v‖ * (‖w‖ * L) :=
-      Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun k _ ↦ hproof i k
-    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
-
-theorem smoothDensity_bilinear_uniform {W : Set (ℂ × ℂ)} (hW : IsOpen W) {radius : ℝ}
-    (hr : 0 < radius) (hbase : IsCompact (closure Ω))
-    (hsub : closure Ω ×ˢ Metric.closedBall (0 : ℂ) radius ⊆ W)
-    {b : (ℂ × ℂ) → LinearMap.BilinForm ℝ (ℂ × ℂ)}
-    (hb : ∀ i k : Fin 4, ContDiffOn ℝ ∞ (fun p ↦ b p
-      (smoothDensity_productFrame i) (smoothDensity_productFrame k)) W) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ u ∈ closure Ω, ∀ z ∈ Metric.closedBall (0 : ℂ) radius, ∀ v w : ℂ × ℂ,
-      |b (u, z) v w| ≤ L * ‖v‖ * ‖w‖ ∧
-      |b (u, z) v w - b (u, 0) v w| ≤ L * ‖z‖ * ‖v‖ * ‖w‖ := by
-  classical
-  choose C hC hCB using fun i k ↦ tubeCompactBound_09129439dc
-    (hbase.prod (isCompact_closedBall (0 : ℂ) radius)) ((hb i k).continuousOn.abs.mono hsub)
-  choose L hL hLB using fun i k ↦ tubeVerticalBound_09129439dc hbase hW hsub (hb i k)
-  let total := ∑ i : Fin 4, ∑ k : Fin 4, (C i k + L i k)
-  have htotal : 0 ≤ total := Finset.sum_nonneg fun i _ ↦ Finset.sum_nonneg fun k _ ↦ add_nonneg (hC i k) (hL i k)
-  have hle (i k : Fin 4) : C i k + L i k ≤ total :=
-    (Finset.single_le_sum (fun k _ ↦ add_nonneg (hC i k) (hL i k)) (Finset.mem_univ k)).trans
-      (Finset.single_le_sum (fun i _ ↦ Finset.sum_nonneg fun k _ ↦ add_nonneg (hC i k) (hL i k))
-        (Finset.mem_univ i))
-  refine ⟨16 * total, by positivity, fun u hu z hz v w ↦ ⟨?_, ?_⟩⟩
-  · exact smoothDensity_bilinear_norm (fun i k ↦ (hCB i k (u, z) ⟨hu, hz⟩).trans
-      ((le_add_of_nonneg_right (hL i k)).trans (hle i k))) v w
-  · have hh : ∀ i k : Fin 4, |(b (u, z) - b (u, 0))
-        (smoothDensity_productFrame i) (smoothDensity_productFrame k)| ≤ total * ‖z‖ := by
-      intro i k
-      simp only [LinearMap.sub_apply, ← Real.norm_eq_abs]
-      have hp := hLB i k u hu z hz 0 (Metric.mem_closedBall_self hr.le)
-      rw [sub_zero] at hp
-      exact hp.trans (mul_le_mul_of_nonneg_right
-        ((le_add_of_nonneg_left (hC i k)).trans (hle i k)) (norm_nonneg _))
-    simpa only [LinearMap.sub_apply, mul_assoc] using smoothDensity_bilinear_norm hh v w
-
-theorem smoothDensity_linear_norm {b : (ℂ × ℂ) →ₗ[ℝ] ℂ} {L : ℝ}
-    (hb : ∀ i : Fin 4, ‖b (smoothDensity_productFrame i)‖ ≤ L) (v : ℂ × ℂ) :
-    ‖b v‖ ≤ 4 * L * ‖v‖ := by
-  have heq : b v = ∑ i, smoothDensity_productCoeff v i • b (smoothDensity_productFrame i) := by
-    nth_rw 1 [← smoothDensity_product_decompose v]
-    simp only [map_sum, map_smul]
-  rw [heq]
-  calc
-    _ ≤ ∑ i : Fin 4, ‖smoothDensity_productCoeff v i • b (smoothDensity_productFrame i)‖ :=
-      norm_sum_le _ _
-    _ ≤ ∑ _i : Fin 4, ‖v‖ * L := Finset.sum_le_sum fun i _ ↦ by
-      rw [norm_smul, Real.norm_eq_abs]
-      exact mul_le_mul (smoothDensity_productCoeff_le _ _) (hb i) (norm_nonneg _) (norm_nonneg _)
-    _ = _ := by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_pointDeriv (D : PoincareTubeCoordinates K j Ω) (p : ℂ × ℂ) :
-    (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) :=
-  letI := N.ambientCharts
-  mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_regularForm (D : PoincareTubeCoordinates K j Ω) (p : ℂ × ℂ) :
-    LinearMap.BilinForm ℝ (ℂ × ℂ) :=
-  let d := (smoothDensity_pointDeriv D p).toLinearMap
-  (smoothDensity_regularBilin K j (D.point p)).comp d d
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_curvatureForm (D : PoincareTubeCoordinates K j Ω) (p : ℂ × ℂ) :
-    LinearMap.BilinForm ℝ (ℂ × ℂ) :=
-  letI := N.ambientCharts
-  letI := N.ambientReal
-  let d := (smoothDensity_pointDeriv D p).toLinearMap
-  (smoothDensity_formBilin (K.curvature j) (D.point p)).comp d d
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_heightLin (D : PoincareTubeCoordinates K j Ω) (p : ℂ × ℂ) :
-    (ℂ × ℂ) →ₗ[ℝ] ℂ :=
-  letI := N.ambientCharts
-  (smoothDensity_heightLinear (smoothDensity_ambientHeight P j) (D.point p)).comp
-    (smoothDensity_pointDeriv D p).toLinearMap
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_shell_metric_eval (D : PoincareTubeCoordinates K j Ω) {radius : ℝ}
-    (hr : radius ≤ D.patchRadius)
-    (hinside : ∀ u ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < radius → D.point (u, z) ∈ range C.inclusion)
-    {q : NormalTubeCylinder} (hq : q ∈ poincareTubeShell Ω radius) (i k : Fin 4) :
-    letI := N.ambientCharts
-    let p := normalTubeCylinderProjection q
-    let vel : Fin 4 → ℂ × ℂ := ![(1, 0), (Complex.I, 0), (0, p.2), (0, p.2 * Complex.I)]
-    let height := smoothDensity_ambientHeight P j (D.point p)
-    D.shellMetric q i k = smoothDensity_regularForm D p (vel i) (vel k) +
-      smoothDensity_complexDot (smoothDensity_heightLin D p (vel i))
-        (smoothDensity_heightLin D p (vel k)) / height ^ 2 -
-      smoothDensity_curvatureForm D p (vel i) (vel k) / height := by
-  classical
-  let := N.ambientCharts
-  let := N.ambientReal
-  let p := normalTubeCylinderProjection q
-  let x := D.openPoint q
-  let vel : Fin 4 → ℂ × ℂ := ![(1, 0), (Complex.I, 0), (0, p.2), (0, p.2 * Complex.I)]
-  let d : NormalTubeCylinder →L[ℝ] E := mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q
-  let di : E →L[ℝ] (ℂ × ℂ) := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) C.inclusion x
-  have h (index : Fin 4) : di (d (poincareTubeFrame index)) = smoothDensity_pointDeriv D p (vel index) := by
-    have hd := (smoothDensity_shell_chain D hr hinside hq (poincareTubeFrame index)).2
-    have hvel := congrFun (smoothDensity_projection_frame q) index
-    exact hd.trans (congrArg (smoothDensity_pointDeriv D p) hvel)
-  have hy := (smoothDensity_shell_chain D hr hinside hq (poincareTubeFrame i)).1
-  change K.openData.pair.metric.inner x (d (poincareTubeFrame i)) (d (poincareTubeFrame k)) = _
-  let y := C.inclusion x
-  let first := di (d (poincareTubeFrame i))
-  let second := di (d (poincareTubeFrame k))
-  have hformula : K.openData.pair.metric.inner x (d (poincareTubeFrame i)) (d (poincareTubeFrame k)) =
-      K.openData.multiple * poincareTwoFormValue P.background y first (Complex.I • second) +
-        ∑ index, (smoothDensity_complexDot
-          (smoothDensity_heightVector (smoothDensity_ambientHeight P index) y first)
-          (smoothDensity_heightVector (smoothDensity_ambientHeight P index) y second) /
-            smoothDensity_ambientHeight P index y ^ 2 -
-          poincareTwoFormValue (K.curvature index) y first (Complex.I • second) /
-            smoothDensity_ambientHeight P index y) := smoothDensity_ambient_metric_formula K x _ _
-  rw [hformula]
-  dsimp only [y, first, second]
-  rw [show C.inclusion x = D.point p from hy]
-  simp only [h i, h k, smoothDensity_regularForm, LinearMap.BilinForm.comp_apply,
-    ContinuousLinearMap.coe_coe, smoothDensity_regularBilin_apply, smoothDensity_ambientRegular,
-    smoothDensity_heightLin, LinearMap.comp_apply, smoothDensity_heightLinear, LinearMap.coe_mk,
-    AddHom.coe_mk, smoothDensity_curvatureForm, smoothDensity_formBilin, LinearMap.mk₂_apply,
-    SmoothBundleForm.eval₂, poincareTwoFormValue]
-  rw [← Finset.sum_erase_add _ _ (Finset.mem_univ j)]
-  ring
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_goodProduct (D : PoincareTubeCoordinates K j Ω) {bound : ℝ} (hb : 0 < bound) :
-    letI := N.ambientCharts
-    ∃ radius : ℝ, 0 < radius ∧ radius ≤ bound ∧ radius ≤ D.patchRadius ∧
-    ∃ W : Set (ℂ × ℂ), IsOpen W ∧ closure Ω ×ˢ Metric.closedBall 0 radius ⊆ W ∧
-      W ⊆ (smoothDensity_productChart D).source ∧
-      (∀ p ∈ W, D.point p ∈ (P.sectionNorm j).line.domain D.frameIndex) ∧
-      ∀ p ∈ W, ∀ index ≠ j, D.point p ∉ B.component index := by
-  let := N.ambientCharts
-  let := N.componentCharts j
-  let others : Set C.analyticSpace := ⋃ index : {index : Fin B.numComponents // index ≠ j}, B.component index.1
-  let good := (P.sectionNorm j).line.domain D.frameIndex ∩ othersᶜ
-  let W := (smoothDensity_productChart D).source ∩ D.point ⁻¹' good
-  have ho : IsOpen good := ((P.sectionNorm j).line.isOpen_domain _).inter
-    (isClosed_iUnion_of_finite fun index : {index : Fin B.numComponents // index ≠ j} ↦
-      B.component_closed index.1).isOpen_compl
-  have hW : IsOpen W := (smoothDensity_productChart D).isOpen_inter_preimage ho
-  have hbase : closure Ω ×ˢ ({0} : Set ℂ) ⊆ W := by
-    rintro ⟨u, z⟩ ⟨hu, hz⟩
-    change z = 0 at hz
-    subst z
-    refine ⟨smoothDensity_product_source D ⟨hu, Metric.mem_ball_self zero_lt_one⟩,
-      D.frame_covers (mem_image_of_mem _ ⟨hu, Metric.mem_closedBall_self D.patchRadius_pos.le⟩), ?_⟩
-    have hval : D.point (u, 0) = (D.chart.symm u).val :=
-      (N.tube j).zero_section _ _ (D.base_tube (mem_image_of_mem _ hu))
-    rw [hval]
-    intro h
-    obtain ⟨index, hi⟩ := mem_iUnion.mp h
-    exact (smoothDensity_base_closure D u hu : D.chart.symm u ∉ _) (mem_iUnion.mpr ⟨index, hi⟩)
-  have hcompact := D.compact_base.prod (isCompact_singleton (x := (0 : ℂ)))
-  obtain ⟨delta, hd, hs⟩ := hcompact.exists_thickening_subset_open hW hbase
-  let radius := min (delta / 2) (min bound D.patchRadius)
-  refine ⟨radius, lt_min (by positivity) (lt_min hb D.patchRadius_pos),
-    (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _),
-    W, hW, ?_, inter_subset_left, fun p hp ↦ hp.2.1, fun p hp index hne hi ↦
-      hp.2.2 (mem_iUnion.mpr ⟨⟨index, hne⟩, hi⟩)⟩
-  rintro ⟨u, z⟩ ⟨hu, hz⟩
-  apply hs
-  refine Metric.mem_thickening_iff.mpr ⟨(u, 0), ⟨hu, rfl⟩, ?_⟩
-  have hz' : ‖z‖ ≤ radius := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
-  have hlt : ‖z‖ < delta := (hz'.trans (min_le_left _ _)).trans_lt (by linarith)
-  simpa [Prod.dist_eq, dist_zero_right, max_eq_right (norm_nonneg z)] using hlt
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_smooth_bounds (D : PoincareTubeCoordinates K j Ω)
-    {W : Set (ℂ × ℂ)} (hW : IsOpen W) {radius : ℝ} (hr : 0 < radius)
-    (hsub : closure Ω ×ˢ Metric.closedBall 0 radius ⊆ W)
-    (hsource : W ⊆ (smoothDensity_productChart D).source)
-    (havoid : ∀ p ∈ W, ∀ index ≠ j, D.point p ∉ B.component index) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ u ∈ closure Ω, ∀ z ∈ Metric.closedBall 0 radius, ∀ v w : ℂ × ℂ,
-      |smoothDensity_regularForm D (u, z) v w| ≤ L * ‖v‖ * ‖w‖ ∧
-      |smoothDensity_curvatureForm D (u, z) v w| ≤ L * ‖v‖ * ‖w‖ ∧
-      |smoothDensity_regularForm D (u, z) v w - smoothDensity_regularForm D (u, 0) v w| ≤
-        L * ‖z‖ * ‖v‖ * ‖w‖ ∧
-      |smoothDensity_curvatureForm D (u, z) v w - smoothDensity_curvatureForm D (u, 0) v w| ≤
-        L * ‖z‖ * ‖v‖ * ‖w‖ := by
-  let := N.ambientCharts
-  let := N.ambientReal
-  let := N.ambientComplex
-  have hreg (i k : Fin 4) : ContDiffOn ℝ ∞ (fun p ↦ smoothDensity_regularForm D p
-      (smoothDensity_productFrame i) (smoothDensity_productFrame k)) W := by
-    have heq (p : ℂ × ℂ) : smoothDensity_regularForm D p (smoothDensity_productFrame i)
-        (smoothDensity_productFrame k) = smoothDensity_ambientRegular K j (D.point p)
-          (smoothDensity_pointDeriv D p (smoothDensity_productFrame i))
-          (smoothDensity_pointDeriv D p (smoothDensity_productFrame k)) :=
-      smoothDensity_regularBilin_apply K j (D.point p) _ _
-    simp only [heq]
-    exact smoothDensity_regular_contDiff D hW hsource havoid
-      (smoothDensity_productFrame i) (smoothDensity_productFrame k)
-  have hcurv (i k : Fin 4) : ContDiffOn ℝ ∞ (fun p ↦ smoothDensity_curvatureForm D p
-      (smoothDensity_productFrame i) (smoothDensity_productFrame k)) W :=
-    smoothDensity_smoothTwoForm_pullback hW ((smoothDensity_point_smooth D).mono hsource) (K.curvature j) _ _
-  obtain ⟨Lr, hLr, hrb⟩ := smoothDensity_bilinear_uniform hW hr D.compact_base hsub hreg
-  obtain ⟨Lc, hLc, hcb⟩ := smoothDensity_bilinear_uniform hW hr D.compact_base hsub hcurv
-  refine ⟨Lr + Lc, add_nonneg hLr hLc, fun u hu z hz v w ↦ ?_⟩
-  have h₁ := hrb u hu z hz v w
-  have h₂ := hcb u hu z hz v w
-  have hreg' : Lr ≤ Lr + Lc := le_add_of_nonneg_right hLc
-  have hcurv' : Lc ≤ Lr + Lc := le_add_of_nonneg_left hLr
-  exact ⟨h₁.1.trans (by gcongr), h₂.1.trans (by gcongr), h₁.2.trans (by gcongr), h₂.2.trans (by gcongr)⟩
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_height_bounds (D : PoincareTubeCoordinates K j Ω)
-    {W : Set (ℂ × ℂ)} (hW : IsOpen W) {radius logRadius Lζ : ℝ} (hr : radius ≤ logRadius)
-    (hsub : closure Ω ×ˢ Metric.closedBall 0 radius ⊆ W)
-    (hsource : W ⊆ (smoothDensity_productChart D).source)
-    (hframe : letI := N.ambientCharts
-      ∀ p ∈ W, D.point p ∈ (P.sectionNorm j).line.domain D.frameIndex)
-    (hlog : ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) logRadius, p.2 ≠ 0 →
-      ∃ a b d e : ℂ, ‖a‖ ≤ Lζ ∧ ‖b‖ ≤ Lζ ∧ ‖d‖ ≤ Lζ ∧ ‖e‖ ≤ Lζ ∧
-        ∀ v : ℂ × ℂ, (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates p v) /
-          D.zetaInCoordinates p - v.2 / p.2 = a * v.1 + b * star v.1 + d * v.2 + e * star v.2)
-    (hLζ : 0 ≤ Lζ) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ u ∈ Ω, ∀ z : ℂ, ‖z‖ < radius → z ≠ 0 → D.point (u,z) ∈ range C.inclusion →
-      ∀ v : ℂ × ℂ, ‖smoothDensity_heightLin D (u,z) v - v.2 / z‖ ≤ L * ‖v‖ := by
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let H := P.sectionNorm j
-  let weight := Real.log ∘ H.weight D.frameIndex
-  let wLin (p : ℂ × ℂ) := (smoothDensity_heightLinear weight (D.point p)).comp
-    (smoothDensity_pointDeriv D p).toLinearMap
-  have hweight (p) (hp : p ∈ W) : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) ∞ weight (D.point p) :=
-    ((Real.contDiffAt_log (n := ∞)).mpr (H.weight_pos _ _ (hframe p hp)).ne').contMDiffAt.comp _
-      ((H.weight_smooth _).contMDiffAt ((H.line.isOpen_domain _).mem_nhds (hframe p hp)))
-  have hderiv (i : Fin 4) (rotated : Bool) := smoothDensity_height_deriv hW
-    ((smoothDensity_point_smooth D).mono hsource) hweight (smoothDensity_productFrame i) rotated
-  have hc (i : Fin 4) : ContinuousOn (fun p ↦ ‖wLin p (smoothDensity_productFrame i)‖) W := by
-    apply ContinuousOn.norm
-    have hre := ((hderiv i false).neg.div_const 2).continuousOn
-    have him := ((hderiv i true).div_const 2).continuousOn
-    exact Complex.equivRealProdCLM.symm.continuous.comp_continuousOn (hre.prodMk him)
-  choose Lw hLw hw using fun i ↦ tubeCompactBound_09129439dc
-    (D.compact_base.prod (isCompact_closedBall (0 : ℂ) radius)) ((hc i).mono hsub)
-  let total := ∑ i : Fin 4, Lw i
-  have htot : 0 ≤ total := Finset.sum_nonneg fun i _ ↦ hLw i
-  refine ⟨4 * Lζ + 4 * total, by positivity, fun u hu z hz hzne hinside v ↦ ?_⟩
-  let p := (u,z)
-  have hmem : p ∈ closure Ω ×ˢ Metric.closedBall 0 radius :=
-    ⟨subset_closure hu, by simpa only [Metric.mem_closedBall, dist_zero_right] using hz.le⟩
-  have hw' : ‖wLin p v‖ ≤ 4 * total * ‖v‖ := smoothDensity_linear_norm
-    (fun i ↦ (hw i p hmem).trans (Finset.single_le_sum (fun i _ ↦ hLw i) (Finset.mem_univ i))) v
-  have hp := hsub hmem
-  have hneq : D.point p ∉ B.component j := by
-    intro hm
-    have hbad : D.point p ∈ C.boundary := by
-      rw [B.boundary_eq]
-      exact mem_iUnion.mpr ⟨j, hm⟩
-    exact hbad hinside
-  have hhs := smoothDensity_height_deriv_frame H P.c₀ (hframe p hp) hneq (smoothDensity_pointDeriv D p v)
-  have hEq : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) (H.equation D.frameIndex) (D.point p) := by
-    simpa using (((H.reduced _).2.1.mdifferentiableAt ((H.line.isOpen_domain _).mem_nhds
-      (hframe p hp))).restrictScalars ℝ)
-  have hpt := (((smoothDensity_point_smooth D).mono hsource).contMDiffAt
-    (hW.mem_nhds hp)).mdifferentiableAt (by simp)
-  have hd : (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates p v) =
-      mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) (H.equation D.frameIndex) (D.point p)
-        (smoothDensity_pointDeriv D p v) := mfderiv_comp_apply p hEq hpt v
-  obtain ⟨a, b, d, e, ha, hb, hd', he, hf⟩ := hlog p
-    ⟨hu, by simpa only [Metric.mem_ball, dist_zero_right] using hz.trans_le hr⟩ hzne
-  have hf' : ‖(show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates p v) /
-      D.zetaInCoordinates p - v.2 / p.2‖ ≤ 4 * Lζ * ‖v‖ := by
-    rw [hf v]
-    calc
-      _ ≤ ‖a * v.1‖ + ‖b * star v.1‖ + ‖d * v.2‖ + ‖e * star v.2‖ := by
-        apply (norm_add_le _ _).trans
-        gcongr
-        exact (norm_add_le _ _).trans (add_le_add_left (norm_add_le _ _) _)
-      _ ≤ _ := by
-        simp only [norm_mul, norm_star]
-        have h₁ := mul_le_mul ha (norm_fst_le v) (norm_nonneg _) hLζ
-        have h₂ := mul_le_mul hb (norm_fst_le v) (norm_nonneg _) hLζ
-        have h₃ := mul_le_mul hd' (norm_snd_le v) (norm_nonneg _) hLζ
-        have h₄ := mul_le_mul he (norm_snd_le v) (norm_nonneg _) hLζ
-        linarith
-  have hhs' : smoothDensity_heightLin D p v =
-      (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates p v) /
-        D.zetaInCoordinates p - wLin p v := by
-    rw [hd, show D.zetaInCoordinates p = H.equation D.frameIndex (D.point p) from rfl]
-    let ξ := smoothDensity_pointDeriv D p v
-    refine hhs.trans ?_
-    rw [show wLin p v = smoothDensity_heightVector weight (D.point p) ξ from rfl]
-    simp only [smoothDensity_heightVector]
-    rw [sub_eq_add_neg]
-    have hneg (real imag : ℝ) : (⟨real / 2, -imag / 2⟩ : ℂ) = -⟨-real / 2, imag / 2⟩ := by
-      apply Complex.ext <;> simp only [Complex.neg_re, Complex.neg_im] <;> ring
-    rw [hneg] <;> rfl
-  change ‖smoothDensity_heightLin D p v - v.2 / p.2‖ ≤ _
-  rw [hhs']
-  rw [sub_right_comm]
-  exact (norm_sub_le _ _).trans (by rw [add_mul]; exact add_le_add hf' hw')
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_model_finrank (N : C.NormalTubes B) (x : M) : Module.finrank ℝ E = 4 := by
-  classical
-  let := N.ambientCharts
-  let incl := C.inclusion
-  let inverse := Function.invFun incl
-  have hincl := (smoothDensity_inclusion_holo (N := N)).mdifferentiableAt (x := x)
-  have hf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) incl x := by
-    simpa using hincl.restrictScalars ℝ
-  have hs : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, E) ∞ inverse (range incl) :=
-    smoothDensity_inverseInterior_smooth (N := N)
-  have hg : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, E) inverse (incl x) :=
-    (hs.contMDiffAt (C.interior_open.mem_nhds (mem_range_self x))).mdifferentiableAt (by simp)
-  let first : E →L[ℝ] (ℂ × ℂ) := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) incl x
-  let second : (ℂ × ℂ) →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, E) inverse (incl x)
-  have hleft : inverse ∘ incl = id := Function.leftInverse_invFun C.interior_embedding.injective
-      |>.comp_eq_id
-  have hright : incl ∘ inverse =ᶠ[𝓝 (incl x)] id :=
-    Filter.mem_of_superset (C.interior_open.mem_nhds (mem_range_self x))
-      (fun _ hy ↦ Function.invFun_eq hy)
-  have hleft' : Function.LeftInverse second first := by
-    intro v
-    have h := mfderiv_comp_apply x hg hf v
-    rw [hleft, mfderiv_id] at h
-    exact h.symm
-  have hright' : Function.RightInverse second first := by
-    intro v
-    have hgx : inverse (incl x) = x := congrFun hleft x
-    have h := mfderiv_comp_apply (incl x) (hgx ▸ hf) hg v
-    rw [hright.mfderiv_eq, mfderiv_id, hgx] at h
-    exact h.symm
-  have hdim := (LinearEquiv.ofBijective first.toLinearMap
-    ⟨hleft'.injective, hright'.surjective⟩).finrank_eq
-  rw [hdim, Module.finrank_prod, Complex.finrank_real_complex]
-
-section
-open Riemannian.Tensor
-
-variable {V X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-  [TopologicalSpace X] [ChartedSpace V X] [IsManifold 𝓘(ℝ, V) 1 X]
-  [RiemannianBundle (TangentSpace 𝓘(ℝ, V) : X → Type _)]
-
-variable (V) in
-noncomputable def smoothDensity_jacobian {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [Fintype ι] [DecidableEq ι] (basis : Module.Basis ι ℝ F) (f : F → X) (point : F) : ℝ :=
-  Real.sqrt (Matrix.gram ℝ (fun index ↦ mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f point (basis index))).det
-
-theorem smoothDensity_jacobian_coord {f : V → X} {point : V} {chartCenter : X}
-    (hpoint : f point ∈ (chartAt V chartCenter).source) :
-    smoothDensity_jacobian V (Module.finBasis ℝ V) f point =
-      |(mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) (extChartAt 𝓘(ℝ, V) chartCenter) (f point) ∘L
-        mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) f point : V →L[ℝ] V).det| *
-      chartVolumeDensity (I := 𝓘(ℝ, V)) chartCenter (f point) := by
-  have hbase : f point ∈ (trivializationAt V (TangentSpace 𝓘(ℝ, V)) chartCenter).baseSet := by
-    simpa only [TangentBundle.trivializationAt_baseSet] using hpoint
-  let basis := Module.finBasis ℝ V
-  let chartBasis := (trivializationAt V (TangentSpace 𝓘(ℝ, V)) chartCenter).basisAt basis hbase
-  let deriv : V →L[ℝ] TangentSpace 𝓘(ℝ, V) (f point) :=
-    mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) f point
-  let coordinateDeriv : V →L[ℝ] V :=
-    mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) (extChartAt 𝓘(ℝ, V) chartCenter) (f point) ∘L deriv
-  have hmat : LinearMap.toMatrix basis chartBasis deriv.toLinearMap =
-      LinearMap.toMatrix basis basis coordinateDeriv.toLinearMap := by
-    ext row col
-    simp only [LinearMap.toMatrix_apply, chartBasis, Trivialization.basisAt,
-      Module.Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_symm,
-      Trivialization.linearEquivAt_apply]
-    rw [← Trivialization.continuousLinearMapAt_apply_of_mem (R := ℝ) _ hbase,
-      TangentBundle.continuousLinearMapAt_trivializationAt hpoint]
-    rfl
-  have hgram : Matrix.gram ℝ (fun index ↦ deriv (basis index)) =
-      LinearMap.BilinForm.toMatrix basis
-        (LinearMap.BilinForm.comp (innerₗ (TangentSpace 𝓘(ℝ, V) (f point)))
-          deriv.toLinearMap deriv.toLinearMap) := by
-    ext row col
-    simp [Matrix.gram_apply, LinearMap.BilinForm.toMatrix_apply]
-  have hdet : (Matrix.gram ℝ (fun index ↦ deriv (basis index))).det =
-      coordinateDeriv.det ^ 2 * (chartGramMatrix (I := 𝓘(ℝ, V)) chartCenter (f point)).det := by
-    rw [hgram, chartGramMatrix_eq_toMatrix chartCenter hbase,
-      LinearMap.BilinForm.toMatrix_comp chartBasis basis, hmat, Matrix.det_mul, Matrix.det_mul,
-      Matrix.det_transpose, LinearMap.det_toMatrix, ContinuousLinearMap.det]
-    ring
-  change Real.sqrt (Matrix.gram ℝ (fun index ↦ deriv (basis index))).det = _
-  rw [hdet, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, chartVolumeDensity_def]
-
-variable [IsContinuousRiemannianBundle V (TangentSpace 𝓘(ℝ, V) : X → Type _)]
-  [MeasurableSpace X] [BorelSpace X] [LindelofSpace X] [MeasurableSpace V] [BorelSpace V]
-
-theorem smoothDensity_volume_image_coord {f : V → X} {A : Set V} {center : X}
-    (hA : MeasurableSet A) (himage : MeasurableSet (f '' A)) (hinj : InjOn f A)
-    (hmap : MapsTo f A (chartAt V center).source)
-    (hf : ∀ point ∈ A, MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, V) f point) :
-    riemannianVolume 𝓘(ℝ, V) X (f '' A) =
-      ∫⁻ point in A, ENNReal.ofReal (smoothDensity_jacobian V (Module.finBasis ℝ V) f point)
-        ∂(Module.finBasis ℝ V).addHaar := by
-  obtain rfl : ‹MeasurableSpace V› = extChartAtMeasurableSpaceE := BorelSpace.measurable_eq
-  letI : MeasurableSpace V := extChartAtMeasurableSpaceE
-  let chart := extChartAt 𝓘(ℝ, V) center
-  let g := chart ∘ f
-  let deriv (point : V) : V →L[ℝ] V :=
-    mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) chart (f point) ∘L mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) f point
-  have hg (point : V) (hp : point ∈ A) : HasFDerivAt g (deriv point) point := by
-    have h := (hf point hp).hasMFDerivAt.hasFDerivAt_extChartAt_comp (hmap hp)
-    rw [TangentBundle.continuousLinearMapAt_trivializationAt (hmap hp)] at h
-    exact h
-  have hm : MapsTo f A chart.source := by
-    simpa only [chart, extChartAt_source] using hmap
-  have hinjg : InjOn g A := chart.injOn.comp hinj hm
-  have him : g '' A = chart '' (f '' A) := image_comp _ _ _
-  calc
-    _ = ∫⁻ _ in f '' A, (1 : ENNReal) ∂riemannianVolume 𝓘(ℝ, V) X := by simp
-    _ = ∫⁻ y in g '' A, ENNReal.ofReal
-          (chartVolumeDensity (I := 𝓘(ℝ, V)) center (chart.symm y))
-          ∂(Module.finBasis ℝ V).addHaar := by
-        rw [setLIntegral_riemannianVolume_of_subset hmap.image_subset himage, him]
-        simp only [mul_one]
-        rfl
-    _ = _ := by
-      rw [lintegral_image_eq_lintegral_abs_det_fderiv_mul (Module.finBasis ℝ V).addHaar hA
-        (fun point hp ↦ (hg point hp).hasFDerivWithinAt) hinjg]
-      apply setLIntegral_congr_fun hA
-      intro point hp
-      dsimp only
-      rw [smoothDensity_jacobian_coord (hmap hp), ENNReal.ofReal_mul (abs_nonneg _)]
-      change _ * ENNReal.ofReal (chartVolumeDensity (I := 𝓘(ℝ, V)) center
-        (chart.symm (chart (f point)))) = _
-      rw [chart.left_inv (hm hp)]
-
-theorem smoothDensity_volume_image_model {f : V → X} {A : Set V} (hA : MeasurableSet A)
-    (hinj : InjOn f A) (hf : ∀ point ∈ A, MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, V) f point) :
-    riemannianVolume 𝓘(ℝ, V) X (f '' A) =
-      ∫⁻ point in A, ENNReal.ofReal (smoothDensity_jacobian V (Module.finBasis ℝ V) f point)
-        ∂(Module.finBasis ℝ V).addHaar := by
-  have : Nonempty X := ⟨f 0⟩
-  have hc : ContinuousOn f A := fun point hp ↦ (hf point hp).continuousAt.continuousWithinAt
-  obtain ⟨centers, hcenters⟩ := isLindelof_univ.indexed_countable_subcover
-    (fun x : X ↦ (chartAt V x).source) (fun x ↦ (chartAt V x).open_source)
-    (fun x _ ↦ mem_iUnion.mpr ⟨x, mem_chart_source V x⟩)
-  let Ac (n : ℕ) : Set V := f ⁻¹' (chartAt V (centers n)).source ∩ A
-  let pieces := disjointed Ac
-  have hAc (n : ℕ) : MeasurableSet (Ac n) := by
-    change MeasurableSet (f ⁻¹' (chartAt V (centers n)).source ∩ A)
-    rw [inter_comm, ← Subtype.image_preimage_coe]
-    apply (MeasurableEmbedding.subtype_coe hA).measurableSet_image.mpr
-    rw [← preimage_comp, ← domRestrict_eq]
-    exact hc.domRestrict.measurable (chartAt V (centers n)).open_source.measurableSet
-  have hpieces (n : ℕ) : MeasurableSet (pieces n) := MeasurableSet.disjointed hAc n
-  have hsub (n : ℕ) : pieces n ⊆ A := (disjointed_subset Ac n).trans inter_subset_right
-  have hmap (n : ℕ) : MapsTo f (pieces n) (chartAt V (centers n)).source :=
-    fun _ hp ↦ (disjointed_subset Ac n hp).1
-  have himage (n : ℕ) : MeasurableSet (f '' pieces n) :=
-    (hpieces n).image_of_continuousOn_injOn_chartedSpace V V
-      (hc.mono (hsub n)) (hinj.mono (hsub n))
-  have hdisj : Pairwise (fun n k ↦ Disjoint (pieces n) (pieces k)) := disjoint_disjointed Ac
-  have himdisj : Pairwise (fun n k ↦ Disjoint (f '' pieces n) (f '' pieces k)) :=
-    fun n k hne ↦ (hdisj hne).image hinj (hsub n) (hsub k)
-  have hUnion : ⋃ n, pieces n = A := by
-    rw [show pieces = disjointed Ac from rfl, iUnion_disjointed]
-    have hcover : ⋃ n, (chartAt V (centers n)).source = univ := eq_univ_of_univ_subset hcenters
-    simp only [Ac, ← iUnion_inter, ← preimage_iUnion, hcover, preimage_univ, univ_inter]
-  rw [← hUnion, image_iUnion, measure_iUnion himdisj himage,
-    lintegral_iUnion hpieces hdisj]
-  exact tsum_congr fun n ↦ smoothDensity_volume_image_coord (hpieces n) (himage n)
-    (hinj.mono (hsub n)) (hmap n) (fun point hp ↦ hf point (hsub n hp))
-
-theorem smoothDensity_volume_image_basis {F ι : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] [Fintype ι] [DecidableEq ι]
-    (basis : Module.Basis ι ℝ F) (e : Fin (Module.finrank ℝ V) ≃ ι)
-    {f : F → X} {A : Set F} (hA : MeasurableSet A) (hinj : InjOn f A)
-    (hf : ∀ point ∈ A, MDifferentiableAt 𝓘(ℝ, F) 𝓘(ℝ, V) f point) :
-    riemannianVolume 𝓘(ℝ, V) X (f '' A) =
-      ∫⁻ point in A, ENNReal.ofReal (smoothDensity_jacobian V basis f point) ∂basis.addHaar := by
-  let b := Module.finBasis ℝ V
-  let L : V ≃L[ℝ] F := (b.equiv basis e).toContinuousLinearEquiv
-  let g := f ∘ L
-  have hb (i) : L (b i) = basis (e i) := b.equiv_apply i basis e
-  have hme : MeasurableEmbedding L := L.toHomeomorph.measurableEmbedding
-  have hg (point : V) (hp : point ∈ L ⁻¹' A) : MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, V) g point :=
-    (hf (L point) hp).comp point L.differentiableAt.mdifferentiableAt
-  have him : g '' (L ⁻¹' A) = f '' A := by
-    rw [show g = f ∘ L from rfl, image_comp, image_preimage_eq _ L.surjective]
-  have hbase : b.map L.toLinearEquiv = basis.reindex e.symm := by
-    ext index
-    rw [Module.Basis.map_apply, Module.Basis.reindex_apply, Equiv.symm_symm]
-    exact hb index
-  have hμ : Measure.map L b.addHaar = basis.addHaar := by
-    rw [Module.Basis.map_addHaar, hbase, Module.Basis.addHaar_reindex]
-  rw [← him, smoothDensity_volume_image_model (hA.preimage hme.measurable)
-    (hinj.comp L.injective.injOn (fun _ hx ↦ hx)) hg, ← hμ, hme.restrict_map, hme.lintegral_map]
-  apply setLIntegral_congr_fun (hA.preimage hme.measurable)
-  intro point hp
-  congr 1
-  have hDf (index) : (show TangentSpace 𝓘(ℝ, V) (f (L point)) from
-      mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) g point (b index)) =
-      mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f (L point) (basis (e index)) := by
-    refine (mfderiv_comp_apply point (hf (L point) hp)
-      L.differentiableAt.mdifferentiableAt (b index)).trans ?_
-    have hL : (show V →L[ℝ] F from mfderiv 𝓘(ℝ, V) 𝓘(ℝ, F) L point) =
-        L.toContinuousLinearMap := (show _ = fderiv ℝ (L : V → F) point from mfderiv_eq_fderiv).trans L.fderiv
-    exact congrArg (fun w : F ↦ mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f (L point) w)
-      ((DFunLike.congr_fun hL (b index)).trans (hb index))
-  have hmat : Matrix.gram ℝ (fun index ↦ mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) g point (b index)) =
-      (Matrix.gram ℝ (fun index ↦ mfderiv 𝓘(ℝ, F) 𝓘(ℝ, V) f (L point) (basis index))).submatrix
-        e e := by
-    ext row col
-    simp only [Matrix.gram_apply, Matrix.submatrix_apply, hDf]
-  calc
-    _ = ENNReal.ofReal (Real.sqrt ((Matrix.gram ℝ
-        (fun index ↦ mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) g point (b index))).det)) := rfl
-    _ = _ := congrArg (fun M : Matrix _ _ ℝ ↦ ENNReal.ofReal (Real.sqrt M.det)) hmat |>.trans
-      (congrArg (ENNReal.ofReal ∘ Real.sqrt) (Matrix.det_submatrix_equiv_self e _))
-
-end
-
-open scoped InnerProductSpace
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_shell_jacobian (D : PoincareTubeCoordinates K j Ω) (q : NormalTubeCylinder) :
-    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type) :=
-      ⟨K.openData.pair.metric.toContinuousRiemannianMetric.toRiemannianMetric⟩
-    smoothDensity_jacobian E (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis D.openPoint q =
-      Real.sqrt (D.shellMetric q).det := by
-  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type) :=
-    ⟨K.openData.pair.metric.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let b := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
-  let sign (index : Fin 4) : ℝ := if index = 2 then -1 else 1
-  let d : NormalTubeCylinder →L[ℝ] TangentSpace 𝓘(ℝ, E) (D.openPoint q) :=
-    mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q
-  let G := Matrix.gram ℝ (fun index ↦ d (b index))
-  have hframe (index : Fin 4) : poincareTubeFrame index = sign index • b index := by
-    rw [show b index = EuclideanSpace.single index 1 from EuclideanSpace.basisFun_apply _ _ index]
-    ext k
-    by_cases h : k = index <;> by_cases h₂ : index = 2
-    all_goals (simp only [poincareTubeFrame, sign, h₂, if_true, if_false,
-      PiLp.single_apply, PiLp.smul_apply, smul_eq_mul, h, if_pos, if_neg, mul_one, mul_zero] <;>
-      split_ifs <;> ring)
-  have heq : D.shellMetric q = Matrix.diagonal sign * G * Matrix.diagonal sign := by
-    ext row col
-    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
-    change ⟪d (poincareTubeFrame row), d (poincareTubeFrame col)⟫_ℝ =
-      (sign row * ⟪d (b row), d (b col)⟫_ℝ) * sign col
-    rw [hframe row, hframe col, map_smul, map_smul, real_inner_smul_left, real_inner_smul_right]
-    ring
-  change Real.sqrt G.det = Real.sqrt (D.shellMetric q).det
-  rw [heq, Matrix.det_mul, Matrix.det_mul, Matrix.det_diagonal, Fin.prod_univ_four]
-  norm_num [sign]
-
-theorem smoothDensity_shell_volume_density (D : PoincareTubeCoordinates K j Ω) {radius angle : ℝ}
-    (hs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) ∞ D.openPoint
-      (poincareTubeShellChart Ω radius angle))
-    (hi : InjOn D.openPoint (poincareTubeShellChart Ω radius angle)) :
-    ∀ᵐ q ∂(poincareTubeReferenceMeasure Ω).restrict (poincareTubeShellChart Ω radius angle),
-      ((D.shellVolume radius angle).rnDeriv (poincareTubeReferenceMeasure Ω) q).toReal =
-        Real.sqrt (D.shellMetric q).det := by
-  classical
-  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type) :=
-    ⟨K.openData.pair.metric.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  letI : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : M → Type) :=
-    Bundle.instIsContinuousRiemannianBundle K.openData.pair.metric.toContinuousRiemannianMetric
-  letI : MeasurableSpace E := borel E
-  letI : BorelSpace E := ⟨rfl⟩
-  let μ := TauCeti.riemannianVolume 𝓘(ℝ, E) M
-  let U := poincareTubeShellChart Ω radius angle
-  let J (q : NormalTubeCylinder) : ℝ := Real.sqrt (D.shellMetric q).det
-  let density := U.indicator (fun q ↦ ENNReal.ofReal (J q))
-  have hU : IsOpen U := smoothDensity_shellChart_open D.isOpen_base radius angle
-  have hJ : ContinuousOn J U := by
-    have hG : ContinuousOn D.shellMetric U := by
-      apply continuousOn_pi.mpr
-      intro row
-      apply continuousOn_pi.mpr
-      intro col
-      exact (smoothDensity_pullbackMetric_smooth K.openData.pair.metric hU hs
-        (poincareTubeFrame row) (poincareTubeFrame col)).continuousOn
-    have hdet : Continuous (Matrix.det : Matrix (Fin 4) (Fin 4) ℝ → ℝ) := continuous_id.matrix_det
-    exact Real.continuous_sqrt.comp_continuousOn (hdet.comp_continuousOn hG)
-  have hm : Measurable density := by
-    rw [show density = U.piecewise (fun q ↦ ENNReal.ofReal (J q)) (fun _ ↦ 0) from
-      (Set.piecewise_eq_indicator ..).symm]
-    exact (ENNReal.continuous_ofReal.comp_continuousOn hJ).measurable_piecewise
-      continuousOn_const hU.measurableSet
-  have hdom : U ⊆ normalTubeCylinderDomain Ω := fun _ hq ↦ hq.1.1
-  have : T2Space M := C.interior_embedding.t2Space
-  have hemb : MeasurableEmbedding (fun q : U ↦ D.openPoint q) :=
-    hs.continuousOn.measurableEmbedding hU.measurableSet hi
-  let b := (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
-  let equivalence := finCongr (smoothDensity_model_finrank N (D.openPoint 0))
-  have hmeasure : D.shellVolume radius angle =
-      (poincareTubeReferenceMeasure Ω).withDensity density := by
-    ext A hA
-    change (Measure.map Subtype.val (Measure.comap (fun q : U ↦ D.openPoint q) μ)) A = _
-    rw [Measure.map_apply measurable_subtype_coe hA, hemb.comap_apply, withDensity_apply _ hA]
-    have hsubimage : (fun q : U ↦ D.openPoint q) '' (Subtype.val ⁻¹' A) =
-        D.openPoint '' (A ∩ U) := by
-      ext y
-      simp only [mem_image, mem_preimage, Subtype.exists, mem_inter_iff]
-      aesop
-    rw [hsubimage, smoothDensity_volume_image_basis b equivalence (hA.inter hU.measurableSet)
-      (hi.mono inter_subset_right) (fun q hq ↦
-        (hs.contMDiffAt (hU.mem_nhds hq.2)).mdifferentiableAt (by decide))]
-    rw [show b.addHaar = volume from (EuclideanSpace.basisFun (Fin 4) ℝ).addHaar_eq_volume]
-    have hJac (q : NormalTubeCylinder) : smoothDensity_jacobian E b D.openPoint q = J q :=
-      smoothDensity_shell_jacobian D q
-    simp_rw [hJac]
-    rw [show density = U.indicator (fun q ↦ ENNReal.ofReal (J q)) from rfl,
-      lintegral_indicator hU.measurableSet, poincareTubeReferenceMeasure,
-      Measure.restrict_restrict hA, Measure.restrict_restrict hU.measurableSet]
-    rw [show U ∩ (A ∩ normalTubeCylinderDomain Ω) = A ∩ U from by
-      ext q; exact ⟨fun hq ↦ ⟨hq.2.1, hq.1⟩, fun hq ↦ ⟨hq.2, hq.1, hdom hq.2⟩⟩]
-  letI : SigmaFinite (poincareTubeReferenceMeasure Ω) := by
-    unfold poincareTubeReferenceMeasure
-    infer_instance
-  have hae := ae_restrict_of_ae (Measure.rnDeriv_withDensity (poincareTubeReferenceMeasure Ω) hm)
-    (s := U)
-  filter_upwards [hae, ae_restrict_mem (μ := poincareTubeReferenceMeasure Ω) hU.measurableSet]
-    with q hq hu
-  rw [hmeasure, hq, show density q = ENNReal.ofReal (J q) from indicator_of_mem hu _,
-    ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
-
-theorem smoothDensity_young {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (P : V →L[ℝ] V →L[ℝ] ℝ) (hs : ∀ v w, P v w = P w v)
-    (hp : ∀ v, 0 ≤ P v v) (first second : V) {scale : ℝ} (hscale : 0 < scale) :
-    |P first second| ≤ (scale * P first first + P second second / scale) / 2 := by
-  have hplus := hp (scale • first + second)
-  have hminus := hp (scale • first - second)
-  simp only [map_add, map_sub, map_smul, ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
-    hs second first] at hplus hminus
-  rw [abs_le]
-  have hscale' : 0 < 2 * scale := mul_pos (by norm_num) hscale
-  have heq : (2 * scale) * ((scale * P first first + P second second / scale) / 2) =
-      scale ^ 2 * P first first + P second second := by field_simp <;> ring
-  constructor
-  · apply le_of_mul_le_mul_left (a := 2 * scale) _ hscale'
-    rw [mul_neg, heq]
-    linarith [show 0 ≤ scale ^ 2 * P first first + 2 * scale * P first second + P second second by
-      convert hplus using 1 <;> ring]
-  · apply le_of_mul_le_mul_left (a := 2 * scale) _ hscale'
-    rw [heq]
-    linarith [show 0 ≤ scale ^ 2 * P first first - 2 * scale * P first second + P second second by
-      convert hminus using 1 <;> ring]
-
-theorem smoothDensity_trace_estimate {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (P : V →L[ℝ] V →L[ℝ] ℝ) (hs : ∀ v w, P v w = P w v)
-    (hp : ∀ v, 0 ≤ P v v) (frame : Fin 4 → V) {x scale a : ℝ}
-    (hscale : 1 ≤ scale) (hsmall : 16 * scale * x ^ 2 ≤ 1)
-    (W : Matrix (Fin 4) (Fin 4) ℝ)
-    (hW : ∀ i k, |W i k - (Matrix.diagonal fun i : Fin 4 ↦ if i.val < 2 then x ^ 2 else a) i k| ≤
-      if i.val < 2 ∧ k.val < 2 then scale * x ^ 4 else scale * x ^ 2) :
-    let d i := P (frame i) (frame i)
-    let tangential := d 0 + d 1
-    let normal := d 2 + d 3
-    let energy := Matrix.trace (W * Matrix.of (fun i k ↦ P (frame i) (frame k)))
-    (a - 32 * scale ^ 2 * x ^ 2) * normal + x ^ 2 / 2 * tangential ≤ energy ∧
-      energy ≤ (a + 32 * scale ^ 2 * x ^ 2) * normal + 32 * scale ^ 2 * x ^ 2 * tangential := by
-  classical
-  let d (i : Fin 4) := P (frame i) (frame i)
-  let diag : Matrix (Fin 4) (Fin 4) ℝ := Matrix.diagonal fun i ↦ if i.val < 2 then x ^ 2 else a
-  let piTensor : Matrix (Fin 4) (Fin 4) ℝ := fun i k ↦ P (frame i) (frame k)
-  let b (i : Fin 4) := if i.val < 2 then x ^ 2 / 16 else 4 * scale ^ 2 * x ^ 2
-  have hpos : 0 < scale := lt_of_lt_of_le zero_lt_one hscale
-  have hd (i) : 0 ≤ d i := hp _
-  have hbig : scale / 2 ≤ 4 * scale ^ 2 := by
-    have := mul_le_mul_of_nonneg_left hscale hpos.le
-    nlinarith
-  have hsmall' : scale * x ^ 4 ≤ x ^ 2 / 16 := by
-    have := mul_le_mul_of_nonneg_right hsmall (sq_nonneg x)
-    nlinarith
-  have hpair (i k : Fin 4) : |(W i k - diag i k) * piTensor k i| ≤ b i * d i + b k * d k := by
-    rw [abs_mul]
-    have hmono {bound : ℝ} (hw : |W i k - diag i k| ≤ bound) :
-        |W i k - diag i k| * |piTensor k i| ≤ bound * |piTensor k i| :=
-      mul_le_mul_of_nonneg_right hw (abs_nonneg _)
-    have hunweighted : |piTensor k i| ≤ (d i + d k) / 2 := by
-      rw [show piTensor k i = P (frame i) (frame k) from hs _ _]
-      simpa only [one_mul, div_one] using
-        smoothDensity_young P hs hp (frame i) (frame k) (scale := 1) zero_lt_one
-    have hmixed (tan norm : Fin 4) :
-        |P (frame tan) (frame norm)| ≤ d tan / (16 * scale) + 4 * scale * d norm := by
-      have hy := smoothDensity_young P hs hp (frame tan) (frame norm)
-        (inv_pos.mpr (mul_pos (by norm_num : (0 : ℝ) < 8) hpos))
-      refine hy.trans_eq ?_
-      change ((8 * scale)⁻¹ * d tan + d norm / (8 * scale)⁻¹) / 2 = _
-      field_simp <;> ring
-    have hscale2 : 0 ≤ scale * x ^ 2 := mul_nonneg hpos.le (sq_nonneg x)
-    by_cases hit : i.val < 2 <;> by_cases hkt : k.val < 2
-    · have hw := hmono (by simpa only [diag, hit, hkt, and_self, if_true] using hW i k)
-      refine hw.trans ((mul_le_mul_of_nonneg_left hunweighted (by positivity)).trans ?_)
-      simp only [b, hit, hkt, if_true]
-      have hh := mul_le_mul_of_nonneg_right hsmall' (add_nonneg (hd i) (hd k))
-      nlinarith [mul_nonneg (sq_nonneg x) (add_nonneg (hd i) (hd k))]
-    · have hw := hmono (by simpa only [diag, hit, hkt, and_false, if_false] using hW i k)
-      rw [show piTensor k i = P (frame i) (frame k) from hs _ _] at hw ⊢
-      refine hw.trans ((mul_le_mul_of_nonneg_left (hmixed i k) hscale2).trans_eq ?_)
-      simp only [b, hit, hkt, if_true, if_false]
-      field_simp <;> ring
-    · have hw := hmono (by simpa only [diag, hit, hkt, false_and, if_false] using hW i k)
-      refine hw.trans ((mul_le_mul_of_nonneg_left (hmixed k i) hscale2).trans_eq ?_)
-      simp only [b, hit, hkt, if_true, if_false]
-      field_simp <;> ring
-    · have hw := hmono (by simpa only [diag, hit, hkt, false_and, if_false] using hW i k)
-      refine hw.trans ((mul_le_mul_of_nonneg_left hunweighted hscale2).trans ?_)
-      simp only [b, hit, hkt, if_false]
-      have hh := mul_le_mul_of_nonneg_right hbig
-        (mul_nonneg (sq_nonneg x) (add_nonneg (hd i) (hd k)))
-      convert hh using 1 <;> ring
-  have herr : |Matrix.trace (W * piTensor) - Matrix.trace (diag * piTensor)| ≤
-      x ^ 2 / 2 * (d 0 + d 1) + 32 * scale ^ 2 * x ^ 2 * (d 2 + d 3) := by
-    rw [← Matrix.trace_sub, ← Matrix.sub_mul]
-    change |∑ i : Fin 4, ∑ k : Fin 4, (W i k - diag i k) * piTensor k i| ≤ _
-    calc
-      _ ≤ ∑ i : Fin 4, ∑ k : Fin 4, |(W i k - diag i k) * piTensor k i| :=
-        (Finset.abs_sum_le_sum_abs ..).trans
-          (Finset.sum_le_sum fun i _ ↦ Finset.abs_sum_le_sum_abs ..)
-      _ ≤ ∑ i : Fin 4, ∑ k : Fin 4, (b i * d i + b k * d k) :=
-        Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun k _ ↦ hpair i k
-      _ = _ := by simp only [Fin.sum_univ_four, b]; norm_num; ring
-  have hdiag : Matrix.trace (diag * piTensor) = x ^ 2 * (d 0 + d 1) + a * (d 2 + d 3) := by
-    simp only [diag, Matrix.trace, Matrix.diag_apply, Matrix.diagonal_mul, Fin.sum_univ_four]
-    change x ^ 2 * d 0 + x ^ 2 * d 1 + a * d 2 + a * d 3 = _
-    ring
-  rw [hdiag, abs_le] at herr
-  change _ ≤ Matrix.trace (W * piTensor) ∧ Matrix.trace (W * piTensor) ≤ _
-  have hlast := mul_le_mul_of_nonneg_right hbig
-    (mul_nonneg (sq_nonneg x) (add_nonneg (hd 0) (hd 1)))
-  have hscaleSquare : 1 ≤ scale ^ 2 := by nlinarith [sq_nonneg (scale - 1)]
-  have hlast' := mul_le_mul_of_nonneg_right hscaleSquare
-    (mul_nonneg (sq_nonneg x) (add_nonneg (hd 0) (hd 1)))
-  constructor <;> nlinarith [herr.1, herr.2, mul_nonneg (sq_nonneg x) (add_nonneg (hd 0) (hd 1))]
-
-section
-open Asymptotics
-
-variable {A ι : Type*} {l : Filter A} {scale error : A → ℝ}
-
-theorem smoothDensity_product_bound [DecidableEq ι] {s : Finset ι} {f : ι → A → ℝ}
-    (hf : ∀ i ∈ s, f i =O[l] fun _ ↦ (1 : ℝ)) {chosen : ι} (hc : chosen ∈ s)
-    (hchosen : f chosen =O[l] error) : (fun q ↦ ∏ i ∈ s, f i q) =O[l] error := by
-  have hrest : (fun q ↦ ∏ i ∈ s.erase chosen, f i q) =O[l] fun _ ↦ (1 : ℝ) := by
-    simpa only [Finset.prod_const_one] using (IsBigO.finsetProd (s := s.erase chosen)
-      (f := f) (g := fun _ _ ↦ (1 : ℝ)) fun j hj ↦ hf j (Finset.mem_of_mem_erase hj))
-  have hmul := hchosen.mul hrest
-  simp only [mul_one] at hmul
-  exact hmul.congr_left (fun q ↦ Finset.mul_prod_erase _ _ hc)
-
-theorem smoothDensity_product_bound_two [DecidableEq ι] {s : Finset ι} {f : ι → A → ℝ}
-    (hf : ∀ i ∈ s, f i =O[l] fun _ ↦ (1 : ℝ)) {first second : ι} (hfirst : first ∈ s)
-    (hsecond : second ∈ s) (hne : second ≠ first) (h₁ : f first =O[l] scale)
-    (h₂ : f second =O[l] scale) : (fun q ↦ ∏ i ∈ s, f i q) =O[l] fun q ↦ scale q ^ 2 := by
-  have hrest := smoothDensity_product_bound (s := s.erase first)
-    (fun i hi ↦ hf i (Finset.mem_of_mem_erase hi)) (Finset.mem_erase.mpr ⟨hne, hsecond⟩) h₂
-  rw [show (fun q ↦ scale q ^ 2) = (fun q ↦ scale q * scale q) from funext (fun _ ↦ pow_two _)]
-  exact (h₁.mul hrest).congr_left (fun q ↦ Finset.mul_prod_erase _ _ hfirst)
-
-theorem smoothDensity_product_sub_bound {s : Finset ι} {f g : ι → A → ℝ}
-    (hf : ∀ i ∈ s, f i =O[l] fun _ ↦ (1 : ℝ)) (hg : ∀ i ∈ s, g i =O[l] fun _ ↦ (1 : ℝ))
-    (hfg : ∀ i ∈ s, (fun q ↦ f i q - g i q) =O[l] error) :
-    (fun q ↦ (∏ i ∈ s, f i q) - ∏ i ∈ s, g i q) =O[l] error := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa only [Finset.prod_empty, sub_self] using (isBigO_zero error l)
-  | insert index s hindex ih =>
-    have hfg' := ih (fun i hi ↦ hf i (Finset.mem_insert_of_mem hi))
-      (fun i hi ↦ hg i (Finset.mem_insert_of_mem hi))
-      (fun i hi ↦ hfg i (Finset.mem_insert_of_mem hi))
-    have hprod : (fun q ↦ ∏ i ∈ s, f i q) =O[l] fun _ ↦ (1 : ℝ) := by
-      simpa only [Finset.prod_const_one] using (IsBigO.finsetProd (s := s)
-        (f := f) (g := fun _ _ ↦ (1 : ℝ)) fun j hj ↦ hf j (Finset.mem_insert_of_mem hj))
-    have hleft := (hfg index (Finset.mem_insert_self _ _)).mul hprod
-    have hright := (hg index (Finset.mem_insert_self _ _)).mul hfg'
-    simp only [mul_one] at hleft
-    simp only [one_mul] at hright
-    have hbound := hleft.add hright
-    exact hbound.congr_left fun q ↦ by
-      simp only [Finset.prod_insert hindex]
-      ring
-
-theorem smoothDensity_det_bound [Fintype ι] [DecidableEq ι] {H : A → Matrix ι ι ℝ}
-    {diag : A → ι → ℝ} (hH : ∀ i k, (fun q ↦ H q i k) =O[l] fun _ ↦ (1 : ℝ))
-    (hdiag : ∀ i, (fun q ↦ diag q i) =O[l] fun _ ↦ (1 : ℝ))
-    (hd : ∀ i, (fun q ↦ H q i i - diag q i) =O[l] fun q ↦ scale q ^ 2)
-    (hoff : ∀ i k, i ≠ k → (fun q ↦ H q i k) =O[l] scale) :
-    (fun q ↦ (H q).det - ∏ i, diag q i) =O[l] fun q ↦ scale q ^ 2 := by
-  classical
-  let term (σ : Equiv.Perm ι) (q : A) : ℝ :=
-    (Equiv.Perm.sign σ : ℤ) • ∏ i, H q (σ i) i
-  let correction (σ : Equiv.Perm ι) (q : A) : ℝ := if σ = 1 then ∏ i, diag q i else 0
-  have heq : (fun q ↦ (H q).det - ∏ i, diag q i) =
-      fun q ↦ ∑ σ, (term σ q - correction σ q) := by
-    funext q
-    rw [Finset.sum_sub_distrib, Matrix.det_apply']
-    simp [term, correction, zsmul_eq_mul]
-  rw [heq, show (fun q ↦ ∑ σ, (term σ q - correction σ q)) =
-    ∑ σ, (fun q ↦ term σ q - correction σ q) from by funext q; simp]
-  apply IsBigO.sum
-  intro σ _
-  by_cases hσ : σ = 1
-  · subst σ
-    simpa [term, correction] using (smoothDensity_product_sub_bound (s := Finset.univ)
-      (f := fun i q ↦ H q i i) (g := fun i q ↦ diag q i)
-      (fun i _ ↦ hH i i) (fun i _ ↦ hdiag i) (fun i _ ↦ hd i))
-  · obtain ⟨first, hfirst⟩ : ∃ i, σ i ≠ i := by
-      by_contra! h
-      exact hσ (Equiv.ext h)
-    have hsecond : σ (σ first) ≠ σ first := fun he ↦ hfirst (σ.injective he)
-    have hprod := smoothDensity_product_bound_two (s := Finset.univ)
-      (f := fun i q ↦ H q (σ i) i) (fun i _ ↦ hH (σ i) i) (Finset.mem_univ first)
-      (Finset.mem_univ (σ first)) hfirst (hoff _ _ hfirst) (hoff _ _ hsecond)
-    simpa [term, correction, hσ, zsmul_eq_mul] using
-      hprod.const_mul_left (↑(Equiv.Perm.sign σ : ℤ) : ℝ)
-
-theorem smoothDensity_adjDiag_bound [Fintype ι] [DecidableEq ι] {H : A → Matrix ι ι ℝ}
-    {diag : A → ι → ℝ} (hH : ∀ i k, (fun q ↦ H q i k) =O[l] fun _ ↦ (1 : ℝ))
-    (hdiag : ∀ i, (fun q ↦ diag q i) =O[l] fun _ ↦ (1 : ℝ))
-    (hd : ∀ i, (fun q ↦ H q i i - diag q i) =O[l] fun q ↦ scale q ^ 2)
-    (hoff : ∀ i k, i ≠ k → (fun q ↦ H q i k) =O[l] scale) (row : ι) :
-    (fun q ↦ (H q).adjugate row row - ∏ i ∈ Finset.univ.erase row, diag q i) =O[l]
-      fun q ↦ scale q ^ 2 := by
-  let part (q : A) := (H q).updateRow row (Pi.single row 1)
-  let diag' (q : A) (i : ι) := if i = row then 1 else diag q i
-  have hp (i k : ι) : (fun q ↦ part q i k) =O[l] fun _ ↦ (1 : ℝ) := by
-    by_cases hi : i = row
-    · subst i
-      simpa only [part, Matrix.updateRow_self] using isBigO_const_one ℝ ((Pi.single row (1 : ℝ) : ι → ℝ) k) l
-    · simpa only [part, Matrix.updateRow_ne hi] using hH i k
-  have hpdiag (i : ι) : (fun q ↦ diag' q i) =O[l] fun _ ↦ (1 : ℝ) := by
-    by_cases hi : i = row
-    · simpa only [diag', hi, if_true] using isBigO_const_one ℝ (1 : ℝ) l
-    · simpa only [diag', hi, if_false] using hdiag i
-  have hpd (i : ι) : (fun q ↦ part q i i - diag' q i) =O[l] fun q ↦ scale q ^ 2 := by
-    by_cases hi : i = row
-    · subst i
-      simpa [part, diag'] using (isBigO_zero (fun q ↦ scale q ^ 2) l)
-    · simpa only [part, Matrix.updateRow_ne hi, diag', hi, if_false] using hd i
-  have hpoff (i k : ι) (hik : i ≠ k) : (fun q ↦ part q i k) =O[l] scale := by
-    by_cases hi : i = row
-    · subst i
-      simpa [part, Pi.single_eq_of_ne (Ne.symm hik)] using (isBigO_zero scale l)
-    · simpa only [part, Matrix.updateRow_ne hi] using hoff i k hik
-  apply (smoothDensity_det_bound hp hpdiag hpd hpoff).congr_left
-  intro q
-  have hprod : ∏ i, diag' q i = ∏ i ∈ Finset.univ.erase row, diag q i := by
-    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ row)]
-    simp only [diag', if_pos rfl, one_mul]
-    apply Finset.prod_congr rfl
-    intro i hi
-    rw [if_neg (Finset.ne_of_mem_erase hi)]
-  rw [Matrix.adjugate_apply, ← hprod]
-
-theorem smoothDensity_adjOff_bound [Fintype ι] [DecidableEq ι] {H : A → Matrix ι ι ℝ}
-    {same : ι → ι → Prop} [DecidableRel same]
-    (hH : ∀ i k, (fun q ↦ H q i k) =O[l] fun _ ↦ (1 : ℝ))
-    (hoff : ∀ i k, i ≠ k → (fun q ↦ H q i k) =O[l] scale)
-    (hoff' : ∀ i k, i ≠ k → same i k → (fun q ↦ H q i k) =O[l] fun q ↦ scale q ^ 2)
-    {row col : ι} (hne : row ≠ col) :
-    (fun q ↦ (H q).adjugate row col) =O[l] (fun q ↦ if same row col then scale q ^ 2 else scale q) := by
-  classical
-  let part (q : A) := (H q).updateRow col (Pi.single row 1)
-  let term (σ : Equiv.Perm ι) (q : A) := ∏ i, part q (σ i) i
-  have hEq : (fun q ↦ (H q).adjugate row col) =
-      fun q ↦ ∑ σ, (Equiv.Perm.sign σ : ℤ) • term σ q := by
-    funext q
-    rw [Matrix.adjugate_apply, Matrix.det_apply]
-    rfl
-  rw [hEq, show (fun q ↦ ∑ σ, (Equiv.Perm.sign σ : ℤ) • term σ q) =
-    ∑ σ, (fun q ↦ (Equiv.Perm.sign σ : ℤ) • term σ q) from by funext q; simp]
-  apply IsBigO.sum
-  intro σ _
-  have hterm : term σ =O[l] fun q ↦ if same row col then scale q ^ 2 else scale q := by
-    by_cases hσ : σ row = col
-    swap
-    · have hzero (q : A) : part q (σ (σ.symm col)) (σ.symm col) = 0 := by
-        rw [σ.apply_symm_apply]
-        have hne' : σ.symm col ≠ row := fun h ↦ hσ ((congrArg σ h).symm.trans (σ.apply_symm_apply col))
-        simp only [part, Matrix.updateRow_self, Pi.single_eq_of_ne hne']
-      have heq : term σ = 0 := by
-        funext q
-        exact Finset.prod_eq_zero (Finset.mem_univ (σ.symm col)) (hzero q)
-      rw [heq]
-      exact isBigO_zero _ _
-    let f := fun i q ↦ part q (σ i) i
-    have hf (i : ι) (_ : i ∈ Finset.univ) : f i =O[l] fun _ ↦ (1 : ℝ) := by
-      by_cases hi : σ i = col
-      · simpa only [f, part, hi, Matrix.updateRow_self] using
-          isBigO_const_one ℝ ((Pi.single row (1 : ℝ) : ι → ℝ) i) l
-      · simpa only [f, part, Matrix.updateRow_ne hi] using hH (σ i) i
-    have hσcol : σ col ≠ col := fun he ↦ hne (σ.injective (hσ.trans he.symm))
-    have hcol : f col =O[l] scale := by
-      simpa only [f, part, Matrix.updateRow_ne hσcol] using hoff (σ col) col hσcol
-    by_cases hsame : same row col
-    · simp only [hsame, if_true]
-      by_cases hσ' : σ col = row
-      · have hcol' : f col =O[l] fun q ↦ scale q ^ 2 := by
-          simpa only [f, part, hσ', Matrix.updateRow_ne hne] using hoff' row col hne hsame
-        exact smoothDensity_product_bound hf (Finset.mem_univ col) hcol'
-      · let second := σ.symm row
-        have hsec : σ second = row := σ.apply_symm_apply row
-        have hsec_col : second ≠ col := fun he ↦ hσ' ((congrArg σ he).symm.trans hsec)
-        have hsec_off : σ second ≠ second := fun he ↦ hne (by
-          have hs' : second = row := he.symm.trans hsec
-          simpa only [hs', hσ] using hsec.symm)
-        have hsec' : f second =O[l] scale := by
-          simpa only [f, part, Matrix.updateRow_ne (hsec ▸ hne)] using hoff (σ second) second hsec_off
-        exact smoothDensity_product_bound_two hf (Finset.mem_univ col) (Finset.mem_univ second)
-          hsec_col hcol hsec'
-    · simpa only [hsame, if_false] using smoothDensity_product_bound hf (Finset.mem_univ col) hcol
-  simpa only [zsmul_eq_mul] using hterm.const_mul_left (↑(Equiv.Perm.sign σ : ℤ) : ℝ)
-
-end
-
-section
-open Asymptotics
-
-variable {F : Type*} {l : Filter F} {x a : F → ℝ} {H : F → Matrix (Fin 4) (Fin 4) ℝ}
-
-theorem smoothDensity_scaled_det_bound {lower upper : ℝ} (hlower : 0 < lower)
-    (ha : ∀ᶠ q in l, lower ≤ a q ∧ a q ≤ upper) (hx : Tendsto x l (𝓝 0))
-    (hH : ∀ i k, (fun q ↦ H q i k - Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then a q else 1) i k)
-      =O[l] (fun q ↦ if (i.val < 2 ↔ k.val < 2) then x q ^ 2 else x q)) :
-    (∀ᶠ q in l, 0 < (H q).det) ∧
-    ∀ i k, (fun q ↦ (H q).adjugate i k / Real.sqrt (H q).det -
-      Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then 1 else a q) i k)
-      =O[l] (fun q ↦ if (i.val < 2 ↔ k.val < 2) then x q ^ 2 else x q) := by
-  classical
-  let diag (q : F) (i : Fin 4) := if i.val < 2 then a q else 1
-  let dual (q : F) (i : Fin 4) := if i.val < 2 then 1 else a q
-  let square (q : F) := x q ^ 2
-  let sqdet (q : F) := Real.sqrt (H q).det
-  have hb : (fun q ↦ a q) =O[l] (fun _ ↦ (1 : ℝ)) := by
-    refine IsBigO.of_bound upper ?_
-    filter_upwards [ha] with q hq
-    simpa only [Real.norm_eq_abs, abs_of_nonneg (hlower.le.trans hq.1), norm_one, mul_one] using hq.2
-  have hdiag (i : Fin 4) : (fun q ↦ diag q i) =O[l] fun _ ↦ (1 : ℝ) := by
-    by_cases hi : i.val < 2 <;> simp only [diag, hi, if_true, if_false]
-    · exact hb
-    · exact isBigO_refl _ _
-  have hdual (i : Fin 4) : (fun q ↦ dual q i) =O[l] fun _ ↦ (1 : ℝ) := by
-    by_cases hi : i.val < 2 <;> simp only [dual, hi, if_true, if_false]
-    · exact isBigO_refl _ _
-    · exact hb
-  have hx₂ : Tendsto square l (𝓝 0) := by simpa only [zero_pow (by decide : 2 ≠ 0)] using hx.pow 2
-  have hsq_x : square =O[l] x := by
-    refine IsBigO.of_bound 1 ?_
-    filter_upwards [(tendsto_order.mp hx.norm).2 1 (by simp)] with q hq
-    have hq' : ‖x q‖ ≤ 1 := hq.le
-    simpa only [square, norm_pow, pow_two, norm_mul, one_mul] using
-      mul_le_mul_of_nonneg_right hq' (norm_nonneg (x q))
-  have hd (i : Fin 4) : (fun q ↦ H q i i - diag q i) =O[l] square := by
-    simpa only [diag, Matrix.diagonal_apply_eq, iff_self, if_true] using hH i i
-  have hoff (i k : Fin 4) (hne : i ≠ k) : (fun q ↦ H q i k) =O[l] x := by
-    have hh := hH i k
-    rw [show (fun q ↦ H q i k - Matrix.diagonal (diag q) i k) = (fun q ↦ H q i k) from
-      funext fun q ↦ by rw [Matrix.diagonal_apply_ne _ hne, sub_zero]] at hh
-    by_cases hsame : i.val < 2 ↔ k.val < 2
-    · exact (show (fun q ↦ H q i k) =O[l] square from by simpa [square, hsame] using hh).trans hsq_x
-    · simpa only [hsame, if_false] using hh
-  have hoff' (i k : Fin 4) (hne : i ≠ k) (hsame : i.val < 2 ↔ k.val < 2) :
-      (fun q ↦ H q i k) =O[l] square := by
-    simpa only [square, Matrix.diagonal_apply_ne _ hne, sub_zero, hsame, if_true] using hH i k
-  have hentries (i k : Fin 4) : (fun q ↦ H q i k) =O[l] fun _ ↦ (1 : ℝ) := by
-    by_cases h : i = k
-    · subst k
-      exact (((hd i).trans (hx₂.isBigO_one ℝ)).add (hdiag i)).congr_left fun q ↦ sub_add_cancel _ _
-    · exact (hoff i k h).trans (hx.isBigO_one ℝ)
-  have hdet : (fun q ↦ (H q).det - a q ^ 2) =O[l] square := by
-    have heq (q : F) : ∏ i, diag q i = a q ^ 2 := by
-      simp only [Fin.prod_univ_four, diag]; norm_num; ring
-    simpa only [heq] using smoothDensity_det_bound (scale := x) hentries hdiag hd hoff
-  have hδ := (tendsto_order.mp (hdet.trans_tendsto hx₂).norm).2
-    (lower ^ 2 / 2) (by positivity)
-  have hdetlow : ∀ᶠ q in l, lower ^ 2 / 2 ≤ (H q).det := by
-    filter_upwards [ha, hδ] with q hq hqδ
-    rw [Real.norm_eq_abs, abs_lt] at hqδ
-    nlinarith [mul_nonneg (sub_nonneg.mpr hq.1) (add_nonneg hlower.le (hlower.le.trans hq.1))]
-  have hpos : ∀ᶠ q in l, 0 < (H q).det :=
-    hdetlow.mono fun q hq ↦ lt_of_lt_of_le (by positivity) hq
-  have hinv : (fun q ↦ (sqdet q)⁻¹) =O[l] (fun _ ↦ (1 : ℝ)) := by
-    refine IsBigO.of_bound (2 / lower) ?_
-    filter_upwards [hdetlow] with q hq
-    have hsq : lower / 2 ≤ sqdet q := by
-      change lower / 2 ≤ Real.sqrt (H q).det
-      apply Real.le_sqrt (by positivity) (le_trans (by positivity : (0 : ℝ) ≤ lower ^ 2 / 2) hq) |>.mpr
-      nlinarith [sq_nonneg lower]
-    rw [Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _)), norm_one, mul_one]
-    simpa [one_div] using (one_div_le_one_div_of_le (by positivity : (0 : ℝ) < lower / 2) hsq)
-  have hroot : (fun q ↦ sqdet q - a q) =O[l] square := by
-    obtain ⟨bound, hbnd, hbnd'⟩ := hdet.exists_pos
-    refine IsBigO.of_bound (bound / lower) ?_
-    filter_upwards [hbnd'.bound, ha, hpos] with q hm hqa hq
-    have hss : sqdet q ^ 2 = (H q).det := Real.sq_sqrt hq.le
-    have hp : 0 < sqdet q + a q := add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) (hlower.trans_le hqa.1)
-    have heq : (sqdet q - a q) * (sqdet q + a q) = (H q).det - a q ^ 2 := by nlinarith only [hss]
-    rw [← heq, norm_mul, Real.norm_eq_abs (sqdet q + a q), abs_of_pos hp] at hm
-    have hle : lower ≤ sqdet q + a q := by linarith [Real.sqrt_nonneg (H q).det, hqa.1]
-    rw [div_mul_eq_mul_div, le_div_iff₀ hlower]
-    exact (mul_le_mul_of_nonneg_left hle (norm_nonneg _)).trans hm
-  refine ⟨hpos, fun i k ↦ ?_⟩
-  by_cases hne : i = k
-  · subst k
-    simp only [Matrix.diagonal_apply_eq, iff_self, if_true]
-    have hcof (q : F) : ∏ k ∈ Finset.univ.erase i, diag q k = dual q i * a q := by
-      rw [← Finset.filter_ne', Finset.prod_filter, Fin.prod_univ_four]
-      fin_cases i <;> norm_num [diag, dual] <;> ring
-    have hcof' : (fun q ↦ (H q).adjugate i i - dual q i * a q) =O[l] square := by
-      simpa only [hcof] using smoothDensity_adjDiag_bound (scale := x) hentries hdiag hd hoff i
-    have hh := (hdual i).mul hroot
-    simp only [one_mul] at hh
-    have herr := hcof'.sub hh
-    have hm := herr.mul hinv
-    simp only [mul_one] at hm
-    refine hm.congr' ?_ (EventuallyEq.rfl)
-    filter_upwards [hpos] with q hq
-    have hroot_ne : sqdet q ≠ 0 := (Real.sqrt_pos.2 hq).ne'
-    change (_ - _ - _) * (sqdet q)⁻¹ = _ / sqdet q - dual q i
-    field_simp
-    ring
-  · rw [show (fun q ↦ (H q).adjugate i k / sqdet q -
-      Matrix.diagonal (dual q) i k) = (fun q ↦ (H q).adjugate i k * (sqdet q)⁻¹) from
-        funext fun q ↦ by rw [Matrix.diagonal_apply_ne _ hne, sub_zero, div_eq_mul_inv]]
-    have herr := smoothDensity_adjOff_bound (scale := x) (same := fun i k : Fin 4 ↦ i.val < 2 ↔ k.val < 2)
-      hentries hoff hoff' hne
-    simpa only [mul_one] using herr.mul hinv
-
-theorem smoothDensity_scaled_inverse (H : Matrix (Fin 4) (Fin 4) ℝ) {x : ℝ}
-    (hx : 0 < x) (hH : 0 < H.det) (i k : Fin 4) :
-    let d : Fin 4 → ℝ := fun i ↦ if i.val < 2 then 1 else x
-    let G := Matrix.diagonal d * H * Matrix.diagonal d
-    Real.sqrt G.det * G⁻¹ i k = (x ^ 2 / (d i * d k)) * (H.adjugate i k / Real.sqrt H.det) := by
-  classical
-  let d : Fin 4 → ℝ := fun i ↦ if i.val < 2 then 1 else x
-  let G := Matrix.diagonal d * H * Matrix.diagonal d
-  have hd (i : Fin 4) : d i ≠ 0 := by
-    by_cases hi : i.val < 2
-    · exact (if_pos hi).trans_ne one_ne_zero
-    · exact (if_neg hi).trans_ne hx.ne'
-  have hdprod : ∏ i, d i = x ^ 2 := by simp only [Fin.prod_univ_four, d]; norm_num; ring
-  have hdet : G.det = (x ^ 2) ^ 2 * H.det := by
-    simp only [G, Matrix.det_mul, Matrix.det_diagonal, hdprod]; ring
-  have hsqrt : Real.sqrt G.det = x ^ 2 * Real.sqrt H.det := by
-    rw [hdet, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (sq_nonneg x)]
-  have hp := (Real.sqrt_pos.mpr hH).ne'
-  let unit : (Fin 4 → ℝ)ˣ := MulEquiv.piUnits.symm (fun i ↦ Units.mk0 (d i) (hd i))
-  have hdi : Ring.inverse d = (fun i ↦ (d i)⁻¹) := by
-    rw [show d = (unit : Fin 4 → ℝ) from rfl, Ring.inverse_unit]
-    rfl
-  change Real.sqrt G.det * G⁻¹ i k = _
-  rw [hsqrt, show G = Matrix.diagonal d * H * Matrix.diagonal d from rfl,
-    Matrix.mul_inv_rev, Matrix.mul_inv_rev, Matrix.inv_diagonal, hdi, Matrix.diagonal_mul,
-    Matrix.mul_diagonal, Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv,
-    show H.det⁻¹ = (Real.sqrt H.det ^ 2)⁻¹ from congrArg Inv.inv (Real.sq_sqrt hH.le).symm]
-  field_simp [hd, hp] <;> ring
-
-end
-
-def smoothDensity_near (Ω : Set ℂ) (radius : ℝ) : Filter NormalTubeCylinder :=
-  comap (fun q : NormalTubeCylinder ↦ q 2) atTop ⊓ 𝓟 (poincareTubeShell Ω radius)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_ellAt (D : PoincareTubeCoordinates K j Ω) (q : NormalTubeCylinder) : ℝ :=
-  D.ell (normalTubeCylinderProjection q).1 (q 2)
-
-theorem smoothDensity_tendsto_depth (Ω : Set ℂ) (radius : ℝ) :
-    Tendsto (fun q : NormalTubeCylinder ↦ q 2) (smoothDensity_near Ω radius) atTop :=
-  (tendsto_comap).mono_left inf_le_left
-
-theorem smoothDensity_eventually_shell (Ω : Set ℂ) (radius : ℝ) :
-    ∀ᶠ q in smoothDensity_near Ω radius, q ∈ poincareTubeShell Ω radius :=
-  Filter.Eventually.filter_mono inf_le_right (eventually_principal.mpr fun _ hq ↦ hq)
-
-theorem smoothDensity_near_shrink {radius : ℝ} (hr : 0 < radius) {Q : NormalTubeCylinder → Prop}
-    (hQ : ∀ᶠ q in smoothDensity_near Ω radius, Q q) :
-    ∃ smaller : ℝ, 0 < smaller ∧ smaller ≤ radius ∧ ∀ q ∈ poincareTubeShell Ω smaller, Q q := by
-  obtain ⟨s, hs, u, hu, hsu⟩ := mem_inf_iff_superset.mp hQ
-  obtain ⟨t, ht, hts⟩ := mem_comap.mp hs
-  obtain ⟨cutoff, hcutoff⟩ := eventually_atTop.mp ht
-  refine ⟨min radius (Real.exp (-cutoff)), lt_min hr (Real.exp_pos _), min_le_left _ _, fun q hq ↦ ?_⟩
-  exact hsu ⟨hts (hcutoff _ (smoothDensity_shell_depth (min_le_right _ _) hq).le),
-    hu ⟨hq.1, hq.2.1, hq.2.2.trans_le (min_le_left _ _)⟩⟩
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_ell_near (D : PoincareTubeCoordinates K j Ω) (radius : ℝ) :
-    Tendsto (smoothDensity_ellAt D) (smoothDensity_near Ω radius) atTop ∧
-    (∀ᶠ q in smoothDensity_near Ω radius,
-      1 ≤ smoothDensity_ellAt D q ∧
-      ‖(normalTubeCylinderProjection q).2‖ ≤ ((smoothDensity_ellAt D q)⁻¹) ^ 4) := by
-  obtain ⟨threshold, hthreshold⟩ := D.ell_bounds
-  have ht := smoothDensity_tendsto_depth Ω radius
-  have hmem := smoothDensity_eventually_shell Ω radius
-  have hdepth (c : ℝ) := ht.eventually (eventually_ge_atTop (max threshold c))
-  have hbounds : ∀ᶠ q in smoothDensity_near Ω radius,
-      1 ≤ q 2 ∧ q 2 ≤ smoothDensity_ellAt D q ∧ smoothDensity_ellAt D q ≤ 3 * q 2 := by
-    filter_upwards [hmem, hdepth 1] with q hq hc
-    exact ⟨(le_max_right _ _).trans hc, hthreshold _ hq.1.1 (q 2) ((le_max_left _ _).trans hc)⟩
-  refine ⟨tendsto_atTop.mpr fun c ↦ ?_, ?_⟩
-  · filter_upwards [hbounds, ht.eventually (eventually_ge_atTop c)] with q hl hc
-    exact hc.trans hl.2.1
-  · have hsmall := (tendsto_order.mp ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 4).comp ht)).2
-      ((1 : ℝ) / 81) (by norm_num)
-    filter_upwards [hbounds, hsmall] with q hq hs
-    let ell := smoothDensity_ellAt D q
-    have help : 1 ≤ ell := hq.1.trans hq.2.1
-    have hpos : 0 < ell := zero_lt_one.trans_le help
-    refine ⟨help, ?_⟩
-    rw [smoothDensity_projection_norm, inv_pow, ← one_div, le_div_iff₀ (pow_pos hpos 4)]
-    have hp : ell ^ 4 ≤ (3 * q 2) ^ 4 := pow_le_pow_left₀ hpos.le hq.2.2 4
-    calc
-      Real.exp (-q 2) * ell ^ 4 ≤ Real.exp (-q 2) * (3 * q 2) ^ 4 :=
-        mul_le_mul_of_nonneg_left hp (Real.exp_nonneg _)
-      _ ≤ 1 := by
-        change (q 2) ^ 4 * Real.exp (-(q 2)) < 1 / 81 at hs
-        rw [mul_pow]
-        nlinarith only [hs]
-
-theorem smoothDensity_dot_abs (v w : ℂ) : |smoothDensity_complexDot v w| ≤ 2 * ‖v‖ * ‖w‖ := by
-  unfold smoothDensity_complexDot
-  refine (abs_add_le _ _).trans ?_
-  simp only [abs_mul]
-  have hre := mul_le_mul (Complex.abs_re_le_norm v) (Complex.abs_re_le_norm w) (abs_nonneg _) (norm_nonneg _)
-  have him := mul_le_mul (Complex.abs_im_le_norm v) (Complex.abs_im_le_norm w) (abs_nonneg _) (norm_nonneg _)
-  linarith
-
-noncomputable def smoothDensity_normalFrame : Fin 4 → ℂ := ![0, 0, 1, Complex.I]
-
-theorem smoothDensity_normalFrame_abs (index : Fin 4) :
-    ‖smoothDensity_normalFrame index‖ ≤ 1 := by
-  fin_cases index <;> simp [smoothDensity_normalFrame]
-
-theorem smoothDensity_normalFrame_dot (i k : Fin 4) :
-    smoothDensity_complexDot (smoothDensity_normalFrame i) (smoothDensity_normalFrame k) =
-      Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then (0 : ℝ) else 1) i k := by
-  fin_cases i <;> fin_cases k <;> norm_num [smoothDensity_complexDot, smoothDensity_normalFrame, Matrix.diagonal]
-
-theorem smoothDensity_singular_bound {x L : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) (hL : 1 ≤ L)
-    {coef : Fin 4 → ℂ}
-    (hcoef : ∀ i, if i.val < 2 then ‖coef i‖ ≤ 2 * L * x
-      else ‖coef i - smoothDensity_normalFrame i‖ ≤ 4 * L * x ^ 2)
-    (i k : Fin 4) :
-    |smoothDensity_complexDot (coef i) (coef k) -
-        smoothDensity_complexDot (smoothDensity_normalFrame i) (smoothDensity_normalFrame k)| ≤
-      if (i.val < 2 ↔ k.val < 2) then 64 * (L + 1) ^ 2 * x ^ 2 else 64 * (L + 1) ^ 2 * x := by
-  have hL0 : 0 ≤ L := zero_le_one.trans hL
-  have hsmall : x ^ 2 ≤ 1 := by nlinarith only [hx.le, hx1, mul_nonneg hx.le (sub_nonneg.mpr hx1)]
-  have htan (index : Fin 4) (hi : index.val < 2) : ‖coef index‖ ≤ 2 * L * x :=
-    by simpa only [hi, if_true] using hcoef index
-  have hnorm (index : Fin 4) (hi : ¬index.val < 2) : ‖coef index - smoothDensity_normalFrame index‖ ≤ 4 * L * x ^ 2 :=
-    by simpa only [hi, if_false] using hcoef index
-  have hbounded (index : Fin 4) (hi : ¬index.val < 2) : ‖coef index‖ ≤ 4 * L + 1 := by
-    calc
-      _ = ‖coef index - smoothDensity_normalFrame index + smoothDensity_normalFrame index‖ := by rw [sub_add_cancel]
-      _ ≤ _ := (norm_add_le _ _).trans (add_le_add
-        ((hnorm index hi).trans (by nlinarith only [mul_le_mul_of_nonneg_left hsmall hL0]))
-        (smoothDensity_normalFrame_abs _))
-  have hzero (index : Fin 4) (hi : index.val < 2) : smoothDensity_normalFrame index = 0 := by
-    fin_cases index <;> first | rfl | (norm_num at hi)
-  have hprod {first second : ℂ} {A B : ℝ} (hA : ‖first‖ ≤ A) (hB : ‖second‖ ≤ B)
-      (_hB0 : 0 ≤ B) : |smoothDensity_complexDot first second| ≤ 2 * A * B := by
-    have : 0 ≤ A := (norm_nonneg _).trans hA
-    exact (smoothDensity_dot_abs _ _).trans (by gcongr)
-  by_cases hi : i.val < 2 <;> by_cases hk : k.val < 2
-  · simp only [hi, hk, iff_self, if_true, hzero i hi, hzero k hk]
-    simp only [show smoothDensity_complexDot 0 0 = 0 by simp [smoothDensity_complexDot], sub_zero]
-    refine (hprod (htan i hi) (htan k hk) (by positivity)).trans ?_
-    nlinarith only [mul_nonneg (sq_nonneg x) hL0, sq_nonneg x, mul_nonneg (sq_nonneg L) (sq_nonneg x)]
-  · simp only [hi, hk, iff_false, not_true_eq_false, if_false, hzero i hi]
-    change |smoothDensity_complexDot (coef i) (coef k) - (0 * _ + 0 * _)| ≤ _
-    rw [zero_mul, zero_mul, zero_add, sub_zero]
-    refine (hprod (htan i hi) (hbounded k hk) (by positivity)).trans ?_
-    nlinarith only [mul_nonneg (sq_nonneg L) hx.le, mul_nonneg hL0 hx.le, hx.le]
-  · simp only [hi, hk, false_iff, not_true_eq_false, if_false, hzero k hk]
-    change |smoothDensity_complexDot (coef i) (coef k) - (_ * 0 + _ * 0)| ≤ _
-    rw [mul_zero, mul_zero, zero_add, sub_zero]
-    refine (hprod (hbounded i hi) (htan k hk) (by positivity)).trans ?_
-    nlinarith only [mul_nonneg (sq_nonneg L) hx.le, mul_nonneg hL0 hx.le, hx.le]
-  · simp only [hi, hk, iff_self, if_true]
-    have heq : smoothDensity_complexDot (coef i) (coef k) -
-        smoothDensity_complexDot (smoothDensity_normalFrame i) (smoothDensity_normalFrame k) =
-      smoothDensity_complexDot (coef i - smoothDensity_normalFrame i) (coef k) +
-        smoothDensity_complexDot (smoothDensity_normalFrame i) (coef k - smoothDensity_normalFrame k) := by
-      simp only [smoothDensity_complexDot, Complex.sub_re, Complex.sub_im]
-      ring
-    rw [heq]
-    refine (abs_add_le _ _).trans ((add_le_add
-      (hprod (hnorm i hi) (hbounded k hk) (by positivity))
-      (hprod (smoothDensity_normalFrame_abs i) (hnorm k hk) (by positivity))).trans ?_)
-    nlinarith only [mul_nonneg (sq_nonneg L) (sq_nonneg x), mul_nonneg hL0 (sq_nonneg x), sq_nonneg x]
-
-theorem smoothDensity_height_scalar {ell T rho L : ℝ} (hell : 1 ≤ ell) (hellL : 2 * L ≤ ell)
-    (hL : 0 ≤ L) (hrho : 0 ≤ rho) (hrho1 : rho ≤ 1) (hT : |T - ell| ≤ L * rho) :
-    0 < T ∧ T⁻¹ ≤ 2 * ell⁻¹ ∧ |ell / T - 1| ≤ 2 * L * rho * ell⁻¹ ∧
-      |T⁻¹ - ell⁻¹| ≤ 2 * L * rho * (ell⁻¹)^2 := by
-  have hep : 0 < ell := zero_lt_one.trans_le hell
-  have hlo : ell / 2 ≤ T := by
-    have hd := (abs_le.mp hT).1
-    nlinarith only [hd, mul_le_mul_of_nonneg_left hrho1 hL, hellL]
-  have hp : 0 < T := (half_pos hep).trans_le hlo
-  have ht1 : T⁻¹ ≤ 2 * ell⁻¹ := by
-    have := inv_le_inv₀ hp (half_pos hep) |>.mpr hlo
-    rw [inv_div] at this
-    rwa [div_eq_mul_inv] at this
-  have heq : ell / T - 1 = -(T - ell) * T⁻¹ := by
-    field_simp [hp.ne']; ring
-  have he := calc
-    |ell / T - 1| = |T - ell| * T⁻¹ := by rw [heq, abs_mul, abs_neg, abs_of_pos (inv_pos.mpr hp)]
-    _ ≤ (L * rho) * (2 * ell⁻¹) := mul_le_mul hT ht1 (inv_nonneg.mpr hp.le) (mul_nonneg hL hrho)
-    _ = 2 * L * rho * ell⁻¹ := by ring
-  refine ⟨hp, ht1, he, ?_⟩
-  have heq' : T⁻¹ - ell⁻¹ = ell⁻¹ * (ell / T - 1) := by field_simp [hp.ne', hep.ne']
-  rw [heq', abs_mul, abs_of_pos (inv_pos.mpr hep)]
-  calc
-    _ ≤ ell⁻¹ * (2 * L * rho * ell⁻¹) := mul_le_mul_of_nonneg_left he (inv_nonneg.mpr hep.le)
-    _ = _ := by ring
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-noncomputable def smoothDensity_normalizedMetric (D : PoincareTubeCoordinates K j Ω) (q : NormalTubeCylinder) :
-    Matrix (Fin 4) (Fin 4) ℝ :=
-  let d := Matrix.diagonal fun i : Fin 4 ↦ if i.val < 2 then 1 else smoothDensity_ellAt D q
-  d * D.shellMetric q * d
-
-noncomputable def smoothDensity_logFrame (q : NormalTubeCylinder) : Fin 4 → ℂ × ℂ :=
-  ![(1, 0), (Complex.I, 0), (0, (normalTubeCylinderProjection q).2),
-    (0, (normalTubeCylinderProjection q).2 * Complex.I)]
-
-theorem smoothDensity_logFrame_norm (q : NormalTubeCylinder) (i : Fin 4) :
-    ‖smoothDensity_logFrame q i‖ = if i.val < 2 then 1 else ‖(normalTubeCylinderProjection q).2‖ := by
-  fin_cases i <;> norm_num [smoothDensity_logFrame, Prod.norm_def, norm_mul]
-
-theorem smoothDensity_logFrame_tan (q : NormalTubeCylinder) (i : Fin 4) (hi : i.val < 2) :
-    (smoothDensity_logFrame q i).2 = 0 := by
-  fin_cases i <;> first | rfl | (norm_num at hi)
-
-theorem smoothDensity_logFrame_normDiv (q : NormalTubeCylinder) (i : Fin 4) :
-    (smoothDensity_logFrame q i).2 / (normalTubeCylinderProjection q).2 = smoothDensity_normalFrame i := by
-  have hne : (normalTubeCylinderProjection q).2 ≠ 0 := by
-    apply norm_pos_iff.mp
-    rw [smoothDensity_projection_norm]
-    exact Real.exp_pos _
-  fin_cases i <;> simp [smoothDensity_logFrame, smoothDensity_normalFrame, hne, mul_div_cancel_left₀]
-
-theorem smoothDensity_logFrame_tanDot (q : NormalTubeCylinder) (i k : Fin 4) (hi : i.val < 2)
-    (hk : k.val < 2) :
-    (star (smoothDensity_logFrame q i).1 * (smoothDensity_logFrame q k).1).re = if i = k then 1 else 0 := by
-  fin_cases i <;> fin_cases k <;> (try norm_num at hi) <;> (try norm_num at hk) <;>
-    norm_num [smoothDensity_logFrame, Complex.star_def, Complex.mul_re]
-
-theorem smoothDensity_bilin_block_bound {q : NormalTubeCylinder} {ell rho L a : ℝ}
-    (hell : 1 ≤ ell) (hrho : rho = ‖(normalTubeCylinderProjection q).2‖) (hsmall : rho ≤ (ell⁻¹)^4)
-    (hL : 0 ≤ L) {b base : LinearMap.BilinForm ℝ (ℂ × ℂ)}
-    (hb : ∀ v w, |b v w| ≤ L * ‖v‖ * ‖w‖)
-    (hd : ∀ v w, |b v w - base v w| ≤ L * rho * ‖v‖ * ‖w‖)
-    (hbase : ∀ i k : Fin 4, i.val < 2 → k.val < 2 →
-      base (smoothDensity_logFrame q i) (smoothDensity_logFrame q k) = if i = k then a else 0)
-    (i k : Fin 4) :
-    let v (i : Fin 4) := (if i.val < 2 then 1 else ell) • smoothDensity_logFrame q i
-    |b (v i) (v k) - Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then a else 0) i k| ≤
-      L * (ell⁻¹)^2 := by
-  let v (i : Fin 4) := (if i.val < 2 then 1 else ell) • smoothDensity_logFrame q i
-  let dia := Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then a else 0)
-  have hep : 0 < ell := zero_lt_one.trans_le hell
-  have hx : 0 ≤ ell⁻¹ := inv_nonneg.mpr hep.le
-  have hx1 : ell⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hell
-  have hsquare : (ell⁻¹)^2 ≤ 1 := pow_le_one₀ hx hx1
-  have hsmall' : rho ≤ (ell⁻¹)^2 := hsmall.trans (pow_le_pow_of_le_one hx hx1 (by norm_num))
-  have hv (i : Fin 4) : ‖v i‖ = if i.val < 2 then 1 else ell * rho := by
-    by_cases hi : i.val < 2 <;> simp only [v, norm_smul, smoothDensity_logFrame_norm, hi,
-      if_true, if_false, norm_one, one_mul, Real.norm_of_nonneg hep.le, hrho]
-  have hvn (i : Fin 4) (hi : ¬i.val < 2) : ‖v i‖ ≤ (ell⁻¹)^2 := by
-    rw [hv, if_neg hi]
-    refine (mul_le_mul_of_nonneg_left hsmall hep.le).trans ?_
-    have heq : ell * (ell⁻¹)^4 = (ell⁻¹)^3 := by field_simp
-    rw [heq]
-    exact pow_le_pow_of_le_one hx hx1 (by norm_num)
-  have hvan (i : Fin 4) : ‖v i‖ ≤ 1 := by
-    by_cases hi : i.val < 2
-    · rw [hv, if_pos hi]
-    · exact (hvn i hi).trans hsquare
-  change |b (v i) (v k) - dia i k| ≤ _
-  by_cases hi : i.val < 2 <;> by_cases hk : k.val < 2
-  · have heq : dia i k = base (smoothDensity_logFrame q i) (smoothDensity_logFrame q k) := by
-      rw [hbase i k hi hk]
-      by_cases he : i = k
-      · subst k
-        simp only [dia, Matrix.diagonal_apply_eq, hi, if_true]
-      · rw [if_neg he]
-        exact Matrix.diagonal_apply_ne _ he
-    rw [heq]
-    simp only [v, hi, hk, if_true, one_smul]
-    refine (hd _ _).trans ?_
-    simpa only [smoothDensity_logFrame_norm, hi, hk, if_true, mul_one] using
-      mul_le_mul_of_nonneg_left hsmall' hL
-  · have hne : i ≠ k := fun he ↦ hk (he ▸ hi)
-    rw [show dia i k = 0 from Matrix.diagonal_apply_ne _ hne, sub_zero]
-    refine (hb _ _).trans ?_
-    have hh := mul_le_mul (hvan i) (hvn k hk) (norm_nonneg _) zero_le_one
-    have hh' := mul_le_mul_of_nonneg_left hh hL
-    linarith only [hh']
-  · have hne : i ≠ k := fun he ↦ hi (he.symm ▸ hk)
-    rw [show dia i k = 0 from Matrix.diagonal_apply_ne _ hne, sub_zero]
-    refine (hb _ _).trans ?_
-    have hh := mul_le_mul (hvn i hi) (hvan k) (norm_nonneg _) (sq_nonneg _)
-    have hh' := mul_le_mul_of_nonneg_left hh hL
-    linarith only [hh']
-  · have heq : dia i k = 0 := by
-      by_cases he : i = k
-      · subst k
-        simp only [dia, Matrix.diagonal_apply_eq, hi, if_false]
-      · exact Matrix.diagonal_apply_ne _ he
-    rw [heq, sub_zero]
-    refine (hb _ _).trans ?_
-    have hh := mul_le_mul (hvn i hi) (hvan k) (norm_nonneg _) (sq_nonneg _)
-    have hh' := mul_le_mul_of_nonneg_left hh hL
-    linarith only [hh']
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_normalized_bound (D : PoincareTubeCoordinates K j Ω) {q : NormalTubeCylinder}
-    (hu : (normalTubeCylinderProjection q).1 ∈ Ω) {L : ℝ} (hL : 1 ≤ L)
-    (hell : 1 ≤ smoothDensity_ellAt D q) (hellL : 2 * L ≤ smoothDensity_ellAt D q)
-    (hsmall : ‖(normalTubeCylinderProjection q).2‖ ≤ (smoothDensity_ellAt D q)⁻¹ ^ 4)
-    (hkap : |D.kappa (normalTubeCylinderProjection q).1| ≤ L)
-    (hrg : let p := normalTubeCylinderProjection q
-      ∀ v w : ℂ × ℂ, |smoothDensity_regularForm D p v w| ≤ L * ‖v‖ * ‖w‖ ∧
-        |smoothDensity_curvatureForm D p v w| ≤ L * ‖v‖ * ‖w‖ ∧
-        |smoothDensity_regularForm D p v w - smoothDensity_regularForm D (p.1, 0) v w| ≤ L * ‖p.2‖ * ‖v‖ * ‖w‖ ∧
-        |smoothDensity_curvatureForm D p v w - smoothDensity_curvatureForm D (p.1, 0) v w| ≤ L * ‖p.2‖ * ‖v‖ * ‖w‖)
-    (hh : let p := normalTubeCylinderProjection q
-      ∀ v : ℂ × ℂ, ‖smoothDensity_heightLin D p v - v.2 / p.2‖ ≤ L * ‖v‖)
-    (hT : |smoothDensity_ambientHeight P j (D.point (normalTubeCylinderProjection q)) -
-      smoothDensity_ellAt D q| ≤ L * ‖(normalTubeCylinderProjection q).2‖)
-    (hmetric : let p := normalTubeCylinderProjection q
-      let vel := smoothDensity_logFrame q
-      let T := smoothDensity_ambientHeight P j (D.point p)
-      ∀ i k, D.shellMetric q i k = smoothDensity_regularForm D p (vel i) (vel k) +
-        smoothDensity_complexDot (smoothDensity_heightLin D p (vel i)) (smoothDensity_heightLin D p (vel k)) / T ^ 2 -
-        smoothDensity_curvatureForm D p (vel i) (vel k) / T)
-    (i k : Fin 4) :
-    let a := D.lambda (normalTubeCylinderProjection q).1 - D.kappa (normalTubeCylinderProjection q).1 /
-      smoothDensity_ellAt D q
-    let x := (smoothDensity_ellAt D q)⁻¹
-    |smoothDensity_normalizedMetric D q i k - Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then a else 1) i k| ≤
-      if (i.val < 2 ↔ k.val < 2) then 128 * (L + 1)^2 * x ^ 2 else 128 * (L + 1)^2 * x := by
-  classical
-  let p := normalTubeCylinderProjection q
-  let ell := smoothDensity_ellAt D q
-  let x := ell⁻¹
-  let rho := ‖p.2‖
-  let T := smoothDensity_ambientHeight P j (D.point p)
-  let m (index : Fin 4) := if index.val < 2 then 1 else ell
-  let vel := smoothDensity_logFrame q
-  let v (index : Fin 4) := m index • vel index
-  let hs := smoothDensity_heightLin D p
-  let coef (index : Fin 4) := (m index / T) • hs (vel index)
-  let S := smoothDensity_regularForm D p (v i) (v k)
-  let C := smoothDensity_curvatureForm D p (v i) (v k)
-  let R := smoothDensity_complexDot (coef i) (coef k)
-  let tangent (a : ℝ) := Matrix.diagonal (fun index : Fin 4 ↦ if index.val < 2 then a else 0)
-  let baseMetric := D.lambda p.1
-  let κ₀ := D.kappa p.1
-  have hL₀ : 0 ≤ L := zero_le_one.trans hL
-  have hepos : 0 < ell := zero_lt_one.trans_le hell
-  have hx : 0 < x := inv_pos.mpr hepos
-  have hx1 : x ≤ 1 := inv_le_one_of_one_le₀ hell
-  have hρx : rho ≤ x^2 := hsmall.trans (pow_le_pow_of_le_one hx.le hx1 (by norm_num))
-  have hρ : rho ≤ 1 := hρx.trans (pow_le_one₀ hx.le hx1)
-  obtain ⟨hTpos, hTinv, hratio, hInvErr⟩ := smoothDensity_height_scalar hell hellL hL₀ (norm_nonneg _) hρ hT
-  have hvel (index : Fin 4) : ‖vel index‖ = if index.val < 2 then 1 else rho := smoothDensity_logFrame_norm _ _
-  have hcoef (index : Fin 4) : if index.val < 2 then ‖coef index‖ ≤ 2 * L * x
-      else ‖coef index - smoothDensity_normalFrame index‖ ≤ 4 * L * x ^ 2 := by
-    have he := hh (vel index)
-    change ‖hs (vel index) - (vel index).2 / p.2‖ ≤ L * ‖vel index‖ at he
-    rw [smoothDensity_logFrame_normDiv, hvel] at he
-    by_cases hi : index.val < 2
-    · have hf : smoothDensity_normalFrame index = 0 := by fin_cases index <;> first | rfl | (norm_num at hi)
-      simp only [hi, if_true, hf, sub_zero, mul_one] at he ⊢
-      change ‖(m index / T) • hs (vel index)‖ ≤ _
-      rw [show m index = 1 from if_pos hi]
-      rw [norm_smul, one_div, Real.norm_of_nonneg (inv_nonneg.mpr hTpos.le)]
-      refine (mul_le_mul hTinv he (norm_nonneg _) (by positivity)).trans_eq ?_
-      ring
-    · simp only [hi, if_false] at he ⊢
-      have hc : coef index = (ell / T) • hs (vel index) := by simp only [coef, m, hi, if_false]
-      have hn : 0 ≤ ell / T := div_nonneg hepos.le hTpos.le
-      have htwo : ell / T ≤ 2 := by
-        change T⁻¹ ≤ 2 * ell⁻¹ at hTinv
-        rw [div_eq_mul_inv]
-        refine (mul_le_mul_of_nonneg_left hTinv hepos.le).trans_eq ?_
-        field_simp
-      have heq : coef index - smoothDensity_normalFrame index =
-          (ell / T) • (hs (vel index) - smoothDensity_normalFrame index) +
-          (ell / T - 1) • smoothDensity_normalFrame index := by rw [hc]; module
-      rw [heq]
-      refine (norm_add_le ..).trans ?_
-      rw [norm_smul, norm_smul, Real.norm_of_nonneg hn, Real.norm_eq_abs]
-      refine (add_le_add (mul_le_mul htwo he (norm_nonneg _) zero_le_two)
-        (mul_le_mul hratio (smoothDensity_normalFrame_abs _) (norm_nonneg _) (by positivity))).trans ?_
-      have h₁ := mul_le_mul_of_nonneg_left hρx (by positivity : 0 ≤ 2 * L)
-      have h₂ := mul_le_mul_of_nonneg_left hx1 (by positivity : 0 ≤ 2 * L * rho)
-      nlinarith only [h₁, h₂]
-  have hbase (i k : Fin 4) (hi : i.val < 2) (hk : k.val < 2) :
-      smoothDensity_regularForm D (p.1, 0) (vel i) (vel k) = (if i = k then baseMetric else 0) ∧
-      smoothDensity_curvatureForm D (p.1, 0) (vel i) (vel k) = (if i = k then κ₀ else 0) := by
-    have h₁ := smoothDensity_logFrame_tan q i hi
-    have h₂ := smoothDensity_logFrame_tan q k hk
-    have h₃ : vel i = ((vel i).1, 0) := Prod.ext rfl h₁
-    have h₄ : vel k = ((vel k).1, 0) := Prod.ext rfl h₂
-    have h := smoothDensity_zeroBlocks D hu (vel i).1 (vel k).1
-    rw [smoothDensity_logFrame_tanDot q i k hi hk] at h
-    constructor
-    · calc
-        _ = smoothDensity_regularForm D (p.1, 0) ((vel i).1, 0) ((vel k).1, 0) :=
-          congrArg₂ (fun v w ↦ smoothDensity_regularForm D (p.1, 0) v w) h₃ h₄
-        _ = _ := (smoothDensity_regularBilin_apply K j (D.point (p.1, 0)) _ _).trans
-          (h.1.trans (by
-            by_cases hEq : i = k <;> simp only [baseMetric, hEq, if_true, if_false, mul_one, mul_zero] <;> rfl))
-    · calc
-        _ = smoothDensity_curvatureForm D (p.1, 0) ((vel i).1, 0) ((vel k).1, 0) :=
-          congrArg₂ (fun v w ↦ smoothDensity_curvatureForm D (p.1, 0) v w) h₃ h₄
-        _ = _ := h.2.trans (by
-          by_cases hEq : i = k <;> simp only [κ₀, hEq, if_true, if_false, mul_one, mul_zero] <;> rfl)
-  have hSb : |S - tangent baseMetric i k| ≤ L * x^2 := smoothDensity_bilin_block_bound hell rfl hsmall hL₀
-    (fun v w ↦ (hrg v w).1) (fun v w ↦ (hrg v w).2.2.1) (fun i k hi hk ↦ (hbase i k hi hk).1) i k
-  have hCb : |C - tangent κ₀ i k| ≤ L * x^2 := smoothDensity_bilin_block_bound hell rfl hsmall hL₀
-    (fun v w ↦ (hrg v w).2.1) (fun v w ↦ (hrg v w).2.2.2) (fun i k hi hk ↦ (hbase i k hi hk).2) i k
-  have hC₀ : |tangent κ₀ i k| ≤ L := by
-    by_cases he : i = k
-    · subst k
-      by_cases hi : i.val < 2
-      · simpa only [tangent, Matrix.diagonal_apply_eq, hi, if_true] using hkap
-      · simp only [tangent, Matrix.diagonal_apply_eq, hi, if_false, abs_zero]; exact hL₀
-    · rw [show tangent κ₀ i k = 0 from Matrix.diagonal_apply_ne _ he, abs_zero]
-      exact hL₀
-  have hCE : |C / T - tangent κ₀ i k * x| ≤ (2 * L + 2 * L ^ 2) * x ^ 2 := by
-    have heq : C / T - tangent κ₀ i k * x =
-        (C - tangent κ₀ i k) * T⁻¹ + tangent κ₀ i k * (T⁻¹ - x) := by rw [div_eq_mul_inv]; ring
-    rw [heq]
-    refine (abs_add_le _ _).trans ?_
-    rw [abs_mul, abs_mul, abs_of_nonneg (inv_nonneg.mpr hTpos.le)]
-    have h₁ := mul_le_mul hCb hTinv (inv_nonneg.mpr hTpos.le) (by positivity)
-    have h₂ := mul_le_mul hC₀ hInvErr (abs_nonneg _) hL₀
-    have h₃ := mul_le_mul_of_nonneg_left hx1 (by positivity : 0 ≤ 2 * L * x ^ 2)
-    have h₄ := mul_le_mul_of_nonneg_left hρ (by positivity : 0 ≤ 2 * L ^ 2 * x ^ 2)
-    nlinarith only [h₁, h₂, h₃, h₄]
-  have hsplit : smoothDensity_normalizedMetric D q i k = S + R - C / T := by
-    change (Matrix.diagonal m * D.shellMetric q * Matrix.diagonal m) i k = _
-    have hm : D.shellMetric q i k = smoothDensity_regularForm D p (vel i) (vel k) +
-        smoothDensity_complexDot (hs (vel i)) (hs (vel k)) / T ^ 2 -
-        smoothDensity_curvatureForm D p (vel i) (vel k) / T := hmetric i k
-    rw [Matrix.mul_diagonal, Matrix.diagonal_mul, hm]
-    simp only [S, C, R, v, coef, map_smul, LinearMap.smul_apply, smul_eq_mul]
-    have hdot : smoothDensity_complexDot ((m i / T) • hs (vel i)) ((m k / T) • hs (vel k)) =
-        (m i / T) * (m k / T) * smoothDensity_complexDot (hs (vel i)) (hs (vel k)) := by
-      change smoothDensity_dotBilin _ _ = _
-      simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
-      change _ * (_ * smoothDensity_complexDot (hs (vel i)) (hs (vel k))) = _
-      ring
-    rw [hdot]
-    field_simp [hTpos.ne'] <;> ring
-  have hdiag : Matrix.diagonal (fun index : Fin 4 ↦ if index.val < 2 then baseMetric - κ₀ * x else 1) i k =
-      tangent baseMetric i k - tangent κ₀ i k * x +
-        smoothDensity_complexDot (smoothDensity_normalFrame i) (smoothDensity_normalFrame k) := by
-    rw [smoothDensity_normalFrame_dot]
-    by_cases he : i = k
-    · subst k
-      by_cases hi : i.val < 2 <;>
-        simp only [tangent, Matrix.diagonal_apply_eq, hi, if_true, if_false] <;> ring
-    · simp only [tangent, Matrix.diagonal_apply_ne _ he] <;> ring
-  change |smoothDensity_normalizedMetric D q i k - Matrix.diagonal
-    (fun index : Fin 4 ↦ if index.val < 2 then baseMetric - κ₀ / ell else 1) i k| ≤
-      if (i.val < 2 ↔ k.val < 2) then 128 * (L + 1) ^ 2 * x ^ 2 else 128 * (L + 1) ^ 2 * x
-  rw [show κ₀ / ell = κ₀ * x from div_eq_mul_inv _ _, hsplit, hdiag]
-  let R₀ := smoothDensity_complexDot (smoothDensity_normalFrame i) (smoothDensity_normalFrame k)
-  have heq : S + R - C / T - (tangent baseMetric i k - tangent κ₀ i k * x + R₀) =
-    (S - tangent baseMetric i k) - (C / T - tangent κ₀ i k * x) + (R - R₀) := by ring
-  rw [heq]
-  have htri (first second : ℝ) : |first - second| ≤ |first| + |second| := by
-    simpa only [sub_eq_add_neg, abs_neg] using abs_add_le first (-second)
-  refine (abs_add_le ((S - tangent baseMetric i k) - (C / T - tangent κ₀ i k * x)) (R - R₀)).trans ?_
-  refine (add_le_add (htri (S - tangent baseMetric i k) (C / T - tangent κ₀ i k * x))
-    (le_refl |R - R₀|)).trans ?_
-  have hRb := smoothDensity_singular_bound hx hx1 hL hcoef i k
-  refine (add_le_add (add_le_add hSb hCE) hRb).trans ?_
-  have hnx : x ^ 2 ≤ x := by nlinarith only [hx.le, hx1, mul_nonneg hx.le (sub_nonneg.mpr hx1)]
-  by_cases he : i.val < 2 ↔ k.val < 2
-  · simp only [he, if_true]
-    nlinarith only [sq_nonneg x, mul_nonneg hL₀ (sq_nonneg x), mul_nonneg (sq_nonneg L) (sq_nonneg x)]
-  · simp only [he, if_false]
-    have hh := mul_le_mul_of_nonneg_left hnx (by positivity : 0 ≤ 3 * L + 2 * L ^ 2)
-    nlinarith only [hh, hx.le, mul_nonneg hL₀ hx.le, mul_nonneg (sq_nonneg L) hx.le]
-
-open Asymptotics
-
-theorem smoothDensity_weighted_bound {G H : Matrix (Fin 4) (Fin 4) ℝ} {x a scale : ℝ}
-    (hx : 0 < x) (hdet : 0 < H.det)
-    (hG : G = Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then 1 else x) * H *
-      Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then 1 else x))
-    (i k : Fin 4)
-    (hb : |H.adjugate i k / Real.sqrt H.det -
-        (Matrix.diagonal fun i : Fin 4 ↦ if i.val < 2 then 1 else a) i k| ≤
-        if (i.val < 2 ↔ k.val < 2) then scale * x ^ 2 else scale * x) :
-    |Real.sqrt G.det * G⁻¹ i k - (Matrix.diagonal fun i : Fin 4 ↦ if i.val < 2 then x ^ 2 else a) i k| ≤
-      if i.val < 2 ∧ k.val < 2 then scale * x ^ 4 else scale * x ^ 2 := by
-  classical
-  let d (i : Fin 4) := if i.val < 2 then 1 else x
-  let dual := Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then 1 else a)
-  let target := Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then x ^ 2 else a)
-  let factor := x ^ 2 / (d i * d k)
-  have hentry : Real.sqrt G.det * G⁻¹ i k = factor * (H.adjugate i k / Real.sqrt H.det) := by
-    rw [hG]
-    exact smoothDensity_scaled_inverse H hx hdet i k
-  have hpos (i : Fin 4) : 0 < d i := by by_cases hi : i.val < 2 <;> simp only [d, hi, if_true, if_false, hx, zero_lt_one]
-  have hfac : 0 ≤ factor := div_nonneg (sq_nonneg _) (mul_nonneg (hpos i).le (hpos k).le)
-  have htarget : target i k = factor * dual i k := by
-    by_cases he : i = k
-    · subst k
-      by_cases hi : i.val < 2
-      · simp only [target, dual, Matrix.diagonal_apply_eq, factor, d, hi, if_true, mul_one, div_one]
-      · simp only [target, dual, Matrix.diagonal_apply_eq, factor, d, hi, if_false, ← pow_two,
-          div_self (pow_ne_zero _ hx.ne'), one_mul]
-    · simp only [target, dual, Matrix.diagonal_apply_ne _ he, mul_zero]
-  change |Real.sqrt G.det * G⁻¹ i k - target i k| ≤ _
-  rw [hentry, htarget, ← mul_sub, abs_mul, abs_of_nonneg hfac]
-  refine (mul_le_mul_of_nonneg_left hb hfac).trans ?_
-  by_cases hi : i.val < 2 <;> by_cases hk : k.val < 2 <;>
-    simp only [factor, d, hi, hk, if_true, if_false, and_true, and_false, true_and, false_and,
-      iff_true, iff_false, not_true_eq_false, iff_self, mul_one, one_mul, div_one] <;>
-    field_simp [hx.ne'] <;> first | exact le_rfl | (ring_nf; exact le_rfl)
-
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_undo_normalization (D : PoincareTubeCoordinates K j Ω) {q : NormalTubeCylinder}
-    (hell : 0 < smoothDensity_ellAt D q) :
-    let d := Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then 1 else (smoothDensity_ellAt D q)⁻¹)
-    D.shellMetric q = d * smoothDensity_normalizedMetric D q * d := by
-  classical
-  ext i k
-  simp only [smoothDensity_normalizedMetric, Matrix.mul_diagonal, Matrix.diagonal_mul]
-  by_cases hi : i.val < 2 <;> by_cases hk : k.val < 2 <;>
-    simp only [hi, hk, if_true, if_false, one_mul, mul_one] <;> field_simp [hell.ne'] <;> ring
-
-set_option maxHeartbeats 1000000 in
-omit [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-theorem smoothDensity_uniform_normalized (D : PoincareTubeCoordinates K j Ω) {R : ℝ} (hR : 0 < R) :
-    ∃ radius lower L : ℝ, 0 < radius ∧ radius ≤ R ∧ radius ≤ D.patchRadius ∧
-      (∀ u ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < radius → D.point (u, z) ∈ range C.inclusion) ∧
-      0 < lower ∧ 1 ≤ L ∧ (∀ u ∈ Ω, lower ≤ D.lambda u ∧ |D.kappa u| ≤ L) ∧
-      let l := smoothDensity_near Ω radius
-      let x (q : NormalTubeCylinder) := (smoothDensity_ellAt D q)⁻¹
-      let a (q : NormalTubeCylinder) := D.lambda (normalTubeCylinderProjection q).1 -
-        D.kappa (normalTubeCylinderProjection q).1 / smoothDensity_ellAt D q
-      Tendsto x l (𝓝 0) ∧ (∀ᶠ q in l, 0 < x q ∧ x q ≤ 1) ∧
-      (∀ᶠ q in l, lower / 2 ≤ a q ∧ a q ≤ L + lower / 2) ∧
-      ∀ i k, (fun q ↦ smoothDensity_normalizedMetric D q i k -
-        Matrix.diagonal (fun index : Fin 4 ↦ if index.val < 2 then a q else 1) i k) =O[l]
-        (fun q ↦ if (i.val < 2 ↔ k.val < 2) then x q ^ 2 else x q) := by
-  classical
-  obtain ⟨insideRadius, hinsideRadius, _, hinside⟩ := smoothDensity_small_product D
-  obtain ⟨logRadius, Llog, hlogRadius, _, hLlog, hlog⟩ := D.logDeriv_bounded
-  obtain ⟨expRadius, Lexp, hexpRadius, _, hLexp, hexp⟩ := D.height_expansion
-  obtain ⟨lower, hlower, hlam⟩ := smoothDensity_lambda_lower D
-  obtain ⟨Lkap, _, hkap⟩ := smoothDensity_kappa_bounded D
-  let cap := min R (min insideRadius (min logRadius expRadius))
-  have hcap : 0 < cap := lt_min hR (lt_min hinsideRadius (lt_min hlogRadius hexpRadius))
-  obtain ⟨radius, hr, hrcap, hrpatch, W, hW, hsub, hsource, hframe, havoid⟩ :=
-    smoothDensity_goodProduct D hcap
-  have hrR : radius ≤ R := hrcap.trans (min_le_left _ _)
-  have hrinside : radius ≤ insideRadius := hrcap.trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hrlog : radius ≤ logRadius := hrcap.trans
-    ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
-  have hrexp : radius ≤ expRadius := hrcap.trans
-    ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
-  have hpin : ∀ u ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < radius → D.point (u,z) ∈ range C.inclusion :=
-    fun u hu z hz hzr ↦ hinside u hu z hz (hzr.trans_le hrinside)
-  obtain ⟨Lreg, _, hreg⟩ := smoothDensity_smooth_bounds D hW hr hsub hsource havoid
-  obtain ⟨Lh, _, hh⟩ := smoothDensity_height_bounds D hW hrlog hsub hsource hframe hlog hLlog
-  let L := max 1 (max Lreg (max Lh (max Lexp Lkap)))
-  have hL : 1 ≤ L := le_max_left _ _
-  have hLreg : Lreg ≤ L := (le_max_left _ _).trans (le_max_right _ _)
-  have hLh : Lh ≤ L := (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
-  have hLexp' : Lexp ≤ L := (le_max_left _ _).trans
-    ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
-  have hLkap : Lkap ≤ L := (le_max_right _ _).trans
-    ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
-  have hlamUpper (u : ℂ) (hu : u ∈ Ω) : D.lambda u ≤ L := by
-    let v : ℂ × ℂ := (1, 0)
-    have hval : smoothDensity_regularForm D (u, 0) v v = D.lambda u := by
-      refine (smoothDensity_regularBilin_apply K j (D.point (u, 0)) _ _).trans ?_
-      have hb := (smoothDensity_zeroBlocks D hu 1 1).1
-      rw [star_one, one_mul, Complex.one_re, mul_one] at hb
-      exact hb
-    have hnorm : ‖v‖ = 1 := by simp [v, Prod.norm_def]
-    have hb := (hreg u (subset_closure hu) 0 (Metric.mem_closedBall_self hr.le) v v).1
-    rw [hval, hnorm, mul_one, mul_one] at hb
-    exact (le_abs_self _).trans (hb.trans hLreg)
-  let l := smoothDensity_near Ω radius
-  let x (q : NormalTubeCylinder) := (smoothDensity_ellAt D q)⁻¹
-  let a (q : NormalTubeCylinder) := D.lambda (normalTubeCylinderProjection q).1 -
-    D.kappa (normalTubeCylinderProjection q).1 / smoothDensity_ellAt D q
-  obtain ⟨hell, hsmall⟩ := smoothDensity_ell_near D radius
-  have hx : Tendsto x l (𝓝 0) := tendsto_inv_atTop_zero.comp hell
-  have hmem := smoothDensity_eventually_shell Ω radius
-  have hxpos : ∀ᶠ q in l, 0 < x q ∧ x q ≤ 1 := hsmall.mono fun q hq ↦
-    ⟨inv_pos.mpr (zero_lt_one.trans_le hq.1), inv_le_one_of_one_le₀ hq.1⟩
-  have hkap' (u : ℂ) (hu : u ∈ Ω) := (hkap u hu).trans hLkap
-  refine ⟨radius, lower, L, hr, hrR, hrpatch, hpin, hlower, hL, fun u hu ↦ ⟨hlam u hu, hkap' u hu⟩,
-    hx, hxpos, ?_, ?_⟩
-  · change ∀ᶠ q in l, lower / 2 ≤ a q ∧ a q ≤ L + lower / 2
-    filter_upwards [hmem, hsmall, hell.eventually (eventually_ge_atTop (2 * L / lower))] with q hq he hc
-    have he' : 0 < smoothDensity_ellAt D q := zero_lt_one.trans_le he.1
-    have hp := (div_le_iff₀ hlower).mp hc
-    let u := (normalTubeCylinderProjection q).1
-    let err := D.kappa u / smoothDensity_ellAt D q
-    have hu : u ∈ Ω := hq.1.1
-    have hdiv : |err| ≤ lower / 2 := by
-      change |D.kappa u / smoothDensity_ellAt D q| ≤ lower / 2
-      rw [abs_div, abs_of_pos he', div_le_iff₀ he']
-      refine (hkap' u hu).trans ?_
-      linarith only [hp]
-    have hd := abs_le.mp hdiv
-    change lower / 2 ≤ D.lambda u - err ∧ D.lambda u - err ≤ L + lower / 2
-    exact ⟨by linarith only [hlam u hu, hd.2], by linarith only [hlamUpper u hu, hd.1]⟩
-  · intro i k
-    refine IsBigO.of_bound (128 * (L + 1) ^ 2) ?_
-    filter_upwards [hmem, hsmall, hell.eventually (eventually_ge_atTop (2 * L))] with q hq he hc
-    let p := normalTubeCylinderProjection q
-    have hp : p.1 ∈ Ω := hq.1.1
-    have hzr : ‖p.2‖ < radius := hq.2.2
-    have hz : p.2 ≠ 0 := norm_pos_iff.mp hq.2.1
-    have hy := (smoothDensity_shell_chain D hrpatch hpin hq (poincareTubeFrame i)).1
-    have hT := hexp (D.openPoint q) p.1 p.2 hp hq.2.1 (hzr.trans_le hrexp) hy.symm
-    have hT' : |smoothDensity_ambientHeight P j (D.point p) - smoothDensity_ellAt D q| ≤ L * ‖p.2‖ := by
-      have hlog : poincareTubeLogRadius p.2 = q 2 := smoothDensity_projection_log q
-      have hval : smoothDensity_ambientHeight P j (D.point p) = P.T j (D.openPoint q) :=
-        congrArg (smoothDensity_ambientHeight P j) hy.symm
-      change |smoothDensity_ambientHeight P j (D.point p) - D.ell p.1 (q 2)| ≤ _
-      rw [hval, ← hlog]
-      exact hT.trans (mul_le_mul_of_nonneg_right hLexp' (norm_nonneg _))
-    have hb := smoothDensity_normalized_bound D hp hL he.1 hc he.2 (hkap' _ hp)
-      (fun v w ↦ by
-        obtain ⟨h₁, h₂, h₃, h₄⟩ := hreg p.1 (subset_closure hp) p.2
-          (by simpa only [Metric.mem_closedBall, dist_zero_right] using hzr.le) v w
-        exact ⟨h₁.trans (by gcongr), h₂.trans (by gcongr), h₃.trans (by gcongr), h₄.trans (by gcongr)⟩)
-      (fun v ↦ (hh p.1 hp p.2 hzr hz (hpin p.1 (subset_closure hp) p.2 hz hzr) v).trans
-        (mul_le_mul_of_nonneg_right hLh (norm_nonneg _))) hT'
-      (fun i k ↦ smoothDensity_shell_metric_eval D hrpatch hpin hq i k) i k
-    have hxp : 0 < x q := inv_pos.mpr (zero_lt_one.trans_le he.1)
-    change ‖smoothDensity_normalizedMetric D q i k -
-      Matrix.diagonal (fun index : Fin 4 ↦ if index.val < 2 then a q else 1) i k‖ ≤
-      128 * (L + 1) ^ 2 * ‖if (i.val < 2 ↔ k.val < 2) then x q ^ 2 else x q‖
-    by_cases hsame : i.val < 2 ↔ k.val < 2
-    · simpa only [Real.norm_eq_abs, hsame, if_true, abs_of_nonneg (sq_nonneg (x q))] using hb
-    · simpa only [Real.norm_eq_abs, hsame, if_false, abs_of_pos hxp] using hb
-
-theorem smoothDensity_cylinder_volume_ac : (volume : Measure NormalTubeCylinder) ≪
-    riemannianVolume 𝓘(ℝ, NormalTubeCylinder) NormalTubeCylinder := by
-  intro A hA
-  have hs : A ⊆ (extChartAt 𝓘(ℝ, NormalTubeCylinder) (0 : NormalTubeCylinder)).source := by
-    rw [extChartAt_model_space_eq_id]
-    exact subset_univ _
-  have hn := (TauCeti.riemannianVolume_eq_zero_iff_image_of_subset hs volume).mp hA
-  simpa [extChartAt_model_space_eq_id] using hn
-
-theorem smoothDensity_frame_diag
-    (tensor : NormalTubeCylinder →L[ℝ] NormalTubeCylinder →L[ℝ] ℝ) (i : Fin 4) :
-    tensor (poincareTubeFrame i) (poincareTubeFrame i) =
-      ksDirectionalEnergy tensor.toBilinForm (EuclideanSpace.single i 1) := by
-  change tensor _ _ = tensor (EuclideanSpace.single i 1) (EuclideanSpace.single i 1)
-  by_cases hi : i = 2
-  · simp only [poincareTubeFrame, hi, if_true, EuclideanSpace.single,
-      PiLp.single_neg, map_neg, ContinuousLinearMap.neg_apply, neg_neg]
-  · simp only [poincareTubeFrame, hi, if_false]
-
-set_option maxHeartbeats 1000000 in
 /-- Two-sided bounds for the Kähler energy density relative to the product
 measure on the punctured shell. The angular charts cover the shell. -/
 theorem PoincareTubeCoordinates.smooth_density
@@ -16190,118 +12825,13 @@ theorem PoincareTubeCoordinates.smooth_density
           (D.lambda u - D.kappa u / ell - C₀ / ell ^ 2) * normalTubePerpEnergy hf q +
               (c / ell ^ 2) * normalTubeParallelEnergy hf q ≤ e ∧
             e ≤ (D.lambda u - D.kappa u / ell + C₀ / ell ^ 2) * normalTubePerpEnergy hf q +
-              (C₀ / ell ^ 2) * normalTubeParallelEnergy hf q := by
-  classical
-  obtain ⟨radius, lower, L, hr, hrR, hrPatch, hinside, hlower, _, hbase, hx, hxpos, ha, hH⟩ :=
-    smoothDensity_uniform_normalized D hR
-  let l := smoothDensity_near Ω radius
-  let x (q : NormalTubeCylinder) := (smoothDensity_ellAt D q)⁻¹
-  let a (q : NormalTubeCylinder) := D.lambda (normalTubeCylinderProjection q).1 -
-    D.kappa (normalTubeCylinderProjection q).1 / smoothDensity_ellAt D q
-  let H := smoothDensity_normalizedMetric D
-  obtain ⟨hdet, hadj⟩ := smoothDensity_scaled_det_bound (H := H) (a := a) (x := x) (half_pos hlower) ha hx hH
-  choose bound hbound₀ hbound using fun i k ↦ (hadj i k).exists_nonneg
-  let scale := max 1 (∑ i : Fin 4, ∑ k : Fin 4, bound i k)
-  have hscale : 1 ≤ scale := le_max_left _ _
-  have hscale₀ : 0 < scale := zero_lt_one.trans_le hscale
-  have hB (i k : Fin 4) : bound i k ≤ scale :=
-    (Finset.single_le_sum (fun k _ ↦ hbound₀ i k) (Finset.mem_univ k)).trans
-      ((Finset.single_le_sum (fun i _ ↦ Finset.sum_nonneg fun k _ ↦ hbound₀ i k)
-        (Finset.mem_univ i)).trans (le_max_right _ _))
-  have hentry (i k : Fin 4) : ∀ᶠ q in l, |(H q).adjugate i k / Real.sqrt (H q).det -
-      Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then 1 else a q) i k| ≤
-      if (i.val < 2 ↔ k.val < 2) then scale * x q ^ 2 else scale * x q := by
-    filter_upwards [(hbound i k).bound, hxpos] with q hh hp
-    change |(H q).adjugate i k / Real.sqrt (H q).det -
-      Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then 1 else a q) i k| ≤
-      bound i k * |if (i.val < 2 ↔ k.val < 2) then x q ^ 2 else x q| at hh
-    by_cases he : i.val < 2 ↔ k.val < 2
-    · simp only [he, if_true, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (x q))] at hh ⊢
-      exact hh.trans (mul_le_mul_of_nonneg_right (hB i k) (sq_nonneg _))
-    · simp only [he, if_false] at hh ⊢
-      have hp' : 0 < x q := hp.1
-      rw [abs_of_pos hp'] at hh
-      exact hh.trans (mul_le_mul_of_nonneg_right (hB i k) hp'.le)
-  let W (q : NormalTubeCylinder) : Matrix (Fin 4) (Fin 4) ℝ :=
-    Real.sqrt (D.shellMetric q).det • (D.shellMetric q)⁻¹
-  have hw : ∀ᶠ q in l, 0 < x q ∧ 16 * scale * x q ^ 2 ≤ 1 ∧
-      ∀ i k, |W q i k - Matrix.diagonal (fun i : Fin 4 ↦ if i.val < 2 then x q ^ 2 else a q) i k| ≤
-        if i.val < 2 ∧ k.val < 2 then scale * x q ^ 4 else scale * x q ^ 2 := by
-    have hx₂ : Tendsto (fun q ↦ x q ^ 2) l (𝓝 0) := by
-      simpa only [zero_pow (by decide : (2 : ℕ) ≠ 0)] using hx.pow 2
-    have hsmall := (tendsto_order.mp hx₂).2 (1 / (16 * scale)) (by positivity)
-    have hall := Filter.eventually_all.mpr fun i ↦ Filter.eventually_all.mpr fun k ↦ hentry i k
-    filter_upwards [hxpos, hdet, hsmall, hall] with q hp hd hsmall hall
-    have hs : 16 * scale * x q ^ 2 ≤ 1 := by
-      have hc : 0 < 16 * scale := by positivity
-      have hh := (le_div_iff₀ hc).mp hsmall.le
-      linarith only [hh]
-    refine ⟨hp.1, hs, fun i k ↦ ?_⟩
-    have hell : 0 < smoothDensity_ellAt D q := inv_pos.mp hp.1
-    exact smoothDensity_weighted_bound hp.1 hd (smoothDensity_undo_normalization D hell) i k (hall i k)
-  obtain ⟨smaller, hsmaller, hsRadius, hweights⟩ := smoothDensity_near_shrink hr hw
-  let constant := 32 * scale ^ 2
-  have hc : 0 < constant := by dsimp [constant]; positivity
-  obtain ⟨r₀, hr₀, hr₀smaller, hpositive⟩ := smoothDensity_chooseRadius D hsmaller hlower hc
-    (fun u hu ↦ (hbase u hu).1) (fun u hu ↦ (hbase u hu).2)
-  have hr₀radius := hr₀smaller.trans hsRadius
-  refine ⟨r₀, 1 / 2, constant, hr₀, hr₀radius.trans hrR, by norm_num, hc, hpositive, ?_⟩
-  intro Z _ _ _ f hf θ₀
-  obtain ⟨hsmooth, hinj⟩ := smoothDensity_openPoint_smooth_injOn D (hr₀radius.trans hrPatch)
-    (fun u hu z hn hz ↦ hinside u hu z hn (hz.trans_le hr₀radius)) θ₀
-  have hvol := smoothDensity_shell_volume_density D (hsmooth.mono inter_subset_left) hinj
-  let forms (q : NormalTubeCylinder) : LinearMap.BilinForm ℝ NormalTubeCylinder :=
-    (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hf).form q
-  have hpos : ∀ᵐ q ∂poincareTubeReferenceMeasure Ω,
-      (∀ v w, forms q v w = forms q w v) ∧ (∀ v, 0 ≤ forms q v v) :=
-    (smoothDensity_cylinder_volume_ac.restrict (normalTubeCylinderDomain Ω)).ae_le
-      (ksPullbackTensor_ae_symmetric_nonnegative 𝓘(ℝ, NormalTubeCylinder) hf)
-  have hpos' := hpos.filter_mono (ae_mono (Measure.restrict_le_self :
-    (poincareTubeReferenceMeasure Ω).restrict (poincareTubeShellChart Ω r₀ θ₀) ≤ poincareTubeReferenceMeasure Ω))
-  have hmem : ∀ᵐ q ∂(poincareTubeReferenceMeasure Ω).restrict (poincareTubeShellChart Ω r₀ θ₀),
-      q ∈ poincareTubeShellChart Ω r₀ θ₀ :=
-    ae_restrict_mem (smoothDensity_shellChart_open D.isOpen_base r₀ θ₀).measurableSet
-  refine (hvol.and (hpos'.and hmem)).mono ?_
-  rintro q ⟨hvol, hpos, hq⟩
-  have hqsmall : q ∈ poincareTubeShell Ω smaller := ⟨hq.1.1, hq.1.2.1, hq.1.2.2.trans_le hr₀smaller⟩
-  obtain ⟨_, hsmall, hb⟩ := hweights q hqsmall
-  let tensor := (forms q).toContinuousBilinearMap
-  have hs : ∀ v w, tensor v w = tensor w v := by
-    simpa only [tensor, LinearMap.toContinuousBilinearMap_apply] using hpos.1
-  have hp : ∀ v, 0 ≤ tensor v v := by
-    simpa only [tensor, LinearMap.toContinuousBilinearMap_apply] using hpos.2
-  let d (i : Fin 4) := tensor (poincareTubeFrame i) (poincareTubeFrame i)
-  have he : Matrix.trace (W q * Matrix.of (fun i k ↦ tensor (poincareTubeFrame i) (poincareTubeFrame k))) =
-      D.shellEnergyDensity r₀ θ₀ hf q := by
-    unfold PoincareTubeCoordinates.shellEnergyDensity
-    dsimp only
-    rw [hvol]
-    simp only [W, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.of_apply, Matrix.smul_apply,
-      smul_eq_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun k _ ↦ ?_
-    rw [mul_assoc, hs (poincareTubeFrame k) (poincareTubeFrame i)] <;> rfl
-  have ht : let energy := Matrix.trace (W q * Matrix.of (fun i k ↦
-        tensor (poincareTubeFrame i) (poincareTubeFrame k)))
-      (a q - 32 * scale ^ 2 * x q ^ 2) * (d 2 + d 3) + x q ^ 2 / 2 * (d 0 + d 1) ≤ energy ∧
-        energy ≤ (a q + 32 * scale ^ 2 * x q ^ 2) * (d 2 + d 3) +
-          32 * scale ^ 2 * x q ^ 2 * (d 0 + d 1) :=
-    smoothDensity_trace_estimate tensor hs hp poincareTubeFrame hscale hsmall (W q) hb
-  rw [he] at ht
-  have hdiag (i : Fin 4) : d i = normalTubeDirectionalEnergy hf i q := smoothDensity_frame_diag tensor i
-  have hperp : d 2 + d 3 = normalTubePerpEnergy hf q := congrArg₂ (· + ·) (hdiag 2) (hdiag 3)
-  have hparallel : d 0 + d 1 = normalTubeParallelEnergy hf q := congrArg₂ (· + ·) (hdiag 0) (hdiag 1)
-  have hhalf : x q ^ 2 / 2 = (1 / 2) / (smoothDensity_ellAt D q) ^ 2 := by
-    simp only [x, inv_pow, div_eq_mul_inv, one_mul, mul_comm]
-  have hconstant : 32 * scale ^ 2 * x q ^ 2 = constant / (smoothDensity_ellAt D q) ^ 2 := by
-    rw [div_eq_mul_inv, ← inv_pow]
-  rw [hperp, hparallel, hhalf, hconstant] at ht
-  exact ht
+              (C₀ / ell ^ 2) * normalTubeParallelEnergy hf q := by sorry
 end
 
 /-! NODE
   \title: Model integral of a normal annulus
   \source_id: definition_prose_e8722169ae
-  \inputs: ["PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler"]
+  \inputs: ["PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler"]
   \type: definition
   \natural: For a measurable $\Omega'\subset\Omega$ and $0<r_1<r_2\leq R$, the \emph{model integral} of the normal annulus $V=\Omega'\times\D_{r_1,r_2}$ is \begin{equation}\label{eq:model-annulus} m(V)=\mathsf E_j\,\mathrm{Area}_{g_{\Sigma_j}}(\Omega')(t_1-t_2)-\frac{\mathsf E_j}2\Bigl(\int_{\Omega'}\frac i2\partial\bar\partial\log b\Big|_{\Sigma_j}\Bigr)\log\frac{t_1}{t_2}. \end{equation} [context: Notation of the smooth-point coordinates.]
   \NL_proof: 
@@ -17254,7 +13784,7 @@ end
 /-! NODE
   \title: Shell bounds on normal annuli
   \source_id: lemma_shell_annulus
-  \inputs: ["poincareTubeShell", "poincareTubeShellChart", "PoincareTubeCoordinates.openPoint", "PoincareTubeCoordinates.shellMetric", "PoincareTubeCoordinates.shellVolume", "PoincareTubeCoordinates.shellEnergyDensity", "PoincareTubeCoordinates.smooth_density", "PoincareTubeScalars.modelAnnulusIntegral", "PoincareTubeScalars.modelAnnulusIntegral_eq", "PoincareTubeCoordinates.modelAnnulusIntegral", "PrototypeTubeDiskPatch", "PrototypeTubeDiskPatch.disk", "PrototypeTubeDiskPatch.cylinderSection", "prototypeSection_uniform_normalExcess", "prototypeSection_weighted_parallelEnergy", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq"]
+  \inputs: ["poincareTubeShell", "poincareTubeShellChart", "PoincareTubeCoordinates.openPoint", "PoincareTubeCoordinates.shellMetric", "PoincareTubeCoordinates.shellVolume", "PoincareTubeCoordinates.shellEnergyDensity", "PoincareTubeCoordinates.smooth_density", "PoincareTubeScalars.modelAnnulusIntegral", "PoincareTubeScalars.modelAnnulusIntegral_eq", "PoincareTubeCoordinates.modelAnnulusIntegral", "PrototypeTubeDiskPatch", "PrototypeTubeDiskPatch.disk", "PrototypeTubeDiskPatch.cylinderSection", "prototypeSection_uniform_normalExcess", "prototypeSection_weighted_parallelEnergy", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq"]
   \type: lemma
   \natural: There are $c,C>0$ such that for all $\Omega'$, $r_1<r_2\leq R$ and $f$ as above: \begin{enumerate} \item[(i)] $|E^v[V]-m(V)|\leq C$; \item[(ii)] $E^f[V]\geq m(V)-C$; \item[(iii)] if $r_2\leq r_0$, then $E^f[V]\geq m(V)-C+c\int_{\Omega'}\int_{t_2}^{t_1}F(f;p,t)\,dt\,dA+c\int_Vt^{-2}e_\parallel(f)\,dV_0$. \end{enumerate} [context: Appendix shell setting near a smooth point of Σ_j; v is the prototype section and m(V) the model integral (eq. model-annulus).]
   \NL_proof: Suppose $r_2\leq r_0$. By \eqref{eq:shell-circle}, $\int_0^{2\pi}e_\perp(f)\,d\theta=\mathsf E_j+F(f;p,t)$ with $F\geq0$. Integrating the lower bound of Lemma~\ref{lem:smooth-density} first in $\theta$ gives \[ E^f[V]\geq\int_{\Omega'}\int_{t_2}^{t_1}\Bigl[\Bigl(\lambda-\frac\kappa\ell-\frac C{\ell^2}\Bigr)\mathsf E_j+\frac\lambda2F(f;p,t)\Bigr]dt\,dA+\frac c9\int_Vt^{-2}e_\parallel(f)\,dV_0 . \] Since $|\ell^{-1}-(2t)^{-1}|+\ell^{-2}\leq Ct^{-2}$, $\int_{t_2}^{t_1}dt/(2t)=\frac12\log(t_1/t_2)$ and $\int_{\Omega'}\lambda\,dA=\mathrm{Area}_{g_{\Sigma_j}}(\Omega')$, the $\mathsf E_j$-term is $m(V)+O(1)$. This proves (iii), hence (ii), when $r_2\leq r_0$. For $v$, integrating the upper bound of Lemma~\ref{lem:smooth-density} and using \eqref{eq:surface-prototype-bounds} for the terms with $F(v)$ and $e_\parallel(v)$ gives $E^v[V]\leq m(V)+C$, and (ii) with $f=v$ gives (i). If $r_2>r_0$, split $V$ at $r=r_0$; on the outer piece the model integral and $E^v$ are bounded and $E^f\geq0$.
@@ -17614,7 +14144,7 @@ end
 /-! NODE
   \title: Shell comparison (corrected energy expansion)
   \source_id: proposition_shell
-  \inputs: ["poincareTube_shell_annulus", "crossingCoordinate", "crossingBaseRegion", "crossingBaseRegion_isOpen", "crossingBidisk_isOpen", "crossingLogPolarFrame", "CrossingAxisParametrizations.area\u2081", "CrossingAxisParametrizations.area\u2082", "crossingEnergyDensity_estimate", "crossingShell_estimates", "crossingShellModelAsymptotic", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "PoincareTubeScalars.modelAnnulusIntegral", "PoincareTubeScalars.modelAnnulusIntegral_eq", "PoincareTubeCoordinates.modelAnnulusIntegral", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "firstChernFormInFrame", "firstChernFormValue", "integralComplexCurveTwoForm", "SmoothComplexLineSection", "SmoothComplexLineSection.HasZeroCount", "holomorphicLineBundleDegree", "integral_chernForm_eq_degree", "CurveDivisorRestriction", "CurveDivisorRestriction.normalCoordinate", "CurveDivisorRestriction.normalDegree", "CurveDivisorRestriction.selfIntersection", "divisorRestriction_degree_eq_normal_degree", "normal_degree_eq_selfIntersection", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "sectionEnergyOpen", "sectionEnergyOpen_eq_ksEnergy", "sectionEnergyOpen_hasENNRealValue", "sectionEnergyOpen_univ", "sectionEnergyOpen_mono", "sectionEnergyOpen_iUnion", "ksEnergyDensity_ae_deck_invariant_open", "sectionEnergyOpenDensityRep", "sectionEnergyOpenDensityRep_spec", "sectionEnergyOpen_eq_of_fundamentalDomain", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change"]
+  \inputs: ["poincareTube_shell_annulus", "crossingCoordinate", "crossingBaseRegion", "crossingBaseRegion_isOpen", "crossingBidisk_isOpen", "crossingLogPolarFrame", "CrossingAxisParametrizations.area\u2081", "CrossingAxisParametrizations.area\u2082", "crossingEnergyDensity_estimate", "crossingShell_estimates", "crossingShellModelAsymptotic", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "PoincareTubeScalars.modelAnnulusIntegral", "PoincareTubeScalars.modelAnnulusIntegral_eq", "PoincareTubeCoordinates.modelAnnulusIntegral", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "firstChernFormInFrame", "firstChernFormValue", "integralComplexCurveTwoForm", "SmoothComplexLineSection", "SmoothComplexLineSection.HasZeroCount", "holomorphicLineBundleDegree", "integral_chernForm_eq_degree", "CurveDivisorRestriction", "CurveDivisorRestriction.normalCoordinate", "CurveDivisorRestriction.normalDegree", "CurveDivisorRestriction.selfIntersection", "divisorRestriction_degree_eq_normal_degree", "normal_degree_eq_selfIntersection", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "sectionEnergyOpen", "sectionEnergyOpen_eq_ksEnergy", "sectionEnergyOpen_hasENNRealValue", "sectionEnergyOpen_univ", "sectionEnergyOpen_mono", "sectionEnergyOpen_iUnion", "ksEnergyDensity_ae_deck_invariant_open", "sectionEnergyOpenDensityRep", "sectionEnergyOpenDensityRep_spec", "sectionEnergyOpen_eq_of_fundamentalDomain", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change"]
   \type: theorem
   \natural: Suppose $\Sigma\neq\varnothing$. Put $t_i=\log(1/r_i)$ and \[ A_\Sigma=\sum_j\mathsf E_j\,\mathrm{Area}_{g_{\Sigma_j}}(\Sigma_j^\circ),\qquad B_\Sigma=\frac\pi2\sum_j\mathsf E_j\,\Sigma_j^2 , \] where $\Sigma_j^2$ is the self-intersection number. There is $C$ such that for $0<r_1<r_2\leq R$, \begin{align} \bigl|E^v[\mathcal D_{r_1,r_2}]-A_\Sigma(t_1-t_2)+B_\Sigma\log(t_1/t_2)\bigr|&\leq C,\\ E^v[\mathcal D_{r_1,r_2}]&\leq E^f[\mathcal D_{r_1,r_2}]+C \end{align} for every section $f$ over $\mathcal D_{r_1,r_2}$ with locally finite energy. [context: Section surface-existence setting: M̄ smooth projective surface, Σ ≠ ∅ SNC, ρ proper with all elements semisimple, metric g of Definition poincare-kahler, v the prototype section; Σ_j^2 is the self-intersection number.]
   \NL_proof: In each crossing chart take the bidisk of radius $R$. Remove from each $\Sigma_j$ the open disks of radius $R$ about its crossing points, cover the remainder by finitely many disks $\Omega$ as in Lemma~\ref{lem:shell-annulus}, and partition it into measurable sets $\Omega'$, each contained in one of these disks. For $0<r_1<r_2\leq R$, the shell $\mathcal D_{r_1,r_2}$ is, up to boundary, the union of the normal annuli $\Omega'\times\D_{r_1,r_2}$ and the regions $U_{r_1,r_2}$. Adding Lemmas~\ref{lem:shell-annulus} and~\ref{lem:shell-crossing} over the pieces, with $m$ the sum of the model integrals, gives $|E^v[\mathcal D_{r_1,r_2}]-m|\leq C$ and $E^f[\mathcal D_{r_1,r_2}]\geq m-C$. The area terms add up to $A_\Sigma(t_1-t_2)$. The form $\frac i2\partial\bar\partial\log b|_{\Sigma_j}$ is independent of the frame and vanishes on the crossing disks, so by the Chern--Weil formula \[ \int_{\Sigma_j}\frac i2\partial\bar\partial\log b\Big|_{\Sigma_j}=\pi\deg N_{\Sigma_j/\overline M}=\pi\Sigma_j^2 , \] and the curvature terms add up to $-B_\Sigma\log(t_1/t_2)$. Thus $m=A_\Sigma(t_1-t_2)-B_\Sigma\log(t_1/t_2)$, which gives \eqref{eq:shell-expansion} and \eqref{eq:shell-comparison}.
@@ -20395,7 +16925,7 @@ end
 /-! NODE
   \title: Local upper bound on shell pieces
   \source_id: lemma_prose_442f69e0ad
-  \inputs: ["poincareComponentArea", "normalTubeAnnulus_isOpen", "prototypeSection_shell_estimates", "harmonicSection_shell_comparison", "harmonicSection_shell_expansion", "poincareTube_shell_annulus", "crossingCoordinate", "crossingBaseRegion", "crossingBaseRegion_isOpen", "crossingBidisk_isOpen", "crossingLogPolarFrame", "CrossingAxisParametrizations.area\u2081", "CrossingAxisParametrizations.area\u2082", "crossingEnergyDensity_estimate", "crossingShell_estimates", "crossingShellModelAsymptotic", "PoincareTubeScalars.modelAnnulusIntegral", "PoincareTubeScalars.modelAnnulusIntegral_eq", "PoincareTubeCoordinates.modelAnnulusIntegral", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "exists_harmonicSection_surface", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change"]
+  \inputs: ["poincareComponentArea", "normalTubeAnnulus_isOpen", "prototypeSection_shell_estimates", "harmonicSection_shell_comparison", "harmonicSection_shell_expansion", "poincareTube_shell_annulus", "crossingCoordinate", "crossingBaseRegion", "crossingBaseRegion_isOpen", "crossingBidisk_isOpen", "crossingLogPolarFrame", "CrossingAxisParametrizations.area\u2081", "CrossingAxisParametrizations.area\u2082", "crossingEnergyDensity_estimate", "crossingShell_estimates", "crossingShellModelAsymptotic", "PoincareTubeScalars.modelAnnulusIntegral", "PoincareTubeScalars.modelAnnulusIntegral_eq", "PoincareTubeCoordinates.modelAnnulusIntegral", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "exists_harmonicSection_surface", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change"]
   \type: lemma
   \natural: On each piece $V$ of the shell decomposition in the proof of Proposition~\ref{prop:shell}, \begin{equation}\label{eq:local-shell-upper} E^u[V]\leq m(V)+C , \end{equation} where $m(V)$ is given by \eqref{eq:model-annulus} or \eqref{eq:model-crossing}.
   \NL_proof: Indeed, the energies of $v$ on the pieces are $m(V)+O(1)$; use Lemma~\ref{lem:uv-shell} on the whole shell and subtract the lower bounds for $u$ on the other pieces. The partition may include any prescribed relatively compact patch of the smooth part of $\Sigma$, after shrinking the crossing bidisks.
@@ -20405,6178 +16935,6 @@ open Bundle Manifold MeasureTheory TauCeti
 open scoped Manifold ContDiff ENNReal TauCeti.ComplexManifold
 
 attribute [local instance] IsometryEquiv.instMulAction
-
-section LsuDefs
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-
-/-- The part of the punctured tube annulus of the component `j` lying over `s`. -/
-def lsuTube (N : C.NormalTubes B) (j : Fin B.numComponents) (s : Set (B.component j))
-    (r₁ r₂ : ℝ) : Set M :=
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  {x | ∃ b ∈ s, ∃ z : ℂ, r₁ < ‖z‖ ∧ ‖z‖ < r₂ ∧
-    C.inclusion x = (N.tube j).productChart b (b, z)}
-
-/-- The area measure of the smooth part of a component, pushed to the component. -/
-def lsuAreaMeasure (K : C.PoincareKahler P) (j : Fin B.numComponents) :
-    @Measure (B.component j) (borel _) :=
-  letI := N.componentCharts j
-  letI := N.componentComplex j
-  letI : MeasurableSpace (B.component j) := borel _
-  letI : MeasurableSpace (B.smoothComponent j) := borel _
-  letI : BorelSpace (B.smoothComponent j) := ⟨rfl⟩
-  let g := (K.curvePair j).metric.toContinuousRiemannianMetric
-  letI : RiemannianBundle (fun x : B.smoothComponent j => TangentSpace 𝓘(ℝ, ℂ) x) :=
-    ⟨g.toRiemannianMetric⟩
-  letI := Bundle.instIsContinuousRiemannianBundle g
-  Measure.map (Subtype.val : B.smoothComponent j → B.component j)
-    (riemannianVolume 𝓘(ℝ, ℂ) (B.smoothComponent j))
-
-/-- Coordinate density of the component area in the chart `c`. -/
-def lsuBaseArea (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    (c : OpenPartialHomeomorph (B.component j) ℂ) (z : ℂ) : ℝ := by
-  classical
-  letI := N.componentCharts j
-  letI := N.componentComplex j
-  letI := N.componentReal j
-  exact if h : c.symm z ∈ B.smoothComponent j then
-      let v := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) c.symm z (1 : ℂ)
-      (K.curvePair j).metric.inner ⟨c.symm z, h⟩ v v
-    else 0
-
-/-- Coefficient of the restricted curvature in the chart `c` and the frame `i`. -/
-def lsuBaseKappa (P : C.PoincareKahlerInput N) (j : Fin B.numComponents)
-    (i : letI := N.ambientCharts; (P.sectionNorm j).line.Index)
-    (c : OpenPartialHomeomorph (B.component j) ℂ) (z : ℂ) : ℝ :=
-  letI := N.ambientCharts
-  (leviForm (fun w : ℂ => Real.log (((P.sectionNorm j).weight i (c.symm w).1)⁻¹)) z 1 1).re
-
-/-- `g` is the holonomy of a lifted positive normal circle at a smooth point of the component `j`. -/
-def LsuCircle {X G : Type*} [TopologicalSpace X] [Group G] [MulAction G X]
-    (N : C.NormalTubes B) (proj : X → M) (j : Fin B.numComponents) (g : G) : Prop :=
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  ∃ (p : B.smoothComponent j) (r : ℝ) (l : ℝ → X),
-    0 < r ∧ r < 1 ∧ ContinuousOn l (Set.Icc 0 1) ∧
-    (∀ z : ℂ, 0 < ‖z‖ → ‖z‖ ≤ r →
-      (N.tube j).extendedChart p.1 (p.1, z) ∈ Set.range C.inclusion) ∧
-    (∀ s ∈ Set.Icc (0 : ℝ) 1, C.inclusion (proj (l s)) =
-      (N.tube j).extendedChart p.1
-        (p.1, ksLogPolarPoint (diskLogRadius r) (2 * Real.pi * s))) ∧
-    l 1 = g • l 0
-
-/-- The part of the first axis (`z₂ = 0`) of a crossing chart with coordinate in `V`. -/
-def lsuAxis₁ (N : C.NormalTubes B) (b : B.crossings) (j : Fin B.numComponents) (V : Set ℂ) :
-    Set (B.component j) :=
-  letI := N.ambientCharts
-  {x | ∃ z ∈ V, x.1 = (N.crossingChart b).chart.symm (z, 0)}
-
-/-- The part of the second axis (`z₁ = 0`) of a crossing chart with coordinate in `V`. -/
-def lsuAxis₂ (N : C.NormalTubes B) (b : B.crossings) (j : Fin B.numComponents) (V : Set ℂ) :
-    Set (B.component j) :=
-  letI := N.ambientCharts
-  {x | ∃ z ∈ V, x.1 = (N.crossingChart b).chart.symm (0, z)}
-
-/-- Restriction of the axis parametrizations of a crossing chart to a smaller radius. -/
-def lsuRestrictAxis {b : B.crossings} {R R' : ℝ} (A : CrossingAxisParametrizations N b R)
-    (h₀ : 0 < R') (h : R' ≤ R) : CrossingAxisParametrizations N b R' where
-  i := A.i
-  j := A.j
-  axis_i := A.axis_i
-  axis_j := A.axis_j
-  radius_pos := h₀
-  radius_first := h.trans A.radius_first
-  radius_second := h.trans A.radius_second
-  first z := A.first ⟨z.1, z.2.1, z.2.2.trans_le h⟩
-  second z := A.second ⟨z.1, z.2.1, z.2.2.trans_le h⟩
-  first_eq z := A.first_eq ⟨z.1, z.2.1, z.2.2.trans_le h⟩
-  second_eq z := A.second_eq ⟨z.1, z.2.1, z.2.2.trans_le h⟩
-
-end LsuDefs
-
-section PartA
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-
-/-- Rescaling of the disk coordinate of a product chart. -/
-def lsuA_scaleChart {A D : Type*} [TopologicalSpace A] [TopologicalSpace D]
-    (e : OpenPartialHomeomorph (D × ℂ) A) (V : Set D) (R ε : ℝ)
-    (hs : e.source = V ×ˢ Metric.ball (0 : ℂ) R) (h0 : 0 < ε) (h1 : ε ≤ 1) :
-    OpenPartialHomeomorph (D × ℂ) A where
-  toFun q := e (q.1, (ε : ℂ) * q.2)
-  invFun y := ((e.symm y).1, (ε : ℂ)⁻¹ * (e.symm y).2)
-  source := V ×ˢ Metric.ball (0 : ℂ) R
-  target := {y | y ∈ e.target ∧ ‖(e.symm y).2‖ < ε * R}
-  map_source' := by
-    rintro ⟨b, z⟩ ⟨hb, hz⟩
-    have hz' : ‖z‖ < R := by simpa using hz
-    have hn : ‖(ε : ℂ) * z‖ = ε * ‖z‖ := by simp [abs_of_pos h0]
-    have hz2 : ε * ‖z‖ < ε * R := by gcongr
-    have hz3 : ε * ‖z‖ < R := lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) h1) hz'
-    have hm : (b, (ε : ℂ) * z) ∈ e.source := by
-      rw [hs]; exact ⟨hb, by rwa [mem_ball_zero_iff, hn]⟩
-    refine ⟨e.map_source hm, ?_⟩
-    rw [e.left_inv hm]
-    rwa [hn]
-  map_target' := by
-    rintro y ⟨hy, hn⟩
-    have hm := e.map_target hy
-    rw [hs] at hm
-    refine ⟨hm.1, ?_⟩
-    simp only [Metric.mem_ball, dist_zero_right, norm_mul, norm_inv, Complex.norm_real,
-      Real.norm_eq_abs, abs_of_pos h0]
-    rwa [inv_mul_lt_iff₀ h0]
-  left_inv' := by
-    rintro ⟨b, z⟩ ⟨hb, hz⟩
-    have hz' : ‖z‖ < R := by simpa using hz
-    have hn : ‖(ε : ℂ) * z‖ = ε * ‖z‖ := by simp [abs_of_pos h0]
-    have hz3 : ε * ‖z‖ < R := lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) h1) hz'
-    have hm : (b, (ε : ℂ) * z) ∈ e.source := by
-      rw [hs]; exact ⟨hb, by rwa [mem_ball_zero_iff, hn]⟩
-    have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-    simp only [e.left_inv hm, inv_mul_cancel_left₀ hne]
-  right_inv' := by
-    rintro y ⟨hy, hn⟩
-    have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-    simp only [mul_inv_cancel_left₀ hne]
-    exact e.right_inv hy
-  continuousOn_toFun := by
-    refine e.continuousOn.comp (by fun_prop) ?_
-    rintro ⟨b, z⟩ ⟨hb, hz⟩
-    have hz' : ‖z‖ < R := by simpa using hz
-    have hn : ‖(ε : ℂ) * z‖ = ε * ‖z‖ := by simp [abs_of_pos h0]
-    have hz3 : ε * ‖z‖ < R := lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) h1) hz'
-    rw [hs]; exact ⟨hb, by rwa [mem_ball_zero_iff, hn]⟩
-  continuousOn_invFun := by
-    have h : ContinuousOn e.symm {y | y ∈ e.target ∧ ‖(e.symm y).2‖ < ε * R} :=
-      e.symm.continuousOn.mono (fun y hy => And.left hy)
-    exact (continuous_fst.comp_continuousOn h).prodMk
-      (continuousOn_const.mul (continuous_snd.comp_continuousOn h))
-  open_source := hs ▸ (by
-    have := e.open_source
-    exact this)
-  open_target := by
-    have h := e.symm.isOpen_inter_preimage (s := {q : D × ℂ | ‖q.2‖ < ε * R})
-      (isOpen_lt (by fun_prop) continuous_const)
-    exact h
-
-/-- The target of a rescaled chart in terms of the region and the projection. -/
-theorem lsuA_target_iff {A : Type} [TopologicalSpace A] {D : Set A}
-    (e : D → OpenPartialHomeomorph (D × ℂ) A) (base : D → TopologicalSpace.Opens D)
-    (R r : ℝ) (hs : ∀ x, (e x).source = (base x : Set D) ×ˢ Metric.ball (0 : ℂ) R)
-    (region : TopologicalSpace.Opens A) (proj : region → D)
-    (ht : ∀ x, (e x).target = {y | ∃ t : region, (t : A) = y ∧ proj t ∈ base x})
-    (hp : ∀ x (t : region), (t : A) ∈ (e x).target → ((e x).symm (t : A)).1 = proj t)
-    (htr : ∀ x x' b, b ∈ base x → b ∈ base x' → ∀ z : ℂ, ‖z‖ < R →
-      ∃ w : ℂ, ‖w‖ = ‖z‖ ∧ e x (b, z) = e x' (b, w)) (x : D) (y : A) :
-    (y ∈ (e x).target ∧ ‖((e x).symm y).2‖ < r) ↔
-      ∃ hy : y ∈ region, (∃ x', y ∈ (e x').target ∧ ‖((e x').symm y).2‖ < r) ∧
-        proj ⟨y, hy⟩ ∈ base x := by
-  constructor
-  · rintro ⟨hy, hn⟩
-    have hy' := hy
-    rw [ht] at hy'
-    obtain ⟨t, rfl, hb⟩ := hy'
-    exact ⟨t.2, ⟨x, hy, hn⟩, hb⟩
-  · rintro ⟨hy, ⟨x', hx', hn⟩, hb⟩
-    have hyx : y ∈ (e x).target := by rw [ht]; exact ⟨⟨y, hy⟩, rfl, hb⟩
-    refine ⟨hyx, ?_⟩
-    have hm := (e x').map_target hx'
-    have h1 := hp x' ⟨y, hy⟩ hx'
-    rw [hs] at hm
-    have hz : ‖((e x').symm y).2‖ < R := by simpa using hm.2
-    obtain ⟨w, hw, he⟩ := htr x' x ((e x').symm y).1 hm.1 (by rw [h1]; exact hb) _ hz
-    rw [Prod.mk.eta, (e x').right_inv hx'] at he
-    have hsrc : (((e x').symm y).1, w) ∈ (e x).source := by
-      rw [hs]; exact ⟨by rw [h1]; exact hb, by simpa [hw] using hz⟩
-    have : (e x).symm y = (((e x').symm y).1, w) := by
-      conv_lhs => rw [he]
-      exact (e x).left_inv hsrc
-    rw [this]
-    simpa [hw] using hn
-
-theorem lsuA_eventually_box {X : Type*} [TopologicalSpace X] (f : ℂ × ℂ → X) (a : ℂ) {U : Set X}
-    (hf : ContinuousAt f (a, 0)) (hU : U ∈ nhds (f (a, 0))) :
-    ∃ r > 0, ∀ u ∈ Metric.closedBall a r, ∀ z : ℂ, ‖z‖ ≤ r → f (u, z) ∈ U := by
-  obtain ⟨r, hr, h⟩ := (Metric.nhds_basis_closedBall.mem_iff).1 (hf hU)
-  refine ⟨r, hr, fun u hu z hz => h ?_⟩
-  rw [← closedBall_prod_same]
-  exact ⟨hu, by simpa using hz⟩
-
-theorem lsuA_norm_inv_mul {ε r : ℝ} (h0 : 0 < ε) (z : ℂ) :
-    ‖(ε : ℂ)⁻¹ * z‖ < r ↔ ‖z‖ < ε * r := by
-  rw [norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos h0,
-    inv_mul_lt_iff₀ h0]
-
-theorem lsuA_norm_mul {ε : ℝ} (h0 : 0 < ε) (z : ℂ) : ‖(ε : ℂ) * z‖ = ε * ‖z‖ := by
-  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos h0]
-
-section LsuATube
-variable {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A] {D : Set A} [ChartedSpace ℂ D]
-
-theorem lsuA_norm_frame (T : UnitaryNormalTube D) (x x' b : D) (hb : b ∈ T.base x)
-    (hb' : b ∈ T.base x') (z : ℂ) :
-    ‖(T.frame x' ⟨b, hb'⟩).symm (T.frame x ⟨b, hb⟩ z)‖ = ‖z‖ := by
-  have h1 := T.normSq_frame x ⟨b, hb⟩ z
-  have h2 := T.normSq_frame x' ⟨b, hb'⟩ ((T.frame x' ⟨b, hb'⟩).symm (T.frame x ⟨b, hb⟩ z))
-  rw [LinearEquiv.apply_symm_apply] at h2
-  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 (h2.symm.trans h1)
-
-theorem lsuA_product_transition (T : UnitaryNormalTube D) (x x' b : D) (hb : b ∈ T.base x)
-    (hb' : b ∈ T.base x') (z : ℂ) (hz : ‖z‖ < 1) :
-    T.productChart x (b, z) =
-      T.productChart x' (b, (T.frame x' ⟨b, hb'⟩).symm (T.frame x ⟨b, hb⟩ z)) := by
-  have h1 : (b, z) ∈ (T.productChart x).source := by
-    rw [T.source_eq]; exact ⟨hb, by simpa using hz⟩
-  have h2 : (b, (T.frame x' ⟨b, hb'⟩).symm (T.frame x ⟨b, hb⟩ z)) ∈
-      (T.productChart x').source := by
-    rw [T.source_eq]; exact ⟨hb', by rwa [mem_ball_zero_iff, lsuA_norm_frame]⟩
-  rw [← T.extended_agrees x h1, ← T.extended_agrees x' h2]
-  exact T.extended_transition x x' b hb hb' z (hz.trans T.one_lt_extensionRadius)
-
-theorem lsuA_scale_mem {D : Type*} {V : Set D} {R ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) {q : D × ℂ}
-    (hq : q ∈ V ×ˢ Metric.ball (0 : ℂ) R) :
-    (q.1, (ε : ℂ) * q.2) ∈ V ×ˢ Metric.ball (0 : ℂ) R := by
-  obtain ⟨hb, hz⟩ := hq
-  have hz' : ‖q.2‖ < R := by simpa using hz
-  have hn : ‖(ε : ℂ) * q.2‖ = ε * ‖q.2‖ := by simp [abs_of_pos h0]
-  refine ⟨hb, ?_⟩
-  rw [mem_ball_zero_iff, hn]
-  exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) h1) hz'
-
-theorem lsuA_scale_smooth {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] (c : ℂ) :
-    ContMDiff ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ))
-      ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ)) ∞
-      (fun q : D × ℂ => (q.1, c * q.2)) := by
-  refine contMDiff_fst.prodMk ?_
-  have h : ContDiff ℝ ∞ (fun z : ℂ => c * z) := by fun_prop
-  exact h.contMDiff.comp contMDiff_snd
-
-theorem lsuA_mfderiv_scale (e : D × ℂ → A) (b : D) (c : ℂ)
-    (he : MDifferentiableAt ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ))
-      (modelWithCornersSelf ℝ (ℂ × ℂ)) e (b, 0)) (z : ℂ) :
-    (mfderiv ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ))
-      (modelWithCornersSelf ℝ (ℂ × ℂ)) (fun q : D × ℂ => e (q.1, c * q.2)) (b, (0 : ℂ))
-        ((0 : ℂ), z) : ℂ × ℂ) =
-      mfderiv ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ))
-        (modelWithCornersSelf ℝ (ℂ × ℂ)) e (b, (0 : ℂ)) ((0 : ℂ), c * z) := by
-  let I := modelWithCornersSelf ℝ ℂ
-  let g : D × ℂ → D × ℂ := Prod.map id (fun z : ℂ => c * z)
-  have hg0 : g (b, 0) = (b, 0) := by simp [g]
-  have key : ∀ q : D × ℂ, q = (b, 0) → ∀ v : ℂ × ℂ,
-      (mfderiv (I.prod I) (modelWithCornersSelf ℝ (ℂ × ℂ)) e q v : ℂ × ℂ) =
-      mfderiv (I.prod I) (modelWithCornersSelf ℝ (ℂ × ℂ)) e (b, (0 : ℂ)) v := by
-    rintro _ rfl v; rfl
-  have hmul : HasMFDerivAt I I (fun z : ℂ => c * z) (0 : ℂ)
-      ((ContinuousLinearMap.mul ℝ ℂ c : ℂ →L[ℝ] ℂ)) :=
-    (ContinuousLinearMap.hasFDerivAt (ContinuousLinearMap.mul ℝ ℂ c)).hasMFDerivAt
-  have hg : MDifferentiableAt (I.prod I) (I.prod I) g (b, (0 : ℂ)) :=
-    (lsuA_scale_smooth (D := D) c).mdifferentiableAt (by simp)
-  have he' : MDifferentiableAt (I.prod I) (modelWithCornersSelf ℝ (ℂ × ℂ)) e (g (b, 0)) := by
-    rw [hg0]; exact he
-  have hc := mfderiv_comp (b, (0 : ℂ)) he' hg
-  have hgd : (mfderiv (I.prod I) (I.prod I) g (b, (0 : ℂ)) ((0 : ℂ), z) : ℂ × ℂ) =
-      ((0 : ℂ), c * z) := by
-    have h := mfderiv_prodMap (I := I) (I' := I) (J := I) (J' := I) (f := (id : D → D))
-      (g := fun z : ℂ => c * z) (p := (b, (0 : ℂ))) mdifferentiableAt_id hmul.mdifferentiableAt
-    rw [h]
-    have h2 := hmul.mfderiv
-    simp only [mfderiv_id]
-    rw [h2]
-    rfl
-  have h1 : (mfderiv (I.prod I) (modelWithCornersSelf ℝ (ℂ × ℂ)) (e ∘ g) (b, (0 : ℂ))
-        ((0 : ℂ), z) : ℂ × ℂ) =
-      (mfderiv (I.prod I) (modelWithCornersSelf ℝ (ℂ × ℂ)) e (g (b, 0))
-        (mfderiv (I.prod I) (I.prod I) g (b, (0 : ℂ)) ((0 : ℂ), z)) : ℂ × ℂ) := by
-    rw [hc]; rfl
-  exact h1.trans ((key _ hg0 _).trans (congrArg (fun v : ℂ × ℂ =>
-    (mfderiv (I.prod I) (modelWithCornersSelf ℝ (ℂ × ℂ)) e (b, (0 : ℂ)) v : ℂ × ℂ)) hgd))
-
-/-- Scaling of the fibre as a complex linear equivalence. -/
-def lsuA_scaleEquiv (ε : ℝ) (h0 : 0 < ε) : ℂ ≃ₗ[ℂ] ℂ :=
-  LinearEquiv.smulOfNeZero ℂ ℂ (ε : ℂ) (by exact_mod_cast h0.ne')
-
-theorem lsuA_scaleEquiv_symm (ε : ℝ) (h0 : 0 < ε) (z : ℂ) :
-    (lsuA_scaleEquiv ε h0).symm z = (ε : ℂ)⁻¹ * z := rfl
-
-theorem lsuA_scaleEquiv_apply (ε : ℝ) (h0 : 0 < ε) (z : ℂ) :
-    lsuA_scaleEquiv ε h0 z = (ε : ℂ) * z := rfl
-
-theorem lsuA_scale_frame {F : Type*} [AddCommGroup F] [Module ℂ F] (f f' : ℂ ≃ₗ[ℂ] F)
-    (ε : ℝ) (h0 : 0 < ε) (z : ℂ) :
-    ((lsuA_scaleEquiv ε h0).trans f').symm (((lsuA_scaleEquiv ε h0).trans f) z) =
-      f'.symm (f z) := by
-  have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-  rw [LinearEquiv.trans_symm, LinearEquiv.trans_apply, LinearEquiv.trans_apply,
-    lsuA_scaleEquiv_symm, lsuA_scaleEquiv_apply, ← smul_eq_mul (ε : ℂ) z, map_smul, map_smul,
-    smul_eq_mul, inv_mul_cancel_left₀ hne]
-
-/-- The product charts of the rescaled tube. -/
-abbrev lsuA_prod (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1) (x : D) :
-    OpenPartialHomeomorph (D × ℂ) A :=
-  lsuA_scaleChart (T.productChart x) (T.base x) 1 ε (T.source_eq x) h0 h1
-
-/-- The extended charts of the rescaled tube. -/
-abbrev lsuA_ext (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1) (x : D) :
-    OpenPartialHomeomorph (D × ℂ) A :=
-  lsuA_scaleChart (T.extendedChart x) (T.base x) T.extensionRadius ε (T.extended_source_eq x) h0 h1
-
-/-- The union of the targets of a family of charts. -/
-def lsuA_region (e : D → OpenPartialHomeomorph (D × ℂ) A) : TopologicalSpace.Opens A :=
-  ⟨⋃ x, (e x).target, isOpen_iUnion fun x => (e x).open_target⟩
-
-theorem lsuA_region_le (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1) :
-    lsuA_region (lsuA_prod T ε h0 h1) ≤ T.region := by
-  intro y hy
-  obtain ⟨x, hx⟩ := Set.mem_iUnion.1 hy
-  have h := hx.1
-  rw [T.target_eq] at h
-  obtain ⟨t, rfl, -⟩ := h
-  exact t.2
-
-theorem lsuA_extRegion_le (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1) :
-    lsuA_region (lsuA_ext T ε h0 h1) ≤ T.extendedRegion := by
-  intro y hy
-  obtain ⟨x, hx⟩ := Set.mem_iUnion.1 hy
-  have h := hx.1
-  rw [T.extended_target_eq] at h
-  obtain ⟨t, rfl, -⟩ := h
-  exact t.2
-
-/-- The tube whose disk coordinate is divided by `ε`. -/
-def lsuA_scaledTube (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1) :
-    UnitaryNormalTube D where
-  region := lsuA_region (lsuA_prod T ε h0 h1)
-  projection := T.projection.comp
-    ⟨Set.inclusion (lsuA_region_le T ε h0 h1), continuous_inclusion (lsuA_region_le T ε h0 h1)⟩
-  base := T.base
-  base_mem := T.base_mem
-  productChart := lsuA_prod T ε h0 h1
-  source_eq x := rfl
-  target_eq x := by
-    ext y
-    have h := lsuA_target_iff T.productChart T.base 1 (ε * 1) T.source_eq T.region T.projection
-      T.target_eq T.projection_eq (fun x x' b hb hb' z hz =>
-        ⟨_, lsuA_norm_frame T x x' b hb hb' z, lsuA_product_transition T x x' b hb hb' z hz⟩) x y
-    refine h.trans ⟨?_, ?_⟩
-    · rintro ⟨hy, ⟨x', hx'⟩, hb⟩
-      exact ⟨⟨y, Set.mem_iUnion.2 ⟨x', hx'⟩⟩, rfl, hb⟩
-    · rintro ⟨t, rfl, hb⟩
-      exact ⟨lsuA_region_le T ε h0 h1 t.2, Set.mem_iUnion.1 t.2, hb⟩
-  smooth_product x := (T.smooth_product x).comp (lsuA_scale_smooth (ε : ℂ)).contMDiffOn
-    (fun q hq => by rw [T.source_eq]; exact lsuA_scale_mem h0 h1 hq)
-  smooth_product_inv x := (lsuA_scale_smooth (ε : ℂ)⁻¹).comp_contMDiffOn
-    ((T.smooth_product_inv x).mono (fun y hy => And.left hy))
-  projection_eq x t ht := T.projection_eq x ⟨t.1, lsuA_region_le T ε h0 h1 t.2⟩ ht.1
-  zero_section x b hb := by
-    refine Eq.trans ?_ (T.zero_section x b hb)
-    change T.productChart x (b, (ε : ℂ) * 0) = _
-    rw [mul_zero]
-  normSq b v := T.normSq b v / ε ^ 2
-  frame x b := (lsuA_scaleEquiv ε h0).trans (T.frame x b)
-  normSq_frame x b z := by
-    rw [LinearEquiv.trans_apply, T.normSq_frame, lsuA_scaleEquiv_apply, norm_mul,
-      Complex.norm_real, Real.norm_eq_abs, abs_of_pos h0, mul_pow]
-    field_simp
-  frame_eq_derivative x b z := by
-    rw [LinearEquiv.trans_apply, T.frame_eq_derivative, lsuA_scaleEquiv_apply]
-    have hd : MDifferentiableAt ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ))
-        (modelWithCornersSelf ℝ (ℂ × ℂ)) (T.productChart x) (b.1, 0) := by
-      have hm : (b.1, (0 : ℂ)) ∈ (T.productChart x).source := by
-        rw [T.source_eq]; exact ⟨b.2, by simp⟩
-      exact ((T.smooth_product x).contMDiffAt
-        ((T.productChart x).open_source.mem_nhds hm)).mdifferentiableAt (by simp)
-    exact congrArg _ (lsuA_mfderiv_scale (T.productChart x) b.1 (ε : ℂ) hd z).symm
-  transition x x' b hb hb' z hz := by
-    have hz' : (b, (ε : ℂ) * z) ∈ (T.base x : Set D) ×ˢ Metric.ball (0 : ℂ) 1 :=
-      lsuA_scale_mem (q := (b, z)) h0 h1 ⟨hb, by simpa using hz⟩
-    have h := T.transition x x' b hb hb' ((ε : ℂ) * z) (by simpa using hz'.2)
-    exact congrArg (fun w => (ε : ℂ)⁻¹ * w) h
-  smooth_transition x x' := by
-    obtain ⟨g, hg, h⟩ := T.smooth_transition x x'
-    refine ⟨g, hg, fun b hb hb' => ⟨(h b hb hb').1, (h b hb hb').2.trans ?_⟩⟩
-    exact (lsuA_scale_frame (T.frame x ⟨b, hb⟩) (T.frame x' ⟨b, hb'⟩) ε h0 1).symm
-  local_phase x x' b hb hb' := by
-    obtain ⟨U, θ, hU, hs, hθ, h⟩ := T.local_phase x x' b hb hb'
-    refine ⟨U, θ, hU, hs, hθ, fun c hc hcx hcx' => Eq.trans ?_ (h c hc hcx hcx')⟩
-    exact lsuA_scale_frame (T.frame x ⟨c, hcx⟩) (T.frame x' ⟨c, hcx'⟩) ε h0 1
-  extensionRadius := T.extensionRadius
-  one_lt_extensionRadius := T.one_lt_extensionRadius
-  extendedRegion := lsuA_region (lsuA_ext T ε h0 h1)
-  extendedProjection := T.extendedProjection.comp
-    ⟨Set.inclusion (lsuA_extRegion_le T ε h0 h1),
-      continuous_inclusion (lsuA_extRegion_le T ε h0 h1)⟩
-  extendedChart := lsuA_ext T ε h0 h1
-  extended_source_eq x := rfl
-  extended_target_eq x := by
-    ext y
-    have h := lsuA_target_iff T.extendedChart T.base T.extensionRadius (ε * T.extensionRadius)
-      T.extended_source_eq T.extendedRegion T.extendedProjection
-      T.extended_target_eq T.extended_projection_eq (fun x x' b hb hb' z hz =>
-        ⟨_, lsuA_norm_frame T x x' b hb hb' z, T.extended_transition x x' b hb hb' z hz⟩) x y
-    refine h.trans ⟨?_, ?_⟩
-    · rintro ⟨hy, ⟨x', hx'⟩, hb⟩
-      exact ⟨⟨y, Set.mem_iUnion.2 ⟨x', hx'⟩⟩, rfl, hb⟩
-    · rintro ⟨t, rfl, hb⟩
-      exact ⟨lsuA_extRegion_le T ε h0 h1 t.2, Set.mem_iUnion.1 t.2, hb⟩
-  extended_projection_eq x t ht :=
-    T.extended_projection_eq x ⟨t.1, lsuA_extRegion_le T ε h0 h1 t.2⟩ ht.1
-  extended_agrees x := by
-    intro q hq
-    have hm : (q.1, (ε : ℂ) * q.2) ∈ (T.productChart x).source := by
-      rw [T.source_eq]; exact lsuA_scale_mem h0 h1 hq
-    exact T.extended_agrees x hm
-  extended_smooth x := (T.extended_smooth x).comp (lsuA_scale_smooth (ε : ℂ)).contMDiffOn
-    (fun q hq => by rw [T.extended_source_eq]; exact lsuA_scale_mem h0 h1 hq)
-  extended_smooth_inv x := (lsuA_scale_smooth (ε : ℂ)⁻¹).comp_contMDiffOn
-    ((T.extended_smooth_inv x).mono (fun y hy => And.left hy))
-  extended_transition x x' b hb hb' z hz := by
-    have hz' : (b, (ε : ℂ) * z) ∈ (T.base x : Set D) ×ˢ Metric.ball (0 : ℂ) T.extensionRadius :=
-      lsuA_scale_mem (q := (b, z)) h0 h1 ⟨hb, by simpa using hz⟩
-    have h := T.extended_transition x x' b hb hb' ((ε : ℂ) * z) (by simpa using hz'.2)
-    have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-    refine h.trans (congrArg (fun w => T.extendedChart x' (b, w)) ?_)
-    exact (mul_inv_cancel_left₀ hne _).symm
-
-theorem lsuA_radiusRegion (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1)
-    {s : ℝ} (hs1 : s ≤ 1) :
-    (lsuA_scaledTube T ε h0 h1).radiusRegion s = T.radiusRegion (ε * s) := by
-  refine Set.iUnion_congr fun x => ?_
-  apply Set.Subset.antisymm
-  · rintro _ ⟨⟨b, z⟩, ⟨hb, hz1, hz⟩, rfl⟩
-    rw [mem_ball_zero_iff] at hz1 hz
-    refine ⟨(b, (ε : ℂ) * z), ⟨hb, ?_, ?_⟩, rfl⟩
-    · rw [mem_ball_zero_iff, lsuA_norm_mul h0]
-      exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) h1) hz1
-    · rw [mem_ball_zero_iff, lsuA_norm_mul h0]; gcongr
-  · rintro _ ⟨⟨b, z⟩, ⟨hb, hz1, hz⟩, rfl⟩
-    rw [mem_ball_zero_iff] at hz1 hz
-    have hz' := (lsuA_norm_inv_mul h0 z).2 hz
-    have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-    refine ⟨(b, (ε : ℂ)⁻¹ * z), ⟨hb, ?_, ?_⟩, ?_⟩
-    · rw [mem_ball_zero_iff]; exact hz'.trans_le hs1
-    · rw [mem_ball_zero_iff]; exact hz'
-    · change T.productChart x (b, (ε : ℂ) * ((ε : ℂ)⁻¹ * z)) = _
-      rw [mul_inv_cancel_left₀ hne]
-
-theorem lsuA_region_radius (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1) :
-    ((lsuA_scaledTube T ε h0 h1).region : Set A) ⊆ T.radiusRegion ε := by
-  intro y hy
-  obtain ⟨x, hx, hn⟩ := Set.mem_iUnion.1 hy
-  have hm := (T.productChart x).map_target hx
-  rw [T.source_eq] at hm
-  refine Set.mem_iUnion.2 ⟨x, ⟨(T.productChart x).symm y, ⟨hm.1, hm.2, ?_⟩,
-    (T.productChart x).right_inv hx⟩⟩
-  rw [mem_ball_zero_iff]
-  simpa using hn
-
-theorem lsuA_closedRegion_subset (T : UnitaryNormalTube D) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1) :
-    (lsuA_scaledTube T ε h0 h1).closedRegion ⊆ T.closedRegion := by
-  refine Set.iUnion_mono fun x => ?_
-  rintro _ ⟨⟨b, z⟩, ⟨hb, hz⟩, rfl⟩
-  rw [mem_closedBall_zero_iff] at hz
-  refine ⟨(b, (ε : ℂ) * z), ⟨hb, ?_⟩, rfl⟩
-  rw [mem_closedBall_zero_iff, lsuA_norm_mul h0]
-  exact (mul_le_of_le_one_left (norm_nonneg _) h1).trans hz
-
-/-- Off the zero section a tube point does not lie on the component. -/
-theorem lsuA_product_notMem (T : UnitaryNormalTube D) (x b : D) (hb : b ∈ T.base x) (z : ℂ)
-    (hz : ‖z‖ < 1) (hz0 : z ≠ 0) : T.productChart x (b, z) ∉ D := by
-  intro hD
-  obtain ⟨d, hd⟩ : ∃ d : D, (d : A) = T.productChart x (b, z) := ⟨⟨_, hD⟩, rfl⟩
-  have hsrc : (b, z) ∈ (T.productChart x).source := by
-    rw [T.source_eq]; exact ⟨hb, by simpa using hz⟩
-  have hsrc0 : (b, (0 : ℂ)) ∈ (T.productChart x).source := by
-    rw [T.source_eq]; exact ⟨hb, by simp⟩
-  have hsd : (d, (0 : ℂ)) ∈ (T.productChart d).source := by
-    rw [T.source_eq]; exact ⟨T.base_mem d, by simp⟩
-  have hzs : T.productChart d (d, 0) = (d : A) := T.zero_section d d (T.base_mem d)
-  have hy : (d : A) ∈ (T.productChart x).target := by
-    rw [hd]; exact (T.productChart x).map_source hsrc
-  have hyd : (d : A) ∈ (T.productChart d).target := by
-    have h := (T.productChart d).map_source hsd
-    rwa [hzs] at h
-  have hsymm : (T.productChart d).symm (d : A) = (d, 0) := by
-    have h := (T.productChart d).left_inv hsd
-    rwa [hzs] at h
-  have hsx : (T.productChart x).symm (d : A) = (b, z) := by
-    rw [hd]; exact (T.productChart x).left_inv hsrc
-  have ht := hyd
-  rw [T.target_eq] at ht
-  obtain ⟨t, ht1, -⟩ := ht
-  have e1 := T.projection_eq d t (by rw [ht1]; exact hyd)
-  have e2 := T.projection_eq x t (by rw [ht1]; exact hy)
-  rw [ht1, hsymm] at e1
-  rw [ht1, hsx] at e2
-  have hbd : b = d := e2.trans e1.symm
-  have h3 : T.productChart x (b, 0) = T.productChart x (b, z) := by
-    rw [T.zero_section x b hb, hbd, hd, hbd]
-  exact hz0 (congrArg Prod.snd ((T.productChart x).injOn hsrc0 hsrc h3)).symm
-
-end LsuATube
-
-/-- A bidisk chart restricted to a smaller bidisk, with rescaled coordinates. -/
-def lsuA_scaleBidisk {A : Type*} [TopologicalSpace A] (e : OpenPartialHomeomorph A (ℂ × ℂ))
-    (R₁ R₂ ε : ℝ) (ht : e.target = Metric.ball (0 : ℂ) R₁ ×ˢ Metric.ball (0 : ℂ) R₂)
-    (h0 : 0 < ε) (h1 : ε ≤ R₁) (h2 : ε ≤ R₂) : OpenPartialHomeomorph A (ℂ × ℂ) where
-  toFun y := ((ε : ℂ)⁻¹ * (e y).1, (ε : ℂ)⁻¹ * (e y).2)
-  invFun w := e.symm ((ε : ℂ) * w.1, (ε : ℂ) * w.2)
-  source := {y | y ∈ e.source ∧ ‖(e y).1‖ < ε ∧ ‖(e y).2‖ < ε}
-  target := Metric.ball (0 : ℂ) 1 ×ˢ Metric.ball (0 : ℂ) 1
-  map_source' := by
-    rintro y ⟨hy, hy1, hy2⟩
-    constructor
-    · rw [mem_ball_zero_iff, lsuA_norm_inv_mul h0, mul_one]; exact hy1
-    · rw [mem_ball_zero_iff, lsuA_norm_inv_mul h0, mul_one]; exact hy2
-  map_target' := by
-    rintro ⟨z, w⟩ ⟨hz, hw⟩
-    rw [mem_ball_zero_iff] at hz hw
-    have hz' : ‖(ε : ℂ) * z‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hz
-    have hw' : ‖(ε : ℂ) * w‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hw
-    have hm : ((ε : ℂ) * z, (ε : ℂ) * w) ∈ e.target := by
-      rw [ht]; exact ⟨by rw [mem_ball_zero_iff]; linarith, by rw [mem_ball_zero_iff]; linarith⟩
-    refine ⟨e.map_target hm, ?_⟩
-    rw [e.right_inv hm]
-    exact ⟨hz', hw'⟩
-  left_inv' := by
-    rintro y ⟨hy, -, -⟩
-    have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-    simp only [mul_inv_cancel_left₀ hne]
-    exact e.left_inv hy
-  right_inv' := by
-    rintro ⟨z, w⟩ ⟨hz, hw⟩
-    rw [mem_ball_zero_iff] at hz hw
-    have hz' : ‖(ε : ℂ) * z‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hz
-    have hw' : ‖(ε : ℂ) * w‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hw
-    have hm : ((ε : ℂ) * z, (ε : ℂ) * w) ∈ e.target := by
-      rw [ht]; exact ⟨by rw [mem_ball_zero_iff]; linarith, by rw [mem_ball_zero_iff]; linarith⟩
-    have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-    simp only [e.right_inv hm, inv_mul_cancel_left₀ hne]
-  continuousOn_toFun := by
-    have h : ContinuousOn e {y | y ∈ e.source ∧ ‖(e y).1‖ < ε ∧ ‖(e y).2‖ < ε} :=
-      e.continuousOn.mono (fun y hy => And.left hy)
-    have hc : Continuous (fun q : ℂ × ℂ => ((ε : ℂ)⁻¹ * q.1, (ε : ℂ)⁻¹ * q.2)) := by fun_prop
-    exact hc.comp_continuousOn h
-  continuousOn_invFun := by
-    refine e.symm.continuousOn.comp (by fun_prop) ?_
-    rintro ⟨z, w⟩ ⟨hz, hw⟩
-    rw [mem_ball_zero_iff] at hz hw
-    have hz' : ‖(ε : ℂ) * z‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hz
-    have hw' : ‖(ε : ℂ) * w‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hw
-    change ((ε : ℂ) * z, (ε : ℂ) * w) ∈ e.target
-    rw [ht]; exact ⟨by rw [mem_ball_zero_iff]; linarith, by rw [mem_ball_zero_iff]; linarith⟩
-  open_source := by
-    have h := e.isOpen_inter_preimage (s := {q : ℂ × ℂ | ‖q.1‖ < ε ∧ ‖q.2‖ < ε})
-      ((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
-        (isOpen_lt (continuous_norm.comp continuous_snd) continuous_const))
-    exact h
-  open_target := Metric.isOpen_ball.prod Metric.isOpen_ball
-
-/-- The crossing chart with both coordinates divided by `ε`. -/
-def lsuA_scaledCrossing [ChartedSpace (ℂ × ℂ) C.analyticSpace] {p : B.crossings}
-    (Q : QPCompactification.CrossingBidisk B p) (ε : ℝ) (h0 : 0 < ε)
-    (h1 : ε ≤ Q.firstRadius) (h2 : ε ≤ Q.secondRadius) :
-    QPCompactification.CrossingBidisk B p where
-  chart := lsuA_scaleBidisk Q.chart Q.firstRadius Q.secondRadius ε Q.target_eq h0 h1 h2
-  firstRadius := 1
-  secondRadius := 1
-  firstRadius_pos := one_pos
-  secondRadius_pos := one_pos
-  target_eq := rfl
-  holo := by
-    have h : Differentiable ℂ (fun q : ℂ × ℂ => ((ε : ℂ)⁻¹ * q.1, (ε : ℂ)⁻¹ * q.2)) := by fun_prop
-    exact h.mdifferentiable.comp_mdifferentiableOn (Q.holo.mono (fun y hy => And.left hy))
-  holo_inv := by
-    have h : Differentiable ℂ (fun q : ℂ × ℂ => ((ε : ℂ) * q.1, (ε : ℂ) * q.2)) := by fun_prop
-    refine Q.holo_inv.comp h.mdifferentiable.mdifferentiableOn ?_
-    rintro ⟨z, w⟩ ⟨hz, hw⟩
-    rw [mem_ball_zero_iff] at hz hw
-    have hz' : ‖(ε : ℂ) * z‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hz
-    have hw' : ‖(ε : ℂ) * w‖ < ε := by rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hw
-    change ((ε : ℂ) * z, (ε : ℂ) * w) ∈ Q.chart.target
-    rw [Q.target_eq]
-    exact ⟨by rw [mem_ball_zero_iff]; linarith, by rw [mem_ball_zero_iff]; linarith⟩
-  center_mem := ⟨Q.center_mem, by rw [Q.center_eq]; simpa using h0, by rw [Q.center_eq]; simpa using h0⟩
-  center_eq := by
-    change ((ε : ℂ)⁻¹ * (Q.chart p.1).1, (ε : ℂ)⁻¹ * (Q.chart p.1).2) = 0
-    rw [Q.center_eq]; simp
-  axis := Q.axis
-  component_eq j y := by
-    have hne : (ε : ℂ)⁻¹ ≠ 0 := inv_ne_zero (by exact_mod_cast h0.ne')
-    refine (Q.component_eq j ⟨y.1, y.2.1⟩).trans ?_
-    change _ ↔ (if Q.axis j then (ε : ℂ)⁻¹ * (Q.chart y.1).2 else (ε : ℂ)⁻¹ * (Q.chart y.1).1) = 0
-    split_ifs <;> simp [hne]
-  absent j hj := (Q.absent j hj).mono_right (fun y hy => And.left hy)
-
-theorem lsuA_axis_point {α : Type*} (f : ℂ × ℂ → α) (a : Prop) [Decidable a] {ε : ℂ}
-    (hne : ε ≠ 0) (z : ℂ × ℂ) :
-    f (if a then (z.1, 0) else (0, z.2)) =
-      (fun w : ℂ × ℂ => f (ε * w.1, ε * w.2))
-        (if a then (ε⁻¹ * z.1, 0) else (0, ε⁻¹ * z.2)) := by
-  split_ifs <;> simp [mul_inv_cancel_left₀ hne]
-
-theorem lsuA_ite_mul (a : Prop) [Decidable a] (c z w : ℂ) :
-    c * (if a then z else w) = if a then c * z else c * w := by
-  split_ifs <;> rfl
-
-/-- The normal tubes with all disk coordinates divided by `ε`. -/
-def lsuA_scaledTubes (N : C.NormalTubes B) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1)
-    (hr : letI := N.ambientCharts
-      ∀ b : B.crossings, ε ≤ (N.crossingChart b).firstRadius ∧
-        ε ≤ (N.crossingChart b).secondRadius) : C.NormalTubes B :=
-  letI := N.ambientCharts
-  letI := N.ambientComplex
-  letI := N.ambientReal
-  letI := N.componentCharts
-  letI := N.componentComplex
-  letI := N.componentReal
-  { ambientCharts := N.ambientCharts
-    ambientComplex := N.ambientComplex
-    ambientReal := N.ambientReal
-    analytic_compatibility := N.analytic_compatibility
-    componentCharts := N.componentCharts
-    componentComplex := N.componentComplex
-    componentReal := N.componentReal
-    component_holo := N.component_holo
-    tube := fun j => lsuA_scaledTube (N.tube j) ε h0 h1
-    crossingChart := fun b => lsuA_scaledCrossing (N.crossingChart b) ε h0 (hr b).1 (hr b).2
-    crossing_disjoint := fun p q hpq =>
-      (N.crossing_disjoint p q hpq).mono (fun y hy => And.left hy) (fun y hy => And.left hy)
-    crossing_tube_disjoint := fun p j hp => (N.crossing_tube_disjoint p j hp).mono
-      (lsuA_closedRegion_subset (N.tube j) ε h0 h1) (fun y hy => And.left hy)
-    disjoint_components_tubes := fun i j hij => (N.disjoint_components_tubes i j hij).mono
-      (lsuA_region_le (N.tube i) ε h0 h1) (lsuA_region_le (N.tube j) ε h0 h1)
-    tube_overlap := by
-      rintro i j hij y ⟨hi, hj⟩
-      obtain ⟨p, hp⟩ := Set.mem_iUnion.1 (N.tube_overlap i j hij
-        ⟨lsuA_region_le (N.tube i) ε h0 h1 hi, lsuA_region_le (N.tube j) ε h0 h1 hj⟩)
-      refine Set.mem_iUnion.2 ⟨p, hp, ?_⟩
-      have h3 := (N.crossing_radius p.1 ⟨i, p.2.1⟩ ε h0 h1 y hp).1
-        (lsuA_region_radius (N.tube i) ε h0 h1 hi)
-      have h4 := (N.crossing_radius p.1 ⟨j, p.2.2⟩ ε h0 h1 y hp).1
-        (lsuA_region_radius (N.tube j) ε h0 h1 hj)
-      have hne : (N.crossingChart p.1).axis ⟨i, p.2.1⟩ ≠ (N.crossingChart p.1).axis ⟨j, p.2.2⟩ :=
-        fun h => hij (congrArg Subtype.val ((N.crossingChart p.1).axis.injective h))
-      cases h5 : (N.crossingChart p.1).axis ⟨i, p.2.1⟩ <;>
-        cases h6 : (N.crossingChart p.1).axis ⟨j, p.2.2⟩
-      · exact absurd (h5.trans h6.symm) hne
-      · simp only [h5, h6, Bool.false_eq_true, ite_true, ite_false] at h3 h4
-        exact ⟨h3, h4⟩
-      · simp only [h5, h6, Bool.false_eq_true, ite_true, ite_false] at h3 h4
-        exact ⟨h4, h3⟩
-      · exact absurd (h5.trans h6.symm) hne
-    crossingProductBase := N.crossingProductBase
-    crossing_product_mem := by
-      intro p j y hy
-      have hy1 := lsuA_region_le (N.tube j.1) ε h0 h1 hy
-      have hm := N.crossing_product_mem p j ⟨y.1, y.2.1⟩ hy1
-      refine ⟨hm, ?_⟩
-      have h := (N.crossing_product p j ⟨y.1, y.2.1⟩ hy1).1
-      change (((N.tube j.1).productChart (N.crossingProductBase p j)).symm y.1).2 = _ at h
-      rw [h, mul_one]
-      split_ifs
-      · exact y.2.2.2
-      · exact y.2.2.1
-    crossing_product := by
-      intro p j y hy
-      have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-      have hy1 := lsuA_region_le (N.tube j.1) ε h0 h1 hy
-      have h := N.crossing_product p j ⟨y.1, y.2.1⟩ hy1
-      refine ⟨?_, ?_⟩
-      · have h2 : (((N.tube j.1).productChart (N.crossingProductBase p j)).symm y.1).2 = _ := h.1
-        change (ε : ℂ)⁻¹ * (((N.tube j.1).productChart (N.crossingProductBase p j)).symm y.1).2 =
-          if (N.crossingChart p).axis j then (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y.1).2
-            else (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y.1).1
-        rw [h2]
-        split_ifs <;> rfl
-      · exact h.2.trans (lsuA_axis_point (N.crossingChart p).chart.symm _ hne _)
-    crossing_radius := by
-      intro p j s hs hs1 y hy
-      have hsr := lsuA_radiusRegion (N.tube j.1) ε h0 h1 hs1
-      have h := N.crossing_radius p j (ε * s) (mul_pos h0 hs)
-        ((mul_le_of_le_one_right h0.le hs1).trans h1) y hy.1
-      refine (Iff.of_eq (congrArg (fun U => y ∈ U) hsr)).trans (h.trans ?_)
-      change _ ↔ ‖if (N.crossingChart p).axis j then (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y).2
-            else (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y).1‖ < s
-      split_ifs
-      · exact (lsuA_norm_inv_mul h0 _).symm
-      · exact (lsuA_norm_inv_mul h0 _).symm
-    crossing_overlap := by
-      intro p j x
-      obtain ⟨g, hg, hg1, hg2⟩ := N.crossing_overlap p j x
-      refine ⟨g, hg, fun b hd hx => ⟨(hg1 b hd hx).1, (hg1 b hd hx).2.trans ?_⟩, fun y hy => ?_⟩
-      · exact (lsuA_scale_frame ((N.tube j.1).frame (N.crossingProductBase p j) ⟨b, hd⟩)
-          ((N.tube j.1).frame x ⟨b, hx⟩) ε h0 1).symm
-      · have h := hg2 ⟨y.1, y.2.1⟩ hy.1
-        have hne : (ε : ℂ) ≠ 0 := by exact_mod_cast h0.ne'
-        refine ⟨?_, ?_, h.2.2.trans (lsuA_axis_point (N.crossingChart p).chart.symm _ hne _)⟩
-        · have h2 : (((N.tube j.1).productChart x).symm y.1).2 = _ := h.1
-          change (ε : ℂ)⁻¹ * (((N.tube j.1).productChart x).symm y.1).2 = _ *
-            if (N.crossingChart p).axis j then (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y.1).2
-              else (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y.1).1
-          rw [h2, ← lsuA_ite_mul, mul_left_comm]
-          rfl
-        · have h2 : ‖(((N.tube j.1).productChart x).symm y.1).2‖ = _ := h.2.1
-          change ‖(ε : ℂ)⁻¹ * (((N.tube j.1).productChart x).symm y.1).2‖ =
-            ‖if (N.crossingChart p).axis j then (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y.1).2
-              else (ε : ℂ)⁻¹ * ((N.crossingChart p).chart y.1).1‖
-          rw [← lsuA_ite_mul, norm_mul, norm_mul, h2] }
-
-theorem lsuA_levi_congr {F X : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [TopologicalSpace X] [ChartedSpace F X] {f g : X → ℝ} {x : X} (h : f =ᶠ[nhds x] g) (v w : F) :
-    poincareLeviTwoFormValue f x v w = poincareLeviTwoFormValue g x v w := by
-  unfold poincareLeviTwoFormValue
-  rw [manifoldLeviForm_congr_of_eventuallyEq h]
-
-theorem lsuA_normSq_pos {A F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [TopologicalSpace A] [ChartedSpace F A] {D : Set A} (H : PoincareSectionNorm (F := F) D)
-    {x : A} (hx : x ∉ D) : 0 < H.normSq x := by
-  obtain ⟨i, hi⟩ := H.line.covers x
-  rw [H.normSq_eq i x hi]
-  refine mul_pos (Complex.normSq_pos.2 fun h => hx ?_) (H.weight_pos i x hi)
-  exact ((H.reduced i).2.2.1 x hi).1 h
-
-/-- The section norm of the defining section divided by `ε`, on a refined family of frames. -/
-def lsuA_scaledNorm {A F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [TopologicalSpace A] [ChartedSpace F A] {D : Set A} (H : PoincareSectionNorm (F := F) D)
-    {J : Type} (φ : J → H.line.Index) (dom : J → Set A) (hopen : ∀ k, IsOpen (dom k))
-    (hsub : ∀ k, dom k ⊆ H.line.domain (φ k)) (hcov : ∀ x, ∃ k, x ∈ dom k) (ε : ℝ)
-    (h0 : 0 < ε) : PoincareSectionNorm (F := F) D where
-  line :=
-    { Fiber := H.line.Fiber
-      frameLinear := H.line.frameLinear
-      frameModule := H.line.frameModule
-      Index := J
-      domain := dom
-      isOpen_domain := hopen
-      covers := hcov
-      frame := fun k x hx => H.line.frame (φ k) x (hsub k hx)
-      transition := fun k l => H.line.transition (φ k) (φ l)
-      holomorphic_transition := fun k l => (H.line.holomorphic_transition (φ k) (φ l)).mono
-        (Set.inter_subset_inter (hsub k) (hsub l))
-      transition_ne_zero := fun k l x hx =>
-        H.line.transition_ne_zero _ _ x ⟨hsub k hx.1, hsub l hx.2⟩
-      transition_frame := fun k l x hk hl z =>
-        H.line.transition_frame (φ k) (φ l) x (hsub k hk) (hsub l hl) z }
-  definingSection x := letI := H.line.frameLinear x; letI := H.line.frameModule x
-    (ε : ℂ)⁻¹ • H.definingSection x
-  equation k := (ε : ℂ)⁻¹ • H.equation (φ k)
-  reduced k := by
-    have hne : (ε : ℂ)⁻¹ ≠ 0 := inv_ne_zero (by exact_mod_cast h0.ne')
-    obtain ⟨ho, hd, hz, hn⟩ := H.reduced (φ k)
-    refine ⟨hopen k, (hd.mono (hsub k)).const_smul _, fun x hx => ?_, fun x hx => ?_⟩
-    · rw [← hz x (hsub k hx), Pi.smul_apply, smul_eq_mul, mul_eq_zero, or_iff_right hne]
-    · have hdx := (hd x (hsub k hx.1)).mdifferentiableAt (ho.mem_nhds (hsub k hx.1))
-      rw [const_smul_mfderiv hdx]
-      exact smul_ne_zero hne (hn x ⟨hsub k hx.1, hx.2⟩)
-  section_eq k x hx := by
-    let := H.line.frameLinear x
-    let := H.line.frameModule x
-    change (ε : ℂ)⁻¹ • H.definingSection x = H.line.frame (φ k) x (hsub k hx)
-      ((ε : ℂ)⁻¹ • H.equation (φ k) x)
-    rw [map_smul, H.section_eq (φ k) x (hsub k hx)]
-  weight k := H.weight (φ k)
-  weight_smooth k := (H.weight_smooth (φ k)).mono (hsub k)
-  weight_pos k x hx := H.weight_pos (φ k) x (hsub k hx)
-  weight_transition k l x hx := H.weight_transition (φ k) (φ l) x ⟨hsub k hx.1, hsub l hx.2⟩
-  normSq x := H.normSq x / ε ^ 2
-  normSq_eq k x hx := by
-    rw [H.normSq_eq (φ k) x (hsub k hx), Pi.smul_apply, smul_eq_mul, Complex.normSq_mul,
-      Complex.normSq_inv, Complex.normSq_ofReal]
-    field_simp
-
-theorem lsuA_height {A F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [TopologicalSpace A] [ChartedSpace F A] {D : Set A} (H : PoincareSectionNorm (F := F) D)
-    (c₀ ε : ℝ) (h0 : 0 < ε) {x : A} (hx : x ∉ D) :
-    poincareLogHeight (c₀ - Real.log (ε ^ 2)) (fun x => H.normSq x / ε ^ 2) x =
-      poincareLogHeight c₀ H.normSq x := by
-  unfold poincareLogHeight
-  rw [Real.log_div (lsuA_normSq_pos H hx).ne' (by positivity)]
-  ring
-
-/-- The input for the rescaled tubes, with the same height functions. -/
-def lsuA_scaledInput (P : C.PoincareKahlerInput N) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1)
-    (hr : letI := N.ambientCharts
-      ∀ b : B.crossings, ε ≤ (N.crossingChart b).firstRadius ∧
-        ε ≤ (N.crossingChart b).secondRadius) :
-    C.PoincareKahlerInput (lsuA_scaledTubes N ε h0 h1 hr) :=
-  letI := N.ambientCharts
-  letI := N.ambientComplex
-  letI := N.ambientReal
-  { background := P.background
-    background_kahler := P.background_kahler
-    sectionNorm := fun j => lsuA_scaledNorm (P.sectionNorm j)
-      (J := (P.sectionNorm j).line.Index ⊕ {b : B.crossings // b.1 ∈ B.component j})
-      (Sum.elim id (fun b => (P.crossing_unit b.1 ⟨j, b.2⟩).choose))
-      (Sum.elim (P.sectionNorm j).line.domain
-        (fun b => ((lsuA_scaledTubes N ε h0 h1 hr).crossingChart b.1).chart.source))
-      (by
-        rintro (i | b)
-        · exact (P.sectionNorm j).line.isOpen_domain i
-        · exact ((lsuA_scaledTubes N ε h0 h1 hr).crossingChart b.1).chart.open_source)
-      (by
-        rintro (i | b)
-        · exact subset_rfl
-        · intro y hy
-          have h := (P.crossing_unit b.1 ⟨j, b.2⟩).choose_spec.1
-          change y ∈ (P.sectionNorm j).line.domain (P.crossing_unit b.1 ⟨j, b.2⟩).choose
-          rw [h]
-          exact hy.1)
-      (fun x => by
-        obtain ⟨i, hi⟩ := (P.sectionNorm j).line.covers x
-        exact ⟨Sum.inl i, hi⟩) ε h0
-    crossing_unit := by
-      intro p j
-      refine ⟨Sum.inr ⟨p, j.2⟩, rfl, fun y hy => ?_⟩
-      have h := (P.crossing_unit p j).choose_spec.2 y hy.1
-      refine ⟨h.1, ?_⟩
-      have h2 := congrArg (fun z => (ε : ℂ)⁻¹ * z) h.2
-      refine Eq.trans h2 ?_
-      exact lsuA_ite_mul _ _ _ _
-    c₀ := P.c₀ - Real.log (ε ^ 2)
-    height_ge_one := by
-      intro j x hx
-      exact (P.height_ge_one j x hx).trans_eq (lsuA_height (P.sectionNorm j) P.c₀ ε h0 hx).symm }
-
-theorem lsuA_inclusion_notMem (x : M) (j : Fin B.numComponents) :
-    C.inclusion x ∉ B.component j := by
-  intro h
-  have h2 : C.inclusion x ∈ C.boundary := by rw [B.boundary_eq]; exact Set.mem_iUnion.2 ⟨j, h⟩
-  exact h2 ⟨x, rfl⟩
-
-theorem lsuA_smooth_notMem {j l : Fin B.numComponents} (hl : l ≠ j) {x : B.component j}
-    (hx : x ∈ B.smoothComponent j) : x.1 ∉ B.component l :=
-  fun h => hx (Set.mem_iUnion.2 ⟨⟨l, hl⟩, h⟩)
-
-theorem lsuA_T (P : C.PoincareKahlerInput N) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1)
-    (hr : letI := N.ambientCharts
-      ∀ b : B.crossings, ε ≤ (N.crossingChart b).firstRadius ∧
-        ε ≤ (N.crossingChart b).secondRadius) (j : Fin B.numComponents) :
-    (lsuA_scaledInput P ε h0 h1 hr).T j = P.T j := by
-  let := N.ambientCharts
-  funext x
-  exact lsuA_height (P.sectionNorm j) P.c₀ ε h0 (lsuA_inclusion_notMem x j)
-
-theorem lsuA_openFormValue (P : C.PoincareKahlerInput N) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1)
-    (hr : letI := N.ambientCharts
-      ∀ b : B.crossings, ε ≤ (N.crossingChart b).firstRadius ∧
-        ε ≤ (N.crossingChart b).secondRadius) (m : ℝ) (x : M) (v w : E) :
-    (lsuA_scaledInput P ε h0 h1 hr).openFormValue m x v w = P.openFormValue m x v w := by
-  unfold QPCompactification.PoincareKahlerInput.openFormValue
-  simp only [lsuA_T]
-  rfl
-
-/-- The Poincaré data for the rescaled tubes, with the same forms and metrics. -/
-def lsuA_scaledKahler (K : C.PoincareKahler P) (ε : ℝ) (h0 : 0 < ε) (h1 : ε ≤ 1)
-    (hr : letI := N.ambientCharts
-      ∀ b : B.crossings, ε ≤ (N.crossingChart b).firstRadius ∧
-        ε ≤ (N.crossingChart b).secondRadius) :
-    C.PoincareKahler (lsuA_scaledInput P ε h0 h1 hr) :=
-  letI := N.ambientCharts
-  letI := N.ambientComplex
-  letI := N.ambientReal
-  { openData :=
-      { multiple := K.openData.multiple
-        multiple_pos := K.openData.multiple_pos
-        pair := K.openData.pair
-        height_ge_one := fun j x => by rw [lsuA_T]; exact K.openData.height_ge_one j x
-        formula := fun x v w => (K.openData.formula x v w).trans
-          (lsuA_openFormValue P ε h0 h1 hr K.openData.multiple x v w).symm }
-    curvature := K.curvature
-    curvature_eq := fun j x hx v w => (K.curvature_eq j x hx v w).trans (lsuA_levi_congr (by
-      filter_upwards [(B.component_closed j).isOpen_compl.mem_nhds hx] with y hy
-      exact (lsuA_height (P.sectionNorm j) P.c₀ ε h0 hy).symm) v w)
-    curvature_local_frame := by
-      rintro j (i | b) x hx v w
-      · exact K.curvature_local_frame j i x hx v w
-      · refine K.curvature_local_frame j (P.crossing_unit b.1 ⟨j, b.2⟩).choose x ?_ v w
-        have h := (P.crossing_unit b.1 ⟨j, b.2⟩).choose_spec.1
-        rw [h]
-        exact hx.1
-    correction_split := fun j x v w => by
-      have h := K.correction_split j x v w
-      rw [lsuA_T]
-      exact h
-    curvePair := K.curvePair
-    curve_formula := fun j x v w => (K.curve_formula j x v w).trans (by
-      let := N.componentCharts j
-      refine congrArg (fun a => _ - a) (Finset.sum_congr rfl fun l hl => ?_)
-      refine congrArg (fun f => poincareLeviTwoFormValue f x v w) (funext fun y => ?_)
-      exact congrArg Real.log (lsuA_height (P.sectionNorm l) P.c₀ ε h0
-        (lsuA_smooth_notMem (Finset.ne_of_mem_erase hl) y.2)).symm) }
-
-/-- A point different from the crossing is away from small bidisks at the crossing. -/
-theorem lsuA_away_crossing [ChartedSpace (ℂ × ℂ) C.analyticSpace] {b : B.crossings}
-    (Q : QPCompactification.CrossingBidisk B b) (y₀ : C.analyticSpace) (hy : y₀ ≠ b.1) :
-    ∃ δ > 0, δ ≤ Q.firstRadius ∧ δ ≤ Q.secondRadius ∧ ∀ᶠ y in nhds y₀,
-      ¬ (y ∈ Q.chart.source ∧ ‖(Q.chart y).1‖ < δ ∧ ‖(Q.chart y).2‖ < δ) := by
-  classical
-  let r : ℝ := if y₀ ∈ Q.chart.source then ‖Q.chart y₀‖ else 1
-  have hr : 0 < r := by
-    by_cases h : y₀ ∈ Q.chart.source
-    · simp only [r, ite_eq_left h]
-      rw [norm_pos_iff]
-      intro h0
-      exact hy (Q.chart.injOn h Q.center_mem (h0.trans Q.center_eq.symm))
-    · simp only [r, ite_eq_right h]; exact one_pos
-  let δ : ℝ := min (min (Q.firstRadius / 2) (Q.secondRadius / 2)) (r / 2)
-  have hR1 := Q.firstRadius_pos
-  have hR2 := Q.secondRadius_pos
-  have hδ : 0 < δ := lt_min (lt_min (half_pos hR1) (half_pos hR2)) (half_pos hr)
-  have hδ1 : δ ≤ Q.firstRadius / 2 := (min_le_left _ _).trans (min_le_left _ _)
-  have hδ2 : δ ≤ Q.secondRadius / 2 := (min_le_left _ _).trans (min_le_right _ _)
-  have hδ3 : δ ≤ r / 2 := min_le_right _ _
-  let W : Set (ℂ × ℂ) := Metric.closedBall (0 : ℂ) δ ×ˢ Metric.closedBall (0 : ℂ) δ
-  have hW : W ⊆ Q.chart.target := by
-    rintro ⟨z, w⟩ ⟨hz, hw⟩
-    rw [mem_closedBall_zero_iff] at hz hw
-    rw [Q.target_eq]
-    exact ⟨by rw [mem_ball_zero_iff]; linarith, by rw [mem_ball_zero_iff]; linarith⟩
-  have hK : IsCompact (Q.chart.symm '' W) :=
-    ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _)).image_of_continuousOn
-      (Q.chart.symm.continuousOn.mono hW)
-  have hn : y₀ ∉ Q.chart.symm '' W := by
-    rintro ⟨w, hw, rfl⟩
-    have hs := Q.chart.map_target (hW hw)
-    have hrw : r = ‖w‖ := by
-      simp only [r, ite_eq_left hs]
-      rw [Q.chart.right_inv (hW hw)]
-    have h1 : ‖w‖ ≤ δ := by
-      rw [Prod.norm_def]
-      exact max_le (mem_closedBall_zero_iff.1 hw.1) (mem_closedBall_zero_iff.1 hw.2)
-    linarith
-  refine ⟨δ, hδ, by linarith, by linarith, ?_⟩
-  filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hn] with y hy1 hy2
-  exact hy1 ⟨Q.chart y, ⟨mem_closedBall_zero_iff.2 hy2.2.1.le, mem_closedBall_zero_iff.2 hy2.2.2.le⟩,
-    Q.chart.left_inv hy2.1⟩
-
-theorem lsuA_smooth_ne_crossing {j : Fin B.numComponents} {p : B.component j}
-    (hp : p ∈ B.smoothComponent j) (b : B.crossings) : p.1 ≠ b.1 := by
-  intro h
-  obtain ⟨i, k, hik, hi, hk⟩ := b.2
-  rw [← h] at hi hk
-  by_cases hij : i = j
-  · exact lsuA_smooth_notMem (fun hkj => hik (hij.trans hkj.symm)) hp hk
-  · exact lsuA_smooth_notMem hij hp hi
-
-/-- In complex dimension one the metric of a Kähler pair is Hermitian. -/
-theorem lsuA_pair_hermitian {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
-    [IsManifold 𝓘(ℂ, ℂ) ∞ X] (Q : PoincareKahlerPair ℂ X) (x : X) (g : ℂ →L[ℝ] ℂ →L[ℝ] ℝ)
-    (hg : ∀ v w : ℂ, g v w = Q.metric.inner x v w) (e v w : ℂ) :
-    g (v * e) (w * e) = g e e * (star v * w).re := by
-  have h0 : ∀ v : ℂ, g v (Complex.I * v) = 0 := by
-    intro v
-    have h1 := (hg v (-(Complex.I * v))).trans (Q.metric_eq x v (-(Complex.I * v)))
-    have h2 : Complex.I • (-(Complex.I * v)) = v := by
-      rw [smul_eq_mul, mul_neg, ← mul_assoc, Complex.I_mul_I]; ring
-    rw [h2] at h1
-    have h3 : poincareTwoFormValue Q.form x v v = 0 :=
-      (Q.form.val x).map_eq_zero_of_eq ![v, v] (i := 0) (j := 1) rfl (by decide)
-    rw [h3, map_neg] at h1
-    linarith
-  have h1 := h0 e
-  have h2 : g (Complex.I * e) e = 0 := by
-    have h := h0 (Complex.I * e)
-    have hI : Complex.I * (Complex.I * e) = -e := by
-      rw [← mul_assoc, Complex.I_mul_I]; ring
-    rw [hI, map_neg] at h
-    linarith
-  have h3 : g (Complex.I * e) (Complex.I * e) = g e e := by
-    have h := h0 (e + Complex.I * e)
-    have hI : Complex.I * (e + Complex.I * e) = Complex.I * e + -e := by
-      rw [mul_add, ← mul_assoc Complex.I Complex.I, Complex.I_mul_I]; ring
-    rw [hI, map_add, map_add, map_neg, add_apply,
-      add_apply, h1, h2] at h
-    linarith
-  have hd : ∀ a : ℂ, a * e = a.re • e + a.im • (Complex.I * e) := by
-    intro a
-    conv_lhs => rw [← Complex.re_add_im a]
-    simp only [Complex.real_smul]
-    ring
-  rw [hd v, hd w]
-  simp only [map_add, map_smul, add_apply, smul_apply,
-    smul_eq_mul, h1, h2, h3]
-  have hs : (star v * w).re = v.re * w.re + v.im * w.im := by
-    simp [Complex.mul_re]
-  rw [hs]
-  ring
-
-theorem lsuA_metric_eq (K : C.PoincareKahler P) (j : Fin B.numComponents) (p : B.component j) :
-    letI := N.componentCharts j
-    letI := N.componentComplex j
-    let c := chartAt ℂ p
-    ∀ u ∈ c.target, ∀ x : B.smoothComponent j, x.1 = c.symm u →
-      0 < lsuBaseArea K j c u ∧ ∀ v w : ℂ,
-        let d (v : ℂ) : ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun z : ℂ => c.symm z) u v
-        (K.curvePair j).metric.inner x (d v) (d w) = lsuBaseArea K j c u * (star v * w).re := by
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let := N.componentReal j
-  intro c u hu x hx
-  obtain ⟨x, hxs⟩ := x
-  change x = c.symm u at hx
-  subst hx
-  let g : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := (K.curvePair j).metric.inner ⟨c.symm u, hxs⟩
-  let L : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) c.symm u
-  have harea : lsuBaseArea K j c u = g (L 1) (L 1) := by
-    unfold lsuBaseArea
-    exact dite_eq_left hxs
-  have hholo : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm u :=
-    (mdifferentiableOn_atlas_symm (I := 𝓘(ℂ, ℂ)) (chart_mem_atlas ℂ p)).mdifferentiableAt
-      (c.open_target.mem_nhds hu)
-  have hLI : ∀ v : ℂ, L (Complex.I * v) = Complex.I * L v := fun v =>
-    smoothDensity_mfderiv_complex hholo v
-  have hL : ∀ v : ℂ, L v = v * L 1 := by
-    intro v
-    have h1 : v = v.re • (1 : ℂ) + v.im • (Complex.I * 1) := by
-      simp only [Complex.real_smul, mul_one]
-      exact (Complex.re_add_im v).symm
-    conv_lhs => rw [h1]
-    rw [map_add, map_smul, map_smul, hLI]
-    conv_rhs => rw [← Complex.re_add_im v]
-    simp only [Complex.real_smul]
-    ring
-  have hne : L 1 ≠ 0 := by
-    intro h
-    have hmd := mdifferentiable_of_mem_atlas (I := 𝓘(ℝ, ℂ)) (chart_mem_atlas ℂ p)
-    let Lc : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) c (c.symm u)
-    have h3 : Lc (L 1) = 1 :=
-      congrArg (fun f : ℂ →L[ℝ] ℂ => f 1) (hmd.comp_symm_deriv hu)
-    rw [h, map_zero] at h3
-    exact zero_ne_one h3
-  refine ⟨?_, fun v w => ?_⟩
-  · rw [harea]
-    exact (K.curvePair j).metric.pos ⟨c.symm u, hxs⟩ (L 1) hne
-  · rw [harea]
-    change g (L v) (L w) = _
-    rw [hL v, hL w]
-    exact lsuA_pair_hermitian (K.curvePair j) ⟨c.symm u, hxs⟩ g (fun _ _ => rfl) (L 1) v w
-
-/-- A: around a smooth point, shrunken tubes and a full smooth-point patch for them. -/
-theorem lsu_shrunk_patch (hfin : B.crossings.Finite) (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    (p : B.component j) (hp : p ∈ B.smoothComponent j) :
-    letI := N.ambientCharts
-    letI := N.componentCharts j
-    let c := chartAt ℂ p
-    ∃ (N' : C.NormalTubes B) (P' : C.PoincareKahlerInput N') (K' : C.PoincareKahler P')
-      (s ε : ℝ) (i : (P.sectionNorm j).line.Index)
-      (D : PoincareTubeCoordinates K' j (Metric.ball (c p) s)),
-      0 < s ∧ 0 < ε ∧ ε ≤ 1 ∧ Metric.closedBall (c p) s ⊆ c.target ∧
-      (∀ z ∈ Metric.closedBall (c p) s, c.symm z ∈ B.smoothComponent j ∧
-        c.symm z ∈ (N.tube j).base p ∧
-        ((c.symm z).1 : C.analyticSpace) ∈ (P.sectionNorm j).line.domain i) ∧
-      K'.openData.pair = K.openData.pair ∧
-      (∀ u ∈ Metric.closedBall (c p) s, ∀ z : ℂ, ‖z‖ < 1 →
-        D.point (u, z) = (N.tube j).productChart p (c.symm u, (ε : ℂ) * z)) ∧
-      (∀ u ∈ Metric.closedBall (c p) s, ∀ z : ℂ, z ≠ 0 → ‖z‖ < 1 →
-        D.point (u, z) ∈ Set.range C.inclusion) ∧
-      (∀ u ∈ Metric.ball (c p) s, D.lambda u = lsuBaseArea K j c u) ∧
-      (∀ u ∈ Metric.ball (c p) s, D.kappa u = lsuBaseKappa P j i c u) := by
-  classical
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let := N.ambientReal
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let := N.componentReal j
-  intro c
-  have := hfin.to_subtype
-  obtain ⟨i, hi⟩ := (P.sectionNorm j).line.covers p.1
-  choose δ hδ hδ1 hδ2 hδ3 using fun b : B.crossings =>
-    lsuA_away_crossing (N.crossingChart b) p.1 (lsuA_smooth_ne_crossing hp b)
-  have hpt : p ∈ c.source := mem_chart_source ℂ p
-  have hct : c p ∈ c.target := mem_chart_target ℂ p
-  have hcp : c.symm (c p) = p := c.left_inv hpt
-  let f : ℂ × ℂ → C.analyticSpace := fun q => (N.tube j).productChart p (c.symm q.1, q.2)
-  have hf0 : f (c p, 0) = p.1 := by
-    change (N.tube j).productChart p (c.symm (c p), 0) = p.1
-    rw [hcp]
-    exact (N.tube j).zero_section p p ((N.tube j).base_mem p)
-  have hsymm : ContinuousAt c.symm (c p) := c.continuousAt_symm hct
-  have hf : ContinuousAt f (c p, 0) := by
-    have h1 : ContinuousAt (fun q : ℂ × ℂ => (c.symm q.1, q.2)) (c p, 0) :=
-      (ContinuousAt.comp (x := ((c p, 0) : ℂ × ℂ)) (g := c.symm) (f := Prod.fst) hsymm
-        continuousAt_fst).prodMk continuousAt_snd
-    have h2 : ContinuousAt ((N.tube j).productChart p) (c.symm (c p), (0 : ℂ)) := by
-      refine ((N.tube j).productChart p).continuousAt ?_
-      rw [(N.tube j).source_eq, hcp]
-      exact ⟨(N.tube j).base_mem p, by simp⟩
-    exact ContinuousAt.comp (f := fun q : ℂ × ℂ => (c.symm q.1, q.2)) h2 h1
-  let V : Set C.analyticSpace := (P.sectionNorm j).line.domain i ∩
-    (⋃ l : {l : Fin B.numComponents // l ≠ j}, B.component l.1)ᶜ
-  have hVo : IsOpen V := ((P.sectionNorm j).line.isOpen_domain i).inter
-    (isClosed_iUnion_of_finite fun (l : {l : Fin B.numComponents // l ≠ j}) =>
-      B.component_closed l.1).isOpen_compl
-  have hpV : p.1 ∈ V := ⟨hi, fun h => by
-    obtain ⟨l, hl⟩ := Set.mem_iUnion.1 h
-    exact lsuA_smooth_notMem l.2 hp hl⟩
-  obtain ⟨r, hr, hrV⟩ := lsuA_eventually_box f (c p) hf
-    (hVo.mem_nhds (by rw [hf0]; exact hpV))
-  obtain ⟨ε, h0, h1, hεr, hεδ⟩ : ∃ ε > 0, ε ≤ 1 ∧ ε ≤ r ∧ ∀ b, ε ≤ δ b := by
-    obtain ⟨e, he, heb⟩ : ∃ e > 0, ∀ b, e ≤ δ b := by
-      rcases isEmpty_or_nonempty B.crossings with h | h
-      · exact ⟨1, one_pos, fun b => (h.false b).elim⟩
-      · obtain ⟨b₀, hb₀⟩ := Finite.exists_min δ
-        exact ⟨δ b₀, hδ b₀, hb₀⟩
-    exact ⟨min e (min 1 r), lt_min he (lt_min one_pos hr),
-      (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _),
-      fun b => (min_le_left _ _).trans (heb b)⟩
-  have hrad : ∀ b : B.crossings, ε ≤ (N.crossingChart b).firstRadius ∧
-      ε ≤ (N.crossingChart b).secondRadius :=
-    fun b => ⟨(hεδ b).trans (hδ1 b), (hεδ b).trans (hδ2 b)⟩
-  have hev : ∀ᶠ u in nhds (c p), u ∈ c.target ∧ c.symm u ∈ B.smoothComponent j ∧
-      c.symm u ∈ (N.tube j).base p ∧
-      ((c.symm u).1 : C.analyticSpace) ∈ (P.sectionNorm j).line.domain i ∧
-      ∀ b : B.crossings, ¬ ((c.symm u).1 ∈ (N.crossingChart b).chart.source ∧
-        ‖((N.crossingChart b).chart (c.symm u).1).1‖ < δ b ∧
-        ‖((N.crossingChart b).chart (c.symm u).1).2‖ < δ b) := by
-    have hs : Filter.Tendsto c.symm (nhds (c p)) (nhds p) := by
-      have h := hsymm.tendsto
-      rwa [hcp] at h
-    have hs' : Filter.Tendsto (fun u => ((c.symm u).1 : C.analyticSpace)) (nhds (c p))
-        (nhds p.1) := (continuous_subtype_val.tendsto p).comp hs
-    filter_upwards [c.open_target.mem_nhds hct,
-      hs.eventually ((B.smoothComponent j).isOpen.mem_nhds hp),
-      hs.eventually (((N.tube j).base p).isOpen.mem_nhds ((N.tube j).base_mem p)),
-      hs'.eventually (((P.sectionNorm j).line.isOpen_domain i).mem_nhds hi),
-      hs'.eventually (Filter.eventually_all.2 hδ3)] with u a1 a2 a3 a4 a5
-    exact ⟨a1, a2, a3, a4, a5⟩
-  obtain ⟨s₀, hs₀, hball⟩ := Metric.nhds_basis_closedBall.mem_iff.1 hev
-  obtain ⟨s, hs, hsr0, hss0⟩ : ∃ s > 0, s ≤ r ∧ s ≤ s₀ :=
-    ⟨min r s₀, lt_min hr hs₀, min_le_left _ _, min_le_right _ _⟩
-  have hsr : Metric.closedBall (c p) s ⊆ Metric.closedBall (c p) r :=
-    Metric.closedBall_subset_closedBall hsr0
-  have hball' := fun u (hu : u ∈ Metric.closedBall (c p) s) =>
-    hball (Metric.closedBall_subset_closedBall hss0 hu)
-  have hcl : closure (Metric.ball (c p) s) ⊆ Metric.closedBall (c p) s :=
-    Metric.closure_ball_subset_closedBall
-  have hc1 : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c c.source :=
-    mdifferentiableOn_atlas (I := 𝓘(ℂ, ℂ)) (chart_mem_atlas ℂ p)
-  have hc2 : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target :=
-    mdifferentiableOn_atlas_symm (I := 𝓘(ℂ, ℂ)) (chart_mem_atlas ℂ p)
-  let D : PoincareTubeCoordinates (lsuA_scaledKahler K ε h0 h1 hrad) j (Metric.ball (c p) s) :=
-    { isOpen_base := Metric.isOpen_ball
-      compact_base := (isCompact_closedBall _ _).of_isClosed_subset isClosed_closure hcl
-      center := p
-      chart := c
-      holo := hc1
-      holo_inv := hc2
-      base_target := fun u hu => (hball' u (hcl hu)).1
-      base_tube := by
-        rintro _ ⟨u, hu, rfl⟩
-        exact (hball' u (hcl hu)).2.2.1
-      base_smooth := fun u hu => (hball' u (Metric.ball_subset_closedBall hu)).2.1
-      away_crossings := by
-        intro b
-        rw [Set.disjoint_left]
-        rintro _ ⟨_, ⟨u, hu, rfl⟩, rfl⟩ ⟨hy, hy1, hy2⟩
-        exact (hball' u (Metric.ball_subset_closedBall hu)).2.2.2.2 b
-          ⟨hy, hy1.trans_le (hεδ b), hy2.trans_le (hεδ b)⟩
-      frameIndex := Sum.inl i
-      patchRadius := 1 / 2
-      patchRadius_pos := by norm_num
-      patchRadius_lt_one := by norm_num
-      frame_covers := by
-        rintro _ ⟨⟨u, z⟩, ⟨hu, hz⟩, rfl⟩
-        rw [mem_closedBall_zero_iff] at hz
-        exact (hrV u (hsr (hcl hu)) ((ε : ℂ) * z)
-          (by rw [lsuA_norm_mul h0]; nlinarith [norm_nonneg z])).1
-      lambda := lsuBaseArea K j c
-      metric_eq := fun u hu x hx =>
-        lsuA_metric_eq K j p u (hball' u (Metric.ball_subset_closedBall hu)).1 x hx }
-  refine ⟨_, _, lsuA_scaledKahler K ε h0 h1 hrad, s, ε, i, D, hs, h0, h1,
-    fun u hu => (hball' u hu).1,
-    fun u hu => ⟨(hball' u hu).2.1, (hball' u hu).2.2.1, (hball' u hu).2.2.2.1⟩, rfl,
-    fun u hu z hz => rfl, fun u hu z hz0 hz => ?_, fun u hu => rfl, fun u hu => ?_⟩
-  · have hz' : ‖(ε : ℂ) * z‖ < ε := by
-      rw [lsuA_norm_mul h0]; exact mul_lt_of_lt_one_right h0 hz
-    have hj := lsuA_product_notMem (N.tube j) p (c.symm u) (hball' u hu).2.2.1 ((ε : ℂ) * z)
-      (hz'.trans_le h1) (mul_ne_zero (by exact_mod_cast h0.ne') hz0)
-    have hV := (hrV u (hsr hu) ((ε : ℂ) * z) (hz'.le.trans hεr)).2
-    by_contra hcon
-    have hbd : D.point (u, z) ∈ C.boundary := hcon
-    rw [B.boundary_eq] at hbd
-    obtain ⟨l, hl⟩ := Set.mem_iUnion.1 hbd
-    by_cases hlj : l = j
-    · rw [hlj] at hl
-      exact hj hl
-    · exact hV (Set.mem_iUnion.2 ⟨⟨l, hlj⟩, hl⟩)
-  · have hcongr : D.logBaseB =ᶠ[nhds u]
-        fun w : ℂ => Real.log (((P.sectionNorm j).weight i (c.symm w).1)⁻¹) := by
-      filter_upwards [Metric.isOpen_ball.mem_nhds hu] with w hw
-      have h : D.point (w, 0) = (c.symm w).1 :=
-        (lsuA_scaledTube (N.tube j) ε h0 h1).zero_section p (c.symm w)
-          (hball' w (Metric.ball_subset_closedBall hw)).2.2.1
-      change Real.log (((P.sectionNorm j).weight i (D.point (w, 0)))⁻¹) = _
-      rw [h]
-    change (leviForm D.logBaseB u 1 1).re = _
-    rw [leviForm_congr_of_eventuallyEq hcongr]
-    rfl
-
-end PartA
-
-section PartB1
-open scoped InnerProductSpace in
-/-- Rank-one change of the metric: the trace of a bilinear form. -/
-theorem lsuB1_trace {T₁ T₂ : Type*} [NormedAddCommGroup T₁] [InnerProductSpace ℝ T₁]
-    [FiniteDimensional ℝ T₁] [NormedAddCommGroup T₂] [InnerProductSpace ℝ T₂]
-    [FiniteDimensional ℝ T₂] (φ : T₁ ≃ₗ[ℝ] T₂) (V : T₁)
-    (hφ : ∀ u w, ⟪φ u, φ w⟫_ℝ = ⟪u, w⟫_ℝ + ⟪V, u⟫_ℝ * ⟪V, w⟫_ℝ)
-    (B : LinearMap.BilinForm ℝ T₁) (B' : LinearMap.BilinForm ℝ T₂)
-    (hB : ∀ u w, B' (φ u) (φ w) = B u w) :
-    B V V = (1 + ⟪V, V⟫_ℝ) * (bilinFormTrace B - bilinFormTrace B') := by
-  classical
-  let b := stdOrthonormalBasis ℝ T₁
-  let β : Fin (Module.finrank ℝ T₁) → ℝ := fun i => ⟪V, b i⟫_ℝ
-  have hV : V = ∑ i, β i • b i := by
-    conv_lhs => rw [← b.sum_repr V]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [b.repr_apply_apply, real_inner_comm]
-  have hVV : ⟪V, V⟫_ℝ = ∑ i, β i * β i := by
-    conv_lhs => rw [hV]
-    rw [inner_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [inner_smul_right, ← hV]
-  have hpos : (0 : ℝ) < 1 + ⟪V, V⟫_ℝ := by
-    have := real_inner_self_nonneg (x := V); linarith
-  set c : ℝ := 1 + ⟪V, V⟫_ℝ with hc
-  have hg : Matrix.gram ℝ (b.toBasis.map φ) =
-      (1 : Matrix _ _ ℝ) + Matrix.vecMulVec β β := by
-    ext i j
-    rw [Matrix.gram_apply, Matrix.add_apply, Matrix.vecMulVec_apply]
-    simp only [Module.Basis.map_apply, OrthonormalBasis.coe_toBasis, hφ]
-    rw [b.inner_eq_ite, Matrix.one_apply]
-  have hinv : (Matrix.gram ℝ (b.toBasis.map φ))⁻¹ =
-      (1 : Matrix _ _ ℝ) - c⁻¹ • Matrix.vecMulVec β β := by
-    refine Matrix.inv_eq_right_inv ?_
-    rw [hg]
-    have h2 : Matrix.vecMulVec β β * Matrix.vecMulVec β β =
-        (c - 1) • Matrix.vecMulVec β β := by
-      ext i j
-      rw [Matrix.mul_apply, Matrix.smul_apply]
-      simp only [Matrix.vecMulVec_apply, smul_eq_mul]
-      rw [hc, add_sub_cancel_left, hVV, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun k _ => by ring
-    rw [mul_sub, add_mul, add_mul, one_mul, mul_one, one_mul, Matrix.mul_smul, h2]
-    ext i j
-    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
-    field_simp
-    ring
-  have hB' : bilinFormTrace B' = bilinFormTrace B - c⁻¹ * B V V := by
-    rw [bilinFormTrace_eq_sum_inv_gram B' (b.toBasis.map φ), hinv, bilinFormTrace_eq_sum B b]
-    have h3 : B V V = ∑ i, ∑ j, β i * β j * B (b i) (b j) := by
-      conv_lhs => rw [hV]
-      simp only [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, smul_eq_mul,
-        Finset.mul_sum]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      refine Finset.sum_congr rfl fun j _ => by ring
-    rw [h3, Finset.mul_sum, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [Module.Basis.map_apply, OrthonormalBasis.coe_toBasis, hB, Matrix.sub_apply,
-      Matrix.smul_apply, Matrix.vecMulVec_apply, smul_eq_mul, sub_mul, Finset.sum_sub_distrib,
-      Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
-      Finset.mul_sum]
-    congr 1
-    refine Finset.sum_congr rfl fun j _ => by ring
-  rw [hB']
-  field_simp
-  ring
-
-section Metric
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-    [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-
-/-- The metric `g + V♭ ⊗ V♭` for a continuous vector field `V`. -/
-theorem lsuB1_exists_metric (V : (x : X) → TangentSpace 𝓘(ℝ, E) x)
-    (hV : Continuous (fun x : X =>
-      (⟨x, V x⟩ : TotalSpace E (fun x : X => TangentSpace 𝓘(ℝ, E) x)))) :
-    ∃ g : ContMDiffRiemannianMetric 𝓘(ℝ, E) 0 E (fun x : X => TangentSpace 𝓘(ℝ, E) x),
-      ∀ x (u w : TangentSpace 𝓘(ℝ, E) x),
-        g.inner x u w = inner ℝ u w + inner ℝ (V x) u * inner ℝ (V x) w := by
-  obtain ⟨G, hGc, hG⟩ := IsContinuousRiemannianBundle.exists_continuous (F := E)
-    (E := fun x : X => TangentSpace 𝓘(ℝ, E) x)
-  let h : (x : X) → TangentSpace 𝓘(ℝ, E) x →L[ℝ] TangentSpace 𝓘(ℝ, E) x →L[ℝ] ℝ :=
-    fun x => G x + (G x (V x)).smulRight (G x (V x))
-  have key : ∀ x (u w : TangentSpace 𝓘(ℝ, E) x),
-      h x u w = inner ℝ u w + inner ℝ (V x) u * inner ℝ (V x) w := by
-    intro x u w
-    rw [hG, hG, hG]
-    rfl
-  refine ⟨⟨h, ?_, ?_, ?_, ?_⟩, key⟩
-  · intro x v w
-    rw [key, key, real_inner_comm, mul_comm]
-  · intro x v hv
-    rw [key]
-    have h1 : 0 < inner ℝ v v := real_inner_self_pos.2 hv
-    have h2 : 0 ≤ inner ℝ (V x) v * inner ℝ (V x) v := mul_self_nonneg _
-    linarith
-  · intro x
-    refine ((RiemannianBundle.g (E := fun x : X => TangentSpace 𝓘(ℝ, E) x)).isVonNBounded x).subset
-      fun v hv => ?_
-    have h1 : h x v v < 1 := hv
-    rw [key] at h1
-    have h2 : 0 ≤ inner ℝ (V x) v * inner ℝ (V x) v := mul_self_nonneg _
-    have h3 : inner ℝ v v < 1 := by linarith
-    exact h3
-  · rw [contMDiff_zero_iff, continuous_iff_continuousAt]
-    intro x₀
-    rw [continuousAt_hom_bundle]
-    refine ⟨continuousAt_id, ?_⟩
-    let e := trivializationAt E (fun x : X => TangentSpace 𝓘(ℝ, E) x) x₀
-    have hs : e.baseSet ∈ nhds x₀ := e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' x₀)
-    refine ContinuousOn.continuousAt ?_ hs
-    rw [continuousOn_clm_apply]
-    intro v
-    rw [continuousOn_clm_apply]
-    intro w
-    have hsec : ∀ v : E, ContinuousOn (fun x : X =>
-        (⟨x, e.symm x v⟩ : TotalSpace E (fun x : X => TangentSpace 𝓘(ℝ, E) x))) e.baseSet := by
-      intro v
-      exact e.continuousOn_symm.comp (f := fun x : X => (x, v)) (by fun_prop)
-        fun x hx => ⟨hx, trivial⟩
-    have h1 : ContinuousOn (fun x : X => inner ℝ (e.symm x v) (e.symm x w) +
-        inner ℝ (V x) (e.symm x v) * inner ℝ (V x) (e.symm x w)) e.baseSet :=
-      ((hsec v).inner_bundle (hsec w)).add
-        ((hV.continuousOn.inner_bundle (hsec v)).mul (hV.continuousOn.inner_bundle (hsec w)))
-    refine h1.congr fun x hx => ?_
-    refine Eq.trans ?_ (key x (e.symm x v) (e.symm x w))
-    have h2 := inCoordinates_apply_eq₂ (𝕜 := ℝ) (F₁ := E) (F₂ := E) (F₃ := ℝ)
-      (E₁ := fun x : X => TangentSpace 𝓘(ℝ, E) x) (E₂ := fun x : X => TangentSpace 𝓘(ℝ, E) x)
-      (E₃ := Trivial X ℝ) (x₀ := x₀) (x := x) (ϕ := h x) (v := v) (w := w) hx hx
-      (Set.mem_univ _)
-    refine h2.trans ?_
-    simp [e]
-
-/-- Passing to another continuous metric preserves null sets. -/
-theorem lsuB1_qmp [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-    (g : ContMDiffRiemannianMetric 𝓘(ℝ, E) 0 E
-      (fun x : X => TangentSpace 𝓘(ℝ, E) x)) :
-    QuasiMeasurePreserving (WithMetric.toWithMetric g) (riemannianVolume 𝓘(ℝ, E) X)
-      (riemannianVolume 𝓘(ℝ, E) (WithMetric g)) := by
-  refine ⟨WithMetric.continuous_toWithMetric.measurable.aemeasurable, ?_⟩
-  refine Measure.AbsolutelyContinuous.mk fun A hA hA0 => ?_
-  rw [Measure.map_apply WithMetric.continuous_toWithMetric.measurable hA]
-  borelize E
-  rw [← isNullSet_iff_riemannianVolume_eq_zero, isNullSet_iff] at hA0 ⊢
-  intro α μ hμ
-  refine measure_mono_null ?_ (hA0 (WithMetric.toWithMetric g α) μ)
-  rintro _ ⟨x, ⟨hx, hxs⟩, rfl⟩
-  exact ⟨WithMetric.toWithMetric g x, ⟨hx, hxs⟩, rfl⟩
-end Metric
-
-section Meas
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {X : Type*} [EMetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-    [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-    [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-    [IsRiemannianManifold 𝓘(ℝ, E) X]
-    {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z] {U : Set X}
-    {f : X → Z}
-
-/-- The energy density is almost everywhere measurable. -/
-theorem lsuB1_trace_aemeasurable (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) U f) :
-    AEMeasurable (ksEnergyDensity 𝓘(ℝ, E) hf) ((riemannianVolume 𝓘(ℝ, E) X).restrict U) := by
-  have h := (ksSphereApproxEnergy_weakLimit 𝓘(ℝ, E) hf).1
-  have hc0 := (uvShell_ballVolume_pos (Module.finrank ℝ E)).ne'
-  have hct := uvShell_ballVolume_ne_top (Module.finrank ℝ E)
-  have h1 : AEMeasurable (fun x => ENNReal.ofReal (ksEnergyDensity 𝓘(ℝ, E) hf x))
-      ((riemannianVolume 𝓘(ℝ, E) X).restrict U) := by
-    refine (h.const_mul (ksEuclideanUnitBallVolume (Module.finrank ℝ E))⁻¹).congr
-      (ae_of_all _ fun x => ?_)
-    show _ * (_ * _) = _
-    rw [← mul_assoc, ENNReal.inv_mul_cancel hc0 hct, one_mul]
-  refine h1.ennreal_toReal.congr ?_
-  filter_upwards [ksPullbackTensor_ae_symmetric_nonnegative 𝓘(ℝ, E) hf] with x hx
-  refine ENNReal.toReal_ofReal ?_
-  rw [ksEnergyDensity, bilinFormTrace_eq_sum _ (stdOrthonormalBasis ℝ (TangentSpace 𝓘(ℝ, E) x))]
-  exact Finset.sum_nonneg fun i _ => hx.2 _
-
-/-- The diagonal of the tensor along a continuous vector field is measurable. -/
-theorem lsuB1_form_field_aemeasurable (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) U f)
-    (V : (x : X) → TangentSpace 𝓘(ℝ, E) x)
-    (hV : Continuous (fun x : X =>
-      (⟨x, V x⟩ : TotalSpace E (fun x : X => TangentSpace 𝓘(ℝ, E) x)))) :
-    AEMeasurable (fun x => (ksPullbackTensor 𝓘(ℝ, E) hf).form x (V x) (V x))
-      ((riemannianVolume 𝓘(ℝ, E) X).restrict U) := by
-  obtain ⟨g, hg⟩ := lsuB1_exists_metric V hV
-  let _ : EMetricSpace (WithMetric g) := .ofRiemannianMetric 𝓘(ℝ, E) (WithMetric g)
-  obtain ⟨hcomp, hae⟩ := ksPullbackTensor_comp_diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) hf
-    (WithMetric.diffeomorph g ⊤)
-  have htr := lsuB1_trace_aemeasurable hcomp
-  have hq := (lsuB1_qmp g).restrict (s := U)
-    (t := (WithMetric.diffeomorph (I := 𝓘(ℝ, E)) g ⊤) ⁻¹' U) (fun x hx => by simpa using hx)
-  have hk := htr.comp_quasiMeasurePreserving hq
-  have hae' := hq.ae hae
-  have hVm : Measurable (fun x => inner ℝ (V x) (V x)) := (hV.inner_bundle hV).measurable
-  have hD := (hVm.const_add 1).aemeasurable (μ := (riemannianVolume 𝓘(ℝ, E) X).restrict U)
-    |>.mul ((lsuB1_trace_aemeasurable hf).sub hk)
-  refine hD.congr ?_
-  filter_upwards [hae'] with x hx
-  refine (lsuB1_trace (T₁ := TangentSpace 𝓘(ℝ, E) x)
-    (T₂ := TangentSpace 𝓘(ℝ, E) (WithMetric.toWithMetric g x)) (LinearEquiv.refl ℝ E) (V x)
-    ?_ _ _ ?_).symm
-  · intro u w
-    refine (WithMetric.inner_def (g := g) (WithMetric.toWithMetric g x) u w).trans ?_
-    exact (congrArg₂ (fun a b : TangentSpace 𝓘(ℝ, E) x => g.inner x a b)
-      (WithMetric.mfderiv_ofWithMetric_apply (g := g) (WithMetric.toWithMetric g x) u)
-      (WithMetric.mfderiv_ofWithMetric_apply (g := g) (WithMetric.toWithMetric g x) w)).trans
-      (hg x u w)
-  · intro u w
-    refine (hx u w).trans ?_
-    rw [WithMetric.coe_diffeomorph]
-    exact congrArg₂ (fun a b : TangentSpace 𝓘(ℝ, E) x =>
-        (ksPullbackTensor 𝓘(ℝ, E) hf).form x a b)
-      (WithMetric.mfderiv_ofWithMetric_apply (g := g) (WithMetric.toWithMetric g x) u)
-      (WithMetric.mfderiv_ofWithMetric_apply (g := g) (WithMetric.toWithMetric g x) w)
-
-/-- The diagonal of the tensor along constant chart directions is measurable near a point. -/
-theorem lsuB1_form_chart_aemeasurable (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) U f) (a : X) :
-    ∃ O : Set X, IsOpen O ∧ a ∈ O ∧ ∀ v : E,
-      AEMeasurable (fun x => (ksPullbackTensor 𝓘(ℝ, E) hf).form x
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a).symm (extChartAt 𝓘(ℝ, E) a x) v)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a).symm (extChartAt 𝓘(ℝ, E) a x) v))
-      ((riemannianVolume 𝓘(ℝ, E) X).restrict (U ∩ O)) := by
-  let e := trivializationAt E (fun x : X => TangentSpace 𝓘(ℝ, E) x) a
-  have hs : e.baseSet ∈ nhds a :=
-    e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' a)
-  obtain ⟨t₁, ht₁, ht₁c, ht₁s⟩ := exists_mem_nhds_isClosed_subset hs
-  obtain ⟨t₂, ht₂, ht₂c, ht₂s⟩ := exists_mem_nhds_isClosed_subset (interior_mem_nhds.2 ht₁)
-  obtain ⟨χ, hχ0, hχ1, -⟩ := exists_continuous_zero_one_of_isClosed
-    isOpen_interior.isClosed_compl ht₂c
-    (Set.disjoint_left.2 fun x hx hx' => hx (ht₂s hx') : Disjoint (interior t₁)ᶜ t₂)
-  have hsupp : tsupport χ ⊆ e.baseSet := by
-    refine (closure_minimal ?_ ht₁c).trans ht₁s
-    intro x hx
-    by_contra hxt
-    exact hx (hχ0 fun h => hxt (interior_subset h))
-  refine ⟨interior t₂, isOpen_interior, mem_interior_iff_mem_nhds.2 ht₂, fun v => ?_⟩
-  let V : (x : X) → TangentSpace 𝓘(ℝ, E) x := fun x => e.symmL ℝ x (χ x • v)
-  have hV : Continuous (fun x : X =>
-      (⟨x, V x⟩ : TotalSpace E (fun x : X => TangentSpace 𝓘(ℝ, E) x))) := by
-    rw [continuous_iff_continuousAt]
-    intro x
-    by_cases hx : x ∈ e.baseSet
-    · refine ContinuousOn.continuousAt ?_ (e.open_baseSet.mem_nhds hx)
-      refine (e.continuousOn_symm.comp (f := fun x : X => (x, χ x • v)) (by fun_prop)
-        fun x hx => ⟨hx, trivial⟩).congr fun x hx => ?_
-      exact congrArg (TotalSpace.mk' E x) (Trivialization.symmL_apply e hx (χ x • v))
-    · have hx' : (tsupport χ)ᶜ ∈ nhds x :=
-        (isClosed_tsupport χ).isOpen_compl.mem_nhds fun h => hx (hsupp h)
-      refine ((Bundle.Trivialization.continuous_zeroSection ℝ (F := E)
-        (E := fun x : X => TangentSpace 𝓘(ℝ, E) x)).continuousAt (x := x)).congr ?_
-      filter_upwards [hx'] with y hy
-      have : V y = 0 := by
-        show e.symmL ℝ y (χ y • v) = 0
-        rw [image_eq_zero_of_notMem_tsupport hy, zero_smul, map_zero]
-      rw [this]
-      rfl
-  have h := lsuB1_form_field_aemeasurable hf V hV
-  refine (h.mono_set (Set.inter_subset_left (t := interior t₂))).congr ?_
-  refine ae_restrict_of_forall_mem (hf.1.inter isOpen_interior).measurableSet fun x hx => ?_
-  have hxb : x ∈ e.baseSet := ht₁s (interior_subset (ht₂s (interior_subset hx.2)))
-  have hxs : x ∈ (chartAt E a).source := by simpa [e] using hxb
-  have hVx : V x = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a).symm
-      (extChartAt 𝓘(ℝ, E) a x) v := by
-    have h1 := TangentBundle.symmL_trivializationAt (𝕜 := ℝ) (I := 𝓘(ℝ, E)) hxs
-    rw [ModelWithCorners.range_eq_univ, mfderivWithin_univ] at h1
-    have h4 : V x = e.symmL ℝ x v := by
-      show e.symmL ℝ x (χ x • v) = e.symmL ℝ x v
-      have : χ x = 1 := hχ1 (interior_subset hx.2)
-      rw [this, one_smul]
-    exact h4.trans (DFunLike.congr_fun h1 v)
-  exact congrArg (fun u => (ksPullbackTensor 𝓘(ℝ, E) hf).form x u u) hVx
-
-/-- The diagonal of the tensor in a constant chart direction. -/
-def lsuB1_diag (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) U f) (a : X) (v : E) (x : X) : ℝ :=
-  (ksPullbackTensor 𝓘(ℝ, E) hf).form x
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a).symm (extChartAt 𝓘(ℝ, E) a x) v)
-    (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a).symm (extChartAt 𝓘(ℝ, E) a x) v)
-
-/-- The squared difference quotient in a constant chart direction. -/
-def lsuB1_quot (f : X → Z) (a : X) (v : E) (t : ℝ) (x : X) : ℝ :=
-  dist (f ((extChartAt 𝓘(ℝ, E) a).symm (extChartAt 𝓘(ℝ, E) a x + t • v))) (f x) ^ 2 / t ^ 2
-
-theorem lsuB1_dir_eventually (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) U f) (hfc : ContinuousOn f U)
-    (a : X) (v : E) {K : Set X} (hK : IsCompact K)
-    (hKU : K ⊆ U ∩ (extChartAt 𝓘(ℝ, E) a).source)
-    (hm : AEMeasurable (lsuB1_diag hf a v) ((riemannianVolume 𝓘(ℝ, E) X).restrict K))
-    {ε : ℝ≥0∞} (hε : 0 < ε) :
-    ∀ᶠ t : ℝ in nhdsWithin 0 (Set.Ioi 0),
-      AEMeasurable (fun x => ENNReal.ofReal |lsuB1_quot f a v t x - lsuB1_diag hf a v x|)
-        ((riemannianVolume 𝓘(ℝ, E) X).restrict K) ∧
-      ∫⁻ x in K, ENNReal.ofReal |lsuB1_quot f a v t x - lsuB1_diag hf a v x|
-        ∂(riemannianVolume 𝓘(ℝ, E) X) ≤ ε := by
-  have h1 : ∀ᶠ t in nhdsWithin (0:ℝ) (Set.Ioi 0),
-      ∫⁻ x in K, ENNReal.ofReal |lsuB1_quot f a v t x - lsuB1_diag hf a v x|
-        ∂(riemannianVolume 𝓘(ℝ, E) X) ≤ ε := by
-    have h := (ksPullbackTensor 𝓘(ℝ, E) hf).directional_limit a v K hK
-      (fun x hx => ⟨(hKU hx).1, (hKU hx).2, by
-        rw [(isOpen_extChartAt_target a).interior_eq]
-        exact (extChartAt 𝓘(ℝ, E) a).map_source (hKU hx).2⟩)
-    exact Filter.Tendsto.eventually_le_const hε h
-  let T : Set E := (extChartAt 𝓘(ℝ, E) a).target ∩ (extChartAt 𝓘(ℝ, E) a).symm ⁻¹' U
-  have hT : IsOpen T :=
-    (continuousOn_extChartAt_symm a).isOpen_inter_preimage (isOpen_extChartAt_target a) hf.1
-  have h2 : ∀ᶠ t in nhds (0:ℝ), ∀ x ∈ K, extChartAt 𝓘(ℝ, E) a x + t • v ∈ T := by
-    refine hK.eventually_forall_of_forall_eventually fun x hx => ?_
-    have hx' := hKU hx
-    have hc : ContinuousAt (fun z : ℝ × X => extChartAt 𝓘(ℝ, E) a z.2 + z.1 • v) (0, x) := by
-      refine ContinuousAt.add ?_ (by fun_prop)
-      exact ContinuousAt.comp (g := extChartAt 𝓘(ℝ, E) a) (f := fun z : ℝ × X => z.2)
-        (continuousAt_extChartAt' hx'.2) continuousAt_snd
-    refine hc.eventually_mem (hT.mem_nhds ?_)
-    refine ⟨?_, ?_⟩
-    · simpa using (extChartAt 𝓘(ℝ, E) a).map_source hx'.2
-    · show (extChartAt 𝓘(ℝ, E) a).symm (extChartAt 𝓘(ℝ, E) a x + (0:ℝ) • v) ∈ U
-      rw [zero_smul, add_zero, (extChartAt 𝓘(ℝ, E) a).left_inv hx'.2]
-      exact hx'.1
-  filter_upwards [h1, nhdsWithin_le_nhds h2] with t ht1 ht2
-  refine ⟨?_, ht1⟩
-  have hc : ContinuousOn (lsuB1_quot f a v t) K := by
-    have he : ContinuousOn (extChartAt 𝓘(ℝ, E) a) K :=
-      (continuousOn_extChartAt a).mono fun x hx => (hKU hx).2
-    have h3 : ContinuousOn (fun x => f ((extChartAt 𝓘(ℝ, E) a).symm
-        (extChartAt 𝓘(ℝ, E) a x + t • v))) K :=
-      hfc.comp ((continuousOn_extChartAt_symm a).comp (he.add continuousOn_const)
-        fun x hx => (ht2 x hx).1) fun x hx => (ht2 x hx).2
-    exact ((continuous_dist.comp_continuousOn
-      (h3.prodMk (hfc.mono fun x hx => (hKU hx).1))).pow 2).div_const _
-  exact (continuous_abs.measurable.comp_aemeasurable
-    ((hc.aemeasurable hK.measurableSet).sub hm)).ennreal_ofReal
-end Meas
-
-section Abstract
-open Filter Topology
-
-theorem lsuB1_seq (Q : ℕ → ℕ → ℝ → Prop) (hQ : ∀ k n, ∀ᶠ t in 𝓝[>] (0:ℝ), Q k n t) :
-    ∃ t : ℕ → ℝ, (∀ n, 0 < t n) ∧ Tendsto t atTop (𝓝 0) ∧ ∀ k n, k ≤ n → Q k n (t n) := by
-  have h : ∀ n : ℕ, ∃ t : ℝ, (0 < t ∧ t < 1 / ((n : ℝ) + 1)) ∧
-      ∀ k ∈ Finset.range (n + 1), Q k n t := by
-    intro n
-    have h1 : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ Set.Ioo (0:ℝ) (1 / ((n : ℝ) + 1)) :=
-      Ioo_mem_nhdsGT (by positivity)
-    have h2 : ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ k ∈ Finset.range (n + 1), Q k n t :=
-      (Filter.eventually_all_finset _).2 fun k _ => hQ k n
-    exact (h1.and h2).exists
-  choose t ht using h
-  refine ⟨t, fun n => (ht n).1.1, ?_,
-    fun k n hkn => (ht n).2 k (Finset.mem_range.2 (by omega))⟩
-  exact squeeze_zero (fun n => (ht n).1.1.le) (fun n => (ht n).1.2.le)
-    tendsto_one_div_add_atTop_nhds_zero_nat
-
-theorem lsuB1_ae_tendsto {α : Type*} [MeasurableSpace α] {μ : Measure α} {q : ℕ → α → ℝ}
-    {p : α → ℝ} (k : ℕ)
-    (h : ∀ n, k ≤ n → AEMeasurable (fun x => ENNReal.ofReal |q n x - p x|) μ ∧
-      ∫⁻ x, ENNReal.ofReal |q n x - p x| ∂μ ≤ (2⁻¹ : ℝ≥0∞) ^ n) :
-    ∀ᵐ x ∂μ, Tendsto (fun n => q n x) atTop (𝓝 (p x)) := by
-  have h1 : ∫⁻ x, ∑' n, ENNReal.ofReal |q (n + k) x - p x| ∂μ ≠ ⊤ := by
-    rw [lintegral_tsum fun n => (h (n + k) (by omega)).1]
-    refine ne_top_of_le_ne_top (b := 2) (by simp) ?_
-    calc ∑' n, ∫⁻ x, ENNReal.ofReal |q (n + k) x - p x| ∂μ ≤ ∑' n : ℕ, (2⁻¹ : ℝ≥0∞) ^ n := by
-          refine tsum_le_tsum fun n => (h (n + k) (by omega)).2.trans ?_
-          exact pow_le_pow_of_le_one bot_le (ENNReal.inv_le_one.2 one_le_two) (by omega)
-      _ = 2 := by rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]
-  have h2 := ae_lt_top' (AEMeasurable.tsum fun n => (h (n + k) (by omega)).1) h1
-  filter_upwards [h2] with x hx
-  have h3 : Tendsto (fun n => ENNReal.ofReal |q n x - p x|) atTop (𝓝 0) :=
-    (Filter.tendsto_add_atTop_iff_nat k).1 (ENNReal.tendsto_atTop_zero_of_tsum_ne_top hx.ne)
-  rw [tendsto_iff_dist_tendsto_zero]
-  have h4 := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h3
-  simpa [Function.comp_def, ENNReal.toReal_ofReal (abs_nonneg _), Real.dist_eq] using h4
-
-theorem lsuB1_form_continuous {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
-    [FiniteDimensional ℝ C] (A : LinearMap.BilinForm ℝ C) : Continuous fun v => A v v := by
-  let A' : C →ₗ[ℝ] C →L[ℝ] ℝ := (LinearMap.toContinuousLinearMap.toLinearMap).comp A
-  have h : Continuous A' := A'.continuous_of_finiteDimensional
-  exact h.clm_apply continuous_id
-
-theorem lsuB1_polar {C : Type*} [NormedAddCommGroup C] [NormedSpace ℝ C]
-    [FiniteDimensional ℝ C] (A B : LinearMap.BilinForm ℝ C) (hA : ∀ v w, A v w = A w v)
-    (hB : ∀ v w, B v w = B w v) {w : ℕ → C} (hw : DenseRange w)
-    (h : ∀ l, A (w l) (w l) = B (w l) (w l)) (v w : C) : A v w = B v w := by
-  have h1 : (fun v => A v v) = fun v => B v v :=
-    hw.equalizer (lsuB1_form_continuous A) (lsuB1_form_continuous B) (funext h)
-  have h2 := congrFun h1 (v + w)
-  have h3 := congrFun h1 v
-  have h4 := congrFun h1 w
-  simp only [map_add, LinearMap.add_apply] at h2 h3 h4
-  have h5 := hA v w
-  have h6 := hB v w
-  linarith
-
-theorem lsuB1_pointwise {E C Z : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup C] [NormedSpace ℝ C] [MetricSpace Z]
-    {F : E → Z} {g : C → Z} {φ : C → E} {q : C} {φ' : C →L[ℝ] E} (hφ : HasFDerivAt φ φ' q)
-    {L : NNReal} {U : Set E} (hU : U ∈ 𝓝 (φ q)) (hF : LipschitzOnWith L F U)
-    (hg : ∀ᶠ q' in 𝓝 q, g q' = F (φ q'))
-    {t : ℕ → ℝ} (ht0 : ∀ n, 0 < t n) (ht : Tendsto t atTop (𝓝 0))
-    {P : E → ℝ} (hPc : Continuous P) (hP0 : ∀ v, 0 ≤ P v) {v : ℕ → E} (hv : DenseRange v)
-    (hlim : ∀ k, Tendsto (fun n => dist (F (φ q + t n • v k)) (F (φ q)) ^ 2 / t n ^ 2) atTop
-      (𝓝 (P (v k)))) (w : C) :
-    Tendsto (fun n => dist (g (q + t n • w)) (g q) ^ 2 / t n ^ 2) atTop (𝓝 (P (φ' w))) := by
-  have hD : ∀ k, Tendsto (fun n => dist (F (φ q + t n • v k)) (F (φ q)) / t n) atTop
-      (𝓝 (Real.sqrt (P (v k)))) := by
-    intro k
-    refine ((Real.continuous_sqrt.tendsto _).comp (hlim k)).congr fun n => ?_
-    show Real.sqrt (dist (F (φ q + t n • v k)) (F (φ q)) ^ 2 / t n ^ 2) = _
-    rw [← div_pow, Real.sqrt_sq (div_nonneg dist_nonneg (ht0 n).le)]
-  have hr : Tendsto (fun n => (t n)⁻¹ • (φ (q + t n • w) - φ q)) atTop (𝓝 (φ' w)) :=
-    (hφ.hasLineDerivAt w).tendsto_slope_zero.comp
-      (tendsto_nhdsWithin_iff.2 ⟨ht, Eventually.of_forall fun n => (ht0 n).ne'⟩)
-  have hq : Tendsto (fun n => q + t n • w) atTop (𝓝 q) := by
-    simpa using (tendsto_const_nhds (x := q)).add (ht.smul_const w)
-  have hm1 : ∀ᶠ n in atTop, φ (q + t n • w) ∈ U :=
-    (hφ.continuousAt.tendsto.comp hq).eventually_mem hU
-  have hm2 : ∀ k, ∀ᶠ n in atTop, φ q + t n • v k ∈ U := by
-    intro k
-    have : Tendsto (fun n => φ q + t n • v k) atTop (𝓝 (φ q)) := by
-      simpa using (tendsto_const_nhds (x := φ q)).add (ht.smul_const (v k))
-    exact this.eventually_mem hU
-  have hgq : g q = F (φ q) := hg.self_of_nhds
-  have hA : Tendsto (fun n => dist (g (q + t n • w)) (g q) / t n) atTop
-      (𝓝 (Real.sqrt (P (φ' w)))) := by
-    rw [tendsto_iff_dist_tendsto_zero, Metric.tendsto_atTop']
-    intro ε hε
-    have ho : IsOpen {u : E | (L : ℝ) * ‖φ' w - u‖ +
-        |Real.sqrt (P u) - Real.sqrt (P (φ' w))| < ε} :=
-      isOpen_lt (by fun_prop) continuous_const
-    obtain ⟨k, hk⟩ := hv.exists_mem_open ho ⟨φ' w, by simpa using hε⟩
-    have hlim2 : Tendsto (fun n => (L : ℝ) * ‖(t n)⁻¹ • (φ (q + t n • w) - φ q) - v k‖ +
-        |dist (F (φ q + t n • v k)) (F (φ q)) / t n - Real.sqrt (P (φ' w))|) atTop
-        (𝓝 ((L : ℝ) * ‖φ' w - v k‖ + |Real.sqrt (P (v k)) - Real.sqrt (P (φ' w))|)) :=
-      ((hr.sub_const _).norm.const_mul _).add ((hD k).sub_const _).abs
-    have hev := (hlim2.eventually_lt_const hk).and (hm1.and ((hm2 k).and (hq.eventually hg)))
-    obtain ⟨N, hN⟩ := eventually_atTop.1 hev
-    refine ⟨N, fun n hn => ?_⟩
-    obtain ⟨h1, h2, h3, h4⟩ := hN n hn.le
-    have htn := ht0 n
-    have h5 : |dist (g (q + t n • w)) (g q) / t n -
-        dist (F (φ q + t n • v k)) (F (φ q)) / t n| ≤
-        (L : ℝ) * ‖(t n)⁻¹ • (φ (q + t n • w) - φ q) - v k‖ := by
-      rw [h4, hgq, ← sub_div, abs_div, abs_of_pos htn, div_le_iff₀ htn]
-      have h6 := abs_dist_sub_le (F (φ (q + t n • w))) (F (φ q + t n • v k)) (F (φ q))
-      refine h6.trans ((hF.dist_le_mul _ h2 _ h3).trans ?_)
-      rw [mul_assoc]
-      refine mul_le_mul_of_nonneg_left (le_of_eq ?_) L.coe_nonneg
-      rw [dist_eq_norm, ← abs_of_pos htn, ← Real.norm_eq_abs, mul_comm, ← norm_smul,
-        Real.norm_eq_abs, abs_of_pos htn, smul_sub, smul_inv_smul₀ htn.ne']
-      congr 1
-      abel
-    rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg, Real.dist_eq]
-    calc _ ≤ |dist (g (q + t n • w)) (g q) / t n -
-          dist (F (φ q + t n • v k)) (F (φ q)) / t n| +
-          |dist (F (φ q + t n • v k)) (F (φ q)) / t n - Real.sqrt (P (φ' w))| :=
-          abs_sub_le _ _ _
-      _ ≤ _ := add_le_add_left h5 _
-      _ < ε := h1
-  have h := hA.pow 2
-  rw [Real.sq_sqrt (hP0 _)] at h
-  exact h.congr fun n => div_pow _ _ _
-
-theorem lsuB1_null_preimage {E C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup C]
-    [NormedSpace ℝ C] [FiniteDimensional ℝ C] [MeasurableSpace C] [BorelSpace C]
-    (ν : Measure C) [ν.IsAddHaarMeasure] (μ : Measure E) [μ.IsAddHaarMeasure]
-    {φ : C → E} {q : C} (hφ : ContDiffAt ℝ 1 φ q)
-    (hbij : Function.Bijective (fderiv ℝ φ q)) :
-    ∃ O ∈ 𝓝 q, ∀ N : Set E, μ N = 0 → ν (O ∩ φ ⁻¹' N) = 0 := by
-  let L : C ≃L[ℝ] E :=
-    (LinearEquiv.ofBijective (fderiv ℝ φ q).toLinearMap hbij).toContinuousLinearEquiv
-  have hL : HasFDerivAt φ (L : C →L[ℝ] E) q := by
-    have : (L : C →L[ℝ] E) = fderiv ℝ φ q := by ext u; rfl
-    rw [this]
-    exact (hφ.differentiableAt one_ne_zero).hasFDerivAt
-  let H := hφ.toOpenPartialHomeomorph φ hL one_ne_zero
-  have hH : ∀ x, H x = φ x := fun x => rfl
-  have hψ : ContDiffAt ℝ 1 H.symm (φ q) := hφ.to_localInverse hL one_ne_zero
-  have hD : {y | ContDiffAt ℝ 1 H.symm y} ∈ 𝓝 (φ q) := hψ.eventually (by simp)
-  refine ⟨H.source ∩ φ ⁻¹' {y | ContDiffAt ℝ 1 H.symm y}, Filter.inter_mem
-    (H.open_source.mem_nhds (hφ.mem_toOpenPartialHomeomorph_source hL one_ne_zero))
-    (hφ.continuousAt.preimage_mem_nhds hD), fun N hN => ?_⟩
-  have h1 : μ ((fun y => L (H.symm y)) '' (N ∩ {y | ContDiffAt ℝ 1 H.symm y})) = 0 := by
-    refine addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero μ (fun y hy => ?_)
-      (measure_mono_null Set.inter_subset_left hN)
-    exact (L.differentiableAt.comp y
-      (hy.2.differentiableAt one_ne_zero)).differentiableWithinAt
-  have h2 : (ν.map L) ((fun y => L (H.symm y)) '' (N ∩ {y | ContDiffAt ℝ 1 H.symm y})) = 0 := by
-    have : (ν.map L).IsAddHaarMeasure := L.isAddHaarMeasure_map ν
-    exact Measure.absolutelyContinuous_isAddHaarMeasure (ν.map L) μ h1
-  refine measure_mono_null ?_
-    (Measure.preimage_null_of_map_null L.continuous.measurable.aemeasurable h2)
-  rintro x ⟨⟨hx1, hx2⟩, hx3⟩
-  refine ⟨φ x, ⟨hx3, hx2⟩, ?_⟩
-  show L (H.symm (φ x)) = L x
-  rw [← hH x, H.left_inv hx1]
-end Abstract
-
-section Main
-open Filter Topology
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {X : Type*} [EMetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-    [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-    [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-    [IsRiemannianManifold 𝓘(ℝ, E) X]
-    {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {f : X → Z}
-
-theorem lsuB1_point (hlip : LocallyLipschitzOn Set.univ f)
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ f)
-    {W₀ : Set NormalTubeCylinder} (hW₀ : IsOpen W₀) {Ψ : NormalTubeCylinder → X}
-    (hΨ : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ W₀)
-    {g : NormalTubeCylinder → Z}
-    (hg : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) W₀ g)
-    (hgf : ∀ q ∈ W₀, g q = f (Ψ q)) (a : X) {q : NormalTubeCylinder} (hq : q ∈ W₀)
-    (hqa : Ψ q ∈ (extChartAt 𝓘(ℝ, E) a).source)
-    {t : ℕ → ℝ} (ht0 : ∀ n, 0 < t n) (ht : Tendsto t atTop (𝓝 0))
-    {v : ℕ → E} (hv : DenseRange v) {w : ℕ → NormalTubeCylinder} (hw : DenseRange w)
-    (h1 : ∀ k, Tendsto (fun n => lsuB1_quot f a (v k) (t n) (Ψ q)) atTop
-      (𝓝 (lsuB1_diag hf a (v k) (Ψ q))))
-    (h2 : ∀ k, Tendsto (fun n => dist (g (q + t n • w k)) (g q) ^ 2 / t n ^ 2) atTop
-      (𝓝 ((ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q (w k) (w k))))
-    (hs1 : ∀ v w, (ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q) v w =
-      (ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q) w v)
-    (hs2 : ∀ v, 0 ≤ (ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q) v v)
-    (hs3 : ∀ v w, (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q v w =
-      (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q w v) (v' w' : NormalTubeCylinder) :
-    (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q v' w' =
-      (ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q)
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q v')
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q w') := by
-  let e := extChartAt 𝓘(ℝ, E) a
-  have hqa' : Ψ q ∈ (chartAt E a).source := by simpa using hqa
-  let d : E →L[ℝ] TangentSpace 𝓘(ℝ, E) (Ψ q) :=
-    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a).symm (extChartAt 𝓘(ℝ, E) a (Ψ q))
-  let dΨ : NormalTubeCylinder →L[ℝ] TangentSpace 𝓘(ℝ, E) (Ψ q) :=
-    mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q
-  let de : TangentSpace 𝓘(ℝ, E) (Ψ q) →L[ℝ] E :=
-    mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a) (Ψ q)
-  have hΨq : MDifferentiableAt 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q :=
-    ((hΨ q hq).contMDiffAt (hW₀.mem_nhds hq)).mdifferentiableAt one_ne_zero
-  have he : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) a) (Ψ q) :=
-    mdifferentiableAt_extChartAt hqa'
-  have hφ : HasFDerivAt (extChartAt 𝓘(ℝ, E) a ∘ Ψ) (de.comp dΨ) q :=
-    (he.hasMFDerivAt.comp q hΨq.hasMFDerivAt).hasFDerivAt
-  have hd : ∀ u : TangentSpace 𝓘(ℝ, E) (Ψ q), d (de u) = u := by
-    have h := mfderivWithin_extChartAt_symm_comp_mfderiv_extChartAt' (I := 𝓘(ℝ, E)) hqa
-    rw [ModelWithCorners.range_eq_univ, mfderivWithin_univ] at h
-    exact fun u => DFunLike.congr_fun h u
-  let P : LinearMap.BilinForm ℝ E :=
-    ((ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q)).compl₁₂ d.toLinearMap d.toLinearMap
-  let B : LinearMap.BilinForm ℝ NormalTubeCylinder :=
-    ((ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q)).compl₁₂ dΨ.toLinearMap dΨ.toLinearMap
-  have hmem : extChartAt 𝓘(ℝ, E) a (Ψ q) ∈ (extChartAt 𝓘(ℝ, E) a).target :=
-    (extChartAt 𝓘(ℝ, E) a).map_source hqa
-  obtain ⟨L, U, hU, hL⟩ : ∃ L : NNReal, ∃ U ∈ 𝓝 (extChartAt 𝓘(ℝ, E) a (Ψ q)),
-      LipschitzOnWith L (f ∘ (extChartAt 𝓘(ℝ, E) a).symm) U := by
-    have hsm : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) 1 (extChartAt 𝓘(ℝ, E) a).symm
-        (extChartAt 𝓘(ℝ, E) a (Ψ q)) :=
-      (contMDiffOn_extChartAt_symm a _ hmem).contMDiffAt
-        ((isOpen_extChartAt_target (I := 𝓘(ℝ, E)) a).mem_nhds hmem)
-    obtain ⟨r, hr, C, hC⟩ := IsRiemannianManifold.exists_lipschitzOnWith_of_contMDiffAt
-      (I := 𝓘(ℝ, E)) hsm
-    obtain ⟨K, T, hT, hK⟩ := hlip (Set.mem_univ (Ψ q))
-    rw [nhdsWithin_univ] at hT
-    refine ⟨K * C, Metric.ball (extChartAt 𝓘(ℝ, E) a (Ψ q)) r ∩
-      (extChartAt 𝓘(ℝ, E) a).symm ⁻¹' T, Filter.inter_mem (Metric.ball_mem_nhds _ hr)
-      (hsm.continuousAt.preimage_mem_nhds ?_), hK.comp (hC.mono Set.inter_subset_left)
-      fun y hy => hy.2⟩
-    rwa [(extChartAt 𝓘(ℝ, E) a).left_inv hqa]
-  have hF0 : (f ∘ (extChartAt 𝓘(ℝ, E) a).symm) ((extChartAt 𝓘(ℝ, E) a ∘ Ψ) q) = f (Ψ q) :=
-    congrArg f ((extChartAt 𝓘(ℝ, E) a).left_inv hqa)
-  have hev : ∀ᶠ q' in 𝓝 q, g q' =
-      (f ∘ (extChartAt 𝓘(ℝ, E) a).symm) ((extChartAt 𝓘(ℝ, E) a ∘ Ψ) q') := by
-    have ho := hΨ.continuousOn.isOpen_inter_preimage hW₀ 
-      (isOpen_extChartAt_source (I := 𝓘(ℝ, E)) a)
-    filter_upwards [ho.mem_nhds ⟨hq, hqa⟩] with q' hq'
-    rw [hgf q' hq'.1]
-    exact (congrArg f ((extChartAt 𝓘(ℝ, E) a).left_inv hq'.2)).symm
-  have key := lsuB1_pointwise hφ hU hL hev ht0 ht (lsuB1_form_continuous P)
-    (fun v => hs2 _) hv (fun k => (h1 k).congr fun n => by rw [hF0]; rfl)
-  refine lsuB1_polar ((ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q) B hs3
-    (fun v w => hs1 _ _) hw (fun l => ?_) v' w'
-  refine (tendsto_nhds_unique (h2 l) (key (w l))).trans ?_
-  exact congrArg (fun u => (ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q) u u) (hd (dΨ (w l)))
-end Main
-
-/-- B1: transfer of the KS tensor of a locally Lipschitz map along a `C¹` local diffeomorphism from the cylinder. -/
-theorem lsu_tensor_transfer {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {X : Type*} [EMetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-    [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-    [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-    [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-    [IsRiemannianManifold 𝓘(ℝ, E) X]
-    {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {f : X → Z} (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ f)
-    (hlip : ∀ x : X, ∃ (W : Set X) (L : NNReal), IsOpen W ∧ x ∈ W ∧ LipschitzOnWith L f W)
-    {W₀ : Set NormalTubeCylinder} (hW₀ : IsOpen W₀) {Ψ : NormalTubeCylinder → X}
-    (hΨ : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ W₀)
-    (hinv : ∀ q ∈ W₀, Function.Bijective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q))
-    {g : NormalTubeCylinder → Z}
-    (hg : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) W₀ g)
-    (hgf : ∀ q ∈ W₀, g q = f (Ψ q)) :
-    ∀ᵐ q ∂(volume.restrict W₀ : Measure NormalTubeCylinder), ∀ v w : NormalTubeCylinder,
-      (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q v w =
-        (ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q)
-          (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q v)
-          (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q w) := by
-  classical
-  have hlip' : LocallyLipschitzOn Set.univ f := by
-    intro x _
-    obtain ⟨W, L, hW, hxW, hL⟩ := hlip x
-    exact ⟨L, W, by rw [nhdsWithin_univ]; exact hW.mem_nhds hxW, hL⟩
-  have hfc : ContinuousOn f Set.univ := hlip'.continuousOn
-  have hgc : ContinuousOn g W₀ :=
-    (hfc.comp hΨ.continuousOn (fun _ _ => trivial)).congr hgf
-  let S : NormalTubeCylinder → Prop := fun q => ∀ v w : NormalTubeCylinder,
-      (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q v w =
-        (ksPullbackTensor 𝓘(ℝ, E) hf).form (Ψ q)
-          (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q v)
-          (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q w)
-  rw [ae_restrict_iff' hW₀.measurableSet]
-  show volume {q | ¬ (q ∈ W₀ → S q)} = 0
-  refine measure_null_of_locally_null _ fun q₀ hq₀ => ?_
-  have hq₀W : q₀ ∈ W₀ := by
-    by_contra h
-    exact hq₀ fun h' => absurd h' h
-  suffices h : ∃ O ∈ nhds q₀, ∀ᵐ q ∂(volume : Measure NormalTubeCylinder), q ∈ O → S q by
-    obtain ⟨O, hO, h⟩ := h
-    refine ⟨{q | ¬ (q ∈ O → S q)}, ?_, h⟩
-    filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds hO] with q hq hqO
-    exact fun h' => hq fun _ => h' hqO
-  have _ := ChartedSpace.locallyCompactSpace E X
-  have _ := FiniteDimensional.proper_real E
-  borelize E
-  obtain ⟨O₁, hO₁, haO₁, hm₁⟩ := lsuB1_form_chart_aemeasurable hf (Ψ q₀)
-  obtain ⟨O₂, hO₂, haO₂, hm₂⟩ := lsuB1_form_chart_aemeasurable hg q₀
-  have hΨ₀ := (hΨ q₀ hq₀W).contMDiffAt (hW₀.mem_nhds hq₀W)
-  have hφ : ContDiffAt ℝ 1 (extChartAt 𝓘(ℝ, E) (Ψ q₀) ∘ Ψ) q₀ :=
-    ((contMDiffAt_extChartAt (I := 𝓘(ℝ, E)) (n := 1) (x := Ψ q₀)).comp q₀ hΨ₀).contDiffAt
-  have hbij : Function.Bijective (fderiv ℝ (extChartAt 𝓘(ℝ, E) (Ψ q₀) ∘ Ψ) q₀) := by
-    have h2 : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) (Ψ q₀)) (Ψ q₀) :=
-      mdifferentiableAt_extChartAt (mem_chart_source E (Ψ q₀))
-    let dΨ : NormalTubeCylinder →L[ℝ] TangentSpace 𝓘(ℝ, E) (Ψ q₀) :=
-      mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q₀
-    let de : TangentSpace 𝓘(ℝ, E) (Ψ q₀) →L[ℝ] E :=
-      mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) (Ψ q₀)) (Ψ q₀)
-    have h3 : HasFDerivAt (extChartAt 𝓘(ℝ, E) (Ψ q₀) ∘ Ψ) (de.comp dΨ) q₀ :=
-      (h2.hasMFDerivAt.comp q₀ (hΨ₀.mdifferentiableAt one_ne_zero).hasMFDerivAt).hasFDerivAt
-    rw [h3.fderiv]
-    exact (isInvertible_mfderiv_extChartAt (I := 𝓘(ℝ, E))
-      (mem_extChartAt_source (Ψ q₀))).bijective.comp (hinv q₀ hq₀W)
-  obtain ⟨O₃, hO₃, hnull⟩ := lsuB1_null_preimage (volume : Measure NormalTubeCylinder)
-    (Module.finBasis ℝ E).addHaar hφ hbij
-  obtain ⟨K₁, hK₁, haK₁, hK₁s⟩ := exists_compact_subset
-    (hO₁.inter (isOpen_extChartAt_source (I := 𝓘(ℝ, E)) (Ψ q₀)))
-    ⟨haO₁, mem_extChartAt_source (Ψ q₀)⟩
-  obtain ⟨K₂, hK₂, haK₂, hK₂s⟩ := exists_compact_subset
-    ((hΨ.continuousOn.isOpen_inter_preimage hW₀ (isOpen_interior (s := K₁))).inter
-      (hO₂.inter (isOpen_interior (s := O₃))))
-    ⟨⟨hq₀W, haK₁⟩, haO₂, mem_interior_iff_mem_nhds.2 hO₃⟩
-  have hv := TopologicalSpace.denseRange_denseSeq E
-  have hw := TopologicalSpace.denseRange_denseSeq NormalTubeCylinder
-  generalize TopologicalSpace.denseSeq E = v at hv
-  generalize TopologicalSpace.denseSeq NormalTubeCylinder = w at hw
-  have hε : ∀ n : ℕ, (0 : ℝ≥0∞) < 2⁻¹ ^ n := fun n => ENNReal.pow_pos (by simp) n
-  have hs₁ : K₁ ⊆ Set.univ ∩ O₁ := fun x hx => ⟨trivial, (hK₁s hx).1⟩
-  have hs₂ : K₂ ⊆ W₀ ∩ O₂ := fun x hx => ⟨(hK₂s hx).1.1, (hK₂s hx).2.1⟩
-  have hs₃ : ∀ T : Set X, K₁ ∩ T ⊆ (extChartAt 𝓘(ℝ, E) (Ψ q₀)).source :=
-    fun T x hx => (hK₁s hx.1).2
-  have hX := fun k n => lsuB1_dir_eventually hf hfc (Ψ q₀) (v k) hK₁
-    (fun x hx => ⟨trivial, (hK₁s hx).2⟩)
-    ((hm₁ (v k)).mono_set hs₁) (hε n)
-  have hC := fun k n => lsuB1_dir_eventually hg hgc q₀ (w k) hK₂
-    (fun x hx => ⟨(hK₂s hx).1.1, by simp⟩)
-    ((hm₂ (w k)).mono_set hs₂) (hε n)
-  obtain ⟨t, ht0, ht, hQ⟩ := lsuB1_seq _ (fun k n => (hX k n).and (hC k n))
-  have hXae := (ae_restrict_iff' hK₁.measurableSet).1
-    (ae_all_iff.2 fun k => lsuB1_ae_tendsto k fun n hn => (hQ k n hn).1)
-  have hCae := (ae_restrict_iff' hK₂.measurableSet).1
-    (ae_all_iff.2 fun k => lsuB1_ae_tendsto k fun n hn => (hQ k n hn).2)
-  have hXs := ksPullbackTensor_ae_symmetric_nonnegative 𝓘(ℝ, E) hf
-  rw [Measure.restrict_univ] at hXs
-  have hCs := (ae_restrict_iff' hW₀.measurableSet).1
-    (ksPullbackTensor_ae_symmetric_nonnegative 𝓘(ℝ, NormalTubeCylinder) hg)
-  have hXg := hXae.and hXs
-  rw [ae_iff] at hXg
-  have hN := (riemannianVolume_eq_zero_iff_image_of_subset (I := 𝓘(ℝ, E)) (α := Ψ q₀)
-    (hs₃ _) (Module.finBasis ℝ E).addHaar).1
-    (measure_mono_null (Set.inter_subset_right (s := K₁)) hXg)
-  have hN3 := measure_eq_zero_iff_ae_notMem.1 (hnull _ hN)
-  refine ⟨K₂, mem_interior_iff_mem_nhds.1 haK₂, ?_⟩
-  filter_upwards [hN3, smoothDensity_cylinder_volume_ac.ae_le hCae,
-    smoothDensity_cylinder_volume_ac.ae_le hCs] with q h1 h2 h3 hqK
-  have hqs := hK₂s hqK
-  have hΨK : Ψ q ∈ K₁ := interior_subset hqs.1.2
-  have hgood := not_not.1 fun hcon =>
-    h1 ⟨interior_subset hqs.2.2, ⟨Ψ q, ⟨hΨK, hcon⟩, rfl⟩⟩
-  refine lsuB1_point hlip' hf hW₀ hΨ hg hgf (Ψ q₀) hqs.1.1 (hK₁s hΨK).2 ht0 ht hv hw
-    (hgood.1 hΨK) (fun k => ?_) hgood.2.1 hgood.2.2 (h3 hqs.1.1).1
-  have h4 := h2 hqK k
-  have hd : mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, NormalTubeCylinder)
-      (extChartAt 𝓘(ℝ, NormalTubeCylinder) q₀).symm
-      (extChartAt 𝓘(ℝ, NormalTubeCylinder) q₀ q) (w k) = w k := by
-    rw [extChartAt_model_space_eq_id]
-    exact DFunLike.congr_fun (mfderiv_id (I := 𝓘(ℝ, NormalTubeCylinder))) (w k)
-  have h5 : lsuB1_diag hg q₀ (w k) q =
-      (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q (w k) (w k) :=
-    congrArg (fun u => (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hg).form q u u) hd
-  rw [h5] at h4
-  refine h4.congr fun n => ?_
-  rw [lsuB1_quot, extChartAt_model_space_eq_id]
-  rfl
-
-end PartB1
-
-section PartB2
-
-/-- Continuous lift through a covering of a map on a convex open set. -/
-theorem lsuB2_exists_lift {A X M : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [TopologicalSpace X] [TopologicalSpace M] {p : X → M} (hp : IsCoveringMap p)
-    (hs : Function.Surjective p) {W : Set A} (hW : IsOpen W) (hc : Convex ℝ W) (hne : W.Nonempty)
-    {φ : A → M} (hφ : ContinuousOn φ W) :
-    ∃ Ψ : A → X, ContinuousOn Ψ W ∧ ∀ q ∈ W, p (Ψ q) = φ q := by
-  classical
-  have : ContractibleSpace W := hc.contractibleSpace hne
-  have : LocallyPathConnectedSpace W := hW.locallyPathConnectedSpace
-  obtain ⟨q₀, hq₀⟩ := hne
-  obtain ⟨x₀, hx₀⟩ := hs (φ q₀)
-  let f : C(W, M) := ⟨W.domRestrict φ, hφ.domRestrict⟩
-  obtain ⟨L, ⟨-, hL⟩, -⟩ := hp.existsUnique_continuousMap_lifts f ⟨q₀, hq₀⟩ x₀ hx₀
-  refine ⟨fun q => if h : q ∈ W then L ⟨q, h⟩ else x₀, ?_, ?_⟩
-  · rw [continuousOn_iff_continuous_domRestrict]
-    convert L.continuous using 1
-    ext q; simp
-  · intro q hq
-    simpa [hq, f] using congrFun hL ⟨q, hq⟩
-
-theorem lsuB2_domain_open {Ω : Set ℂ} (hΩ : IsOpen Ω) : IsOpen (normalTubeCylinderDomain Ω) := by
-  have h1 : Continuous fun q : NormalTubeCylinder => (normalTubeCylinderProjection q).1 :=
-    continuous_fst.comp smoothDensity_projection_smooth.continuous
-  have h2 : Continuous fun q : NormalTubeCylinder => q 2 := by fun_prop
-  exact (hΩ.preimage h1).inter (isOpen_lt (continuous_const (y := (0 : ℝ))) h2)
-
-theorem lsuB2_domain_convex {Ω : Set ℂ} (hΩ : Convex ℝ Ω) :
-    Convex ℝ (normalTubeCylinderDomain Ω) := by
-  intro x hx y hy a b ha hb hab
-  refine ⟨?_, ?_⟩
-  · have h := hΩ hx.1 hy.1 ha hb hab
-    convert h using 1
-    apply Complex.ext <;> simp
-  · have h1 : 0 < x 2 := hx.2
-    have h2 : 0 < y 2 := hy.2
-    show 0 < (a • x + b • y) 2
-    have h3 : (a • x + b • y) 2 = a * x 2 + b * y 2 := by simp
-    rw [h3]
-    rcases eq_or_lt_of_le ha with h | h
-    · subst h
-      have : b = 1 := by linarith
-      subst this; linarith
-    · have := mul_pos h h1
-      have := mul_nonneg hb h2.le
-      linarith
-
-theorem lsuB2_point_mem {Ω : Set ℂ} {p : ℂ} (hp : p ∈ Ω) {t : ℝ} (ht : 0 < t) (θ : ℝ) :
-    normalTubeCylinderPoint p t θ ∈ normalTubeCylinderDomain Ω := by
-  refine ⟨?_, ?_⟩
-  · simpa [normalTubeCylinderPoint] using hp
-  · simpa [normalTubeCylinderPoint] using ht
-
-theorem lsuB2_projection_mem {Ω : Set ℂ} {q : NormalTubeCylinder}
-    (hq : q ∈ normalTubeCylinderDomain Ω) :
-    (normalTubeCylinderProjection q).1 ∈ Ω ∧ (normalTubeCylinderProjection q).2 ≠ 0 ∧
-      ‖(normalTubeCylinderProjection q).2‖ < 1 := by
-  refine ⟨hq.1, Complex.exp_ne_zero _, ?_⟩
-  rw [smoothDensity_projection_norm, Real.exp_lt_one_iff]
-  have : 0 < q 2 := hq.2
-  linarith
-
-theorem lsuB2_shellChart_subset {Ω : Set ℂ} {r a : ℝ} :
-    poincareTubeShellChart Ω r a ⊆ normalTubeCylinderDomain Ω := fun _ hq => hq.1.1
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-
-section openPointFacts
-variable {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
-
-theorem lsuB2_inclusion_openPoint (D : PoincareTubeCoordinates K j Ω)
-    (hinside : ∀ v ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < 1 → D.point (v, z) ∈ Set.range C.inclusion)
-    {q : NormalTubeCylinder} (hq : q ∈ normalTubeCylinderDomain Ω) :
-    C.inclusion (D.openPoint q) = D.point (normalTubeCylinderProjection q) := by
-  obtain ⟨h1, h2, h3⟩ := lsuB2_projection_mem hq
-  exact Function.invFun_eq (hinside _ (subset_closure h1) _ h2 h3)
-
-theorem lsuB2_projection_source (D : PoincareTubeCoordinates K j Ω)
-    {q : NormalTubeCylinder} (hq : q ∈ normalTubeCylinderDomain Ω) :
-    normalTubeCylinderProjection q ∈ (smoothDensity_productChart D).source := by
-  obtain ⟨h1, h2, h3⟩ := lsuB2_projection_mem hq
-  exact smoothDensity_product_source D ⟨subset_closure h1, by simpa using h3⟩
-
-theorem lsuB2_openPoint_smooth (D : PoincareTubeCoordinates K j Ω)
-    (hinside : ∀ v ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < 1 → D.point (v, z) ∈ Set.range C.inclusion) :
-    ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) ∞ D.openPoint (normalTubeCylinderDomain Ω) := by
-  let _ := N.ambientCharts
-  have h1 : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, ℂ × ℂ) ∞
-      (fun q => D.point (normalTubeCylinderProjection q)) (normalTubeCylinderDomain Ω) :=
-    (smoothDensity_point_smooth D).comp smoothDensity_projection_smooth.contMDiff.contMDiffOn
-      (fun q hq => lsuB2_projection_source D hq)
-  exact (smoothDensity_inverseInterior_smooth (N := N)).comp h1 (fun q hq => by
-    obtain ⟨h1, h2, h3⟩ := lsuB2_projection_mem hq
-    exact hinside _ (subset_closure h1) _ h2 h3)
-
-theorem lsuB2_point_inj (D : PoincareTubeCoordinates K j Ω) {p : ℂ × ℂ}
-    (hp : p ∈ (smoothDensity_productChart D).source) :
-    letI := N.ambientCharts
-    Function.Injective (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p) := by
-  let _ := N.ambientCharts
-  let _ := N.componentCharts j
-  set a := (N.tube j).productChart D.center with ha
-  have hΦ : ∀ x, smoothDensity_productChart D x = D.point x := fun _ => rfl
-  have hp1 : p.1 ∈ D.chart.target := by
-    have h := hp
-    simp only [smoothDensity_productChart, OpenPartialHomeomorph.trans_source,
-      OpenPartialHomeomorph.prod_source, Set.mem_inter_iff, Set.mem_prod] at h
-    exact h.1.1
-  have hp2 : (D.chart.symm p.1, p.2) ∈ a.source := by
-    have h := hp
-    simp only [smoothDensity_productChart, OpenPartialHomeomorph.trans_source,
-      OpenPartialHomeomorph.prod_source, Set.mem_inter_iff, Set.mem_prod] at h
-    exact h.2
-  have hpt : D.point p = a (D.chart.symm p.1, p.2) := rfl
-  have hat : D.point p ∈ a.target := by rw [hpt]; exact a.map_source hp2
-  have hai : a.symm (D.point p) = (D.chart.symm p.1, p.2) := by rw [hpt]; exact a.left_inv hp2
-  have h1 : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) a.symm (D.point p) :=
-    (((N.tube j).smooth_product_inv D.center).contMDiffAt
-      (a.open_target.mem_nhds hat)).mdifferentiableAt (by simp)
-  have hc : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) D.chart (a.symm (D.point p)).1 := by
-    rw [hai]
-    exact ((D.holo _ (D.chart.map_target hp1)).mdifferentiableAt
-      (D.chart.open_source.mem_nhds (D.chart.map_target hp1))).restrictScalars ℝ
-  have h2 : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) (fun y => D.chart (a.symm y).1) (D.point p) :=
-    MDifferentiableAt.comp (D.point p) hc
-      (mdifferentiableAt_fst.comp (D.point p) h1)
-  have h3 : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) (fun y => (a.symm y).2) (D.point p) :=
-    mdifferentiableAt_snd.comp (D.point p) h1
-  have h4 : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ)
-      (fun y => (D.chart (a.symm y).1, (a.symm y).2)) (D.point p) := h2.prodMk_space h3
-  have h5 : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point p :=
-    ((smoothDensity_point_smooth D).contMDiffAt
-      ((smoothDensity_productChart D).open_source.mem_nhds hp)).mdifferentiableAt (by simp)
-  have heq : ((fun y => (D.chart (a.symm y).1, (a.symm y).2)) ∘ D.point) =ᶠ[nhds p] id := by
-    filter_upwards [(smoothDensity_productChart D).open_source.mem_nhds hp] with x hx
-    exact (smoothDensity_productChart D).left_inv hx
-  have h6 := mfderiv_comp p h4 h5
-  rw [heq.mfderiv_eq, mfderiv_id] at h6
-  intro v w hvw
-  have h7 := congrArg (fun L => L v) h6
-  have h8 := congrArg (fun L => L w) h6
-  simp only [ContinuousLinearMap.comp_apply] at h7 h8
-  rw [hvw] at h7
-  exact h7.trans h8.symm
-
-theorem lsuB2_projection_deriv_inj (q : NormalTubeCylinder) :
-    Function.Injective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, ℂ × ℂ)
-      normalTubeCylinderProjection q) := by
-  rw [injective_iff_map_eq_zero]
-  intro v hv
-  have h := (smoothDensity_projection_deriv q v).symm.trans hv
-  have h1 := congrArg Prod.fst h
-  have h2 := congrArg Prod.snd h
-  have h3 : (normalTubeCylinderProjection q).2 ≠ 0 := Complex.exp_ne_zero _
-  simp only at h1 h2
-  have h4 := (mul_eq_zero.1 h2).resolve_left h3
-  have r1 := congrArg Complex.re h1
-  have r2 := congrArg Complex.im h1
-  have r3 := congrArg Complex.re h4
-  have r4 := congrArg Complex.im h4
-  simp at r1 r2 r3 r4
-  apply PiLp.ext
-  intro i
-  fin_cases i
-  · exact r1
-  · exact r2
-  · exact r3
-  · exact r4
-
-theorem lsuB2_openPoint_deriv_inj (D : PoincareTubeCoordinates K j Ω)
-    (hinside : ∀ v ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < 1 → D.point (v, z) ∈ Set.range C.inclusion)
-    (hΩ : IsOpen Ω) {q : NormalTubeCylinder} (hq : q ∈ normalTubeCylinderDomain Ω) :
-    Function.Injective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q) := by
-  let _ := N.ambientCharts
-  have hop := lsuB2_domain_open hΩ
-  have hnhds : normalTubeCylinderDomain Ω ∈ nhds q := hop.mem_nhds hq
-  have hOd : MDifferentiableAt 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q :=
-    ((lsuB2_openPoint_smooth D hinside).contMDiffAt hnhds).mdifferentiableAt (by simp)
-  have hId : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℂ × ℂ) C.inclusion (D.openPoint q) :=
-    ((smoothDensity_inclusion_holo (N := N)) _).restrictScalars ℝ
-  have hPd : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point (normalTubeCylinderProjection q) :=
-    ((smoothDensity_point_smooth D).contMDiffAt ((smoothDensity_productChart D).open_source.mem_nhds
-      (lsuB2_projection_source D hq))).mdifferentiableAt (by simp)
-  have hπd : MDifferentiableAt 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, ℂ × ℂ)
-      normalTubeCylinderProjection q :=
-    smoothDensity_projection_smooth.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have heq : (C.inclusion ∘ D.openPoint) =ᶠ[nhds q] (D.point ∘ normalTubeCylinderProjection) :=
-    Filter.eventually_of_mem hnhds fun x hx => lsuB2_inclusion_openPoint D hinside hx
-  have h1 := mfderiv_comp q hId hOd
-  have h2 := mfderiv_comp q hPd hπd
-  have h3 := heq.mfderiv_eq (I := 𝓘(ℝ, NormalTubeCylinder)) (I' := 𝓘(ℝ, ℂ × ℂ))
-  have h4 : Function.Injective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, ℂ × ℂ)
-      (C.inclusion ∘ D.openPoint) q) := by
-    rw [h3, h2]
-    exact (lsuB2_point_inj D (lsuB2_projection_source D hq)).comp (lsuB2_projection_deriv_inj q)
-  rw [h1] at h4
-  exact Function.Injective.of_comp h4
-end openPointFacts
-
-variable {X G Z : Type*} [EMetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-  [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-  [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [IsRiemannianManifold 𝓘(ℝ, E) X] [SimplyConnectedSpace X]
-  [Group G] [MulAction G X] [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {proj : X → M} {ρ : G →* (Z ≃ᵢ Z)}
-
-section coveringFacts
-
-/-- Change of variables along an injective differentiable map from the cylinder. -/
-theorem lsuB2_lintegral_image {V : Set NormalTubeCylinder} (hV : MeasurableSet V)
-    {Ψ : NormalTubeCylinder → X} (hinj : Set.InjOn Ψ V)
-    (hd : ∀ q ∈ V, MDifferentiableAt 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q)
-    (hfin : Module.finrank ℝ E = 4) {J : NormalTubeCylinder → ℝ}
-    (hJ : AEMeasurable J (volume.restrict V))
-    (hJe : ∀ q ∈ V, smoothDensity_jacobian E (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis Ψ q = J q)
-    (h : X → ℝ≥0∞) :
-    MeasurableSet (Ψ '' V) ∧ ∫⁻ q in V, ENNReal.ofReal (J q) * h (Ψ q) =
-      ∫⁻ x in Ψ '' V, h x ∂(riemannianVolume 𝓘(ℝ, E) X) := by
-  let _ : MeasurableSpace E := borel E
-  have _ : BorelSpace E := ⟨rfl⟩
-  have hc : ContinuousOn Ψ V := fun q hq => (hd q hq).continuousAt.continuousWithinAt
-  have hb : (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.addHaar =
-      (volume : Measure NormalTubeCylinder) := (EuclideanSpace.basisFun (Fin 4) ℝ).addHaar_eq_volume
-  have hvol : ∀ A ⊆ V, MeasurableSet A → riemannianVolume 𝓘(ℝ, E) X (Ψ '' A) =
-      ∫⁻ q in A, ENNReal.ofReal (J q) := by
-    intro A hAV hA
-    rw [smoothDensity_volume_image_basis (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis
-      (finCongr hfin) hA (hinj.mono hAV) (fun q hq => hd q (hAV hq)), hb]
-    exact setLIntegral_congr_fun hA (fun q hq => by rw [hJe q (hAV hq)])
-  set μ := (volume.restrict V).withDensity (fun q => ENNReal.ofReal (J q)) with hμ
-  have hme : MeasurableEmbedding (V.domRestrict Ψ) := hc.measurableEmbedding hV hinj
-  have hrange : Set.range (V.domRestrict Ψ) = Ψ '' V := by
-    ext x; simp
-  have himg : MeasurableSet (Ψ '' V) := hrange ▸ hme.measurableSet_range
-  have hmap : (Measure.comap (Subtype.val : V → NormalTubeCylinder) μ).map (V.domRestrict Ψ) =
-      (riemannianVolume 𝓘(ℝ, E) X).restrict (Ψ '' V) := by
-    ext A hA
-    rw [Measure.map_apply hme.measurable hA, Measure.restrict_apply hA,
-      comap_subtype_coe_apply hV]
-    set S : Set NormalTubeCylinder := Subtype.val '' (V.domRestrict Ψ ⁻¹' A) with hS
-    have hSm : MeasurableSet S := hV.subtype_image (hme.measurable hA)
-    have hSV : S ⊆ V := by rintro _ ⟨x, -, rfl⟩; exact x.2
-    have hSi : Ψ '' S = A ∩ Ψ '' V := by
-      ext y; constructor
-      · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-        exact ⟨hx, x.1, x.2, rfl⟩
-      · rintro ⟨hy, x, hx, rfl⟩
-        exact ⟨x, ⟨⟨x, hx⟩, hy, rfl⟩, rfl⟩
-    rw [hμ, withDensity_apply _ hSm, Measure.restrict_restrict hSm, Set.inter_eq_left.2 hSV,
-      ← hvol S hSV hSm, hSi]
-  refine ⟨himg, ?_⟩
-  have hμV : μ.restrict V = μ := by
-    rw [hμ, restrict_withDensity hV, Measure.restrict_restrict hV, Set.inter_self]
-  calc ∫⁻ q in V, ENNReal.ofReal (J q) * h (Ψ q) = ∫⁻ q, h (Ψ q) ∂μ :=
-        (lintegral_withDensity_eq_lintegral_mul_non_measurable₀ _ hJ.ennreal_ofReal
-          (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top) _).symm
-    _ = ∫⁻ q : V, h (Ψ q) ∂(Measure.comap (Subtype.val : V → NormalTubeCylinder) μ) := by
-        rw [← (MeasurableEmbedding.subtype_coe hV).lintegral_map (fun q => h (Ψ q)),
-          map_comap_subtype_coe hV, hμV]
-    _ = ∫⁻ x, h x ∂((Measure.comap (Subtype.val : V → NormalTubeCylinder) μ).map
-          (V.domRestrict Ψ)) := (hme.lintegral_map _).symm
-    _ = _ := by rw [hmap]
-
-open scoped Pointwise in
-/-- A set on which the covering is injective has at most the energy of its image. -/
-theorem lsuB2_measure_le_energyMeasure [MeasurableSpace M] [BorelSpace M] (K : C.PoincareKahler P)
-    (hproj : IsQuotientCoveringMap proj G)
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
-    {f : X → Z} (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ f)
-    (heq : ∀ (g : G) (x : X), f (g • x) = ρ g (f x))
-    {A : Set X} (hA : MeasurableSet A) (hinj : Set.InjOn proj A) {T : Set M}
-    (hT : ∀ x ∈ A, proj x ∈ T) :
-    uvShell_liftMeasure (E := E) hf A ≤ uvShell_energyMeasure (E := E) proj F hf T := by
-  rcases A.eq_empty_or_nonempty with rfl | ⟨a₀, -⟩
-  · simp
-  have hcount : Countable G := ksDescent_countableGroup hproj a₀
-  set ν := uvShell_liftMeasure (E := E) hf with hν
-  have hiso := uvShell_deckIsometry (hproj := hproj) (hsmooth := hsmooth) (hmetric := hmetric)
-  have hdiff := uvShell_deckDifferential (hproj := hproj) (hsmooth := hsmooth) (hmetric := hmetric)
-  have hpres : ∀ g : G, MeasurePreserving (fun x : X => g • x) ν ν := by
-    intro g
-    let φ : X ≃ᵢ X := IsometryEquiv.mk' (fun x => g • x) (fun x => g⁻¹ • x)
-      (fun x => smul_inv_smul g x) (hiso g)
-    have hv : MeasurePreserving φ (riemannianVolume 𝓘(ℝ, E) X) (riemannianVolume 𝓘(ℝ, E) X) :=
-      φ.toHomeomorph.measurePreserving_riemannianVolume (fun x v w => (hdiff g).2 x v w)
-    exact uvShell_liftMeasure_preserving hf φ (ρ g) hv (heq g)
-  have : MeasurableConstSMul G X := ⟨fun g => (hpres g).measurable⟩
-  have : SMulInvariantMeasure G X ν :=
-    ⟨fun g s hs => (hpres g).measure_preimage hs.nullMeasurableSet⟩
-  have hFν : IsFundamentalDomain G F ν := hF.mono (withDensity_absolutelyContinuous _ _)
-  have := hproj.isCancelSMul
-  have hmeas : ∀ g : G, MeasurableSet (g • A) := fun g => hA.const_smul g
-  have hdisj : Pairwise (Function.onFun Disjoint fun g : G => g • A) := by
-    intro g g' hgg
-    rw [Function.onFun, Set.disjoint_left]
-    rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
-    have hab' : g' • b = g • a := hab
-    have h1 : proj b = proj a := by
-      rw [← hproj.map_smul g' (e := b), hab', hproj.map_smul g (e := a)]
-    have h2 := hinj hb ha h1
-    subst h2
-    exact hgg (IsCancelSMul.right_cancel _ _ b hab').symm
-  rw [hFν.measure_eq_tsum A]
-  have h1 : ∀ g : G, ν (g • A ∩ F) = ν.restrict F (g • A) :=
-    fun g => (Measure.restrict_apply (hmeas g)).symm
-  simp_rw [h1]
-  rw [← measure_iUnion hdisj hmeas]
-  have h2 : (⋃ g : G, g • A) ⊆ proj ⁻¹' T := by
-    intro x hx
-    obtain ⟨g, a, ha, rfl⟩ := Set.mem_iUnion.1 hx
-    show proj (g • a) ∈ T
-    rw [hproj.map_smul]
-    exact hT a ha
-  refine (measure_mono h2).trans ?_
-  have h3 : ν.restrict F = ((riemannianVolume 𝓘(ℝ, E) X).restrict F).withDensity
-      (fun point => ENNReal.ofReal (ksEnergyDensity 𝓘(ℝ, E) hf point)) :=
-    restrict_withDensity' F _
-  rw [h3]
-  exact Measure.le_map_apply hproj.continuous.aemeasurable T
-
-end coveringFacts
-
-section liftFacts
-
-theorem lsuB2_metric_congr (K : C.PoincareKahler P) {m m' : M} (h : m = m') {a b a' b' : E}
-    (ha : a = a') (hb : b = b') :
-    (K.openData.pair.metric.inner m : E →L[ℝ] E →L[ℝ] ℝ) a b =
-      (K.openData.pair.metric.inner m' : E →L[ℝ] E →L[ℝ] ℝ) a' b' := by
-  subst h ha hb; rfl
-
-theorem lsuB2_lift_deriv (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    {W : Set NormalTubeCylinder} (hW : IsOpen W) {φ : NormalTubeCylinder → M}
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ W)
-    (hΨ : ∀ q ∈ W, proj (Ψ q) = φ q) {q : NormalTubeCylinder} (hq : q ∈ W)
-    (v : NormalTubeCylinder) :
-    (show E from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj (Ψ q)
-      (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q v)) =
-      (show E from mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) φ q v) := by
-  have hnhds := hW.mem_nhds hq
-  have hd : MDifferentiableAt 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q :=
-    (hΨs.contMDiffAt hnhds).mdifferentiableAt one_ne_zero
-  have hp : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) proj (Ψ q) :=
-    (hsmooth (Ψ q)).mdifferentiableAt one_ne_zero
-  have heq : (proj ∘ Ψ) =ᶠ[nhds q] φ := Filter.eventually_of_mem hnhds hΨ
-  have h1 := mfderiv_comp q hp hd
-  have h2 := heq.mfderiv_eq (I := 𝓘(ℝ, NormalTubeCylinder)) (I' := 𝓘(ℝ, E))
-  exact congrArg (fun L => L v) (h1.symm.trans h2)
-
-theorem lsuB2_lift_bijective (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hfin : Module.finrank ℝ E = 4)
-    {W : Set NormalTubeCylinder} (hW : IsOpen W) {φ : NormalTubeCylinder → M}
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ W)
-    (hΨ : ∀ q ∈ W, proj (Ψ q) = φ q) {q : NormalTubeCylinder} (hq : q ∈ W)
-    (hφ : Function.Injective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) φ q)) :
-    Function.Bijective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q) := by
-  let L : NormalTubeCylinder →ₗ[ℝ] E :=
-    (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q : NormalTubeCylinder →L[ℝ] E).toLinearMap
-  have hinj : Function.Injective L := by
-    intro v w hvw
-    apply hφ
-    have h1 := lsuB2_lift_deriv hsmooth hW hΨs hΨ hq v
-    have h2 := lsuB2_lift_deriv hsmooth hW hΨs hΨ hq w
-    have h3 : (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q v) =
-      (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q w) := hvw
-    rw [h3] at h1
-    exact h1.symm.trans h2
-  have hrank : Module.finrank ℝ NormalTubeCylinder = Module.finrank ℝ E := by
-    rw [hfin]; simp
-  exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank).1 hinj⟩
-
-theorem lsuB2_metric_lift {K : C.PoincareKahler P}
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {j : Fin B.numComponents} {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ (normalTubeCylinderDomain Ω))
-    (hΨ : ∀ q ∈ normalTubeCylinderDomain Ω, proj (Ψ q) = D.openPoint q)
-    {q : NormalTubeCylinder} (hq : q ∈ normalTubeCylinderDomain Ω) (v w : NormalTubeCylinder) :
-    inner ℝ (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q v)
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q w) =
-      K.openData.pair.metric.inner (D.openPoint q)
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q v)
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q w) := by
-  have hop := lsuB2_domain_open D.isOpen_base
-  exact (hmetric (Ψ q) _ _).trans (lsuB2_metric_congr K (hΨ q hq)
-    (lsuB2_lift_deriv hsmooth hop hΨs hΨ hq v) (lsuB2_lift_deriv hsmooth hop hΨs hΨ hq w))
-
-/-- The frame of the logarithmic cylinder as a basis. -/
-def lsuB2_frameBasis : Module.Basis (Fin 4) ℝ NormalTubeCylinder :=
-  (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis.unitsSMul (fun i => if i = 2 then -1 else 1)
-
-theorem lsuB2_frameBasis_apply (i : Fin 4) : lsuB2_frameBasis i = poincareTubeFrame i := by
-  unfold lsuB2_frameBasis poincareTubeFrame
-  rw [Module.Basis.unitsSMul_apply]
-  ext k
-  by_cases h : i = 2 <;> by_cases h' : k = i <;> simp [h, h', Units.smul_def]
-  subst h; simp [h']
-
-theorem lsuB2_trace_eq {K : C.PoincareKahler P}
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {j : Fin B.numComponents} {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ (normalTubeCylinderDomain Ω))
-    (hΨ : ∀ q ∈ normalTubeCylinderDomain Ω, proj (Ψ q) = D.openPoint q)
-    {q : NormalTubeCylinder} (hq : q ∈ normalTubeCylinderDomain Ω)
-    (hbij : Function.Bijective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q))
-    (b : LinearMap.BilinForm ℝ (TangentSpace 𝓘(ℝ, E) (Ψ q))) :
-    ∑ i : Fin 4, ∑ k : Fin 4, (D.shellMetric q)⁻¹ i k *
-      b (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q (poincareTubeFrame i))
-        (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q (poincareTubeFrame k)) =
-      TauCeti.bilinFormTrace b := by
-  let L : NormalTubeCylinder →ₗ[ℝ] TangentSpace 𝓘(ℝ, E) (Ψ q) :=
-    (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q).toLinearMap
-  let e : NormalTubeCylinder ≃ₗ[ℝ] TangentSpace 𝓘(ℝ, E) (Ψ q) := LinearEquiv.ofBijective L hbij
-  let β : Module.Basis (Fin 4) ℝ (TangentSpace 𝓘(ℝ, E) (Ψ q)) := lsuB2_frameBasis.map e
-  have hβ : ∀ i, β i = mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q (poincareTubeFrame i) := by
-    intro i
-    rw [← lsuB2_frameBasis_apply]
-    rfl
-  have hgram : D.shellMetric q = Matrix.gram ℝ β := by
-    ext i k
-    rw [Matrix.gram_apply, hβ, hβ]
-    exact (lsuB2_metric_lift hsmooth hmetric D hΨs hΨ hq _ _).symm
-  rw [TauCeti.bilinFormTrace_eq_sum_inv_gram b β, hgram]
-  simp_rw [hβ]
-
-theorem lsuB2_jacobian_eq {K : C.PoincareKahler P}
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {j : Fin B.numComponents} {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ (normalTubeCylinderDomain Ω))
-    (hΨ : ∀ q ∈ normalTubeCylinderDomain Ω, proj (Ψ q) = D.openPoint q)
-    {q : NormalTubeCylinder} (hq : q ∈ normalTubeCylinderDomain Ω) :
-    smoothDensity_jacobian E (EuclideanSpace.basisFun (Fin 4) ℝ).toBasis Ψ q =
-      Real.sqrt (D.shellMetric q).det := by
-  rw [← smoothDensity_shell_jacobian D q]
-  unfold smoothDensity_jacobian
-  congr 2
-  ext i k
-  exact lsuB2_metric_lift hsmooth hmetric D hΨs hΨ hq _ _
-
-theorem lsuB2_shell_det_continuousOn {K : C.PoincareKahler P} {j : Fin B.numComponents}
-    {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    (hinside : ∀ v ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < 1 → D.point (v, z) ∈ Set.range C.inclusion) :
-    ContinuousOn (fun q => Real.sqrt (D.shellMetric q).det) (normalTubeCylinderDomain Ω) := by
-  refine Real.continuous_sqrt.comp_continuousOn ?_
-  refine (continuous_id.matrix_det).comp_continuousOn (continuousOn_pi.2 fun i =>
-    continuousOn_pi.2 fun k => ?_)
-  exact (smoothDensity_pullbackMetric_smooth K.openData.pair.metric
-    (lsuB2_domain_open D.isOpen_base) (lsuB2_openPoint_smooth D hinside)
-    (poincareTubeFrame i) (poincareTubeFrame k)).continuousOn
-
-end liftFacts
-
-section shiftFacts
-
-/-- One turn of the logarithmic angle. -/
-def lsuB2_shift : NormalTubeCylinder := EuclideanSpace.single 3 (2 * Real.pi)
-
-theorem lsuB2_point_shift (p : ℂ) (t θ : ℝ) :
-    normalTubeCylinderPoint p t (θ + 2 * Real.pi) =
-      normalTubeCylinderPoint p t θ + lsuB2_shift := by
-  ext i
-  fin_cases i <;> simp [normalTubeCylinderPoint, lsuB2_shift]
-
-theorem lsuB2_projection_shift (q : NormalTubeCylinder) :
-    normalTubeCylinderProjection (q + lsuB2_shift) = normalTubeCylinderProjection q := by
-  have h0 : (q + lsuB2_shift) 0 = q 0 := by simp [lsuB2_shift]
-  have h1 : (q + lsuB2_shift) 1 = q 1 := by simp [lsuB2_shift]
-  have h2 : (q + lsuB2_shift) 2 = q 2 := by simp [lsuB2_shift]
-  have h3 : (q + lsuB2_shift) 3 = q 3 + 2 * Real.pi := by simp [lsuB2_shift]
-  unfold normalTubeCylinderProjection
-  rw [h0, h1, h2, h3]
-  congr 1
-  rw [Complex.exp_eq_exp_iff_exists_int]
-  exact ⟨1, by push_cast; ring⟩
-
-theorem lsuB2_domain_shift {Ω : Set ℂ} {q : NormalTubeCylinder}
-    (hq : q ∈ normalTubeCylinderDomain Ω) : q + lsuB2_shift ∈ normalTubeCylinderDomain Ω := by
-  refine ⟨?_, ?_⟩
-  · show (normalTubeCylinderProjection (q + lsuB2_shift)).1 ∈ Ω
-    rw [lsuB2_projection_shift]
-    exact hq.1
-  · have h2 : (q + lsuB2_shift) 2 = q 2 := by simp [lsuB2_shift]
-    show 0 < (q + lsuB2_shift) 2
-    rw [h2]; exact hq.2
-
-/-- The lift changes by a deck transformation after one turn. -/
-theorem lsuB2_deck (hproj : IsQuotientCoveringMap proj G) {Ω : Set ℂ} (hconv : Convex ℝ Ω)
-    (hne : (normalTubeCylinderDomain Ω).Nonempty) {φ : NormalTubeCylinder → M}
-    (hφ : ∀ q, φ (q + lsuB2_shift) = φ q) {Ψ : NormalTubeCylinder → X}
-    (hΨc : ContinuousOn Ψ (normalTubeCylinderDomain Ω))
-    (hΨ : ∀ q ∈ normalTubeCylinderDomain Ω, proj (Ψ q) = φ q) :
-    ∃ g : G, ∀ q ∈ normalTubeCylinderDomain Ω, Ψ (q + lsuB2_shift) = g • Ψ q := by
-  obtain ⟨q₀, hq₀⟩ := hne
-  have h1 : proj (Ψ (q₀ + lsuB2_shift)) = proj (Ψ q₀) := by
-    rw [hΨ _ (lsuB2_domain_shift hq₀), hΨ _ hq₀, hφ]
-  obtain ⟨g, hg⟩ := hproj.apply_eq_iff_mem_orbit.1 h1
-  have := hproj.toContinuousConstSMul
-  refine ⟨g, fun q hq => ?_⟩
-  have h2 : ContinuousOn (fun q => Ψ (q + lsuB2_shift)) (normalTubeCylinderDomain Ω) :=
-    hΨc.comp (continuous_id.add continuous_const).continuousOn
-      (fun q hq => lsuB2_domain_shift hq)
-  exact hproj.isCoveringMap.eqOn_of_comp_eqOn (lsuB2_domain_convex hconv).isPreconnected h2
-    (hΨc.const_smul g) (fun x hx => by
-      show proj (Ψ (x + lsuB2_shift)) = proj (g • Ψ x)
-      rw [hproj.map_smul, hΨ _ (lsuB2_domain_shift hx), hΨ _ hx, hφ]) hq₀ hg.symm hq
-
-theorem lsuB2_comp_locallyLipschitz {W : Set NormalTubeCylinder} (hW : IsOpen W)
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ W) {f : X → Z}
-    (hlip : ∀ x : X, ∃ (W : Set X) (L : NNReal), IsOpen W ∧ x ∈ W ∧ LipschitzOnWith L f W) :
-    ∀ q ∈ W, ∃ (V : Set NormalTubeCylinder) (L : NNReal), IsOpen V ∧ q ∈ V ∧ V ⊆ W ∧
-      LipschitzOnWith L (fun q => f (Ψ q)) V := by
-  intro q hq
-  obtain ⟨W', L, hW'o, hqW', hL⟩ := hlip (Ψ q)
-  obtain ⟨r, hr, C', hC⟩ := TauCeti.IsRiemannianManifold.exists_lipschitzOnWith_of_contMDiffAt
-    (hΨs.contMDiffAt (hW.mem_nhds hq))
-  refine ⟨(W ∩ Ψ ⁻¹' W') ∩ Metric.ball q r, L * C',
-    (hΨs.continuousOn.isOpen_inter_preimage hW hW'o).inter Metric.isOpen_ball,
-    ⟨⟨hq, hqW'⟩, Metric.mem_ball_self hr⟩, fun x hx => hx.1.1, ?_⟩
-  exact hL.comp (hC.mono Set.inter_subset_right) (fun x hx => hx.1.2)
-
-end shiftFacts
-
-section energyFacts
-
-theorem lsuB2_density_eq [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
-    {K : C.PoincareKahler P}
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {j : Fin B.numComponents} {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ (normalTubeCylinderDomain Ω))
-    (hΨ : ∀ q ∈ normalTubeCylinderDomain Ω, proj (Ψ q) = D.openPoint q)
-    {v : X → Z} (hv : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ v)
-    {f : NormalTubeCylinderSection Ω Z}
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-    {r : ℝ} {q : NormalTubeCylinder} (hq : q ∈ normalTubeCylinderDomain Ω)
-    (hbij : Function.Bijective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q))
-    (hq1 : ∀ v' w' : NormalTubeCylinder,
-      (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hf).form q v' w' =
-        (ksPullbackTensor 𝓘(ℝ, E) hv).form (Ψ q)
-          (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q v')
-          (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q w'))
-    (hq2 : ((D.shellVolume r 0).rnDeriv (poincareTubeReferenceMeasure Ω) q).toReal =
-      Real.sqrt (D.shellMetric q).det) :
-    D.shellEnergyDensity r 0 hf q =
-      Real.sqrt (D.shellMetric q).det * ksEnergyDensity 𝓘(ℝ, E) hv (Ψ q) := by
-  have h := lsuB2_trace_eq hsmooth hmetric D hΨs hΨ hq hbij
-    ((ksPullbackTensor 𝓘(ℝ, E) hv).form (Ψ q))
-  have h' : ∑ i : Fin 4, ∑ k : Fin 4, (D.shellMetric q)⁻¹ i k *
-      (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hf).form q (poincareTubeFrame i)
-        (poincareTubeFrame k) = ksEnergyDensity 𝓘(ℝ, E) hv (Ψ q) := by
-    refine Eq.trans ?_ h
-    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun k _ =>
-      congrArg (fun z => (D.shellMetric q)⁻¹ i k * z) (hq1 _ _)
-  rw [← h', ← hq2]
-  unfold PoincareTubeCoordinates.shellEnergyDensity
-  rfl
-
-theorem lsuB2_energy_le [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
-    (K : C.PoincareKahler P)
-    (hproj : IsQuotientCoveringMap proj G)
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
-    {v : X → Z} (hv : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ v)
-    (hlip : ∀ x : X, ∃ (W : Set X) (L : NNReal), IsOpen W ∧ x ∈ W ∧ LipschitzOnWith L v W)
-    (hequiv : ∀ (g : G) (x : X), v (g • x) = ρ g (v x))
-    {j : Fin B.numComponents} {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    (hinside : ∀ v ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < 1 → D.point (v, z) ∈ Set.range C.inclusion)
-    {Ψ : NormalTubeCylinder → X}
-    (hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ (normalTubeCylinderDomain Ω))
-    (hΨ : ∀ q ∈ normalTubeCylinderDomain Ω, proj (Ψ q) = D.openPoint q)
-    (hfin : Module.finrank ℝ E = 4)
-    {f : NormalTubeCylinderSection Ω Z} (hfv : ∀ q, f.lift q = v (Ψ q))
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-    {r : ℝ} (hrp : r ≤ D.patchRadius) {V : Set NormalTubeCylinder}
-    (hV : V ⊆ poincareTubeShellChart Ω r 0) (hVm : MeasurableSet V) :
-    ∫⁻ q in V, ENNReal.ofReal (D.shellEnergyDensity r 0 hf q)
-        ∂(poincareTubeReferenceMeasure Ω) ≤
-      uvShell_energyMeasure (E := E) proj F hv
-        (C.inclusion ⁻¹' (D.point '' (normalTubeCylinderProjection '' V))) := by
-  have hΩ := D.isOpen_base
-  have hop := lsuB2_domain_open hΩ
-  have hφs := lsuB2_openPoint_smooth D hinside
-  have hbij : ∀ q ∈ normalTubeCylinderDomain Ω,
-      Function.Bijective (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) Ψ q) := fun q hq =>
-    lsuB2_lift_bijective hsmooth hfin hop hΨs hΨ hq (lsuB2_openPoint_deriv_inj D hinside hΩ hq)
-  have hVW : V ⊆ normalTubeCylinderDomain Ω := hV.trans lsuB2_shellChart_subset
-  have htens := lsu_tensor_transfer hv hlip hop hΨs hbij hf (fun q _ => hfv q)
-  have hri : ∀ v ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < r →
-      D.point (v, z) ∈ Set.range C.inclusion := fun v hv z hz hzr =>
-    hinside v hv z hz (hzr.trans_le (hrp.trans D.patchRadius_lt_one.le))
-  have hinj := (smoothDensity_openPoint_smooth_injOn D hrp hri 0).2
-  have hvd := smoothDensity_shell_volume_density D (hφs.mono lsuB2_shellChart_subset) hinj
-  have hΨinj : Set.InjOn Ψ V := fun a ha b hb hab => hinj (hV ha) (hV hb) (by
-    rw [← hΨ a (hVW ha), ← hΨ b (hVW hb), hab])
-  have hprojinj : Set.InjOn proj (Ψ '' V) := by
-    rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ hab
-    rw [hΨ a (hVW ha), hΨ b (hVW hb)] at hab
-    rw [hinj (hV ha) (hV hb) hab]
-  have hJm : AEMeasurable (fun q => Real.sqrt (D.shellMetric q).det)
-      ((volume : Measure NormalTubeCylinder).restrict V) :=
-    ((lsuB2_shell_det_continuousOn D hinside).mono hVW).aemeasurable hVm
-  obtain ⟨himg, hint⟩ := lsuB2_lintegral_image hVm hΨinj
-    (fun q hq => (hΨs.contMDiffAt (hop.mem_nhds (hVW hq))).mdifferentiableAt one_ne_zero)
-    hfin hJm (fun q hq => lsuB2_jacobian_eq hsmooth hmetric D hΨs hΨ (hVW hq))
-    (fun x => ENNReal.ofReal (ksEnergyDensity 𝓘(ℝ, E) hv x))
-  have hrestr : (poincareTubeReferenceMeasure Ω).restrict V = volume.restrict V := by
-    unfold poincareTubeReferenceMeasure
-    rw [Measure.restrict_restrict hVm, Set.inter_eq_left.2 hVW]
-  have hae : ∀ᵐ q ∂((volume : Measure NormalTubeCylinder).restrict V),
-      ENNReal.ofReal (D.shellEnergyDensity r 0 hf q) =
-        ENNReal.ofReal (Real.sqrt (D.shellMetric q).det) *
-          ENNReal.ofReal (ksEnergyDensity 𝓘(ℝ, E) hv (Ψ q)) := by
-    have h1 := ae_mono (Measure.restrict_mono hVW le_rfl) htens
-    have h2 : ∀ᵐ q ∂((volume : Measure NormalTubeCylinder).restrict V),
-        ((D.shellVolume r 0).rnDeriv (poincareTubeReferenceMeasure Ω) q).toReal =
-          Real.sqrt (D.shellMetric q).det := by
-      rw [← hrestr]; exact ae_mono (Measure.restrict_mono hV le_rfl) hvd
-    filter_upwards [h1, h2, ae_restrict_mem hVm] with q hq1 hq2 hq3
-    rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-      lsuB2_density_eq hsmooth hmetric D hΨs hΨ hv hf (hVW hq3) (hbij q (hVW hq3)) hq1 hq2]
-  have hlm : ∫⁻ x in Ψ '' V, ENNReal.ofReal (ksEnergyDensity 𝓘(ℝ, E) hv x)
-      ∂(riemannianVolume 𝓘(ℝ, E) X) = uvShell_liftMeasure (E := E) hv (Ψ '' V) :=
-    (withDensity_apply _ himg).symm
-  rw [hrestr, lintegral_congr_ae hae, hint, hlm]
-  refine lsuB2_measure_le_energyMeasure K hproj hsmooth hmetric hF hv hequiv himg hprojinj ?_
-  rintro _ ⟨q, hq, rfl⟩
-  refine ⟨_, ⟨q, hq, rfl⟩, ?_⟩
-  rw [hΨ q (hVW hq)]
-  exact (lsuB2_inclusion_openPoint D hinside (hVW hq)).symm
-
-end energyFacts
-
-/-- B2: lift of a smooth-point patch to the covering, the section on the logarithmic cylinder,
-and comparison of its energy with the energy measure of the section. -/
-theorem lsu_lift_energy [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] (K : C.PoincareKahler P)
-    (hproj : IsQuotientCoveringMap proj G)
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
-    (u : FlatBundleSection ρ X) (hu : IsHarmonicSection 𝓘(ℝ, E) u)
-    {j : Fin B.numComponents} {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    (hconv : Convex ℝ Ω) (hne : Ω.Nonempty)
-    (hinside : ∀ v ∈ closure Ω, ∀ z : ℂ, z ≠ 0 → ‖z‖ < 1 → D.point (v, z) ∈ Set.range C.inclusion) :
-    ∃ (f : NormalTubeCylinderSection Ω Z) (g : G) (Ψ : NormalTubeCylinder → X)
-      (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift),
-      f.monodromy = ρ g ∧ ContinuousOn f.lift (normalTubeCylinderDomain Ω) ∧
-      ContinuousOn Ψ (normalTubeCylinderDomain Ω) ∧
-      (∀ q ∈ normalTubeCylinderDomain Ω,
-        C.inclusion (proj (Ψ q)) = D.point (normalTubeCylinderProjection q)) ∧
-      (∀ p ∈ Ω, ∀ t > 0, ∀ θ : ℝ, Ψ (normalTubeCylinderPoint p t (θ + 2 * Real.pi)) =
-        g • Ψ (normalTubeCylinderPoint p t θ)) ∧
-      ∀ r : ℝ, 0 < r → r ≤ D.patchRadius →
-        ∀ V ⊆ poincareTubeShellChart Ω r 0, MeasurableSet V →
-          ∫⁻ q in V, ENNReal.ofReal (D.shellEnergyDensity r 0 hf q)
-              ∂(poincareTubeReferenceMeasure Ω) ≤
-            uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy
-              (C.inclusion ⁻¹' (D.point '' (normalTubeCylinderProjection '' V))) := by
-  classical
-  have hΩ := D.isOpen_base
-  have hop := lsuB2_domain_open hΩ
-  obtain ⟨p₀, hp₀⟩ := hne
-  have hnee : (normalTubeCylinderDomain Ω).Nonempty := ⟨_, lsuB2_point_mem hp₀ one_pos 0⟩
-  have hφs := lsuB2_openPoint_smooth D hinside
-  obtain ⟨Ψ, hΨc, hΨ⟩ := lsuB2_exists_lift hproj.isCoveringMap hproj.surjective hop
-    (lsuB2_domain_convex hconv) hnee hφs.continuousOn
-  have hφ1 : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 D.openPoint
-      (normalTubeCylinderDomain Ω) := hφs.of_le (by norm_num)
-  have hΨs : ContMDiffOn 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) 1 Ψ (normalTubeCylinderDomain Ω) :=
-    ContMDiffOn.of_comp_isLocalDiffeomorph hsmooth hΨc (hφ1.congr hΨ)
-  have hfin : Module.finrank ℝ E = 4 := smoothDensity_model_finrank N (D.openPoint 0)
-  have hshift : ∀ q, D.openPoint (q + lsuB2_shift) = D.openPoint q := fun q => by
-    unfold PoincareTubeCoordinates.openPoint; rw [lsuB2_projection_shift]
-  obtain ⟨g, hg⟩ := lsuB2_deck hproj hconv hnee hshift hΨc hΨ
-  have huK : IsKSHarmonicOn 𝓘(ℝ, E) Set.univ (u.lift : X → Z) := hu
-  have hlip : ∀ x : X, ∃ (W : Set X) (L : NNReal), IsOpen W ∧ x ∈ W ∧
-      LipschitzOnWith L (u.lift : X → Z) W := fun x => by
-    obtain ⟨W, L, h1, h2, -, h3⟩ :=
-      IsKSHarmonicOn.locallyLipschitzOn 𝓘(ℝ, E) huK x (Set.mem_univ x)
-    exact ⟨W, L, h1, h2, h3⟩
-  have hequiv : ∀ (g : G) (x : X), (u.lift : X → Z) (g • x) = ρ g ((u.lift : X → Z) x) :=
-    fun g x => u.map_smul' g x
-  have htw : ∀ p ∈ Ω, ∀ t > 0, ∀ θ : ℝ,
-      Ψ (normalTubeCylinderPoint p t (θ + 2 * Real.pi)) =
-        g • Ψ (normalTubeCylinderPoint p t θ) := fun p hp t ht θ => by
-    rw [lsuB2_point_shift]; exact hg _ (lsuB2_point_mem hp ht θ)
-  let f : NormalTubeCylinderSection Ω Z :=
-    ⟨fun q => (u.lift : X → Z) (Ψ q), ρ g, fun p hp t ht θ => by
-      show (u.lift : X → Z) (Ψ _) = _
-      rw [htw p hp t ht θ]; exact hequiv g _⟩
-  have hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω)
-      f.lift := hasLocallyFiniteKSEnergy_of_locallyLipschitzOn 𝓘(ℝ, NormalTubeCylinder) hop
-        (lsuB2_comp_locallyLipschitz hop hΨs hlip)
-  have huc : Continuous (u.lift : X → Z) := continuous_iff_continuousAt.2 fun x => by
-    obtain ⟨W, L, h1, h2, h3⟩ := hlip x
-    exact h3.continuousOn.continuousAt (h1.mem_nhds h2)
-  refine ⟨f, g, Ψ, hf, rfl, huc.comp_continuousOn hΨc, hΨc, fun q hq => by
-    rw [hΨ q hq]; exact lsuB2_inclusion_openPoint D hinside hq, htw, ?_⟩
-  intro r hr hrp V hV hVm
-  exact lsuB2_energy_le K hproj hsmooth hmetric hF huK.hasLocallyFiniteKSEnergy hlip hequiv D
-    hinside hΨs hΨ hfin (fun _ => rfl) hf hrp hV hVm
-
-end PartB2
-
-section PartB3
-/-- The linear coordinates `((p,t),θ)` on the cylinder. -/
-def lsuB3_coordLin : ((ℂ × ℝ) × ℝ) ≃ₗ[ℝ] NormalTubeCylinder where
-  toFun x := normalTubeCylinderPoint x.1.1 x.1.2 x.2
-  map_add' x y := by
-    ext i; fin_cases i <;> simp [normalTubeCylinderPoint]
-  map_smul' c x := by
-    ext i; fin_cases i <;> simp [normalTubeCylinderPoint]
-  invFun q := ((⟨q 0, q 1⟩, q 2), q 3)
-  left_inv x := by
-    simp [normalTubeCylinderPoint]
-  right_inv q := by
-    ext i; fin_cases i <;> simp [normalTubeCylinderPoint]
-
-def lsuB3_coord : ((ℂ × ℝ) × ℝ) ≃L[ℝ] NormalTubeCylinder :=
-  lsuB3_coordLin.toContinuousLinearEquiv
-
-theorem lsuB3_coord_apply (p : ℂ) (t θ : ℝ) :
-    lsuB3_coord ((p, t), θ) = normalTubeCylinderPoint p t θ := rfl
-
-theorem lsuB3_coord_mp : MeasurePreserving (lsuB3_coord : ((ℂ × ℝ) × ℝ) → NormalTubeCylinder)
-    volume volume := by
-  have h1 : MeasurePreserving (fun x : (ℂ × ℝ) × ℝ => (![x.1.1.re, x.1.1.im, x.1.2, x.2] : Fin 4 → ℝ))
-      volume volume := by
-    refine ⟨?_, ?_⟩
-    · refine measurable_pi_iff.2 fun i => ?_
-      fin_cases i
-      · exact Complex.measurable_re.comp (measurable_fst.comp measurable_fst)
-      · exact Complex.measurable_im.comp (measurable_fst.comp measurable_fst)
-      · exact measurable_snd.comp measurable_fst
-      · exact measurable_snd
-    · symm
-      refine Measure.pi_eq fun s hs => ?_
-      have hm : Measurable (fun x : (ℂ × ℝ) × ℝ =>
-          (![x.1.1.re, x.1.1.im, x.1.2, x.2] : Fin 4 → ℝ)) := by
-        refine measurable_pi_iff.2 fun i => ?_
-        fin_cases i
-        · exact Complex.measurable_re.comp (measurable_fst.comp measurable_fst)
-        · exact Complex.measurable_im.comp (measurable_fst.comp measurable_fst)
-        · exact measurable_snd.comp measurable_fst
-        · exact measurable_snd
-      rw [Measure.map_apply hm (MeasurableSet.univ_pi hs)]
-      have hpre : (fun x : (ℂ × ℝ) × ℝ => (![x.1.1.re, x.1.1.im, x.1.2, x.2] : Fin 4 → ℝ)) ⁻¹'
-          Set.univ.pi s = ((Complex.measurableEquivRealProd ⁻¹' (s 0 ×ˢ s 1)) ×ˢ s 2) ×ˢ s 3 := by
-        ext x
-        simp only [Set.mem_preimage, Set.mem_univ_pi, Fin.forall_fin_succ, Set.mem_prod]
-        simp
-        tauto
-      rw [hpre, Measure.volume_eq_prod, Measure.prod_prod, Measure.volume_eq_prod, Measure.prod_prod,
-        Complex.volume_preserving_equiv_real_prod.measure_preimage
-          ((hs 0).prod (hs 1)).nullMeasurableSet, Measure.volume_eq_prod, Measure.prod_prod]
-      simp [Fin.prod_univ_succ, mul_assoc]
-  exact (PiLp.volume_preserving_toLp (Fin 4)).comp h1
-
-section Cylinder
-variable {Ω : Set ℂ} {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {f : NormalTubeCylinderSection Ω Z}
-
-theorem lsuB3_coord_single : lsuB3_coord ((0, 0), 1) = EuclideanSpace.single (3 : Fin 4) (1 : ℝ) := by
-  rw [lsuB3_coord_apply]
-  ext i; fin_cases i <;> simp [normalTubeCylinderPoint]
-
-theorem lsuB3_constField (U : Set NormalTubeCylinder) (v : NormalTubeCylinder) :
-    IsLocallyLipschitzKSVectorField 𝓘(ℝ, NormalTubeCylinder) U (fun _ => v) := by
-  intro a s y hy
-  refine ⟨s, self_mem_nhdsWithin, 0, ?_⟩
-  have : ksVectorFieldInChart 𝓘(ℝ, NormalTubeCylinder) a (fun _ => v) = fun _ => v := by
-    funext y
-    simp only [ksVectorFieldInChart]
-    exact congrArg (fun L : NormalTubeCylinder →L[ℝ] NormalTubeCylinder => L v) mfderiv_id
-  rw [this]
-  exact (LipschitzWith.const v).lipschitzOnWith
-
-theorem lsuB3_energy_nonneg
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift) :
-    ∀ᵐ q ∂(volume : Measure NormalTubeCylinder).restrict (normalTubeCylinderDomain Ω),
-      ∀ i, 0 ≤ normalTubeDirectionalEnergy hf i q := by
-  have h := ksPullbackTensor_ae_symmetric_nonnegative 𝓘(ℝ, NormalTubeCylinder) hf
-  have h' := (smoothDensity_cylinder_volume_ac.restrict (normalTubeCylinderDomain Ω)).ae_le h
-  filter_upwards [h'] with q hq i
-  exact hq.2 _
-
-theorem lsuB3_energy_aemeasurable
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-    (i : Fin 4) :
-    AEMeasurable (normalTubeDirectionalEnergy hf i)
-      ((volume : Measure NormalTubeCylinder).restrict (normalTubeCylinderDomain Ω)) := by
-  have hop : IsOpen (normalTubeCylinderDomain Ω) := hf.1
-  have hsc : IsSigmaCompact (normalTubeCylinderDomain Ω) := by
-    have := hop.locallyCompactSpace
-    rw [isSigmaCompact_iff_sigmaCompactSpace]
-    infer_instance
-  obtain ⟨K, hK, hKU⟩ := hsc
-  rw [← hKU, aemeasurable_iUnion_iff]
-  intro n
-  have hKn : K n ⊆ normalTubeCylinderDomain Ω := hKU ▸ Set.subset_iUnion K n
-  have h := ksPullbackTensor_integrableOn_compact 𝓘(ℝ, NormalTubeCylinder) hf
-    (fun _ => (EuclideanSpace.single i 1 : NormalTubeCylinder))
-    (fun _ => (EuclideanSpace.single i 1 : NormalTubeCylinder))
-    (lsuB3_constField _ _) (lsuB3_constField _ _) (hK n) hKn
-  exact h.aemeasurable.mono_ac (smoothDensity_cylinder_volume_ac.restrict (K n))
-
-theorem lsuB3_sqrt_sq (x : ℝ) : (ENNReal.ofReal (Real.sqrt x)) ^ 2 = ENNReal.ofReal x := by
-  rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
-  rcases le_total 0 x with h | h
-  · rw [Real.sq_sqrt h]
-  · rw [Real.sqrt_eq_zero_of_nonpos h, ENNReal.ofReal_of_nonpos h]; simp
-
-theorem lsuB3_limsup {X : Type*} [MetricSpace X] (c : ℝ → X) {a b t L : ℝ} (hab : a < b)
-    (ht : t ∈ Set.Icc a b)
-    (h : Filter.Tendsto (fun h : ℝ => dist (c (t + h)) (c t) / |h|) (nhdsWithin 0 {0}ᶜ) (nhds L)) :
-    Filter.limsup (fun s => edist (c s) (c t) / edist s t) (nhdsWithin t (Set.Icc a b \ {t})) =
-      ENNReal.ofReal L := by
-  have := tcmAux_nhdsWithin_Icc_diff_neBot hab ht
-  apply Filter.Tendsto.limsup_eq
-  have h1 : Filter.Tendsto (fun s : ℝ => s - t) (nhdsWithin t (Set.Icc a b \ {t}))
-      (nhdsWithin 0 {0}ᶜ) := by
-    refine tendsto_nhdsWithin_iff.2 ⟨?_, ?_⟩
-    · have : Filter.Tendsto (fun s : ℝ => s - t) (nhds t) (nhds (t - t)) :=
-        (continuous_id.sub continuous_const).tendsto t
-      rw [sub_self] at this
-      exact this.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with s hs
-      exact sub_ne_zero.2 hs.2
-  have h2 := (ENNReal.continuous_ofReal.tendsto L).comp (h.comp h1)
-  refine h2.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with s hs
-  have hst : s - t ≠ 0 := sub_ne_zero.2 hs.2
-  simp only [Function.comp, add_sub_cancel]
-  rw [ENNReal.ofReal_div_of_pos (abs_pos.2 hst), ← edist_dist, edist_dist s t, Real.dist_eq]
-
-theorem lsuB3_circle_ae (hΩ : IsOpen Ω)
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-    (hcont : ContinuousOn f.lift (normalTubeCylinderDomain Ω)) :
-    ∀ᵐ y ∂(volume : Measure (ℂ × ℝ)).restrict (Ω ×ˢ Set.Ioi 0),
-      ENNReal.ofReal (circleEnergy f.monodromy) ≤
-        ∫⁻ θ in Set.Ioo 0 (2 * Real.pi),
-          ENNReal.ofReal (normalTubeDirectionalEnergy hf 3
-            (normalTubeCylinderPoint y.1 y.2 θ)) := by
-  have hhaar : (volume : Measure (ℂ × ℝ)).IsAddHaarMeasure :=
-    inferInstanceAs (Measure.IsAddHaarMeasure
-      ((volume : Measure ℂ).prod (volume : Measure ℝ)))
-  obtain ⟨f', -, hf', h⟩ := ks_absolutelyContinuous_coordinateLines 𝓘(ℝ, NormalTubeCylinder) hf
-    (F := ℂ × ℝ) 0 lsuB3_coord (Ω ×ˢ Set.Ioi 0) Set.univ (hΩ.prod isOpen_Ioi) isOpen_univ
-    Set.ordConnected_univ (by
-      rintro _ ⟨⟨⟨p, t⟩, θ⟩, ⟨⟨hp, ht⟩, -⟩, rfl⟩
-      simp only [extChartAt_model_space_eq_id]
-      refine ⟨by simp, ?_⟩
-      change (_ : ℂ) ∈ Ω ∧ _
-      rw [lsuB3_coord_apply]
-      simpa [normalTubeCylinderPoint] using And.intro hp ht)
-  have hfe := hf' hcont
-  subst hfe
-  have hpi : (0 : ℝ) < 2 * Real.pi := by positivity
-  filter_upwards [h, ae_restrict_mem (hΩ.prod isOpen_Ioi).measurableSet] with y hy hyB
-  obtain ⟨hac, hsp⟩ := hy
-  have hp : y.1 ∈ Ω := hyB.1
-  have ht : 0 < y.2 := hyB.2
-  let c : ℝ → Z := fun θ => f.lift (normalTubeCylinderPoint y.1 y.2 θ)
-  have hAC : IsACTwistedCircleMap f.monodromy c := by
-    refine ⟨?_, ?_⟩
-    · have := f.twist y.1 hp y.2 ht 0
-      rw [zero_add] at this
-      exact this
-    · exact hac 0 (2 * Real.pi) hpi.le (Set.subset_univ _)
-  refine (circleEnergy_le_twistedCircleMapEnergy f.monodromy hAC).trans (le_of_eq ?_)
-  unfold twistedCircleMapEnergy
-  rw [Measure.restrict_congr_set Ioo_ae_eq_Icc]
-  refine lintegral_congr_ae ?_
-  have hsp' := ae_mono (Measure.restrict_mono
-    (Set.subset_univ (Set.Icc 0 (2 * Real.pi))) (le_refl (volume : Measure ℝ))) hsp
-  filter_upwards [hsp', ae_restrict_mem measurableSet_Icc] with θ hθ hmem
-  have key : ksDirectionalEnergy ((ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hf).form
-      ((extChartAt 𝓘(ℝ, NormalTubeCylinder) (0 : NormalTubeCylinder)).symm (lsuB3_coord (y, θ))))
-      (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, NormalTubeCylinder)
-        (extChartAt 𝓘(ℝ, NormalTubeCylinder) (0 : NormalTubeCylinder)).symm (lsuB3_coord (y, θ))
-        (lsuB3_coord (0, 1))) =
-      normalTubeDirectionalEnergy hf 3 (normalTubeCylinderPoint y.1 y.2 θ) := by
-    have hd : (mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, NormalTubeCylinder)
-        (extChartAt 𝓘(ℝ, NormalTubeCylinder) (0 : NormalTubeCylinder)).symm (lsuB3_coord (y, θ))
-        (lsuB3_coord (0, 1)) : NormalTubeCylinder) = EuclideanSpace.single (3 : Fin 4) (1 : ℝ) := by
-      rw [← lsuB3_coord_single]
-      exact congrArg (fun L : NormalTubeCylinder →L[ℝ] NormalTubeCylinder =>
-        L (lsuB3_coord ((0, 0), 1))) mfderiv_id
-    exact congrArg (fun v : NormalTubeCylinder =>
-      ksDirectionalEnergy ((ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hf).form
-        (lsuB3_coord (y, θ))) v) hd
-  have h1 := lsuB3_limsup c hpi hmem hθ
-  rw [h1, lsuB3_sqrt_sq]
-  exact congrArg ENNReal.ofReal key
-
-theorem lsuB3_coord_mem_domain {x : (ℂ × ℝ) × ℝ} :
-    lsuB3_coord x ∈ normalTubeCylinderDomain Ω ↔ x.1.1 ∈ Ω ∧ 0 < x.1.2 := by
-  obtain ⟨⟨p, t⟩, θ⟩ := x
-  rw [lsuB3_coord_apply]
-  simp [normalTubeCylinderDomain, normalTubeCylinderPoint]
-
-theorem lsuB3_tonelli (hΩ : IsOpen Ω)
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-    (hcont : ContinuousOn f.lift (normalTubeCylinderDomain Ω)) {U : Set ℂ} (hU : U ⊆ Ω)
-    {a b : ℝ} (ha : 0 ≤ a) {g : ℂ × ℝ → ℝ≥0∞}
-    (hg : AEMeasurable g ((volume : Measure (ℂ × ℝ)).restrict (U ×ˢ Set.Ioo a b))) :
-    (∫⁻ y in U ×ˢ Set.Ioo a b, g y) * ENNReal.ofReal (circleEnergy f.monodromy) ≤
-      ∫⁻ q in lsuB3_coord '' ((U ×ˢ Set.Ioo a b) ×ˢ Set.Ioo 0 (2 * Real.pi)),
-        g (⟨q 0, q 1⟩, q 2) * ENNReal.ofReal (normalTubeDirectionalEnergy hf 3 q) := by
-  have hemb : MeasurableEmbedding (lsuB3_coord : ((ℂ × ℝ) × ℝ) → NormalTubeCylinder) :=
-    lsuB3_coord.toHomeomorph.measurableEmbedding
-  rw [← lsuB3_coord_mp.setLIntegral_comp_emb hemb]
-  have hsub : (U ×ˢ Set.Ioo a b) ×ˢ Set.Ioo 0 (2 * Real.pi) ⊆
-      (lsuB3_coord : ((ℂ × ℝ) × ℝ) → NormalTubeCylinder) ⁻¹' normalTubeCylinderDomain Ω := by
-    rintro x ⟨⟨hx1, hx2⟩, -⟩
-    exact lsuB3_coord_mem_domain.2 ⟨hU hx1, lt_of_le_of_lt ha hx2.1⟩
-  have hE : AEMeasurable (fun x : (ℂ × ℝ) × ℝ =>
-      ENNReal.ofReal (normalTubeDirectionalEnergy hf 3 (lsuB3_coord x)))
-      (((volume : Measure (ℂ × ℝ)).restrict (U ×ˢ Set.Ioo a b)).prod
-        ((volume : Measure ℝ).restrict (Set.Ioo 0 (2 * Real.pi)))) := by
-    rw [Measure.prod_restrict, ← Measure.volume_eq_prod]
-    have h1 := (lsuB3_energy_aemeasurable hf 3).ennreal_ofReal
-    have h2 : MeasurePreserving (lsuB3_coord : ((ℂ × ℝ) × ℝ) → NormalTubeCylinder)
-        ((volume : Measure ((ℂ × ℝ) × ℝ)).restrict
-          ((lsuB3_coord : ((ℂ × ℝ) × ℝ) → NormalTubeCylinder) ⁻¹' normalTubeCylinderDomain Ω))
-        ((volume : Measure NormalTubeCylinder).restrict (normalTubeCylinderDomain Ω)) :=
-      lsuB3_coord_mp.restrict_preimage hf.1.measurableSet
-    exact (h1.comp_quasiMeasurePreserving h2.quasiMeasurePreserving).mono_measure
-      (Measure.restrict_mono hsub le_rfl)
-  have hG : AEMeasurable (fun x : (ℂ × ℝ) × ℝ => g x.1)
-      (((volume : Measure (ℂ × ℝ)).restrict (U ×ˢ Set.Ioo a b)).prod
-        ((volume : Measure ℝ).restrict (Set.Ioo 0 (2 * Real.pi)))) :=
-    hg.comp_quasiMeasurePreserving Measure.quasiMeasurePreserving_fst
-  have hrw : (∫⁻ x in (U ×ˢ Set.Ioo a b) ×ˢ Set.Ioo 0 (2 * Real.pi),
-      g (⟨(lsuB3_coord x) 0, (lsuB3_coord x) 1⟩, (lsuB3_coord x) 2) *
-        ENNReal.ofReal (normalTubeDirectionalEnergy hf 3 (lsuB3_coord x))) =
-      ∫⁻ y in U ×ˢ Set.Ioo a b, ∫⁻ θ in Set.Ioo 0 (2 * Real.pi),
-        g y * ENNReal.ofReal (normalTubeDirectionalEnergy hf 3 (lsuB3_coord (y, θ))) := by
-    rw [Measure.volume_eq_prod, ← Measure.prod_restrict]
-    exact lintegral_prod _ (hG.mul hE)
-  rw [hrw, ← lintegral_mul_const' _ _ ENNReal.ofReal_ne_top]
-  refine lintegral_mono_ae ?_
-  have hsub2 : U ×ˢ Set.Ioo a b ⊆ Ω ×ˢ Set.Ioi 0 := Set.prod_mono hU
-    (Set.Ioo_subset_Ioi_self.trans (Set.Ioi_subset_Ioi ha))
-  have hc := ae_mono (Measure.restrict_mono hsub2 (le_refl (volume : Measure (ℂ × ℝ))))
-    (lsuB3_circle_ae hΩ hf hcont)
-  filter_upwards [hc] with y hy
-  refine le_trans ?_ (lintegral_const_mul_le _ _)
-  exact mul_le_mul_right hy _
-
-theorem lsuB3_set_eq {U : Set ℂ} {r₀ r₁ r₂ : ℝ} (hr₀ : r₀ ≤ 1 / 4) (h1 : 0 < r₁) (h12 : r₁ < r₂)
-    (h2 : r₂ ≤ r₀) :
-    poincareTubeShellChart U r₀ 0 ∩
-        normalTubeCylinderProjection ⁻¹' (U ×ˢ complexAnnulus r₁ r₂) =
-      lsuB3_coord '' ((U ×ˢ Set.Ioo (diskLogRadius r₂) (diskLogRadius r₁)) ×ˢ
-        Set.Ioo 0 (2 * Real.pi)) := by
-  have h20 : 0 < r₂ := h1.trans h12
-  have hlog : ∀ r : ℝ, diskLogRadius r = -Real.log r := fun r => by
-    rw [diskLogRadius, one_div, Real.log_inv]
-  ext q
-  obtain ⟨⟨⟨p, t⟩, θ⟩, rfl⟩ := lsuB3_coord.surjective q
-  rw [lsuB3_coord.injective.mem_set_image, hlog, hlog]
-  have hn := smoothDensity_projection_norm (lsuB3_coord ((p, t), θ))
-  have ht : (lsuB3_coord ((p, t), θ)) 2 = t := rfl
-  have hθ : (lsuB3_coord ((p, t), θ)) 3 = θ := rfl
-  have hp : (normalTubeCylinderProjection (lsuB3_coord ((p, t), θ))).1 = p := rfl
-  rw [ht] at hn
-  have e1 : r₁ < Real.exp (-t) ↔ t < -Real.log r₁ := by
-    rw [← Real.log_lt_iff_lt_exp h1]; constructor <;> intro h <;> linarith
-  have e2 : Real.exp (-t) < r₂ ↔ -Real.log r₂ < t := by
-    rw [← Real.lt_log_iff_exp_lt h20]; constructor <;> intro h <;> linarith
-  simp only [poincareTubeShellChart, poincareTubeShell, Set.mem_inter_iff, Set.mem_ofPred_eq,
-    lsuB3_coord_mem_domain, Set.mem_preimage, Set.mem_prod, complexAnnulus, hn, hθ, hp, e1, e2,
-    Set.mem_Ioo, zero_add]
-  constructor
-  · rintro ⟨⟨⟨⟨hpU, ht0⟩, -, -⟩, hθ'⟩, -, h3, h4⟩
-    exact ⟨⟨hpU, h4, h3⟩, hθ'⟩
-  · rintro ⟨⟨hpU, h4, h3⟩, hθ'⟩
-    have hr2 : r₂ < 1 := by linarith
-    have ht0 : 0 < t := lt_trans (by linarith [Real.log_neg h20 hr2]) h4
-    exact ⟨⟨⟨⟨hpU, ht0⟩, Real.exp_pos _, (e2.2 h4).trans_le h2⟩, hθ'⟩, hpU, h3, h4⟩
-
-end Cylinder
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-
-theorem lsuB3_lambda {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
-    (D : PoincareTubeCoordinates K j Ω) :
-    ContinuousOn D.lambda Ω ∧ ∃ L : ℝ, 0 ≤ L ∧ ∀ u ∈ Ω, D.lambda u ≤ L := by
-  obtain ⟨radius, hr, -, -, W, hW, hsub, hsource, -, havoid⟩ :=
-    smoothDensity_goodProduct D (bound := 1) one_pos
-  have h := (smoothDensity_regular_contDiff D hW hsource havoid (1, 0) (1, 0)).continuousOn
-  have hF := h.comp (f := fun u : ℂ => (u, (0 : ℂ))) (s := closure Ω) (by fun_prop)
-    (fun u hu => hsub ⟨hu, by simp [hr.le]⟩)
-  have heq : Set.EqOn D.lambda (fun u => smoothDensity_ambientRegular K j (D.point (u, 0))
-      (letI := N.ambientCharts; mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point (u, 0) (1, 0))
-      (letI := N.ambientCharts; mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) D.point (u, 0) (1, 0))) Ω := by
-    intro u hu
-    have := (smoothDensity_zeroBlocks D hu 1 1).1
-    simp only [star_one, mul_one, Complex.one_re] at this
-    exact this.symm
-  refine ⟨ContinuousOn.congr (hF.mono subset_closure) heq, ?_⟩
-  obtain ⟨L, hL, hb⟩ := tubeCompactBound_09129439dc D.compact_base hF
-  exact ⟨L, hL, fun u hu => (heq hu).le.trans (hb u (subset_closure hu))⟩
-
-theorem lsuB3_kappa {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
-    (D : PoincareTubeCoordinates K j Ω) : ContinuousOn D.kappa Ω := by
-  let _ := N.ambientCharts
-  let _ := N.ambientComplex
-  let _ := N.ambientReal
-  obtain ⟨radius, hr, -, -, W, hW, hsub, hsource, -, havoid⟩ :=
-    smoothDensity_goodProduct D (bound := 1) one_pos
-  have h := (smoothDensity_smoothTwoForm_pullback hW ((smoothDensity_point_smooth D).mono hsource)
-    (K.curvature j) (1, 0) (1, 0)).continuousOn
-  have hF := h.comp (f := fun u : ℂ => (u, (0 : ℂ))) (s := closure Ω) (by fun_prop)
-    (fun u hu => hsub ⟨hu, by simp [hr.le]⟩)
-  refine ContinuousOn.congr (hF.mono subset_closure) ?_
-  intro u hu
-  have := (smoothDensity_zeroBlocks D hu 1 1).2
-  simp only [star_one, mul_one, Complex.one_re] at this
-  exact this.symm
-
-theorem lsuB3_integral {U : Set ℂ} (hU : volume U ≠ ⊤) {lam kap : ℂ → ℝ}
-    (hl : IntegrableOn lam U) (hk : IntegrableOn kap U) {a b : ℝ} (ha : 0 < a) (hab : a < b)
-    (C : ℝ) :
-    IntegrableOn (fun y : ℂ × ℝ => lam y.1 - kap y.1 / (2 * y.2) - C / y.2 ^ 2)
-      (U ×ˢ Set.Ioo a b) ∧
-    ∫ y in U ×ˢ Set.Ioo a b, (lam y.1 - kap y.1 / (2 * y.2) - C / y.2 ^ 2) =
-      (∫ z in U, lam z) * (b - a) - 1 / 2 * (∫ z in U, kap z) * Real.log (b / a)
-        - C * (volume U).toReal * (1 / a - 1 / b) := by
-  have h0 : (0 : ℝ) ∉ Set.uIcc a b := by
-    rw [Set.uIcc_of_le hab.le]; exact fun h => absurd h.1 (not_le.2 ha)
-  have hc1 : IntegrableOn (fun t : ℝ => t⁻¹) (Set.Ioo a b) := by
-    refine IntegrableOn.mono_set (ContinuousOn.integrableOn_Icc ?_) Set.Ioo_subset_Icc_self
-    exact continuousOn_id.inv₀ fun t ht => (ha.trans_le ht.1).ne'
-  have hc2 : IntegrableOn (fun t : ℝ => (t ^ 2)⁻¹) (Set.Ioo a b) := by
-    refine IntegrableOn.mono_set (ContinuousOn.integrableOn_Icc ?_) Set.Ioo_subset_Icc_self
-    exact (continuousOn_id.pow 2).inv₀ fun t ht => pow_ne_zero 2 (ha.trans_le ht.1).ne'
-  have hc0 : IntegrableOn (fun _ : ℝ => (1 : ℝ)) (Set.Ioo a b) :=
-    integrableOn_const (by simp)
-  have hu0 : IntegrableOn (fun _ : ℂ => (1 : ℝ)) U := integrableOn_const hU
-  have e0 : ∫ t in Set.Ioo a b, (1 : ℝ) = b - a := by
-    simp [hab.le]
-  have e1 : ∫ t in Set.Ioo a b, t⁻¹ = Real.log (b / a) := by
-    rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hab.le, integral_inv h0]
-  have e2 : ∫ t in Set.Ioo a b, (t ^ 2)⁻¹ = 1 / a - 1 / b := by
-    rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le hab.le]
-    have := integral_zpow (a := a) (b := b) (n := -2) (Or.inr ⟨by norm_num, h0⟩)
-    have h2 : (fun t : ℝ => (t ^ 2)⁻¹) = fun t : ℝ => t ^ (-2 : ℤ) := by
-      funext t; rw [zpow_neg]; rfl
-    rw [h2, this]
-    norm_num
-    ring
-  have i0 := (hl.integrable.mul_prod hc0.integrable)
-  have i1 := (hk.integrable.mul_prod hc1.integrable)
-  have i2 := (hu0.integrable.mul_prod hc2.integrable)
-  have hfun : (fun y : ℂ × ℝ => lam y.1 - kap y.1 / (2 * y.2) - C / y.2 ^ 2) =
-      fun y : ℂ × ℝ => lam y.1 * 1 - 1 / 2 * (kap y.1 * y.2⁻¹) - C * (1 * (y.2 ^ 2)⁻¹) := by
-    funext y
-    rw [div_eq_mul_inv, div_eq_mul_inv, mul_inv]; ring
-  have i01 : Integrable (fun y : ℂ × ℝ => lam y.1 * 1 - 1 / 2 * (kap y.1 * y.2⁻¹))
-      ((volume.restrict U).prod (volume.restrict (Set.Ioo a b))) := i0.sub (i1.const_mul _)
-  have p0 := integral_prod_mul (μ := volume.restrict U) (ν := volume.restrict (Set.Ioo a b))
-    lam (fun _ : ℝ => (1 : ℝ))
-  have p1 := integral_prod_mul (μ := volume.restrict U) (ν := volume.restrict (Set.Ioo a b))
-    kap (fun t : ℝ => t⁻¹)
-  have p2 := integral_prod_mul (μ := volume.restrict U) (ν := volume.restrict (Set.Ioo a b))
-    (fun _ : ℂ => (1 : ℝ)) (fun t : ℝ => (t ^ 2)⁻¹)
-  rw [hfun]
-  constructor
-  · rw [IntegrableOn, Measure.volume_eq_prod, ← Measure.prod_restrict]
-    exact i01.sub (i2.const_mul _)
-  · rw [Measure.volume_eq_prod, ← Measure.prod_restrict, integral_sub i01
-      (i2.const_mul _), integral_sub i0 (i1.const_mul _), integral_const_mul, integral_const_mul,
-      p0, p1, p2, e0, e1, e2]
-    simp [Measure.real]
-    ring
-
-theorem lsuB3_ofReal_integral_le {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
-    (hf : Integrable f μ) : ENNReal.ofReal (∫ x, f x ∂μ) ≤ ∫⁻ x, ENNReal.ofReal (f x) ∂μ := by
-  rw [integral_eq_lintegral_pos_part_sub_lintegral_neg_part hf]
-  exact (ENNReal.ofReal_le_ofReal (sub_le_self _ ENNReal.toReal_nonneg)).trans
-    ENNReal.ofReal_toReal_le
-
-theorem lsuB3_one_lt_depth {r : ℝ} (h0 : 0 < r) (hr : r ≤ 1 / 4) : 1 < diskLogRadius r := by
-  rw [diskLogRadius, Real.lt_log_iff_exp_lt (by positivity)]
-  have : (4 : ℝ) ≤ 1 / r := by
-    rw [le_div_iff₀ h0]; linarith
-  linarith [Real.exp_one_lt_d9]
-
-theorem lsuB3_pointwise {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
-    (D : PoincareTubeCoordinates K j Ω) {C₁ r₀ : ℝ} (hC₁ : 0 < C₁) (h0 : 0 < r₀) (hr₀ : r₀ ≤ 1 / 4)
-    (h : ∀ u ∈ Ω, ∀ t > diskLogRadius r₀,
-        0 ≤ D.lambda u - D.kappa u / D.ell u t - C₁ / (D.ell u t) ^ 2) :
-    ∃ C₃ : ℝ, 0 ≤ C₃ ∧ ∀ u ∈ Ω, ∀ t > diskLogRadius r₀,
-      D.lambda u - D.kappa u / (2 * t) - C₃ / t ^ 2 ≤
-        D.lambda u - D.kappa u / D.ell u t - C₁ / (D.ell u t) ^ 2 := by
-  obtain ⟨-, L, hL0, hL⟩ := lsuB3_lambda D
-  obtain ⟨k, hk0, hk⟩ := smoothDensity_kappa_bounded D
-  obtain ⟨⟨W, -, hW, -, hA⟩, -⟩ := D.taylor_control_09129439dc
-  obtain ⟨α, hα0, hα⟩ := tubeCompactBound_09129439dc D.compact_base (hA.mono hW).abs
-  obtain ⟨t₀, ht₀⟩ := D.ell_bounds
-  have hT : 0 < max t₀ 1 := lt_max_of_lt_right one_pos
-  refine ⟨k * α / 2 + C₁ + (L + k / 2) * (max t₀ 1) ^ 2, by positivity, fun u hu t ht => ?_⟩
-  have ht1 : 1 < t := (lsuB3_one_lt_depth h0 hr₀).trans ht
-  have htpos : 0 < t := one_pos.trans ht1
-  have ht2 : (0 : ℝ) < t ^ 2 := by positivity
-  rcases le_or_gt t₀ t with hge | hlt
-  · obtain ⟨hl1, -⟩ := ht₀ u hu t hge
-    have hlpos : 0 < D.ell u t := htpos.trans_le hl1
-    have hell : D.ell u t = 2 * t + D.A u := rfl
-    have hsq : C₁ / (D.ell u t) ^ 2 ≤ C₁ / t ^ 2 := by gcongr
-    have hdiff : D.kappa u / D.ell u t - D.kappa u / (2 * t) ≤ (k * α / 2) / t ^ 2 := by
-      have e : D.kappa u / D.ell u t - D.kappa u / (2 * t) =
-          -(D.kappa u * D.A u) / (2 * t * D.ell u t) := by
-        rw [div_sub_div _ _ hlpos.ne' (by positivity), hell]
-        congr 1 <;> ring
-      rw [e]
-      have h1 : -(D.kappa u * D.A u) ≤ k * α := by
-        refine (neg_le_abs _).trans ?_
-        rw [abs_mul]
-        exact mul_le_mul (hk u hu) (hα u (subset_closure hu)) (abs_nonneg _) hk0
-      calc -(D.kappa u * D.A u) / (2 * t * D.ell u t) ≤ (k * α) / (2 * t * D.ell u t) := by
-            gcongr
-        _ ≤ (k * α) / (2 * t * t) := by gcongr
-        _ = (k * α / 2) / t ^ 2 := by field_simp
-    have hrest : 0 ≤ ((L + k / 2) * (max t₀ 1) ^ 2) / t ^ 2 := by positivity
-    rw [add_div, add_div]
-    linarith
-  · refine le_trans ?_ (h u hu t ht)
-    have hkt : -(D.kappa u / (2 * t)) ≤ k / 2 := by
-      rw [← neg_div]
-      calc -D.kappa u / (2 * t) ≤ k / (2 * t) := by
-            have := (neg_le_abs _).trans (hk u hu)
-            gcongr
-        _ ≤ k / 2 := by
-            apply div_le_div_of_nonneg_left hk0 (by norm_num); linarith
-    have hmax : t ^ 2 ≤ (max t₀ 1) ^ 2 := by
-      have : t ≤ max t₀ 1 := hlt.le.trans (le_max_left _ _)
-      gcongr
-    have hbig : L + k / 2 ≤ (k * α / 2 + C₁ + (L + k / 2) * (max t₀ 1) ^ 2) / t ^ 2 := by
-      rw [le_div_iff₀ ht2]
-      have : (L + k / 2) * t ^ 2 ≤ (L + k / 2) * (max t₀ 1) ^ 2 := by gcongr
-      have : 0 ≤ k * α / 2 := by positivity
-      linarith
-    linarith [hL u hu]
-
-/-- B3: circle lower bound for the energy of any continuous section on a smooth-point patch. -/
-theorem lsu_section_lower [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
-    {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ} (D : PoincareTubeCoordinates K j Ω)
-    {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    (f : NormalTubeCylinderSection Ω Z)
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-    (hcont : ContinuousOn f.lift (normalTubeCylinderDomain Ω)) :
-    ∃ r₀ C₀ : ℝ, 0 < r₀ ∧ r₀ ≤ 1 / 4 ∧ r₀ ≤ D.patchRadius ∧ 0 ≤ C₀ ∧
-      ∀ c : ℝ, 0 ≤ c → c ≤ circleEnergy f.monodromy →
-      ∀ U ⊆ Ω, MeasurableSet U → ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ r₀ →
-        ENNReal.ofReal (c * (∫ z in U, D.lambda z) * (diskLogRadius r₁ - diskLogRadius r₂)
-          - c / 2 * (∫ z in U, D.kappa z) *
-            Real.log (diskLogRadius r₁ / diskLogRadius r₂) - C₀) ≤
-        ∫⁻ q in poincareTubeShellChart U r₀ 0 ∩
-            normalTubeCylinderProjection ⁻¹' (U ×ˢ complexAnnulus r₁ r₂),
-          ENNReal.ofReal (D.shellEnergyDensity r₀ 0 hf q) ∂(poincareTubeReferenceMeasure Ω) := by
-  have hR : 0 < min D.patchRadius (1 / 4) := lt_min D.patchRadius_pos (by norm_num)
-  obtain ⟨r₀, c₁, C₁, h0, hr0, hc₁, hC₁, hpos, hdens⟩ :=
-    D.smooth_density hR ((min_le_right _ _).trans (by norm_num))
-  have hr4 : r₀ ≤ 1 / 4 := hr0.trans (min_le_right _ _)
-  obtain ⟨low, hlow0, hlow⟩ := smoothDensity_lambda_lower D
-  have hb : ∀ u ∈ Ω, ∀ t > diskLogRadius r₀,
-      0 ≤ D.lambda u - D.kappa u / D.ell u t - C₁ / (D.ell u t) ^ 2 := by
-    intro u hu t ht
-    have ht0 : 0 < t := (one_pos.trans (lsuB3_one_lt_depth h0 hr4)).trans ht
-    have hn : ‖(normalTubeCylinderProjection (lsuB3_coord ((u, t), 0))).2‖ = Real.exp (-t) :=
-      smoothDensity_projection_norm (lsuB3_coord ((u, t), 0))
-    have hq : lsuB3_coord ((u, t), 0) ∈ poincareTubeShell Ω r₀ := by
-      refine ⟨lsuB3_coord_mem_domain.2 ⟨hu, ht0⟩, ?_, ?_⟩
-      · rw [hn]; exact Real.exp_pos _
-      · rw [hn, ← Real.lt_log_iff_exp_lt h0]
-        rw [diskLogRadius, one_div, Real.log_inv] at ht
-        linarith
-    have h := hpos _ hq
-    have e1 : (normalTubeCylinderProjection (lsuB3_coord ((u, t), 0))).1 = u := rfl
-    have e2 : (lsuB3_coord ((u, t), 0)) 2 = t := rfl
-    simp only [e1, e2] at h
-    linarith [hlow u hu]
-  obtain ⟨C₃, hC₃, hpt⟩ := lsuB3_pointwise D hC₁ h0 hr4 hb
-  have hce : 0 ≤ circleEnergy f.monodromy := by
-    unfold circleEnergy; positivity
-  have hvol : volume Ω ≠ ⊤ :=
-    ((measure_mono subset_closure).trans_lt D.compact_base.measure_lt_top).ne
-  refine ⟨r₀, circleEnergy f.monodromy * (C₃ * (volume Ω).toReal), h0, hr4,
-    hr0.trans (min_le_left _ _), by positivity, ?_⟩
-  intro c hc0 hc U hU hUm r₁ r₂ h1 h12 h2
-  have h20 : 0 < r₂ := h1.trans h12
-  have hT2 : 1 < diskLogRadius r₂ := lsuB3_one_lt_depth h20 (h2.trans hr4)
-  have hT12 : diskLogRadius r₂ < diskLogRadius r₁ :=
-    Real.log_lt_log (by positivity) (one_div_lt_one_div_of_lt h1 h12)
-  have hT20 : diskLogRadius r₀ ≤ diskLogRadius r₂ :=
-    Real.log_le_log (by positivity) (one_div_le_one_div_of_le h20 h2)
-  have hvolU : volume U ≠ ⊤ := ((measure_mono hU).trans_lt hvol.lt_top).ne
-  obtain ⟨hlc, L, hL0, hL⟩ := lsuB3_lambda D
-  obtain ⟨k, hk0, hk⟩ := smoothDensity_kappa_bounded D
-  have hlI : IntegrableOn D.lambda U := by
-    refine IntegrableOn.of_bound hvolU.lt_top ((hlc.mono hU).aestronglyMeasurable hUm) L ?_
-    filter_upwards [ae_restrict_mem hUm] with u hu
-    rw [Real.norm_eq_abs, abs_of_nonneg (hlow0.le.trans (hlow u (hU hu)))]
-    exact hL u (hU hu)
-  have hkI : IntegrableOn D.kappa U := by
-    refine IntegrableOn.of_bound hvolU.lt_top
-      (((lsuB3_kappa D).mono hU).aestronglyMeasurable hUm) k ?_
-    filter_upwards [ae_restrict_mem hUm] with u hu
-    exact hk u (hU hu)
-  obtain ⟨hgi, hge⟩ := lsuB3_integral hvolU hlI hkI (one_pos.trans hT2) hT12 C₃
-  have hton := lsuB3_tonelli D.isOpen_base hf hcont hU (one_pos.trans hT2).le
-    hgi.aemeasurable.ennreal_ofReal
-  have hemb : MeasurableEmbedding (lsuB3_coord : ((ℂ × ℝ) × ℝ) → NormalTubeCylinder) :=
-    lsuB3_coord.toHomeomorph.measurableEmbedding
-  rw [lsuB3_set_eq hr4 h1 h12 h2]
-  have hTchart : lsuB3_coord '' ((U ×ˢ Set.Ioo (diskLogRadius r₂) (diskLogRadius r₁)) ×ˢ
-      Set.Ioo 0 (2 * Real.pi)) ⊆ poincareTubeShellChart Ω r₀ 0 := by
-    rw [← lsuB3_set_eq hr4 h1 h12 h2]
-    rintro q ⟨⟨⟨hq1, hq2⟩, hq3⟩, -⟩
-    exact ⟨⟨⟨hU hq1.1, hq1.2⟩, hq2⟩, hq3⟩
-  have hTdepth : ∀ q ∈ lsuB3_coord '' ((U ×ˢ Set.Ioo (diskLogRadius r₂) (diskLogRadius r₁)) ×ˢ
-      Set.Ioo 0 (2 * Real.pi)), diskLogRadius r₀ < q 2 := by
-    rintro _ ⟨x, ⟨⟨-, hx2⟩, -⟩, rfl⟩
-    exact hT20.trans_lt hx2.1
-  have hTm : MeasurableSet (lsuB3_coord '' ((U ×ˢ
-      Set.Ioo (diskLogRadius r₂) (diskLogRadius r₁)) ×ˢ Set.Ioo 0 (2 * Real.pi))) :=
-    hemb.measurableSet_image.2 ((hUm.prod measurableSet_Ioo).prod measurableSet_Ioo)
-  generalize lsuB3_coord '' ((U ×ˢ Set.Ioo (diskLogRadius r₂) (diskLogRadius r₁)) ×ˢ
-      Set.Ioo 0 (2 * Real.pi)) = T at hton hTchart hTdepth hTm ⊢
-  have hTdom : T ⊆ normalTubeCylinderDomain Ω := fun q hq => (hTchart hq).1.1
-  have hmono : (∫⁻ q in T, ENNReal.ofReal (D.lambda (⟨q 0, q 1⟩ : ℂ) -
-        D.kappa (⟨q 0, q 1⟩ : ℂ) / (2 * q 2) - C₃ / (q 2) ^ 2) *
-      ENNReal.ofReal (normalTubeDirectionalEnergy hf 3 q)) ≤
-      ∫⁻ q in T, ENNReal.ofReal (D.shellEnergyDensity r₀ 0 hf q)
-        ∂(poincareTubeReferenceMeasure Ω) := by
-    have hd := hdens hf 0
-    have hcd : poincareTubeShellChart Ω r₀ 0 ⊆ normalTubeCylinderDomain Ω :=
-      fun q hq => hq.1.1
-    rw [poincareTubeReferenceMeasure, Measure.restrict_restrict_of_subset hcd] at hd
-    rw [poincareTubeReferenceMeasure, Measure.restrict_restrict_of_subset hTdom]
-    have hd' := ae_mono (Measure.restrict_mono hTchart
-      (le_refl (volume : Measure NormalTubeCylinder))) hd
-    have hn := ae_mono (Measure.restrict_mono hTdom
-      (le_refl (volume : Measure NormalTubeCylinder))) (lsuB3_energy_nonneg hf)
-    refine lintegral_mono_ae ?_
-    filter_upwards [hd', hn, ae_restrict_mem hTm] with q hq hnq hqT
-    rw [← ENNReal.ofReal_mul' (hnq 3)]
-    apply ENNReal.ofReal_le_ofReal
-    have hqc : (⟨q 0, q 1⟩ : ℂ) ∈ Ω := (hTdom hqT).1
-    have hb1 := hb _ hqc _ (hTdepth q hqT)
-    have hg1 := hpt _ hqc _ (hTdepth q hqT)
-    have hq1 := hq.1
-    have ep : (normalTubeCylinderProjection q).1 = ⟨q 0, q 1⟩ := rfl
-    rw [ep] at hq1
-    have hpar : 0 ≤ c₁ / (D.ell (⟨q 0, q 1⟩ : ℂ) (q 2)) ^ 2 * normalTubeParallelEnergy hf q :=
-      mul_nonneg (by positivity) (add_nonneg (hnq 0) (hnq 1))
-    have hperp : normalTubeDirectionalEnergy hf 3 q ≤ normalTubePerpEnergy hf q :=
-      le_add_of_nonneg_left (hnq 2)
-    refine (mul_le_mul_of_nonneg_right hg1 (hnq 3)).trans ?_
-    refine (mul_le_mul_of_nonneg_left hperp hb1).trans ?_
-    linarith
-  refine le_trans ?_ (hton.trans hmono)
-  have hstep : ENNReal.ofReal (c * ∫ y in U ×ˢ Set.Ioo (diskLogRadius r₂) (diskLogRadius r₁),
-      (D.lambda y.1 - D.kappa y.1 / (2 * y.2) - C₃ / y.2 ^ 2)) ≤
-      (∫⁻ y in U ×ˢ Set.Ioo (diskLogRadius r₂) (diskLogRadius r₁),
-        ENNReal.ofReal (D.lambda y.1 - D.kappa y.1 / (2 * y.2) - C₃ / y.2 ^ 2)) *
-        ENNReal.ofReal (circleEnergy f.monodromy) := by
-    rw [mul_comm c, ENNReal.ofReal_mul' hc0]
-    exact mul_le_mul' (lsuB3_ofReal_integral_le hgi) (ENNReal.ofReal_le_ofReal hc)
-  refine le_trans (ENNReal.ofReal_le_ofReal ?_) hstep
-  rw [hge]
-  have hinv0 : 0 ≤ 1 / diskLogRadius r₂ - 1 / diskLogRadius r₁ :=
-    sub_nonneg.2 (one_div_le_one_div_of_le (one_pos.trans hT2) hT12.le)
-  have hinv1 : 1 / diskLogRadius r₂ - 1 / diskLogRadius r₁ ≤ 1 := by
-    have h3 : 1 / diskLogRadius r₂ ≤ 1 := by
-      rw [div_le_one (one_pos.trans hT2)]; exact hT2.le
-    have h4 : 0 ≤ 1 / diskLogRadius r₁ := by
-      have := (one_pos.trans hT2).trans hT12
-      positivity
-    linarith
-  have hvle : (volume U).toReal ≤ (volume Ω).toReal := ENNReal.toReal_mono hvol (measure_mono hU)
-  have hA : C₃ * (volume U).toReal * (1 / diskLogRadius r₂ - 1 / diskLogRadius r₁) ≤
-      C₃ * (volume Ω).toReal := by
-    calc C₃ * (volume U).toReal * (1 / diskLogRadius r₂ - 1 / diskLogRadius r₁)
-        ≤ C₃ * (volume U).toReal * 1 := by gcongr
-      _ ≤ C₃ * (volume Ω).toReal := by rw [mul_one]; gcongr
-  have hA0 : 0 ≤ C₃ * (volume Ω).toReal := by positivity
-  have hB : c * (C₃ * (volume U).toReal * (1 / diskLogRadius r₂ - 1 / diskLogRadius r₁)) ≤
-      circleEnergy f.monodromy * (C₃ * (volume Ω).toReal) :=
-    (mul_le_mul_of_nonneg_left hA hc0).trans (mul_le_mul_of_nonneg_right hc hA0)
-  linarith
-
-end PartB3
-
-section PartC
-
-theorem lsuC_metric {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D]
-    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [T2Space D] [CompactSpace D] :
-    Nonempty (ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x)) :=
-  nonempty_contMDiffRiemannianMetric
-
-/-- The Wirtinger Laplacian of a real function, up to real parts. -/
-theorem lsuC_wirtinger {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ 2 F z) :
-    (Complex.planarWirtingerDerivBar
-      (fun s => Complex.planarWirtingerDeriv (fun t => (F t : ℂ)) s) z).re =
-      (leviForm F z 1 1).re := by
-  have hd : ∀ᶠ s in nhds z, DifferentiableAt ℝ F s :=
-    hF.eventually_differentiableAt (by norm_num)
-  have h1 : ContDiffAt ℝ 1 (fderiv ℝ F) z := hF.fderiv_right (by norm_num)
-  have h2 : DifferentiableAt ℝ (fderiv ℝ F) z := h1.differentiableAt (by norm_num)
-  have hv (v : ℂ) : HasFDerivAt (fun s => ((fderiv ℝ F s v : ℝ) : ℂ))
-      (Complex.ofRealCLM.comp ((fderiv ℝ (fderiv ℝ F) z).flip v)) z := by
-    have := (h2.hasFDerivAt.clm_apply (hasFDerivAt_const v z))
-    have h3 : HasFDerivAt (fun s => fderiv ℝ F s v) ((fderiv ℝ (fderiv ℝ F) z).flip v) z := by
-      simpa using this
-    exact Complex.ofRealCLM.hasFDerivAt.comp z h3
-  have hev : (fun s => Complex.planarWirtingerDeriv (fun t => (F t : ℂ)) s) =ᶠ[nhds z]
-      fun s => (2 : ℂ)⁻¹ * (((fderiv ℝ F s 1 : ℝ) : ℂ) - Complex.I * ((fderiv ℝ F s Complex.I : ℝ) : ℂ)) := by
-    filter_upwards [hd] with s hs
-    have h4 : HasFDerivAt (fun t => (F t : ℂ)) (Complex.ofRealCLM.comp (fderiv ℝ F s)) s :=
-      Complex.ofRealCLM.hasFDerivAt.comp s hs.hasFDerivAt
-    rw [Complex.planarWirtingerDeriv_eq_fderiv, h4.fderiv]
-    rfl
-  have hD : HasFDerivAt (fun s => (2 : ℂ)⁻¹ * (((fderiv ℝ F s 1 : ℝ) : ℂ) -
-      Complex.I * ((fderiv ℝ F s Complex.I : ℝ) : ℂ))) _ z :=
-    (((hv 1).sub ((hv Complex.I).const_mul Complex.I)).const_mul (2 : ℂ)⁻¹)
-  rw [Complex.planarWirtingerDerivBar_eq_fderiv, hev.fderiv_eq, hD.fderiv, re_leviForm_apply]
-  simp
-  ring
-
-/-- The coordinate Chern form on `(1, I)` as a Levi form. -/
-theorem lsuC_coord (H : ℂ → ℝ) (z : ℂ) (hC : ContDiffAt ℝ 2 (fun s => Real.log (H s)) z) :
-    (Complex.coordFirstChernForm (fun w : Fin 1 → ℂ => H (w 0)) (fun _ => z) 0 0 *
-      (1 * star Complex.I - Complex.I * star 1)).re =
-      -(1 / Real.pi) * (leviForm (fun s => Real.log (H s)) z 1 1).re := by
-  have hw := lsuC_wirtinger hC
-  have hform : Complex.coordFirstChernForm (fun w : Fin 1 → ℂ => H (w 0))
-      (fun _ => z) 0 0 = (Complex.I / (2 * (Real.pi : ℂ))) *
-        -(Complex.planarWirtingerDerivBar (fun s => Complex.planarWirtingerDeriv
-          (fun t => ((Real.log (H t) : ℝ) : ℂ)) s) z) := by
-    rw [Complex.coordFirstChernForm_apply, Complex.delBarDel_def]
-    simp only [Complex.sliceWirtingerDerivBar_apply, Complex.sliceWirtingerDeriv_apply,
-      Complex.coordSlice_apply_self]
-  rw [← hw, hform]
-  generalize Complex.planarWirtingerDerivBar _ _ = lam
-  have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  have : Complex.I / (2 * (Real.pi : ℂ)) * -lam * (1 * star Complex.I - Complex.I * star 1) =
-      ((-(1 / Real.pi) : ℝ) : ℂ) * lam := by
-    push_cast
-    simp only [star_one, Complex.star_def, Complex.conj_I]
-    field_simp
-    linear_combination (2 * lam) * Complex.I_sq
-  rw [this, Complex.re_ofReal_mul]
-
-open AlgebraicGeometry.Kollar in
-theorem lsuC_inFrame {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D]
-    {L : HolomorphicLineBundle ℂ D} (h : HermitianLineMetric L) (W : D → ℝ) (i : L.ι)
-    (hW : ∀ (y : L.cover i), h.weight i y = W y.1) (x : D) (hi : x ∈ L.cover i)
-    (hS : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ W) x) :
-    (firstChernFormInFrame h i x (fun _ => chartAt ℂ x x) 0 0 *
-      (1 * star Complex.I - Complex.I * star 1)).re =
-      -(1 / Real.pi) * (manifoldLeviForm ℂ (Real.log ∘ W) x 1 1).re := by
-  classical
-  have hchart : (chartAt ℂ x).symm (chartAt ℂ x x) = x :=
-    (chartAt ℂ x).left_inv (mem_chart_source ℂ x)
-  have hmem : ∀ᶠ s in nhds (chartAt ℂ x x), (chartAt ℂ x).symm s ∈ L.cover i :=
-    ((chartAt ℂ x).continuousAt_symm (mem_chart_target ℂ x)).preimage_mem_nhds
-      (by rw [hchart]; exact (L.cover i).2.mem_nhds hi)
-  let H : ℂ → ℝ := fun s => if hz : (chartAt ℂ x).symm s ∈ L.cover i then
-      h.weight i ⟨(chartAt ℂ x).symm s, hz⟩ else 1
-  have hev : (fun s => Real.log (H s)) =ᶠ[nhds (chartAt ℂ x x)]
-      (Real.log ∘ W) ∘ (chartAt ℂ x).symm := by
-    filter_upwards [hmem] with s hs
-    simp only [H, Function.comp_apply, dite_eq_left hs, hW]
-  have h2 : (2 : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω) := WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)
-  have hC := ((hS.of_le h2).contDiffAt_comp_chartAt_symm).congr_of_eventuallyEq hev
-  rw [manifoldLeviForm_def, ← leviForm_congr_of_eventuallyEq hev]
-  have hfin := lsuC_coord H (chartAt ℂ x x) hC
-  have hdef : firstChernFormInFrame h i x =
-    Complex.coordFirstChernForm (fun w : Fin 1 → ℂ => H (w 0)) := by
-    unfold firstChernFormInFrame
-    rfl
-  rw [hdef]
-  exact hfin
-
-open AlgebraicGeometry.Kollar in
-/-- The first Chern form evaluated on `(1, I)`, for the frame chosen in its definition. -/
-theorem lsuC_chern_choice {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D]
-    {L : HolomorphicLineBundle ℂ D} (h : HermitianLineMetric L) (W : L.ι → D → ℝ)
-    (hW : ∀ i (y : L.cover i), h.weight i y = W i y.1)
-    (hS : ∀ i, ∀ x ∈ L.cover i, ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ W i) x) (x : D) :
-    ∃ i, x ∈ L.cover i ∧ firstChernFormValue h x 1 Complex.I =
-      -(1 / Real.pi) * (manifoldLeviForm ℂ (Real.log ∘ W i) x 1 1).re :=
-  ⟨(L.exists_mem_cover x).choose, (L.exists_mem_cover x).choose_spec,
-    lsuC_inFrame h (W _) _ (hW _) x (L.exists_mem_cover x).choose_spec
-      (hS _ x (L.exists_mem_cover x).choose_spec)⟩
-
-open AlgebraicGeometry.Kollar in
-theorem lsuC_logSmooth {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D]
-    {L : HolomorphicLineBundle ℂ D} (h : HermitianLineMetric L) (W : L.ι → D → ℝ)
-    (hW : ∀ i (y : L.cover i), h.weight i y = W i y.1) (i : L.ι) (x : D) (hx : x ∈ L.cover i) :
-    ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (Real.log ∘ W i) x := by
-  have h1 : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ (W i) x := by
-    have h2 := h.smooth_weight i ⟨x, hx⟩
-    have h3 : h.weight i = fun y : L.cover i => W i y.1 := funext (hW i)
-    rw [h3] at h2
-    exact contMDiffAt_subtype_iff.mp h2
-  have hpos : 0 < W i x := by rw [← hW i ⟨x, hx⟩]; exact h.weight_pos i _
-  exact (Real.contDiffAt_log.mpr hpos.ne').contMDiffAt.comp x h1
-
-open AlgebraicGeometry.Kollar in
-/-- Frame independence of the Levi form of the logarithmic weight. -/
-theorem lsuC_frame {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ, ℂ) ∞ D]
-    {L : HolomorphicLineBundle ℂ D} (h : HermitianLineMetric L) (W : L.ι → D → ℝ)
-    (hW : ∀ i (y : L.cover i), h.weight i y = W i y.1) (i j : L.ι) (x : D)
-    (hi : x ∈ L.cover i) (hj : x ∈ L.cover j) :
-    manifoldLeviForm ℂ (Real.log ∘ W i) x = manifoldLeviForm ℂ (Real.log ∘ W j) x := by
-  have h2 : (2 : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω) := WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)
-  have hg : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ (L.cocycle i j) x :=
-    (contMDiffAt_subtype_iff (U := L.cover i ⊓ L.cover j) (x := ⟨x, hi, hj⟩)).mp
-      (L.holomorphic_cocycle i j ⟨x, hi, hj⟩)
-  have hne := L.cocycle_ne_zero i j x hi hj
-  have hev : (Real.log ∘ W j) =ᶠ[nhds x]
-      (fun y => Real.log (Complex.normSq (L.cocycle i j y))) + (Real.log ∘ W i) := by
-    filter_upwards [(L.cover i).2.mem_nhds hi, (L.cover j).2.mem_nhds hj] with y hy hy'
-    have h3 := h.compat i j y hy hy'
-    rw [hW, hW] at h3
-    have hpos : 0 < W i y := by rw [← hW i ⟨y, hy⟩]; exact h.weight_pos i _
-    have hn : Complex.normSq (L.cocycle i j y) ≠ 0 :=
-      (Complex.normSq_pos.mpr (L.cocycle_ne_zero i j y hy hy')).ne'
-    change Real.log (W j y) = Real.log (Complex.normSq (L.cocycle i j y)) + Real.log (W i y)
-    rw [← Real.log_mul hn hpos.ne', Complex.normSq_eq_norm_sq]
-    exact congrArg Real.log h3
-  rw [manifoldLeviForm_congr_of_eventuallyEq hev, manifoldLeviForm_add
-    (poincareLogNormSmoothAt (hg.of_le h2) hne) ((lsuC_logSmooth h W hW i x hi).of_le h2),
-    poincareLeviLogNorm (hg.of_le h2) hne, zero_add]
-
-open AlgebraicGeometry.Kollar in
-theorem lsuC_chern {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ, ℂ) ∞ D]
-    {L : HolomorphicLineBundle ℂ D} (h : HermitianLineMetric L) (W : L.ι → D → ℝ)
-    (hW : ∀ i (y : L.cover i), h.weight i y = W i y.1) (i : L.ι) (x : D) (hi : x ∈ L.cover i) :
-    firstChernFormValue h x 1 Complex.I =
-      -(1 / Real.pi) * (manifoldLeviForm ℂ (Real.log ∘ W i) x 1 1).re := by
-  obtain ⟨j, hj, he⟩ := lsuC_chern_choice h W hW (lsuC_logSmooth h W hW) x
-  rw [he, lsuC_frame h W hW i j x hi hj]
-
-/-- Transformation of the Levi coefficient under a holomorphic parametrization. -/
-theorem lsuC_kappa_chart {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D]
-    {u : D → ℝ} {f : ℂ → D} {z : ℂ} (hf : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 2 f z)
-    (hu : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) 2 u (f z)) :
-    (leviForm (fun w => u (f w)) z 1 1).re =
-      Complex.normSq (show ℂ from mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) f z (1 : ℂ)) *
-        (manifoldLeviForm ℂ u (f z) 1 1).re := by
-  have h := manifoldLeviForm_comp_apply hu hf (1 : ℂ) (1 : ℂ)
-  rw [manifoldLeviForm_eq_leviForm] at h
-  change leviForm (fun w => u (f w)) z 1 1 = _ at h
-  rw [h]
-  set a : ℂ := (show ℂ from mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) f z (1 : ℂ)) with ha
-  change (manifoldLeviForm ℂ u (f z) a a).re = _
-  have h1 : a = a • (1 : ℂ) := by simp
-  have h2 : manifoldLeviForm ℂ u (f z) a a =
-      (Complex.normSq a : ℂ) * manifoldLeviForm ℂ u (f z) 1 1 := by
-    conv_lhs => rw [h1]
-    rw [LinearMap.map_smulₛₗ₂, map_smul, smul_eq_mul, smul_eq_mul,
-      ← mul_assoc, ← Complex.normSq_eq_conj_mul_self]
-  rw [h2, Complex.re_ofReal_mul]
-
-/-- Determinant of the Gram matrix of `(a, I a)` for a real bilinear form. -/
-theorem lsuC_gram (B : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) (hB : ∀ v w, B v w = B w v) (a : ℂ) :
-    B a a * B (Complex.I * a) (Complex.I * a) - B a (Complex.I * a) * B (Complex.I * a) a =
-      Complex.normSq a ^ 2 * (B 1 1 * B Complex.I Complex.I - (B 1 Complex.I) ^ 2) := by
-  have h1 : a = a.re • (1 : ℂ) + a.im • Complex.I := by
-    apply Complex.ext <;> simp
-  have h2 : Complex.I * a = (-a.im) • (1 : ℂ) + a.re • Complex.I := by
-    apply Complex.ext <;> simp
-  rw [h2, Complex.normSq_apply]
-  generalize a.re = p at *
-  generalize a.im = q at *
-  rw [h1]
-  simp only [map_add, map_smul, add_apply, smul_apply,
-    smul_eq_mul, hB Complex.I 1]
-  ring
-
-theorem lsuC_det_pos (B : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) (hB : ∀ v w, B v w = B w v)
-    (hpos : ∀ v, v ≠ 0 → 0 < B v v) : 0 < B 1 1 * B Complex.I Complex.I - (B 1 Complex.I) ^ 2 := by
-  have h1 := hpos 1 one_ne_zero
-  have h2 := hpos (B 1 1 • Complex.I - B 1 Complex.I • (1 : ℂ)) (by
-    intro h
-    have := congrArg Complex.im h
-    simp at this
-    exact h1.ne' this)
-  simp only [map_sub, map_smul, sub_apply, smul_apply,
-    smul_eq_mul, hB Complex.I 1] at h2
-  have h3 : 0 < B 1 1 * (B 1 1 * B Complex.I Complex.I - (B 1 Complex.I) ^ 2) := by
-    nlinarith [h2]
-  exact (mul_pos_iff_of_pos_left h1).mp h3
-
-section
-variable {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℝ, ℂ) ∞ D]
-
-theorem lsuC_jacobian
-    (g : ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x))
-    {f : ℂ → D} {z : ℂ} (hf : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) f z) :
-    letI : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-    smoothDensity_jacobian ℂ Complex.basisOneI f z =
-      Complex.normSq (show ℂ from mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) f z (1 : ℂ)) *
-        Real.sqrt (g.inner (f z) (1 : ℂ) (1 : ℂ) * g.inner (f z) Complex.I Complex.I -
-          (g.inner (f z) (1 : ℂ) Complex.I)^2) := by
-  let : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let B : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := g.inner (f z)
-  set a : ℂ := (show ℂ from mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) f z (1 : ℂ)) with ha
-  have h0 : (show ℂ from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z (Complex.basisOneI 0)) = a := by
-    rw [show Complex.basisOneI 0 = 1 by simp]
-    exact poincareRealDerivative hf (1 : ℂ)
-  have h1 : (show ℂ from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z (Complex.basisOneI 1)) = Complex.I * a := by
-    have h2 := smoothDensity_mfderiv_complex hf (1 : ℂ)
-    have h3 := poincareRealDerivative hf (1 : ℂ)
-    simp only [smul_eq_mul, mul_one] at h2
-    rw [show Complex.basisOneI 1 = Complex.I by simp]
-    exact h2.trans (congrArg (fun t : ℂ => Complex.I * t) h3)
-  have hdet : (Matrix.gram ℝ (fun index ↦ mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z (Complex.basisOneI index))).det =
-      B a a * B (Complex.I * a) (Complex.I * a) - B a (Complex.I * a) * B (Complex.I * a) a := by
-    rw [Matrix.det_fin_two]
-    simp only [Matrix.gram_apply]
-    rw [← h1, ← h0]
-    rfl
-  unfold smoothDensity_jacobian
-  rw [hdet, lsuC_gram B (fun v w => g.symm (f z) v w), Real.sqrt_mul (sq_nonneg _),
-    Real.sqrt_sq (Complex.normSq_nonneg _)]
-  rfl
-
-theorem lsuC_jacobian_cont
-    (g : ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x))
-    {f : ℂ → D} {z : ℂ} (hf : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f z) :
-    letI : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-    ContinuousAt (smoothDensity_jacobian ℂ Complex.basisOneI f) z := by
-  let : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-    Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-  have hentry (v w : ℂ) : ContinuousAt (fun y => inner ℝ (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y v)
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y w)) z :=
-    ContinuousAt.inner_bundle (F := ℂ) (smoothDensity_tangentLift hf v).continuousAt
-      (smoothDensity_tangentLift hf w).continuousAt
-  have hfun : smoothDensity_jacobian ℂ Complex.basisOneI f = fun y => Real.sqrt
-      (inner ℝ (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 0))
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 0)) *
-       inner ℝ (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 1))
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 1)) -
-       inner ℝ (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 0))
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 1)) *
-       inner ℝ (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 1))
-        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f y (Complex.basisOneI 0))) := by
-    funext y
-    unfold smoothDensity_jacobian
-    rw [Matrix.det_fin_two]
-    simp only [Matrix.gram_apply]
-  rw [hfun]
-  exact Real.continuous_sqrt.continuousAt.comp
-    (((hentry _ _).mul (hentry _ _)).sub ((hentry _ _).mul (hentry _ _)))
-
-theorem lsuC_restrict [CompactSpace D] [T2Space D] [MeasurableSpace D] [BorelSpace D]
-    (g : ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x))
-    {f : ℂ → D} {U : Set ℂ} (hU : MeasurableSet U) (hinj : Set.InjOn f U)
-    (hf : ∀ z ∈ U, ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f z) :
-    letI : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-    (riemannianVolume 𝓘(ℝ, ℂ) D).restrict (f '' U) =
-      Measure.map (U.domRestrict f) (Measure.comap Subtype.val (volume.withDensity fun z =>
-        ENNReal.ofReal (smoothDensity_jacobian ℂ Complex.basisOneI f z))) := by
-  let : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-    Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-  have hcont : ContinuousOn f U := fun z hz => (hf z hz).continuousAt.continuousWithinAt
-  have hme : MeasurableEmbedding (U.domRestrict f) := hcont.measurableEmbedding hU hinj
-  have hvol : Complex.basisOneI.addHaar = (volume : Measure ℂ) := by
-    rw [← Complex.toBasis_orthonormalBasisOneI]
-    exact Complex.orthonormalBasisOneI.addHaar_eq_volume
-  have hdim : Module.finrank ℝ ℂ = 2 := Complex.finrank_real_complex
-  ext s hs
-  have hpre : MeasurableSet ((U.domRestrict f) ⁻¹' s) := hme.measurable hs
-  have himg : (Subtype.val : U → ℂ) '' ((U.domRestrict f) ⁻¹' s) = U ∩ f ⁻¹' s := by
-    ext z
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact ⟨y.2, hy⟩
-    · exact fun h => ⟨⟨z, h.1⟩, h.2, rfl⟩
-  have hA : MeasurableSet (U ∩ f ⁻¹' s) := by
-    rw [← himg]
-    exact (MeasurableEmbedding.subtype_coe hU).measurableSet_image.mpr hpre
-  have hset : s ∩ f '' U = f '' (U ∩ f ⁻¹' s) := by
-    rw [Set.image_inter_preimage, Set.inter_comm]
-  rw [Measure.restrict_apply hs, Measure.map_apply hme.measurable hs,
-    (MeasurableEmbedding.subtype_coe hU).comap_apply, himg, withDensity_apply _ hA, hset,
-    smoothDensity_volume_image_basis Complex.basisOneI (finCongr hdim) hA
-      (hinj.mono Set.inter_subset_left)
-      (fun z hz => (hf z hz.1).mdifferentiableAt (by simp)), hvol]
-
-theorem lsuC_integral [CompactSpace D] [T2Space D] [MeasurableSpace D] [BorelSpace D]
-    (g : ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x))
-    {f : ℂ → D} {U : Set ℂ} (hU : MeasurableSet U) (hinj : Set.InjOn f U)
-    (hf : ∀ z ∈ U, ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f z) (φ : D → ℝ) :
-    letI : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-    ∫ x in f '' U, φ x ∂(riemannianVolume 𝓘(ℝ, ℂ) D) =
-      ∫ z in U, smoothDensity_jacobian ℂ Complex.basisOneI f z * φ (f z) := by
-  let : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-    Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-  have hcont : ContinuousOn f U := fun z hz => (hf z hz).continuousAt.continuousWithinAt
-  have hme : MeasurableEmbedding (U.domRestrict f) := hcont.measurableEmbedding hU hinj
-  have hJ : AEMeasurable (fun z => (smoothDensity_jacobian ℂ Complex.basisOneI f z).toNNReal)
-      (volume.restrict U) :=
-    ((show ContinuousOn (smoothDensity_jacobian ℂ Complex.basisOneI f) U from fun z hz =>
-      (lsuC_jacobian_cont g (hf z hz)).continuousWithinAt).aemeasurable hU).real_toNNReal
-  rw [lsuC_restrict g hU hinj hf, hme.integral_map]
-  simp only [Set.domRestrict_apply, ← Function.comp_apply (f := φ), ENNReal.ofReal]
-  rw [← (MeasurableEmbedding.subtype_coe hU).integral_map, map_comap_subtype_coe hU,
-    setIntegral_withDensity_eq_setIntegral_smul₀ hJ _ hU]
-  congr with z
-  have hnn : 0 ≤ smoothDensity_jacobian ℂ Complex.basisOneI f z := Real.sqrt_nonneg _
-  rw [NNReal.smul_def, Real.coe_toNNReal _ hnn, smul_eq_mul]
-
-theorem lsuC_integrableOn [CompactSpace D] [T2Space D] [MeasurableSpace D] [BorelSpace D]
-    (g : ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x))
-    {f : ℂ → D} {U : Set ℂ} (hU : MeasurableSet U) (hinj : Set.InjOn f U)
-    (hf : ∀ z ∈ U, ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f z) (φ : D → ℝ) :
-    letI : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-    IntegrableOn (fun z => smoothDensity_jacobian ℂ Complex.basisOneI f z * φ (f z)) U →
-    IntegrableOn φ (f '' U) (riemannianVolume 𝓘(ℝ, ℂ) D) := by
-  let : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-    Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-  intro hφ
-  have hcont : ContinuousOn f U := fun z hz => (hf z hz).continuousAt.continuousWithinAt
-  have hme : MeasurableEmbedding (U.domRestrict f) := hcont.measurableEmbedding hU hinj
-  have hJ : AEMeasurable (fun z => (smoothDensity_jacobian ℂ Complex.basisOneI f z).toNNReal)
-      (volume.restrict U) :=
-    ((show ContinuousOn (smoothDensity_jacobian ℂ Complex.basisOneI f) U from fun z hz =>
-      (lsuC_jacobian_cont g (hf z hz)).continuousWithinAt).aemeasurable hU).real_toNNReal
-  have hnn (z : ℂ) : 0 ≤ smoothDensity_jacobian ℂ Complex.basisOneI f z := Real.sqrt_nonneg _
-  rw [IntegrableOn, lsuC_restrict g hU hinj hf, hme.integrable_map_iff]
-  simp only [Set.domRestrict_eq, ← Function.comp_assoc, ENNReal.ofReal]
-  rw [← (MeasurableEmbedding.subtype_coe hU).integrable_map_iff, map_comap_subtype_coe hU,
-    restrict_withDensity hU, integrable_withDensity_iff_integrable_coe_smul₀ hJ]
-  simp_rw [Real.coe_toNNReal _ (hnn _), smul_eq_mul, Function.comp_apply]
-  exact hφ
-
-end
-
-/-- Continuity of the Levi coefficient of a smooth function on the plane. -/
-theorem lsuC_levi_cont {F : ℂ → ℝ} {z : ℂ} (hF : ContDiffAt ℝ ∞ F z) :
-    ContinuousAt (fun y => (leviForm F y 1 1).re) z := by
-  have h1 : ContDiffAt ℝ 2 F z :=
-    hF.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))
-  have h2 : ContDiffAt ℝ 1 (fderiv ℝ F) z := h1.fderiv_right (by norm_num)
-  have h3 : ContDiffAt ℝ 0 (fderiv ℝ (fderiv ℝ F)) z := h2.fderiv_right (by norm_num)
-  have h4 (v : ℂ) : ContinuousAt (fun y => fderiv ℝ (fderiv ℝ F) y v v) z :=
-    (h3.continuousAt.clm_apply continuousAt_const).clm_apply continuousAt_const
-  simp only [re_leviForm_apply]
-  exact ((h4 _).add (h4 _)).div_const _
-
-open AlgebraicGeometry.Kollar in
-theorem lsuC_general {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D]
-    [IsManifold 𝓘(ℂ, ℂ) ⊤ D] [IsManifold 𝓘(ℝ, ℂ) ∞ D] [T2Space D] [CompactSpace D]
-    [MeasurableSpace D] [BorelSpace D] {L : HolomorphicLineBundle ℂ D}
-    (h : HermitianLineMetric L) (W : L.ι → D → ℝ)
-    (hW : ∀ i (y : L.cover i), h.weight i y = W i y.1) :
-    ∃ (μ : Measure D) (φ : D → ℝ), Integrable φ μ ∧
-      ∫ x, φ x ∂μ = Real.pi * (holomorphicLineBundleDegree L : ℝ) ∧
-      (∀ c : OpenPartialHomeomorph D ℂ,
-        MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target →
-        ∀ (i : L.ι) (U : Set ℂ), MeasurableSet U → U ⊆ c.target →
-          (∀ z ∈ U, c.symm z ∈ L.cover i) →
-          ∫ x in c.symm '' U, φ x ∂μ =
-            ∫ z in U, (leviForm (fun w : ℂ => Real.log ((W i (c.symm w))⁻¹)) z 1 1).re) ∧
-      (∀ (x : D) (i : L.ι), x ∈ L.cover i → (∀ᶠ y in nhds x, W i y = 1) → φ x = 0) := by
-  have : IsManifold 𝓘(ℂ, ℂ) ∞ D := .of_le (m := ∞) (n := ⊤) le_top
-  have : IsManifold 𝓘(ℂ, ℂ) 1 D := .of_le (m := 1) (n := ⊤) le_top
-  have two_le : (2 : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω) := WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)
-  obtain ⟨g⟩ := lsuC_metric (D := D)
-  let : RiemannianBundle (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-      ⟨g.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle ℂ (fun x : D => TangentSpace 𝓘(ℝ, ℂ) x) :=
-    Bundle.instIsContinuousRiemannianBundle g.toContinuousRiemannianMetric
-  let s : D → ℝ := fun x => Real.sqrt (g.inner x (1 : ℂ) (1 : ℂ) * g.inner x Complex.I Complex.I -
-      (g.inner x (1 : ℂ) Complex.I)^2)
-  have hs (x : D) : 0 < s x := Real.sqrt_pos.mpr
-    (lsuC_det_pos (g.inner x) (fun v w => g.symm x v w) (fun v hv => g.pos x v hv))
-  let φ : D → ℝ := fun x => Real.pi * (firstChernFormValue h x 1 Complex.I / s x)
-  have hlogS := lsuC_logSmooth h W hW
-  have hholo (c : OpenPartialHomeomorph D ℂ)
-      (hc : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target) (z : ℂ) (hz : z ∈ c.target) :
-      ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ c.symm z :=
-    (hc.contMDiffOn c.open_target).contMDiffAt (c.open_target.mem_nhds hz)
-  have hreal (c : OpenPartialHomeomorph D ℂ)
-      (hc : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target) (z : ℂ) (hz : z ∈ c.target) :
-      ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ c.symm z := (hholo c hc z hz).restrictScalars ℝ
-  have hinvlog (i : L.ι) (c : OpenPartialHomeomorph D ℂ) :
-      (fun w : ℂ => Real.log ((W i (c.symm w))⁻¹)) = -(fun w : ℂ => (Real.log ∘ W i) (c.symm w)) := by
-    funext w
-    exact Real.log_inv _
-  have hkey (c : OpenPartialHomeomorph D ℂ)
-      (hc : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target) (i : L.ι) (z : ℂ)
-      (hz : z ∈ c.target) (hi : c.symm z ∈ L.cover i) :
-      smoothDensity_jacobian ℂ Complex.basisOneI c.symm z * φ (c.symm z) =
-        (leviForm (fun w : ℂ => Real.log ((W i (c.symm w))⁻¹)) z 1 1).re := by
-    have hJ := lsuC_jacobian g ((hholo c hc z hz).mdifferentiableAt (by simp))
-    have hκ := lsuC_kappa_chart ((hholo c hc z hz).of_le two_le) ((hlogS i _ hi).of_le two_le)
-    rw [hinvlog, leviForm_neg]
-    change _ = -(leviForm (fun w : ℂ => (Real.log ∘ W i) (c.symm w)) z 1 1).re
-    rw [hκ]
-    have hJ' : smoothDensity_jacobian ℂ Complex.basisOneI c.symm z = _ * s (c.symm z) := hJ
-    rw [hJ']
-    simp only [φ]
-    rw [lsuC_chern h W hW i _ hi]
-    have h1 := (hs (c.symm z)).ne'
-    have h2 := Real.pi_ne_zero
-    field_simp
-  refine ⟨riemannianVolume 𝓘(ℝ, ℂ) D, φ, ?_, ?_, ?_, ?_⟩
-  · -- integrability
-    have hcov : ∀ x : D, ∃ (i : L.ι) (r : ℝ), 0 < r ∧
-        Metric.closedBall (chartAt ℂ x x) r ⊆
-          (chartAt ℂ x).target ∩ (chartAt ℂ x).symm ⁻¹' (L.cover i) := by
-      intro x
-      obtain ⟨i, hi⟩ := L.exists_mem_cover x
-      have ho : IsOpen ((chartAt ℂ x).target ∩ (chartAt ℂ x).symm ⁻¹' (L.cover i : Set D)) :=
-        (chartAt ℂ x).isOpen_inter_preimage_symm (L.cover i).2
-      have hx : chartAt ℂ x x ∈ (chartAt ℂ x).target ∩ (chartAt ℂ x).symm ⁻¹' (L.cover i : Set D) := by
-        refine ⟨mem_chart_target ℂ x, ?_⟩
-        change (chartAt ℂ x).symm (chartAt ℂ x x) ∈ L.cover i
-        rw [(chartAt ℂ x).left_inv (mem_chart_source ℂ x)]
-        exact hi
-      obtain ⟨r, hr, hsub⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (ho.mem_nhds hx)
-      exact ⟨i, r, hr, hsub⟩
-    choose i r hr hsub using hcov
-    have hchart (x : D) : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) (chartAt ℂ x).symm (chartAt ℂ x).target :=
-      mdifferentiableOn_atlas_symm (chart_mem_atlas ℂ x)
-    have hnb (x : D) : (chartAt ℂ x).symm '' Metric.closedBall (chartAt ℂ x x) (r x) ∈ nhds x := by
-      have h1 := (chartAt ℂ x).symm.image_mem_nhds (x := chartAt ℂ x x) (mem_chart_target ℂ x)
-        (Metric.closedBall_mem_nhds _ (hr x))
-      rwa [(chartAt ℂ x).left_inv (mem_chart_source ℂ x)] at h1
-    obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover _ hnb
-    rw [← integrableOn_univ, ← Set.top_eq_univ, ← ht, integrableOn_finset_iUnion]
-    intro x _
-    refine lsuC_integrableOn g Metric.isClosed_closedBall.measurableSet
-      ((chartAt ℂ x).symm.injOn.mono fun z hz => (hsub x hz).1)
-      (fun z hz => hreal _ (hchart x) z (hsub x hz).1) φ ?_
-    have hc : ContinuousOn (fun z => (leviForm (fun w : ℂ =>
-        Real.log ((W (i x) ((chartAt ℂ x).symm w))⁻¹)) z 1 1).re)
-        (Metric.closedBall (chartAt ℂ x x) (r x)) := by
-      intro z hz
-      refine (lsuC_levi_cont ?_).continuousWithinAt
-      rw [hinvlog]
-      exact (((hlogS (i x) _ (hsub x hz).2).comp z
-        (hreal _ (hchart x) z (hsub x hz).1)).contDiffAt).neg
-    refine (hc.integrableOn_compact (isCompact_closedBall _ _)).congr_fun (fun z hz => ?_)
-      Metric.isClosed_closedBall.measurableSet
-    exact (hkey _ (hchart x) (i x) z (hsub x hz).1 (hsub x hz).2).symm
-  · have hdeg := integral_chernForm_eq_degree L h g
-    unfold integralComplexCurveTwoForm at hdeg
-    rw [← hdeg, ← integral_const_mul]
-  · intro c hc i U hU hUc hUi
-    rw [lsuC_integral g hU (c.symm.injOn.mono hUc) (fun z hz => hreal c hc z (hUc hz)) φ]
-    exact setIntegral_congr_fun hU fun z hz => hkey c hc i z (hUc hz) (hUi z hz)
-  · intro x i hi hev
-    simp only [φ]
-    rw [lsuC_chern h W hW i x hi]
-    have h0 : (Real.log ∘ W i) =ᶠ[nhds x] fun _ => (0 : ℝ) := by
-      filter_upwards [hev] with y hy
-      simp [hy]
-    have h1 : (manifoldLeviForm ℂ (fun _ : D => (0 : ℝ)) x 1 1).re = 0 := by
-      have h2 := manifoldLeviForm_neg (E := ℂ) (fun _ : D => (0 : ℝ)) x
-      have h3 : (-(fun _ : D => (0 : ℝ))) = fun _ : D => (0 : ℝ) := by funext y; simp
-      rw [h3] at h2
-      have h4 := congrArg (fun T => (T (1 : ℂ) (1 : ℂ)).re) h2
-      simp only [LinearMap.neg_apply, Complex.neg_re] at h4
-      linarith
-    rw [manifoldLeviForm_congr_of_eventuallyEq h0, h1]
-    simp
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-
-/-- C: Chern--Weil for the normal bundle of a component, localized in charts. -/
-theorem lsu_curvature_total (P : C.PoincareKahlerInput N) (j : Fin B.numComponents) :
-    letI := N.ambientCharts
-    letI := N.componentCharts j
-    letI : MeasurableSpace (B.component j) := borel _
-    ∃ (μ : Measure (B.component j)) (φ : B.component j → ℝ), Integrable φ μ ∧
-      ∫ x, φ x ∂μ = Real.pi * ((uvShell_divisorRestriction N P j).selfIntersection : ℝ) ∧
-      (∀ c : OpenPartialHomeomorph (B.component j) ℂ,
-        MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c c.source →
-        MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target →
-        ∀ (i : (P.sectionNorm j).line.Index) (U : Set ℂ), MeasurableSet U → U ⊆ c.target →
-          (∀ z ∈ U, ((c.symm z).1 : C.analyticSpace) ∈ (P.sectionNorm j).line.domain i) →
-          ∫ x in c.symm '' U, φ x ∂μ = ∫ z in U, lsuBaseKappa P j i c z) ∧
-      (∀ (x : B.component j) (i : (P.sectionNorm j).line.Index),
-        (x.1 : C.analyticSpace) ∈ (P.sectionNorm j).line.domain i →
-        (∀ᶠ y in nhds (x.1 : C.analyticSpace), (P.sectionNorm j).weight i y = 1) → φ x = 0) := by
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let := N.ambientReal
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let := N.componentReal j
-  let : MeasurableSpace (B.component j) := borel _
-  have : BorelSpace (B.component j) := ⟨rfl⟩
-  have : CompactSpace C.analyticSpace := C.compactSpace
-  have : CompactSpace (B.component j) :=
-    isCompact_iff_compactSpace.mp (B.component_closed j).isCompact
-  let J := uvShell_divisorRestriction N P j
-  let H := P.sectionNorm j
-  have hval : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ (Subtype.val : B.component j → C.analyticSpace) :=
-    (N.component_holo j).contMDiff.restrictScalars ℝ
-  have hsm (i : J.line.ι) : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞
-      (fun x : J.line.cover i => H.weight i x.1.1) := by
-    intro x
-    have hx : x.1.1 ∈ H.line.domain i := x.2
-    exact ((H.weight_smooth i).contMDiffAt ((H.line.isOpen_domain i).mem_nhds hx)).comp x
-      ((hval x.1).comp x (contMDiff_subtype_val x))
-  let h : AlgebraicGeometry.Kollar.HermitianLineMetric J.line :=
-    { weight := fun i x => H.weight i x.1.1
-      smooth_weight := hsm
-      weight_pos := fun i x => H.weight_pos i x.1.1 x.2
-      compat := fun i k x hi hk => by
-        have h1 := H.weight_transition i k x.1 ⟨hi, hk⟩
-        rw [Complex.normSq_eq_norm_sq] at h1
-        exact h1 }
-  obtain ⟨μ, φ, h1, h2, h3, h4⟩ :=
-    lsuC_general h (fun i x => H.weight i x.1) (fun _ _ => rfl)
-  refine ⟨μ, φ, h1, ?_, ?_, ?_⟩
-  · rw [h2, divisorRestriction_degree_eq_normal_degree J, normal_degree_eq_selfIntersection J]
-  · intro c _ hc i U hU hUc hUi
-    exact h3 c hc i U hU hUc hUi
-  · intro x i hx hev
-    exact h4 x i hx (continuous_subtype_val.continuousAt.eventually hev)
-
-end PartC
-
-section PartD
-
-section LsuDAbstract
-
-theorem lsuD_alt_swap (φ : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (v w : ℂ) : φ ![v, w] = - φ ![w, v] := by
-  have h := φ.toAlternatingMap.map_swap ![w, v] (i := 0) (j := 1) (by decide)
-  have h2 : (![w, v] : Fin 2 → ℂ) ∘ (Equiv.swap (0 : Fin 2) 1) = ![v, w] := by
-    funext i
-    fin_cases i <;> rfl
-  rw [h2] at h
-  exact h
-
-theorem lsuD_alt_neg (φ : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (v w : ℂ) : φ ![v, -w] = - φ ![v, w] := by
-  have h := φ.toAlternatingMap.map_update_neg ![v, w] 1 w
-  have h1 : Function.update ![v, w] 1 (-w) = ![v, -w] := by
-    funext i
-    fin_cases i <;> rfl
-  have h2 : Function.update ![v, w] 1 w = ![v, w] := by
-    funext i
-    fin_cases i <;> rfl
-  rw [h1, h2] at h
-  exact h
-
-theorem lsuD_alt_self (φ : ℂ [⋀^Fin 2]→L[ℝ] ℝ) (v : ℂ) : φ ![v, v] = 0 := by
-  have := lsuD_alt_swap φ v v
-  linarith
-
-variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ, ℂ) ∞ X]
-
-/-- The real differential of a curve in a Riemann surface, as a map of the model space. -/
-def lsuD_d (f : ℂ → X) (z v : ℂ) : ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z v
-
-/-- The squared length of the image of the first basis vector. -/
-def lsuD_len (Q : PoincareKahlerPair ℂ X) (f : ℂ → X) (z : ℂ) : ℝ :=
-  Q.metric.inner (f z) (lsuD_d f z 1) (lsuD_d f z 1)
-
-theorem lsuD_form_self (Q : PoincareKahlerPair ℂ X) (x : X) (v : ℂ) :
-    poincareTwoFormValue Q.form x v v = 0 :=
-  lsuD_alt_self (Q.form.val x) v
-
-theorem lsuD_form_swap (Q : PoincareKahlerPair ℂ X) (x : X) (v w : ℂ) :
-    poincareTwoFormValue Q.form x v w = - poincareTwoFormValue Q.form x w v :=
-  lsuD_alt_swap (Q.form.val x) v w
-
-theorem lsuD_form_neg (Q : PoincareKahlerPair ℂ X) (x : X) (v w : ℂ) :
-    poincareTwoFormValue Q.form x v (-w) = - poincareTwoFormValue Q.form x v w :=
-  lsuD_alt_neg (Q.form.val x) v w
-
-theorem lsuD_inner_I_right (Q : PoincareKahlerPair ℂ X) (x : X) (v : ℂ) :
-    Q.metric.inner x v (Complex.I * v : ℂ) = 0 := by
-  have h : (Complex.I • (Complex.I * v) : ℂ) = -v := by
-    rw [smul_eq_mul, ← mul_assoc, Complex.I_mul_I]; simp
-  have h1 := Q.metric_eq x v (Complex.I * v)
-  rw [h, lsuD_form_neg, lsuD_form_self, neg_zero] at h1
-  exact h1
-
-theorem lsuD_inner_I_left (Q : PoincareKahlerPair ℂ X) (x : X) (v : ℂ) :
-    Q.metric.inner x (Complex.I * v : ℂ) v = 0 := by
-  have h1 := Q.metric_eq x (Complex.I * v) v
-  rw [smul_eq_mul, lsuD_form_self] at h1
-  exact h1
-
-theorem lsuD_inner_I_I (Q : PoincareKahlerPair ℂ X) (x : X) (v : ℂ) :
-    Q.metric.inner x (Complex.I * v : ℂ) (Complex.I * v : ℂ) = Q.metric.inner x v v := by
-  have h : (Complex.I • (Complex.I * v) : ℂ) = -v := by
-    rw [smul_eq_mul, ← mul_assoc, Complex.I_mul_I]; simp
-  have h1 := Q.metric_eq x (Complex.I * v) (Complex.I * v)
-  have h2 := Q.metric_eq x v v
-  rw [h, lsuD_form_neg, lsuD_form_swap, neg_neg] at h1
-  exact h1.trans h2.symm
-
-theorem lsuD_len_nonneg (Q : PoincareKahlerPair ℂ X) (f : ℂ → X) (z : ℂ) : 0 ≤ lsuD_len Q f z := by
-  unfold lsuD_len
-  by_cases h : lsuD_d f z 1 = 0
-  · rw [h]; exact (congrArg (fun T => T (0 : ℂ)) (map_zero (Q.metric.inner (f z)))).ge
-  · exact (Q.metric.pos _ _ h).le
-
-theorem lsuD_len_pos (Q : PoincareKahlerPair ℂ X) (f : ℂ → X) (z : ℂ)
-    (h : lsuD_d f z 1 ≠ 0) : 0 < lsuD_len Q f z :=
-  Q.metric.pos _ _ h
-
-theorem lsuD_len_continuousOn (Q : PoincareKahlerPair ℂ X) {f : ℂ → X} {W : Set ℂ} (hW : IsOpen W)
-    (hf : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f W) : ContinuousOn (lsuD_len Q f) W := by
-  have h : ContDiffOn ℝ ∞ (lsuD_len Q f) W :=
-    smoothDensity_pullbackMetric_smooth Q.metric hW hf (1 : ℂ) (1 : ℂ)
-  exact h.continuousOn
-
-theorem lsuD_basis_addHaar : Complex.basisOneI.addHaar = (volume : Measure ℂ) := by
-  rw [← Complex.toBasis_orthonormalBasisOneI]
-  exact Complex.orthonormalBasisOneI.addHaar_eq_volume
-
-/-- Volume of the image of a conformal map. -/
-theorem lsuD_volume_image [MeasurableSpace X] [BorelSpace X] [LindelofSpace X]
-    (Q : PoincareKahlerPair ℂ X) {f : ℂ → X} {U : Set ℂ} (hU : MeasurableSet U)
-    (hinj : Set.InjOn f U)
-    (hf : ∀ z ∈ U, MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z)
-    (hJ : ∀ z ∈ U, lsuD_d f z Complex.I = Complex.I * lsuD_d f z 1) :
-    let g := Q.metric.toContinuousRiemannianMetric
-    letI : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, ℂ) x) := ⟨g.toRiemannianMetric⟩
-    letI := Bundle.instIsContinuousRiemannianBundle g
-    riemannianVolume 𝓘(ℝ, ℂ) X (f '' U) = ∫⁻ z in U, ENNReal.ofReal (lsuD_len Q f z) := by
-  intro g
-  let _ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, ℂ) x) := ⟨g.toRiemannianMetric⟩
-  have _ := Bundle.instIsContinuousRiemannianBundle g
-  have h := smoothDensity_volume_image_basis (V := ℂ) (X := X) Complex.basisOneI
-    (Fintype.equivOfCardEq (by simp)) hU hinj hf
-  refine h.trans ?_
-  rw [lsuD_basis_addHaar]
-  refine setLIntegral_congr_fun hU fun z hz => ?_
-  congr 1
-  unfold smoothDensity_jacobian
-  have h01 : Q.metric.inner (f z) (lsuD_d f z 1) (lsuD_d f z Complex.I) = 0 := by
-    rw [hJ z hz]
-    exact lsuD_inner_I_right Q (f z) _
-  have h10 : Q.metric.inner (f z) (lsuD_d f z Complex.I) (lsuD_d f z 1) = 0 := by
-    rw [hJ z hz]
-    exact lsuD_inner_I_left Q (f z) _
-  have h11 : Q.metric.inner (f z) (lsuD_d f z Complex.I) (lsuD_d f z Complex.I) =
-      lsuD_len Q f z := by
-    rw [hJ z hz]
-    exact lsuD_inner_I_I Q (f z) _
-  rw [Matrix.det_fin_two]
-  simp only [Matrix.gram_apply, Complex.coe_basisOneI, Matrix.cons_val_zero, Matrix.cons_val_one]
-  change √(lsuD_len Q f z * Q.metric.inner (f z) (lsuD_d f z Complex.I) (lsuD_d f z Complex.I) -
-    Q.metric.inner (f z) (lsuD_d f z 1) (lsuD_d f z Complex.I) *
-      Q.metric.inner (f z) (lsuD_d f z Complex.I) (lsuD_d f z 1)) = _
-  rw [h01, h10, h11, mul_zero, sub_zero]
-  exact Real.sqrt_mul_self (lsuD_len_nonneg Q f z)
-
-theorem lsuD_d_congr {Y : Type} [TopologicalSpace Y] [ChartedSpace ℂ Y] {f g : ℂ → Y} {z : ℂ}
-    (h : f =ᶠ[nhds z] g) (v : ℂ) : lsuD_d f z v = lsuD_d g z v := by
-  have h1 := h.mfderiv_eq (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, ℂ))
-  unfold lsuD_d
-  rw [h1]
-  rfl
-
-theorem lsuD_d_val {Y : Type} [TopologicalSpace Y] [ChartedSpace ℂ Y]
-    {S : TopologicalSpace.Opens Y} (f : ℂ → S) (z v : ℂ) :
-    lsuD_d (Subtype.val ∘ f) z v = lsuD_d f z v :=
-  TauCeti.Manifold.mfderiv_subtype_val_comp_apply (U := S) (f := f) v
-
-/-- The lift of a map to an open part. -/
-theorem lsuD_exists_lift {D : Type} [TopologicalSpace D] {S : TopologicalSpace.Opens D}
-    {g : ℂ → D} {W : Set ℂ} (hgS : ∀ z ∈ W, g z ∈ S) {z₀ : ℂ} (hz₀ : z₀ ∈ W) :
-    ∃ f : ℂ → S, ∀ z ∈ W, (f z : D) = g z := by
-  classical
-  refine ⟨fun z => if h : g z ∈ S then ⟨g z, h⟩ else ⟨g z₀, hgS z₀ hz₀⟩, fun z hz => ?_⟩
-  simp only [dite_eq_left (hgS z hz)]
-
-variable {D : Type} [TopologicalSpace D] [ChartedSpace ℂ D] [IsManifold 𝓘(ℂ, ℂ) ∞ D]
-  {S : TopologicalSpace.Opens D}
-
-/-- The area density of a map into the ambient curve, for a metric on an open part. -/
-def lsuD_area (Q : PoincareKahlerPair ℂ S) (g : ℂ → D) (z : ℂ) : ℝ := by
-  classical
-  exact if h : g z ∈ S then Q.metric.inner ⟨g z, h⟩ (lsuD_d g z 1) (lsuD_d g z 1) else 0
-
-theorem lsuD_area_eq_len (Q : PoincareKahlerPair ℂ S) {g : ℂ → D} {f : ℂ → S} {z : ℂ}
-    (h : (Subtype.val ∘ f) =ᶠ[nhds z] g) : lsuD_area Q g z = lsuD_len Q f z := by
-  have h0 : (f z : D) = g z := h.self_of_nhds
-  have hz : g z ∈ S := h0 ▸ (f z).2
-  have h1 : lsuD_d f z 1 = lsuD_d g z 1 := (lsuD_d_val f z 1).symm.trans (lsuD_d_congr h 1)
-  have h2 : f z = ⟨g z, hz⟩ := Subtype.ext h0
-  unfold lsuD_area lsuD_len
-  rw [dite_eq_left hz, h1]
-  exact congrArg (fun x : S => (Q.metric.inner x (lsuD_d g z 1) (lsuD_d g z 1) : ℝ)) h2.symm
-
-theorem lsuD_open_chart (Q : PoincareKahlerPair ℂ S) {g : ℂ → D} {W : Set ℂ} (hW : IsOpen W)
-    (hg : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ g W) (hgS : ∀ z ∈ W, g z ∈ S) (hinj : Set.InjOn g W)
-    (hJ : ∀ z ∈ W, lsuD_d g z Complex.I = Complex.I * lsuD_d g z 1)
-    (hne : ∀ z ∈ W, lsuD_d g z 1 ≠ 0)
-    [MeasurableSpace S] [BorelSpace S] [LindelofSpace S] [MeasurableSpace D] [BorelSpace D] :
-    let m := Q.metric.toContinuousRiemannianMetric
-    letI : RiemannianBundle (fun x : S => TangentSpace 𝓘(ℝ, ℂ) x) := ⟨m.toRiemannianMetric⟩
-    letI := Bundle.instIsContinuousRiemannianBundle m
-    ContinuousOn (lsuD_area Q g) W ∧ (∀ z ∈ W, 0 < lsuD_area Q g z) ∧
-    ∀ U : Set ℂ, MeasurableSet U → U ⊆ W →
-      Measure.map (Subtype.val : S → D) (riemannianVolume 𝓘(ℝ, ℂ) S) (g '' U) =
-        ∫⁻ z in U, ENNReal.ofReal (lsuD_area Q g z) := by
-  intro m
-  let _ : RiemannianBundle (fun x : S => TangentSpace 𝓘(ℝ, ℂ) x) := ⟨m.toRiemannianMetric⟩
-  have _ := Bundle.instIsContinuousRiemannianBundle m
-  rcases Set.eq_empty_or_nonempty W with rfl | ⟨z₀, hz₀⟩
-  · refine ⟨continuousOn_empty _, fun z hz => hz.elim, fun U _ hUW => ?_⟩
-    rw [Set.subset_empty_iff.mp hUW]
-    simp
-  obtain ⟨f, hf⟩ := lsuD_exists_lift hgS hz₀
-  have hev : ∀ z ∈ W, (Subtype.val ∘ f) =ᶠ[nhds z] g := fun z hz =>
-    Filter.eventually_of_mem (hW.mem_nhds hz) hf
-  have hd : ∀ z ∈ W, ∀ v, lsuD_d f z v = lsuD_d g z v := fun z hz v =>
-    (lsuD_d_val f z v).symm.trans (lsuD_d_congr (hev z hz) v)
-  have harea : ∀ z ∈ W, lsuD_area Q g z = lsuD_len Q f z := fun z hz =>
-    lsuD_area_eq_len Q (hev z hz)
-  have hfs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f W :=
-    (TauCeti.ContMDiffOn.subtypeVal_comp_iff S f W).mp (hg.congr hf)
-  refine ⟨(lsuD_len_continuousOn Q hW hfs).congr harea, fun z hz => ?_, fun U hU hUW => ?_⟩
-  · rw [harea z hz]
-    exact lsuD_len_pos Q f z (by rw [hd z hz]; exact hne z hz)
-  · have hemb : MeasurableEmbedding (Subtype.val : S → D) :=
-      S.isOpen.isOpenEmbedding_subtypeVal.measurableEmbedding
-    rw [hemb.map_apply]
-    have himg : (Subtype.val : S → D) ⁻¹' (g '' U) = f '' U := by
-      ext x
-      constructor
-      · rintro ⟨z, hz, hzx⟩
-        exact ⟨z, hz, Subtype.ext ((hf z (hUW hz)).trans hzx)⟩
-      · rintro ⟨z, hz, rfl⟩
-        exact ⟨z, hz, (hf z (hUW hz)).symm⟩
-    rw [himg]
-    refine (lsuD_volume_image Q hU ?_ ?_ ?_).trans ?_
-    · intro z hz w hw hzw
-      apply hinj (hUW hz) (hUW hw)
-      rw [← hf z (hUW hz), ← hf w (hUW hw), hzw]
-    · intro z hz
-      exact (hfs.contMDiffAt (hW.mem_nhds (hUW hz))).mdifferentiableAt (by simp)
-    · intro z hz
-      rw [hd z (hUW hz), hd z (hUW hz)]
-      exact hJ z (hUW hz)
-    · refine setLIntegral_congr_fun hU fun z hz => ?_
-      rw [harea z (hUW hz)]
-
-end LsuDAbstract
-
-theorem lsuD_complexAnnulus_measurable (r₁ r₂ : ℝ) : MeasurableSet (complexAnnulus r₁ r₂) :=
-  (measurableSet_lt measurable_const measurable_norm).inter
-    (measurableSet_lt measurable_norm measurable_const)
-
-theorem lsuD_lintegral_inv {r₁ r₂ : ℝ} (h₁ : 0 < r₁) (h : r₁ < r₂) :
-    ∫⁻ r in Set.Ioo r₁ r₂, ENNReal.ofReal r⁻¹ = ENNReal.ofReal (Real.log r₂ - Real.log r₁) := by
-  have h2 : 0 < r₂ := h₁.trans h
-  have hint : IntegrableOn (fun r : ℝ => r⁻¹) (Set.Ioo r₁ r₂) := by
-    have h3 : ContinuousOn (fun r : ℝ => r⁻¹) (Set.Icc r₁ r₂) :=
-      continuousOn_inv₀.mono fun x hx => (h₁.trans_le hx.1).ne'
-    exact h3.integrableOn_Icc.mono_set Set.Ioo_subset_Icc_self
-  rw [← ofReal_integral_eq_lintegral_ofReal hint]
-  · congr 1
-    rw [← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le h.le,
-      integral_inv_of_pos h₁ h2, Real.log_div h2.ne' h₁.ne']
-  · filter_upwards [self_mem_ae_restrict measurableSet_Ioo] with x hx
-    exact inv_nonneg.mpr (h₁.trans hx.1).le
-
-theorem lsuD_logPolar_annulus {r₁ r₂ : ℝ} (h₁ : 0 < r₁) (h : r₁ < r₂) :
-    crossingLogPolarMeasure (complexAnnulus r₁ r₂) =
-      ENNReal.ofReal (2 * Real.pi) * ENNReal.ofReal (Real.log r₂ - Real.log r₁) := by
-  unfold crossingLogPolarMeasure
-  rw [withDensity_apply _ (lsuD_complexAnnulus_measurable r₁ r₂),
-    ← lintegral_indicator (lsuD_complexAnnulus_measurable r₁ r₂),
-    ← Complex.lintegral_comp_polarCoord_symm]
-  have hcongr : ∀ p ∈ polarCoord.target, ENNReal.ofReal p.1 •
-      (complexAnnulus r₁ r₂).indicator (fun z : ℂ => ENNReal.ofReal ((‖z‖ ^ 2)⁻¹))
-        (Complex.polarCoord.symm p) =
-      (Set.Ioo r₁ r₂ ×ˢ Set.univ).indicator (fun p : ℝ × ℝ => ENNReal.ofReal p.1⁻¹) p := by
-    intro p hp
-    have hp0 : 0 < p.1 := hp.1
-    have hn : ‖Complex.polarCoord.symm p‖ = p.1 := by
-      rw [Complex.norm_polarCoord_symm, abs_of_pos hp0]
-    by_cases hr : p.1 ∈ Set.Ioo r₁ r₂
-    · rw [Set.indicator_of_mem (show p ∈ Set.Ioo r₁ r₂ ×ˢ Set.univ from ⟨hr, trivial⟩),
-        Set.indicator_of_mem (show Complex.polarCoord.symm p ∈ complexAnnulus r₁ r₂ from by
-          show r₁ < ‖_‖ ∧ ‖_‖ < r₂
-          rw [hn]; exact hr), hn, smul_eq_mul, ← ENNReal.ofReal_mul hp0.le]
-      congr 1
-      field_simp
-    · rw [Set.indicator_of_notMem (show p ∉ Set.Ioo r₁ r₂ ×ˢ Set.univ from fun h3 => hr h3.1),
-        Set.indicator_of_notMem (show Complex.polarCoord.symm p ∉ complexAnnulus r₁ r₂ from by
-          intro h3
-          apply hr
-          have h4 : r₁ < ‖_‖ ∧ ‖_‖ < r₂ := h3
-          rw [hn] at h4
-          exact h4), smul_zero]
-  rw [setLIntegral_congr_fun polarCoord.open_target.measurableSet hcongr,
-    lintegral_indicator (measurableSet_Ioo.prod MeasurableSet.univ),
-    Measure.restrict_restrict (measurableSet_Ioo.prod MeasurableSet.univ)]
-  have hset : (Set.Ioo r₁ r₂ ×ˢ Set.univ) ∩ polarCoord.target =
-      Set.Ioo r₁ r₂ ×ˢ Set.Ioo (-Real.pi) Real.pi := by
-    ext p
-    constructor
-    · rintro ⟨hp, hq⟩
-      exact ⟨hp.1, hq.2⟩
-    · rintro ⟨hp, hq⟩
-      exact ⟨⟨hp, trivial⟩, ⟨h₁.trans hp.1, hq⟩⟩
-  rw [hset, Measure.volume_eq_prod, ← Measure.prod_restrict]
-  have hmul := lintegral_prod_mul (μ := (volume : Measure ℝ).restrict (Set.Ioo r₁ r₂))
-    (ν := (volume : Measure ℝ).restrict (Set.Ioo (-Real.pi) Real.pi))
-    (f := fun r => ENNReal.ofReal r⁻¹) (g := fun _ => 1)
-    (by fun_prop) (by fun_prop)
-  simp only [mul_one] at hmul
-  rw [hmul, lsuD_lintegral_inv h₁ h, setLIntegral_one, Real.volume_Ioo, mul_comm]
-  congr 2
-  ring
-
-theorem lsuD_logPolar_sfinite : SigmaFinite crossingLogPolarMeasure := by
-  unfold crossingLogPolarMeasure
-  infer_instance
-
-attribute [local instance] lsuD_logPolar_sfinite
-
-theorem lsuD_model_rect {Y : Type*} [MetricSpace Y] (gi gj : Y ≃ᵢ Y) {d₁ d₂ : ℂ → ℝ≥0∞}
-    (hd₁ : Measurable d₁) (hd₂ : Measurable d₂) {S₁ S₂ : Set ℂ}
-    (h₁ : MeasurableSet S₁) (h₂ : MeasurableSet S₂) :
-    crossingModelMeasure gi gj d₁ d₂ (S₁ ×ˢ S₂) =
-      (ENNReal.ofReal (circleEnergy gj) *
-          ((∫⁻ z in S₁, d₁ z ∂crossingLogPolarMeasure) * crossingLogPolarMeasure S₂) +
-        ENNReal.ofReal (circleEnergy gi) *
-          (crossingLogPolarMeasure S₁ * ∫⁻ z in S₂, d₂ z ∂crossingLogPolarMeasure)) /
-        ENNReal.ofReal (2 * Real.pi) := by
-  rw [crossingModelMeasure_eq gi gj d₁ d₂ _ (h₁.prod h₂)]
-  unfold crossingReferenceMeasure
-  rw [← Measure.prod_restrict]
-  simp only [div_eq_mul_inv]
-  have hm1 : Measurable (fun z : ℂ × ℂ => ENNReal.ofReal (circleEnergy gj) * d₁ z.1) := by fun_prop
-  have hm2 : Measurable (fun z : ℂ × ℂ => ENNReal.ofReal (circleEnergy gi) * d₂ z.2) := by fun_prop
-  have hm3 : Measurable (fun z : ℂ × ℂ => ENNReal.ofReal (circleEnergy gj) * d₁ z.1 +
-      ENNReal.ofReal (circleEnergy gi) * d₂ z.2) := hm1.add hm2
-  rw [lintegral_mul_const _ hm3, lintegral_add_left hm1,
-    lintegral_const_mul _ (by fun_prop), lintegral_const_mul _ (by fun_prop)]
-  have hmul1 := lintegral_prod_mul (μ := crossingLogPolarMeasure.restrict S₁)
-    (ν := crossingLogPolarMeasure.restrict S₂) (f := d₁) (g := fun _ => 1)
-    hd₁.aemeasurable (by fun_prop)
-  have hmul2 := lintegral_prod_mul (μ := crossingLogPolarMeasure.restrict S₁)
-    (ν := crossingLogPolarMeasure.restrict S₂) (f := fun _ => 1) (g := d₂)
-    (by fun_prop) hd₂.aemeasurable
-  simp only [mul_one, one_mul, setLIntegral_one] at hmul1 hmul2
-  rw [hmul1, hmul2]
-
-section LsuDCharts
-variable {V Y : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
-  [TopologicalSpace Y] [ChartedSpace V Y] [IsManifold 𝓘(ℂ, V) ∞ Y]
-
-theorem lsuD_symm_smooth (c : OpenPartialHomeomorph Y V)
-    (hc' : MDifferentiableOn 𝓘(ℂ, V) 𝓘(ℂ, V) c.symm c.target) :
-    ContMDiffOn 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ c.symm c.target := by
-  have : IsManifold 𝓘(ℂ, V) 1 Y := IsManifold.of_le (n := ∞) (by simp)
-  have h : ContMDiffOn 𝓘(ℂ, V) 𝓘(ℂ, V) ∞ c.symm c.target := hc'.contMDiffOn c.open_target
-  exact h.restrictScalars ℝ
-
-theorem lsuD_chart_smooth (c : OpenPartialHomeomorph Y V)
-    (hc : MDifferentiableOn 𝓘(ℂ, V) 𝓘(ℂ, V) c c.source) :
-    ContMDiffOn 𝓘(ℝ, V) 𝓘(ℝ, V) ∞ c c.source := by
-  have : IsManifold 𝓘(ℂ, V) 1 Y := IsManifold.of_le (n := ∞) (by simp)
-  have h : ContMDiffOn 𝓘(ℂ, V) 𝓘(ℂ, V) ∞ c c.source := hc.contMDiffOn c.open_source
-  exact h.restrictScalars ℝ
-
-theorem lsuD_symm_injective (c : OpenPartialHomeomorph Y V)
-    (hc : MDifferentiableOn 𝓘(ℂ, V) 𝓘(ℂ, V) c c.source)
-    (hc' : MDifferentiableOn 𝓘(ℂ, V) 𝓘(ℂ, V) c.symm c.target) {z : V} (hz : z ∈ c.target) :
-    Function.Injective (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) c.symm z) := by
-  have h : c.MDifferentiable 𝓘(ℝ, V) 𝓘(ℝ, V) :=
-    ⟨(lsuD_chart_smooth c hc).mdifferentiableOn (by simp),
-      (lsuD_symm_smooth c hc').mdifferentiableOn (by simp)⟩
-  exact h.symm.mfderiv_injective hz
-
-end LsuDCharts
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-
-/-- D1: the component area in a holomorphic chart. -/
-theorem lsu_area_chart (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    (c : OpenPartialHomeomorph (B.component j) ℂ)
-    (hc : letI := N.componentCharts j; MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c c.source)
-    (hc' : letI := N.componentCharts j; MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target) :
-    ContinuousOn (lsuBaseArea K j c) (c.target ∩ c.symm ⁻¹' (B.smoothComponent j : Set (B.component j))) ∧
-    (∀ z ∈ c.target ∩ c.symm ⁻¹' (B.smoothComponent j : Set (B.component j)), 0 < lsuBaseArea K j c z) ∧
-    ∀ U : Set ℂ, MeasurableSet U →
-      U ⊆ c.target ∩ c.symm ⁻¹' (B.smoothComponent j : Set (B.component j)) →
-      lsuAreaMeasure K j (c.symm '' U) = ∫⁻ z in U, ENNReal.ofReal (lsuBaseArea K j c z) := by
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let := N.componentReal j
-  let : MeasurableSpace (B.component j) := borel _
-  have : BorelSpace (B.component j) := ⟨rfl⟩
-  let : MeasurableSpace (B.smoothComponent j) := borel _
-  have : BorelSpace (B.smoothComponent j) := ⟨rfl⟩
-  have hW : IsOpen (c.target ∩ c.symm ⁻¹' (B.smoothComponent j : Set (B.component j))) :=
-    c.isOpen_inter_preimage_symm (B.smoothComponent j).isOpen
-  have hs := lsuD_symm_smooth c hc'
-  refine lsuD_open_chart (K.curvePair j) hW (g := c.symm) (hs.mono Set.inter_subset_left)
-    (fun z hz => hz.2) (c.symm.injOn.mono (by intro z hz; exact hz.1)) ?_ ?_
-  · intro z hz
-    have h1 : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm z :=
-      hc'.mdifferentiableAt (c.open_target.mem_nhds hz.1)
-    have h2 := smoothDensity_mfderiv_complex h1 (1 : ℂ)
-    rw [smul_eq_mul, mul_one] at h2
-    exact h2
-  · intro z hz h0
-    have h1 := lsuD_symm_injective c hc hc' hz.1
-    have h2 : (1 : ℂ) = 0 := h1 (h0.trans (map_zero (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) c.symm z)).symm)
-    exact one_ne_zero h2
-
-/-- D2 -/
-theorem lsu_area_compact (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    {s : Set (B.component j)} (hs : IsCompact s) (hsm : s ⊆ (B.smoothComponent j : Set (B.component j))) :
-    lsuAreaMeasure K j s < ⊤ := by
-  let := N.componentCharts j
-  let := N.componentComplex j
-  let : MeasurableSpace (B.component j) := borel _
-  have : BorelSpace (B.component j) := ⟨rfl⟩
-  let : MeasurableSpace (B.smoothComponent j) := borel _
-  have : BorelSpace (B.smoothComponent j) := ⟨rfl⟩
-  let g := (K.curvePair j).metric.toContinuousRiemannianMetric
-  let : RiemannianBundle (fun x : B.smoothComponent j => TangentSpace 𝓘(ℝ, ℂ) x) :=
-    ⟨g.toRiemannianMetric⟩
-  have := Bundle.instIsContinuousRiemannianBundle g
-  have hemb : MeasurableEmbedding (Subtype.val : B.smoothComponent j → B.component j) :=
-    (B.smoothComponent j).isOpen.isOpenEmbedding_subtypeVal.measurableEmbedding
-  have h1 : lsuAreaMeasure K j s = riemannianVolume 𝓘(ℝ, ℂ) (B.smoothComponent j)
-      ((Subtype.val : B.smoothComponent j → B.component j) ⁻¹' s) := hemb.map_apply _ _
-  rw [h1]
-  have h2 : IsCompact ((Subtype.val : B.smoothComponent j → B.component j) ⁻¹' s) := by
-    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff, Set.image_preimage_eq_inter_range,
-      Set.inter_eq_left.mpr]
-    · exact hs
-    · intro x hx
-      exact ⟨⟨x, hsm hx⟩, rfl⟩
-  have h3 : IsLocallyFiniteMeasure (riemannianVolume 𝓘(ℝ, ℂ) (B.smoothComponent j)) :=
-    TauCeti.isLocallyFiniteMeasure_riemannianVolume
-  have h4 : IsFiniteMeasureOnCompacts (riemannianVolume 𝓘(ℝ, ℂ) (B.smoothComponent j)) :=
-    isFiniteMeasureOnCompacts_of_isLocallyFiniteMeasure
-  exact h2.measure_lt_top
-
-/-- A map into a component is smooth as soon as it is smooth in the compactification. -/
-theorem lsuD_component_smooth (N : C.NormalTubes B) (j : Fin B.numComponents)
-    {g : ℂ → B.component j} {W : Set ℂ} (hW : IsOpen W)
-    (hg : letI := N.ambientCharts
-      ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ (Subtype.val ∘ g : ℂ → C.analyticSpace) W) :
-    letI := N.componentCharts j
-    ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ g W := by
-  let := N.ambientCharts
-  let := N.componentCharts j
-  have hgc : ContinuousOn g W :=
-    (Topology.IsInducing.subtypeVal.continuousOn_iff).mpr hg.continuousOn
-  intro z₀ hz₀
-  refine ContMDiffAt.contMDiffWithinAt ?_
-  set T := N.tube j
-  set φ := T.productChart (g z₀)
-  have hbase : ∀ᶠ z in nhds z₀, g z ∈ T.base (g z₀) :=
-    (hgc.continuousAt (hW.mem_nhds hz₀)).eventually
-      ((T.base (g z₀)).isOpen.mem_nhds (T.base_mem (g z₀)))
-  have hsrc : ∀ b ∈ T.base (g z₀), ((b, 0) : B.component j × ℂ) ∈ φ.source := by
-    intro b hb
-    rw [show φ.source = _ from T.source_eq (g z₀)]
-    exact ⟨hb, by simp⟩
-  have hinv : ∀ b ∈ T.base (g z₀), φ.symm (b : C.analyticSpace) = (b, 0) := by
-    intro b hb
-    rw [← T.zero_section (g z₀) b hb]
-    exact φ.left_inv (hsrc b hb)
-  have htar : ((g z₀ : B.component j) : C.analyticSpace) ∈ φ.target := by
-    rw [← T.zero_section (g z₀) (g z₀) (T.base_mem _)]
-    exact φ.map_source (hsrc _ (T.base_mem _))
-  have h1 : ContMDiffAt 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ φ.symm
-      ((Subtype.val ∘ g : ℂ → C.analyticSpace) z₀) :=
-    (T.smooth_product_inv (g z₀)).contMDiffAt (φ.open_target.mem_nhds htar)
-  have h2 := (h1.comp z₀ (hg.contMDiffAt (hW.mem_nhds hz₀))).fst
-  refine h2.congr_of_eventuallyEq ?_
-  filter_upwards [hbase] with z hz
-  simp only [Function.comp_apply]
-  rw [hinv _ hz]
-
-/-- The complex linearity and injectivity of the differential of a map into a component. -/
-theorem lsuD_component_deriv (N : C.NormalTubes B) (j : Fin B.numComponents)
-    {g : ℂ → B.component j} {W : Set ℂ} (hW : IsOpen W)
-    (hgS : ∀ z ∈ W, g z ∈ B.smoothComponent j)
-    {F : ℂ → C.analyticSpace} (hF : ∀ z ∈ W, ((g z : B.component j) : C.analyticSpace) = F z)
-    (hFh : letI := N.ambientCharts
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) F W)
-    (hFi : letI := N.ambientCharts
-      ∀ z ∈ W, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) F z)) :
-    letI := N.componentCharts j
-    ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ g W ∧
-    (∀ z ∈ W, lsuD_d g z Complex.I = Complex.I * lsuD_d g z 1) ∧
-    (∀ z ∈ W, lsuD_d g z 1 ≠ 0) := by
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let := N.componentCharts j
-  let := N.componentComplex j
-  have hFs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ F W := by
-    have h : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) ∞ F W := by
-      have : IsManifold 𝓘(ℂ, ℂ × ℂ) 1 C.analyticSpace := IsManifold.of_le (n := ⊤) (by simp)
-      exact hFh.contMDiffOn hW
-    exact h.restrictScalars ℝ
-  have hgs : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ g W :=
-    lsuD_component_smooth N j hW (hFs.congr hF)
-  have hval := N.component_holo j
-  have hvalR : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) ∞
-      (Subtype.val : B.component j → C.analyticSpace) := by
-    have h : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) ∞
-        (Subtype.val : B.component j → C.analyticSpace) := by
-      have : IsManifold 𝓘(ℂ, ℂ × ℂ) 1 C.analyticSpace := IsManifold.of_le (n := ⊤) (by simp)
-      have : IsManifold 𝓘(ℂ, ℂ) 1 (B.component j) := IsManifold.of_le (n := ⊤) (by simp)
-      exact hval.contMDiff
-    exact h.restrictScalars ℝ
-  have hchain : ∀ z ∈ W, ∀ v : ℂ,
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) (Subtype.val : B.component j → C.analyticSpace) (g z)
-        (lsuD_d g z v) : ℂ × ℂ) = mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) F z v := by
-    intro z hz v
-    have h1 : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ)
-        (Subtype.val : B.component j → C.analyticSpace) (g z) :=
-      hvalR.mdifferentiableAt (by simp)
-    have h2 : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) g z :=
-      (hgs.contMDiffAt (hW.mem_nhds hz)).mdifferentiableAt (by simp)
-    have h3 := mfderiv_comp z h1 h2
-    have h4 : ((Subtype.val : B.component j → C.analyticSpace) ∘ g) =ᶠ[nhds z] F :=
-      Filter.eventually_of_mem (hW.mem_nhds hz) hF
-    have h5 := h4.mfderiv_eq (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, ℂ × ℂ))
-    rw [h3] at h5
-    exact congrArg (fun T : ℂ →L[ℝ] (ℂ × ℂ) => T v) h5
-  have hinj : ∀ z ∈ W, Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) (Subtype.val : B.component j → C.analyticSpace) (g z)) := by
-    intro z hz
-    have h1 := poincareCurveDerivative N j ⟨g z, hgS z hz⟩
-    intro v w hvw
-    apply h1
-    exact (TauCeti.Manifold.mfderiv_comp_subtype_val_apply (U := B.smoothComponent j)
-      (J := 𝓘(ℝ, ℂ)) (I := 𝓘(ℝ, ℂ × ℂ)) (f := (Subtype.val : B.component j → C.analyticSpace))
-      (x := ⟨g z, hgS z hz⟩) v).trans (hvw.trans
-      (TauCeti.Manifold.mfderiv_comp_subtype_val_apply (U := B.smoothComponent j)
-      (J := 𝓘(ℝ, ℂ)) (I := 𝓘(ℝ, ℂ × ℂ)) (f := (Subtype.val : B.component j → C.analyticSpace))
-      (x := ⟨g z, hgS z hz⟩) w).symm)
-  refine ⟨hgs, fun z hz => ?_, fun z hz h0 => ?_⟩
-  · apply hinj z hz
-    have h1 := smoothDensity_mfderiv_complex (hval (g z)) (lsuD_d g z 1)
-    have h2 := smoothDensity_mfderiv_complex
-      ((hFh.mdifferentiableAt (hW.mem_nhds hz) : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) F z)) (1 : ℂ)
-    rw [smul_eq_mul, mul_one] at h2
-    refine (hchain z hz Complex.I).trans (h2.trans ?_)
-    refine Eq.trans ?_ h1.symm
-    exact congrArg (fun T : ℂ × ℂ => Complex.I • T) (hchain z hz 1).symm
-  · have h1 := hchain z hz 1
-    rw [h0] at h1
-    have h2 : (1 : ℂ) = 0 := hFi z hz (h1.symm.trans ((map_zero
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) (Subtype.val : B.component j → C.analyticSpace) (g z))).trans
-      (map_zero (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) F z)).symm))
-    exact one_ne_zero h2
-
-/-- The component density in terms of an extension of the parametrization to the plane. -/
-theorem lsuD_density_form (K : C.PoincareKahler P) (j : Fin B.numComponents) {R : ℝ}
-    (a : crossingPuncturedDisk R → B.smoothComponent j) (g : ℂ → B.component j)
-    (hg : ∀ w : crossingPuncturedDisk R, g w.1 = (a w).1) (z : ℂ)
-    (h : z ∈ crossingPuncturedDisk R) :
-    letI := N.componentCharts j
-    letI := N.componentReal j
-    letI := N.componentComplex j
-    crossingComponentDensity K j a z =
-      ENNReal.ofReal (poincareTwoFormValue (K.curvePair j).form (a ⟨z, h⟩)
-        (lsuD_d g z 1) (lsuD_d g z Complex.I) * ‖z‖ ^ 2) := by
-  let := N.componentCharts j
-  let := N.componentReal j
-  let := N.componentComplex j
-  have hd : ∀ v : ℂ, (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) a ⟨z, h⟩ v : ℂ) = lsuD_d g z v := by
-    intro v
-    have h1 := TauCeti.Manifold.mfderiv_subtype_val_comp_apply (U := B.smoothComponent j)
-      (J := 𝓘(ℝ, ℂ)) (I := 𝓘(ℝ, ℂ)) (f := a) (x := ⟨z, h⟩) v
-    have h2 := TauCeti.Manifold.mfderiv_comp_subtype_val_apply (U := crossingPuncturedDisk R)
-      (J := 𝓘(ℝ, ℂ)) (I := 𝓘(ℝ, ℂ)) (f := g) (x := ⟨z, h⟩) v
-    have h3 : (Subtype.val : B.smoothComponent j → B.component j) ∘ a =
-        g ∘ (Subtype.val : crossingPuncturedDisk R → ℂ) := funext fun w => (hg w).symm
-    rw [h3] at h1
-    exact h1.symm.trans h2
-  unfold crossingComponentDensity
-  rw [dite_eq_left h]
-  exact congrArg₂ (fun v w : ℂ => ENNReal.ofReal
-    (poincareTwoFormValue (K.curvePair j).form (a ⟨z, h⟩) v w * ‖z‖ ^ 2)) (hd 1) (hd Complex.I)
-
-/-- The component density in terms of an extension of the parametrization to the plane. -/
-theorem lsuD_density_restrict (K : C.PoincareKahler P) (j : Fin B.numComponents) {R R' : ℝ}
-    (hR : R' ≤ R)
-    (a : crossingPuncturedDisk R → B.smoothComponent j) (z : ℂ)
-    (h : z ∈ crossingPuncturedDisk R') :
-    crossingComponentDensity K j
-      (fun w : crossingPuncturedDisk R' => a ⟨w.1, w.2.1, w.2.2.trans_le hR⟩) z =
-      crossingComponentDensity K j a z := by
-  classical
-  have hz : z ∈ crossingPuncturedDisk R := ⟨h.1, h.2.trans_le hR⟩
-  let g : ℂ → B.component j := fun w =>
-    if h : w ∈ crossingPuncturedDisk R then (a ⟨w, h⟩).1 else (a ⟨z, hz⟩).1
-  have hg : ∀ w : crossingPuncturedDisk R, g w.1 = (a w).1 := fun w => dite_eq_left w.2
-  have hg' : ∀ w : crossingPuncturedDisk R', g w.1 =
-      ((fun w : crossingPuncturedDisk R' => a ⟨w.1, w.2.1, w.2.2.trans_le hR⟩) w).1 := fun w =>
-    hg ⟨w.1, w.2.1, w.2.2.trans_le hR⟩
-  rw [lsuD_density_form K j _ g hg' z h, lsuD_density_form K j a g hg z hz]
-
-theorem lsuD_axis_core (K : C.PoincareKahler P) (j : Fin B.numComponents) {R : ℝ}
-    (a : crossingPuncturedDisk R → B.smoothComponent j) {F : ℂ → C.analyticSpace}
-    (ha : ∀ z : crossingPuncturedDisk R, B.smoothComponentInclusion j (a z) = F z.1)
-    (hFh : letI := N.ambientCharts
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) F (crossingPuncturedDisk R))
-    (hFi : letI := N.ambientCharts
-      ∀ z ∈ crossingPuncturedDisk R, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) F z))
-    (hFinj : Set.InjOn F (crossingPuncturedDisk R)) :
-    Measurable (crossingComponentDensity K j a) ∧
-    ∀ V : Set ℂ, MeasurableSet V → V ⊆ (crossingPuncturedDisk R : Set ℂ) →
-      ∫⁻ z in V, crossingComponentDensity K j a z ∂crossingLogPolarMeasure =
-        lsuAreaMeasure K j {x | ∃ z ∈ V, x.1 = F z} := by
-  classical
-  let := N.ambientCharts
-  let := N.ambientComplex
-  let := N.componentCharts j
-  let := N.componentReal j
-  let := N.componentComplex j
-  let : MeasurableSpace (B.component j) := borel _
-  have : BorelSpace (B.component j) := ⟨rfl⟩
-  let : MeasurableSpace (B.smoothComponent j) := borel _
-  have : BorelSpace (B.smoothComponent j) := ⟨rfl⟩
-  obtain ⟨p, hp⟩ := (B.component_connected j).nonempty
-  set W : Set ℂ := (crossingPuncturedDisk R : Set ℂ) with hWdef
-  have hW : IsOpen W := (crossingPuncturedDisk R).isOpen
-  let g : ℂ → B.component j := fun w =>
-    if h : w ∈ crossingPuncturedDisk R then (a ⟨w, h⟩).1 else ⟨p, hp⟩
-  have hg : ∀ w : crossingPuncturedDisk R, g w.1 = (a w).1 := fun w => dite_eq_left w.2
-  have hgS : ∀ z ∈ W, g z ∈ B.smoothComponent j := fun z hz => by
-    rw [hg ⟨z, hz⟩]
-    exact (a ⟨z, hz⟩).2
-  have hF : ∀ z ∈ W, ((g z : B.component j) : C.analyticSpace) = F z := fun z hz => by
-    rw [hg ⟨z, hz⟩]
-    exact ha ⟨z, hz⟩
-  obtain ⟨hgs, hJ, hne⟩ := lsuD_component_deriv N j hW hgS hF hFh hFi
-  have hinj : Set.InjOn g W := fun z hz w hw hzw => hFinj hz hw (by
-    rw [← hF z hz, ← hF w hw, hzw])
-  obtain ⟨hcont, hpos, harea⟩ := lsuD_open_chart (K.curvePair j) hW hgs hgS hinj hJ hne
-  have hden : ∀ z ∈ W, crossingComponentDensity K j a z =
-      ENNReal.ofReal (lsuD_area (K.curvePair j) g z * ‖z‖ ^ 2) := by
-    intro z hz
-    rw [lsuD_density_form K j a g hg z hz, hJ z hz]
-    have h1 : lsuD_area (K.curvePair j) g z =
-        (K.curvePair j).metric.inner (a ⟨z, hz⟩) (lsuD_d g z 1) (lsuD_d g z 1) := by
-      unfold lsuD_area
-      rw [dite_eq_left (hgS z hz)]
-      exact congrArg (fun x : B.smoothComponent j =>
-        ((K.curvePair j).metric.inner x (lsuD_d g z 1) (lsuD_d g z 1) : ℝ))
-        (Subtype.ext (hg ⟨z, hz⟩))
-    have h2 := (K.curvePair j).metric_eq (a ⟨z, hz⟩) (lsuD_d g z 1) (lsuD_d g z 1)
-    rw [h1]
-    exact congrArg (fun t : ℝ => ENNReal.ofReal (t * ‖z‖ ^ 2)) h2.symm
-  have hzero : ∀ z ∉ W, crossingComponentDensity K j a z = 0 := fun z hz => dite_eq_right hz
-  have hmeas : Measurable (crossingComponentDensity K j a) := by
-    have h1 : crossingComponentDensity K j a = W.piecewise
-        (fun z => ENNReal.ofReal (lsuD_area (K.curvePair j) g z * ‖z‖ ^ 2)) (fun _ => 0) := by
-      funext z
-      by_cases hz : z ∈ W
-      · rw [Set.piecewise_eq_of_mem _ _ _ hz, hden z hz]
-      · rw [Set.piecewise_eq_of_notMem _ _ _ hz, hzero z hz]
-    rw [h1]
-    refine ContinuousOn.measurable_piecewise ?_ continuousOn_const hW.measurableSet
-    exact ENNReal.continuous_ofReal.comp_continuousOn
-      (hcont.mul (continuous_norm.pow 2).continuousOn)
-  refine ⟨hmeas, fun V hV hVW => ?_⟩
-  have himg : {x : B.component j | ∃ z ∈ V, x.1 = F z} = g '' V := by
-    ext x
-    constructor
-    · rintro ⟨z, hz, hx⟩
-      exact ⟨z, hz, Subtype.ext ((hF z (hVW hz)).trans hx.symm)⟩
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨z, hz, hF z (hVW hz)⟩
-  rw [himg]
-  refine Eq.trans ?_ (harea V hV hVW).symm
-  unfold crossingLogPolarMeasure
-  rw [setLIntegral_withDensity_eq_setLIntegral_mul _ (by fun_prop) hmeas hV]
-  refine setLIntegral_congr_fun hV fun z hz => ?_
-  have hz0 : (0 : ℝ) < ‖z‖ := (hVW hz).1
-  simp only [Pi.mul_apply]
-  rw [hden z (hVW hz), ← ENNReal.ofReal_mul (by positivity)]
-  congr 1
-  field_simp
-
-theorem lsuD_axis_linear (K : C.PoincareKahler P) (j : Fin B.numComponents) (b : B.crossings) {R : ℝ}
-    (a : crossingPuncturedDisk R → B.smoothComponent j) (L : ℂ →L[ℂ] ℂ × ℂ)
-    (hL : Function.Injective L)
-    (hLt : letI := N.ambientCharts
-      ∀ z ∈ crossingPuncturedDisk R, L z ∈ (N.crossingChart b).chart.target)
-    (ha : letI := N.ambientCharts
-      ∀ z : crossingPuncturedDisk R,
-        B.smoothComponentInclusion j (a z) = (N.crossingChart b).chart.symm (L z.1)) :
-    letI := N.ambientCharts
-    Measurable (crossingComponentDensity K j a) ∧
-    ∀ V : Set ℂ, MeasurableSet V → V ⊆ (crossingPuncturedDisk R : Set ℂ) →
-      ∫⁻ z in V, crossingComponentDensity K j a z ∂crossingLogPolarMeasure =
-        lsuAreaMeasure K j {x | ∃ z ∈ V, x.1 = (N.crossingChart b).chart.symm (L z)} := by
-  let := N.ambientCharts
-  let := N.ambientComplex
-  set c := (N.crossingChart b).chart with hcdef
-  have hc := (N.crossingChart b).holo
-  have hc' := (N.crossingChart b).holo_inv
-  have hLh : MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) L := L.mdifferentiable
-  have hLR : MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) L := (L.restrictScalars ℝ).mdifferentiable
-  refine lsuD_axis_core K j a (F := fun z => c.symm (L z)) ha ?_ ?_ ?_
-  · exact hc'.comp (hLh.mdifferentiableOn) hLt
-  · intro z hz
-    have h1 : MDifferentiableAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) c.symm (L z) :=
-      ((lsuD_symm_smooth c hc').contMDiffAt (c.open_target.mem_nhds (hLt z hz))).mdifferentiableAt
-        (by simp)
-    have h2 := mfderiv_comp z h1 (hLR z)
-    have h3 := lsuD_symm_injective c hc hc' (hLt z hz)
-    have h4 : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) L z) = L.restrictScalars ℝ := by
-      rw [mfderiv_eq_fderiv]
-      exact (L.restrictScalars ℝ).fderiv
-    have h5 : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) (fun z => c.symm (L z)) z = _ := h2
-    rw [h5]
-    intro v w hvw
-    have h6 := h3 hvw
-    rw [h4] at h6
-    exact hL h6
-  · intro z hz w hw hzw
-    exact hL (c.symm.injOn (hLt z hz) (hLt w hw) hzw)
-
-/-- D3 -/
-theorem lsu_axis_density (K : C.PoincareKahler P) {b : B.crossings} {R : ℝ}
-    (A : CrossingAxisParametrizations N b R) :
-    Measurable (A.density₁ K) ∧ Measurable (A.density₂ K) ∧
-    ∀ V : Set ℂ, MeasurableSet V → V ⊆ (crossingPuncturedDisk R : Set ℂ) →
-      ∫⁻ z in V, A.density₁ K z ∂crossingLogPolarMeasure = lsuAreaMeasure K A.j.1 (lsuAxis₁ N b A.j.1 V) ∧
-      ∫⁻ z in V, A.density₂ K z ∂crossingLogPolarMeasure = lsuAreaMeasure K A.i.1 (lsuAxis₂ N b A.i.1 V) := by
-  let := N.ambientCharts
-  have h1 := lsuD_axis_linear K A.j.1 b A.first (ContinuousLinearMap.inl ℂ ℂ ℂ)
-    (fun v w h => congrArg Prod.fst h) (by
-      intro z hz
-      rw [(N.crossingChart b).target_eq]
-      exact ⟨by simpa using hz.2.trans_le A.radius_first,
-        by simpa using (N.crossingChart b).secondRadius_pos⟩) A.first_eq
-  have h2 := lsuD_axis_linear K A.i.1 b A.second (ContinuousLinearMap.inr ℂ ℂ ℂ)
-    (fun v w h => congrArg Prod.snd h) (by
-      intro z hz
-      rw [(N.crossingChart b).target_eq]
-      exact ⟨by simpa using (N.crossingChart b).firstRadius_pos,
-        by simpa using hz.2.trans_le A.radius_second⟩) A.second_eq
-  exact ⟨h1.1, h2.1, fun V hV hVW => ⟨h1.2 V hV hVW, h2.2 V hV hVW⟩⟩
-
-/-- The part of an axis away from the crossing has finite area. -/
-theorem lsuD_axis_area_finite (K : C.PoincareKahler P) (j : Fin B.numComponents) (b : B.crossings)
-    (L : ℂ → ℂ × ℂ) (hLn : ∀ z, ‖z‖ ≤ ‖L z‖) {r : ℝ} (hr : 0 < r) {V : Set ℂ}
-    (hV : ∀ z ∈ V, r < ‖z‖)
-    (hLt : letI := N.ambientCharts
-      ∀ z ∈ V, L z ∈ (N.crossingChart b).chart.target) :
-    letI := N.ambientCharts
-    lsuAreaMeasure K j {x | ∃ z ∈ V, x.1 = (N.crossingChart b).chart.symm (L z)} < ⊤ := by
-  let := N.ambientCharts
-  set c := (N.crossingChart b).chart with hcdef
-  set T : Set (B.component j) := {x | ∃ z ∈ V, x.1 = c.symm (L z)} with hT
-  have hcomp : CompactSpace (B.component j) :=
-    isCompact_iff_compactSpace.mp (B.component_closed j).isCompact
-  have hcl : IsCompact (closure T) := isClosed_closure.isCompact
-  refine lt_of_le_of_lt (measure_mono subset_closure) (lsu_area_compact K j hcl ?_)
-  intro x hx
-  by_contra hxs
-  have hxs' : ∃ l : Fin B.numComponents, l ≠ j ∧ x.1 ∈ B.component l := by
-    by_contra hno
-    push Not at hno
-    apply hxs
-    intro hmem
-    obtain ⟨l, hl⟩ := Set.mem_iUnion.mp hmem
-    exact hno l.1 l.2 hl
-  obtain ⟨l, hlj, hxl⟩ := hxs'
-  let p : B.crossings := ⟨x.1, l, j, hlj, hxl, x.2⟩
-  have hO : ∃ O : Set C.analyticSpace, IsOpen O ∧ x.1 ∈ O ∧ ∀ z ∈ V, c.symm (L z) ∉ O := by
-    by_cases hpb : p = b
-    · have hxb : x.1 = b.1 := congrArg Subtype.val hpb
-      refine ⟨c.source ∩ c ⁻¹' Metric.ball 0 r, c.isOpen_inter_preimage Metric.isOpen_ball, ?_, ?_⟩
-      · rw [hxb]
-        refine ⟨(N.crossingChart b).center_mem, ?_⟩
-        rw [Set.mem_preimage, show c b.1 = 0 from (N.crossingChart b).center_eq]
-        exact Metric.mem_ball_self hr
-      · intro z hz hzO
-        have h1 : c (c.symm (L z)) ∈ Metric.ball (0 : ℂ × ℂ) r := hzO.2
-        rw [c.right_inv (hLt z hz), mem_ball_zero_iff] at h1
-        exact absurd h1 (not_lt.mpr ((hV z hz).le.trans (hLn z)))
-    · refine ⟨(N.crossingChart p).chart.source, (N.crossingChart p).chart.open_source,
-        (N.crossingChart p).center_mem, ?_⟩
-      intro z hz hzO
-      exact Set.disjoint_left.mp (N.crossing_disjoint p b hpb) hzO (c.map_target (hLt z hz))
-  obtain ⟨O, hOo, hxO, hOV⟩ := hO
-  obtain ⟨y, hyO, z, hz, hyz⟩ := mem_closure_iff.mp hx (Subtype.val ⁻¹' O)
-    (hOo.preimage continuous_subtype_val) hxO
-  exact hOV z hz (hyz ▸ hyO)
-
-theorem lsuD_circleEnergy_nonneg {Y : Type*} [MetricSpace Y] (g : Y ≃ᵢ Y) : 0 ≤ circleEnergy g := by
-  unfold circleEnergy
-  positivity
-
-/-- The lower bound for one wing. -/
-theorem lsuD_wing {e l : ℝ} (he : 0 ≤ e) (hl : 0 ≤ l) {X Z m : ℝ≥0∞}
-    (hm : (ENNReal.ofReal e * (X * (ENNReal.ofReal (2 * Real.pi) * ENNReal.ofReal l)) + Z) /
-      ENNReal.ofReal (2 * Real.pi) ≤ m) (hmt : m ≠ ⊤) :
-    e * X.toReal * l ≤ m.toReal := by
-  have hT0 : ENNReal.ofReal (2 * Real.pi) ≠ 0 := by
-    rw [Ne, ENNReal.ofReal_eq_zero, not_le]
-    positivity
-  have h1 : ENNReal.ofReal e * X * ENNReal.ofReal l ≤ m := by
-    refine le_trans ?_ hm
-    rw [← ENNReal.mul_div_cancel_right (a := ENNReal.ofReal e * X * ENNReal.ofReal l) hT0
-      ENNReal.ofReal_ne_top]
-    refine ENNReal.div_le_div_right (le_trans (le_of_eq ?_) le_self_add) _
-    ring
-  have h2 := ENNReal.toReal_mono hmt h1
-  rwa [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal he,
-    ENNReal.toReal_ofReal hl] at h2
-
-theorem lsuD_axis₁_finite (K : C.PoincareKahler P) {b : B.crossings} {R : ℝ}
-    (A : CrossingAxisParametrizations N b R) {r : ℝ} (hr : 0 < r) {V : Set ℂ}
-    (hV : ∀ z ∈ V, r < ‖z‖ ∧ ‖z‖ < R) :
-    lsuAreaMeasure K A.j.1 (lsuAxis₁ N b A.j.1 V) < ⊤ := by
-  let := N.ambientCharts
-  refine lsuD_axis_area_finite K A.j.1 b (fun z => (z, 0)) (fun z => by simp) hr
-    (fun z hz => (hV z hz).1) ?_
-  intro z hz
-  rw [(N.crossingChart b).target_eq]
-  exact ⟨by simpa using (hV z hz).2.trans_le A.radius_first,
-    by simpa using (N.crossingChart b).secondRadius_pos⟩
-
-theorem lsuD_axis₂_finite (K : C.PoincareKahler P) {b : B.crossings} {R : ℝ}
-    (A : CrossingAxisParametrizations N b R) {r : ℝ} (hr : 0 < r) {V : Set ℂ}
-    (hV : ∀ z ∈ V, r < ‖z‖ ∧ ‖z‖ < R) :
-    lsuAreaMeasure K A.i.1 (lsuAxis₂ N b A.i.1 V) < ⊤ := by
-  let := N.ambientCharts
-  refine lsuD_axis_area_finite K A.i.1 b (fun z => (0, z)) (fun z => by simp) hr
-    (fun z hz => (hV z hz).1) ?_
-  intro z hz
-  rw [(N.crossingChart b).target_eq]
-  exact ⟨by simpa using (N.crossingChart b).firstRadius_pos,
-    by simpa using (hV z hz).2.trans_le A.radius_second⟩
-
-theorem lsuD_shell_measurable (R r₁ r₂ : ℝ) : MeasurableSet (crossingShell R r₁ r₂) :=
-  ((lsuD_complexAnnulus_measurable _ _).prod (lsuD_complexAnnulus_measurable _ _)).diff
-    ((lsuD_complexAnnulus_measurable _ _).prod (lsuD_complexAnnulus_measurable _ _))
-
-/-- The model measures for the two radii agree on the smaller bidisk. -/
-theorem lsuD_model_restrict (K : C.PoincareKahler P) {b : B.crossings} {R R' : ℝ}
-    (A : CrossingAxisParametrizations N b R) (h₀ : 0 < R') (hRR' : R' ≤ R)
-    {Y : Type*} [MetricSpace Y] (gi gj : Y ≃ᵢ Y) {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) :
-    A.modelMeasure K gi gj (crossingShell R' r₁ r₂) =
-      (lsuRestrictAxis A h₀ hRR').modelMeasure K gi gj (crossingShell R' r₁ r₂) := by
-  unfold CrossingAxisParametrizations.modelMeasure
-  rw [crossingModelMeasure_eq _ _ _ _ _ (lsuD_shell_measurable R' r₁ r₂),
-    crossingModelMeasure_eq _ _ _ _ _ (lsuD_shell_measurable R' r₁ r₂)]
-  refine setLIntegral_congr_fun (lsuD_shell_measurable R' r₁ r₂) fun z hz => ?_
-  have hz1 : z.1 ∈ crossingPuncturedDisk R' := ⟨hr₁.trans hz.1.1.1, hz.1.1.2⟩
-  have hz2 : z.2 ∈ crossingPuncturedDisk R' := ⟨hr₁.trans hz.1.2.1, hz.1.2.2⟩
-  have h1 : (lsuRestrictAxis A h₀ hRR').density₁ K z.1 = A.density₁ K z.1 :=
-    lsuD_density_restrict K A.j.1 hRR' A.first z.1 hz1
-  have h2 : (lsuRestrictAxis A h₀ hRR').density₂ K z.2 = A.density₂ K z.2 :=
-    lsuD_density_restrict K A.i.1 hRR' A.second z.2 hz2
-  simp only [h1, h2]
-
-/-- D6: lower bound and finiteness of the crossing model measure of a shell, compared with a smaller radius `R'`. -/
-theorem lsu_crossing_model_lower (K : C.PoincareKahler P) {b : B.crossings} {R R' : ℝ}
-    (A : CrossingAxisParametrizations N b R) (h₀ : 0 < R') (hRR' : R' ≤ R)
-    (hR' : letI := N.ambientCharts
-      R' < (N.crossingChart b).firstRadius ∧ R' < (N.crossingChart b).secondRadius)
-    {Y : Type*} [MetricSpace Y] (gi gj : Y ≃ᵢ Y) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ R' →
-      A.modelMeasure K gi gj (crossingShell R r₁ r₂) < ⊤ ∧
-      (circleEnergy gj *
-          ((lsuAreaMeasure K A.j.1 (lsuAxis₁ N b A.j.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < R})).toReal +
-            (lsuAreaMeasure K A.j.1 (lsuAxis₁ N b A.j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal) +
-        circleEnergy gi *
-          ((lsuAreaMeasure K A.i.1 (lsuAxis₂ N b A.i.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < R})).toReal +
-            (lsuAreaMeasure K A.i.1 (lsuAxis₂ N b A.i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal)) *
-          (diskLogRadius r₁ - diskLogRadius r₂) - L ≤
-        (A.modelMeasure K gi gj (crossingShell R r₁ r₂)).toReal := by
-  obtain ⟨L, hL⟩ := crossingShellModelAsymptotic K (lsuRestrictAxis A h₀ hRR') gi gj hR'
-  refine ⟨max L 0, le_max_right _ _, fun r₁ r₂ hr₁ hr₁₂ hr₂ => ?_⟩
-  obtain ⟨hm₁, hm₂, hdens⟩ := lsu_axis_density K A
-  obtain ⟨-, -, hdens'⟩ := lsu_axis_density K (lsuRestrictAxis A h₀ hRR')
-  have hr₂0 : 0 < r₂ := hr₁.trans hr₁₂
-  have hr₁R : r₁ < R := hr₁₂.trans_le (hr₂.trans hRR')
-  set W : Set ℂ := {z | R' ≤ ‖z‖ ∧ ‖z‖ < R} with hW
-  have hWm : MeasurableSet W :=
-    (measurableSet_le measurable_const measurable_norm).inter
-      (measurableSet_lt measurable_norm measurable_const)
-  have hWsub : W ⊆ (crossingPuncturedDisk R : Set ℂ) := fun z hz => ⟨h₀.trans_le hz.1, hz.2⟩
-  have hann := lsuD_complexAnnulus_measurable r₁ r₂
-  have hannR := lsuD_complexAnnulus_measurable r₁ R
-  have hannRsub : complexAnnulus r₁ R ⊆ (crossingPuncturedDisk R : Set ℂ) :=
-    fun z hz => ⟨hr₁.trans hz.1, hz.2⟩
-  -- finiteness
-  have hfin : A.modelMeasure K gi gj (crossingShell R r₁ r₂) < ⊤ := by
-    refine lt_of_le_of_lt (measure_mono Set.sdiff_subset) ?_
-    change crossingModelMeasure gi gj (A.density₁ K) (A.density₂ K)
-      (complexAnnulus r₁ R ×ˢ complexAnnulus r₁ R) < ⊤
-    rw [lsuD_model_rect gi gj hm₁ hm₂ hannR hannR, (hdens _ hannR hannRsub).1,
-      (hdens _ hannR hannRsub).2, lsuD_logPolar_annulus hr₁ hr₁R]
-    have h1 := (lsuD_axis₁_finite K A hr₁ (V := complexAnnulus r₁ R) (fun z hz => hz)).ne
-    have h2 := (lsuD_axis₂_finite K A hr₁ (V := complexAnnulus r₁ R) (fun z hz => hz)).ne
-    refine ENNReal.div_lt_top (ENNReal.add_ne_top.mpr ⟨?_, ?_⟩) ?_
-    · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.mul_ne_top h1
-        (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top))
-    · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.mul_ne_top
-        (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top) h2)
-    · rw [Ne, ENNReal.ofReal_eq_zero, not_le]
-      positivity
-  refine ⟨hfin, ?_⟩
-  -- the disjoint pieces
-  have hU₁m : MeasurableSet (W ×ˢ complexAnnulus r₁ r₂) := hWm.prod hann
-  have hU₂m : MeasurableSet (complexAnnulus r₁ r₂ ×ˢ W) := hann.prod hWm
-  have hd₁₂ : Disjoint (W ×ˢ complexAnnulus r₁ r₂) (complexAnnulus r₁ r₂ ×ˢ W) := by
-    rw [Set.disjoint_left]
-    intro z hz hz'
-    have h1 : R' ≤ ‖z.1‖ := hz.1.1
-    have h2 : ‖z.1‖ < r₂ := hz'.1.2
-    linarith
-  have hd : Disjoint (crossingShell R' r₁ r₂)
-      ((W ×ˢ complexAnnulus r₁ r₂) ∪ (complexAnnulus r₁ r₂ ×ˢ W)) := by
-    rw [Set.disjoint_left]
-    intro z hz hz'
-    have h1 : ‖z.1‖ < R' := hz.1.1.2
-    have h2 : ‖z.2‖ < R' := hz.1.2.2
-    rcases hz' with hz' | hz'
-    · have h3 : R' ≤ ‖z.1‖ := hz'.1.1
-      linarith
-    · have h3 : R' ≤ ‖z.2‖ := hz'.2.1
-      linarith
-  have hsub : crossingShell R' r₁ r₂ ∪
-      ((W ×ˢ complexAnnulus r₁ r₂) ∪ (complexAnnulus r₁ r₂ ×ˢ W)) ⊆ crossingShell R r₁ r₂ := by
-    rintro z (hz | hz | hz)
-    · refine ⟨⟨⟨hz.1.1.1, hz.1.1.2.trans_le hRR'⟩, ⟨hz.1.2.1, hz.1.2.2.trans_le hRR'⟩⟩, ?_⟩
-      intro h
-      exact hz.2 ⟨⟨h.1.1, hz.1.1.2⟩, ⟨h.2.1, hz.1.2.2⟩⟩
-    · have h1 : R' ≤ ‖z.1‖ := hz.1.1
-      have h2 : ‖z.1‖ < R := hz.1.2
-      have h3 : r₁ < ‖z.2‖ := hz.2.1
-      have h4 : ‖z.2‖ < r₂ := hz.2.2
-      refine ⟨⟨⟨by linarith, h2⟩, ⟨h3, by linarith⟩⟩, fun h => ?_⟩
-      have h5 : r₂ < ‖z.2‖ := h.2.1
-      linarith
-    · have h1 : R' ≤ ‖z.2‖ := hz.2.1
-      have h2 : ‖z.2‖ < R := hz.2.2
-      have h3 : r₁ < ‖z.1‖ := hz.1.1
-      have h4 : ‖z.1‖ < r₂ := hz.1.2
-      refine ⟨⟨⟨h3, by linarith⟩, ⟨by linarith, h2⟩⟩, fun h => ?_⟩
-      have h5 : r₂ < ‖z.1‖ := h.1.1
-      linarith
-  have hsum := measure_mono (μ := A.modelMeasure K gi gj) hsub
-  rw [measure_union hd (hU₁m.union hU₂m), measure_union hd₁₂ hU₂m] at hsum
-  have hf₀ : A.modelMeasure K gi gj (crossingShell R' r₁ r₂) ≠ ⊤ :=
-    ne_top_of_le_ne_top hfin.ne (le_trans le_self_add hsum)
-  have hf₁ : A.modelMeasure K gi gj (W ×ˢ complexAnnulus r₁ r₂) ≠ ⊤ :=
-    ne_top_of_le_ne_top hfin.ne (le_trans (le_trans le_self_add le_add_self) hsum)
-  have hf₂ : A.modelMeasure K gi gj (complexAnnulus r₁ r₂ ×ˢ W) ≠ ⊤ :=
-    ne_top_of_le_ne_top hfin.ne (le_trans (le_trans le_add_self le_add_self) hsum)
-  have hreal := ENNReal.toReal_mono hfin.ne hsum
-  rw [ENNReal.toReal_add hf₀ (ENNReal.add_ne_top.mpr ⟨hf₁, hf₂⟩), ENNReal.toReal_add hf₁ hf₂] at hreal
-  have hl : 0 ≤ Real.log r₂ - Real.log r₁ := sub_nonneg.mpr (Real.log_le_log hr₁ hr₁₂.le)
-  -- the wings
-  have hw₁ := lsuD_wing (lsuD_circleEnergy_nonneg gj) hl
-    (X := lsuAreaMeasure K A.j.1 (lsuAxis₁ N b A.j.1 W))
-    (Z := ENNReal.ofReal (circleEnergy gi) *
-          (crossingLogPolarMeasure W * ∫⁻ z in complexAnnulus r₁ r₂, A.density₂ K z
-            ∂crossingLogPolarMeasure))
-    (m := A.modelMeasure K gi gj (W ×ˢ complexAnnulus r₁ r₂)) (by
-      unfold CrossingAxisParametrizations.modelMeasure
-      rw [lsuD_model_rect gi gj hm₁ hm₂ hWm hann, (hdens _ hWm hWsub).1,
-        lsuD_logPolar_annulus hr₁ hr₁₂]) hf₁
-  have hw₂ := lsuD_wing (lsuD_circleEnergy_nonneg gi) hl
-    (X := lsuAreaMeasure K A.i.1 (lsuAxis₂ N b A.i.1 W))
-    (Z := ENNReal.ofReal (circleEnergy gj) *
-          ((∫⁻ z in complexAnnulus r₁ r₂, A.density₁ K z
-            ∂crossingLogPolarMeasure) * crossingLogPolarMeasure W))
-    (m := A.modelMeasure K gi gj (complexAnnulus r₁ r₂ ×ˢ W)) (by
-      unfold CrossingAxisParametrizations.modelMeasure
-      rw [lsuD_model_rect gi gj hm₁ hm₂ hann hWm, (hdens _ hWm hWsub).2,
-        lsuD_logPolar_annulus hr₁ hr₁₂, add_comm (ENNReal.ofReal (circleEnergy gj) * _),
-        mul_comm (ENNReal.ofReal (2 * Real.pi) * _)]) hf₂
-  -- the inner shell
-  have hin := (abs_le.mp (hL r₁ r₂ hr₁ hr₁₂ hr₂)).1
-  rw [← lsuD_model_restrict K A h₀ hRR' gi gj hr₁] at hin
-  have ha₁ : (lsuRestrictAxis A h₀ hRR').area₁ K =
-      lsuAreaMeasure K A.j.1 (lsuAxis₁ N b A.j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'}) :=
-    (hdens' _ (crossingPuncturedDisk R').isOpen.measurableSet subset_rfl).1
-  have ha₂ : (lsuRestrictAxis A h₀ hRR').area₂ K =
-      lsuAreaMeasure K A.i.1 (lsuAxis₂ N b A.i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'}) :=
-    (hdens' _ (crossingPuncturedDisk R').isOpen.measurableSet subset_rfl).2
-  rw [ha₁, ha₂] at hin
-  have hlog : diskLogRadius r₁ - diskLogRadius r₂ = Real.log r₂ - Real.log r₁ := by
-    unfold diskLogRadius
-    rw [one_div, one_div, Real.log_inv, Real.log_inv]
-    ring
-  rw [hlog]
-  have hLmax := le_max_left L 0
-  linarith
-
-end PartD
-
-section PartE
-set_option linter.style.haveILetI false
-
-section Tube
-variable {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A] {D : Set A} [ChartedSpace ℂ D]
-
-/-- `y` lies in the unit tube over `b` at radius `t`. -/
-def lsuE_at (T : UnitaryNormalTube D) (y : A) (b : D) (t : ℝ) : Prop :=
-  ∃ (a : D) (w : ℂ), b ∈ T.base a ∧ ‖w‖ < 1 ∧ ‖w‖ = t ∧ y = T.productChart a (b, w)
-
-theorem lsuE_at_of_target (T : UnitaryNormalTube D) {y : A} {a : D} (hy : y ∈ (T.productChart a).target) :
-    lsuE_at T y ((T.productChart a).symm y).1 ‖((T.productChart a).symm y).2‖ := by
-  have h := (T.productChart a).map_target hy
-  rw [T.source_eq] at h
-  exact ⟨a, ((T.productChart a).symm y).2, h.1, by simpa using h.2, rfl,
-    ((T.productChart a).right_inv hy).symm⟩
-
-theorem lsuE_at_target (T : UnitaryNormalTube D) {y : A} {b : D} {t : ℝ} (h : lsuE_at T y b t) {a : D}
-    (ha : b ∈ T.base a) : y ∈ (T.productChart a).target ∧ ((T.productChart a).symm y).1 = b ∧
-      ‖((T.productChart a).symm y).2‖ = t := by
-  obtain ⟨a', w, hb, hw, rfl, rfl⟩ := h
-  have hs : (b, w) ∈ (T.productChart a').source := by
-    rw [T.source_eq]; exact ⟨hb, by simpa using hw⟩
-  have ht := (T.productChart a').map_source hs
-  have ht' := ht
-  rw [T.target_eq] at ht'
-  obtain ⟨r, hr, hr'⟩ := ht'
-  have hp := T.projection_eq a' r (hr ▸ ht)
-  rw [hr, (T.productChart a').left_inv hs] at hp
-  have hya : T.productChart a' (b, w) ∈ (T.productChart a).target := by
-    rw [T.target_eq]; exact ⟨r, hr, by rw [← hp]; exact ha⟩
-  have hq := T.projection_eq a r (hr ▸ hya)
-  rw [hr, ← hp] at hq
-  refine ⟨hya, hq, ?_⟩
-  have htr := T.transition a' a b hb ha w hw
-  rw [htr]
-  have h1 := T.normSq_frame a ⟨b, ha⟩ ((T.frame a ⟨b, ha⟩).symm (T.frame a' ⟨b, hb⟩ w))
-  rw [LinearEquiv.apply_symm_apply, T.normSq_frame a' ⟨b, hb⟩ w] at h1
-  exact ((sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h1).symm
-
-theorem lsuE_at_unique (T : UnitaryNormalTube D) {y : A} {b b' : D} {t t' : ℝ} (h : lsuE_at T y b t)
-    (h' : lsuE_at T y b' t') : b = b' ∧ t = t' := by
-  obtain ⟨a', w, hb, hw, rfl, rfl⟩ := id h'
-  have h1 := lsuE_at_target T h (T.base_mem b)
-  have h2 := lsuE_at_target T h' (T.base_mem b')
-  have ht' := h2.1
-  rw [T.target_eq] at ht'
-  obtain ⟨r, hr, -⟩ := ht'
-  have p1 := T.projection_eq b r (hr ▸ h1.1)
-  have p2 := T.projection_eq b' r (hr ▸ h2.1)
-  rw [hr, h1.2.1] at p1
-  rw [hr, h2.2.1] at p2
-  have hbb : b = b' := p1.trans p2.symm
-  subst hbb
-  exact ⟨rfl, h1.2.2.symm.trans h2.2.2⟩
-
-theorem lsuE_at_self (T : UnitaryNormalTube D) {y : A} {b : D} {t : ℝ} :
-    lsuE_at T y b t ↔ ∃ w : ℂ, ‖w‖ < 1 ∧ ‖w‖ = t ∧ y = T.productChart b (b, w) := by
-  constructor
-  · intro h
-    have h1 := lsuE_at_target T h (T.base_mem b)
-    refine ⟨((T.productChart b).symm y).2, ?_, h1.2.2, ?_⟩
-    · obtain ⟨a', w, hb, hw, hw', -⟩ := h
-      rw [h1.2.2, ← hw']; exact hw
-    · exact ((T.productChart b).right_inv h1.1).symm.trans
-        (congrArg (T.productChart b) (Prod.ext h1.2.1 rfl))
-  · rintro ⟨w, hw, hw', h⟩
-    exact ⟨b, w, T.base_mem b, hw, hw', h⟩
-
-theorem lsuE_at_region (T : UnitaryNormalTube D) {y : A} {b : D} {t : ℝ} (h : lsuE_at T y b t) :
-    ∃ hy : y ∈ T.region, T.projection ⟨y, hy⟩ = b := by
-  have h1 := lsuE_at_target T h (T.base_mem b)
-  have ht' := h1.1
-  rw [T.target_eq] at ht'
-  obtain ⟨r, hr, -⟩ := ht'
-  have p1 := T.projection_eq b r (hr ▸ h1.1)
-  rw [hr, h1.2.1] at p1
-  subst hr
-  exact ⟨r.2, p1.symm⟩
-
-theorem lsuE_at_closedRegion (T : UnitaryNormalTube D) {y : A} {b : D} {t : ℝ} (h : lsuE_at T y b t) :
-    y ∈ T.closedRegion := by
-  obtain ⟨a, w, hb, hw, -, rfl⟩ := h
-  refine Set.mem_iUnion.mpr ⟨a, (b, w), ⟨hb, by simpa using hw.le⟩, ?_⟩
-  exact T.extended_agrees a (by rw [T.source_eq]; exact ⟨hb, by simpa using hw⟩)
-
-theorem lsuE_mem_openRegion (T : UnitaryNormalTube D) {y : A} {s : ℝ} :
-    y ∈ T.openRegionAtRadius s ↔ ∃ b t, lsuE_at T y b t ∧ t < s := by
-  constructor
-  · intro h
-    obtain ⟨a, hy, h⟩ := Set.mem_iUnion.mp h
-    exact ⟨_, _, lsuE_at_of_target T hy, h⟩
-  · rintro ⟨b, t, h, ht⟩
-    have h1 := lsuE_at_target T h (T.base_mem b)
-    exact Set.mem_iUnion.mpr ⟨b, h1.1, by
-      change ‖((T.productChart b).symm y).2‖ < s
-      rw [h1.2.2]; exact ht⟩
-
-theorem lsuE_mem_radiusRegion (T : UnitaryNormalTube D) {y : A} {s : ℝ} (h : y ∈ T.radiusRegion s) :
-    ∃ b t, lsuE_at T y b t ∧ t < s := by
-  obtain ⟨a, ⟨b, w⟩, ⟨hb, hw⟩, rfl⟩ := Set.mem_iUnion.mp h
-  exact ⟨b, ‖w‖, ⟨a, w, hb, by simpa using hw.1, rfl, rfl⟩, by simpa using hw.2⟩
-
-end Tube
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-
-/-- The point `x` of the open manifold lies in the tube `j` over `b` at radius `t`. -/
-def lsuE_over (N : C.NormalTubes B) (j : Fin B.numComponents) (x : M) (b : B.component j) (t : ℝ) : Prop :=
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  lsuE_at (N.tube j) (C.inclusion x) b t
-
-/-- Sum of the norms of the crossing coordinates of a point of the compactification. -/
-def lsuE_size (N : C.NormalTubes B) (p : B.crossings) (y : C.analyticSpace) : ℝ :=
-  letI := N.ambientCharts
-  ‖((N.crossingChart p).chart y).1‖ + ‖((N.crossingChart p).chart y).2‖
-
-def lsuE_source (N : C.NormalTubes B) (p : B.crossings) : Set C.analyticSpace :=
-  letI := N.ambientCharts
-  (N.crossingChart p).chart.source
-
-/-- The part of a component outside the crossing disks of radius `R`. -/
-def lsuCore (N : C.NormalTubes B) (j : Fin B.numComponents) (R : ℝ) : Set (B.component j) :=
-  {x | ∀ p : B.crossings, x.1 ∈ lsuE_source N p → R ≤ lsuE_size N p x.1}
-
-theorem lsuE_mem_tube {j : Fin B.numComponents} {s : Set (B.component j)} {r₁ r₂ : ℝ} (h₂ : r₂ ≤ 1)
-    {x : M} : x ∈ lsuTube N j s r₁ r₂ ↔ ∃ b ∈ s, ∃ t, r₁ < t ∧ t < r₂ ∧ lsuE_over N j x b t := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  constructor
-  · rintro ⟨b, hb, z, h1, h2, h⟩
-    exact ⟨b, hb, ‖z‖, h1, h2, (lsuE_at_self (N.tube j)).mpr ⟨z, h2.trans_le h₂, rfl, h⟩⟩
-  · rintro ⟨b, hb, t, h1, h2, h⟩
-    obtain ⟨w, hw, rfl, h'⟩ := (lsuE_at_self (N.tube j)).mp h
-    exact ⟨b, hb, w, h1, h2, h'⟩
-
-theorem lsuE_mem_openTubeUnion {x : M} {s : ℝ} :
-    x ∈ N.openTubeUnion s ↔ ∃ j b t, lsuE_over N j x b t ∧ t < s := by
-  letI := N.ambientCharts
-  letI := N.componentCharts
-  constructor
-  · intro h
-    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp h
-    exact ⟨j, (lsuE_mem_openRegion (N.tube j)).mp hj⟩
-  · rintro ⟨j, h⟩
-    exact Set.mem_iUnion.mpr ⟨j, (lsuE_mem_openRegion (N.tube j)).mpr h⟩
-
-/-- Coordinates of a tube point in a crossing chart. -/
-theorem lsuE_crossing_amb {j : Fin B.numComponents} {y : C.analyticSpace} {b : B.component j} {t : ℝ}
-    (h : letI := N.ambientCharts; letI := N.componentCharts j; lsuE_at (N.tube j) y b t) {p : B.crossings} (hp : y ∈ lsuE_source N p) :
-    letI := N.ambientCharts
-    ∃ hj : p.1 ∈ B.component j,
-      let c := (N.crossingChart p).chart
-      let a := (N.crossingChart p).axis ⟨j, hj⟩
-      ‖if a then (c (y)).2 else (c (y)).1‖ = t ∧
-      b.1 = c.symm (if a then ((c (y)).1, 0) else (0, (c (y)).2)) ∧
-      b.1 ∈ lsuE_source N p ∧
-      lsuE_size N p b.1 = ‖if a then (c (y)).1 else (c (y)).2‖ := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  have hj : p.1 ∈ B.component j := by
-    by_contra hj
-    exact Set.disjoint_left.mp (N.crossing_tube_disjoint p j hj) (lsuE_at_closedRegion (N.tube j) h) hp
-  refine ⟨hj, ?_⟩
-  obtain ⟨g, -, -, hg⟩ := N.crossing_overlap p ⟨j, hj⟩ b
-  have h1 := lsuE_at_target (N.tube j) h ((N.tube j).base_mem b)
-  have h2 := hg ⟨y, hp⟩ h1.1
-  dsimp only at h2 ⊢
-  have h2b := h2.2.2
-  rw [h1.2.1] at h2b
-  have h3 : ‖if (N.crossingChart p).axis ⟨j, hj⟩ then ((N.crossingChart p).chart (y)).2
-      else ((N.crossingChart p).chart (y)).1‖ = t := h2.2.1.symm.trans h1.2.2
-  refine ⟨h3, h2b, ?_⟩
-  have hm := (N.crossingChart p).chart.map_source hp
-  have hz : (if (N.crossingChart p).axis ⟨j, hj⟩ then
-      (((N.crossingChart p).chart (y)).1, (0:ℂ))
-      else (0, ((N.crossingChart p).chart (y)).2)) ∈ (N.crossingChart p).chart.target := by
-    rw [(N.crossingChart p).target_eq] at hm ⊢
-    split_ifs
-    · exact ⟨hm.1, Metric.mem_ball_self (N.crossingChart p).secondRadius_pos⟩
-    · exact ⟨Metric.mem_ball_self (N.crossingChart p).firstRadius_pos, hm.2⟩
-  have hb : b.1 ∈ lsuE_source N p := by
-    rw [h2b]; exact (N.crossingChart p).chart.map_target hz
-  refine ⟨hb, ?_⟩
-  unfold lsuE_size
-  rw [h2b, (N.crossingChart p).chart.right_inv hz]
-  split_ifs <;> simp
-
-/-- Two tubes of different components overlap only near crossings. -/
-theorem lsuE_overlap_amb {i j : Fin B.numComponents} (hij : i ≠ j) {y : C.analyticSpace} {b : B.component i}
-    {b' : B.component j} {t t' : ℝ} (h : letI := N.ambientCharts; letI := N.componentCharts i; lsuE_at (N.tube i) y b t) (h' : letI := N.ambientCharts; letI := N.componentCharts j; lsuE_at (N.tube j) y b' t') :
-    ∃ p : B.crossings, b.1 ∈ lsuE_source N p ∧ lsuE_size N p b.1 = t' := by
-  letI := N.ambientCharts
-  letI := N.componentCharts
-  obtain ⟨hy, -⟩ := lsuE_at_region (N.tube i) h
-  obtain ⟨hy', -⟩ := lsuE_at_region (N.tube j) h'
-  obtain ⟨⟨p, hp⟩, hs⟩ := Set.mem_iUnion.mp (N.tube_overlap i j hij ⟨hy, hy'⟩)
-  obtain ⟨hi, h1, h2, h3, h4⟩ := lsuE_crossing_amb h hs
-  obtain ⟨hj, h1', h2', h3', h4'⟩ := lsuE_crossing_amb h' hs
-  refine ⟨p, h3, h4.trans ?_⟩
-  rw [← h1']
-  have hne : (N.crossingChart p).axis ⟨i, hi⟩ ≠ (N.crossingChart p).axis ⟨j, hj⟩ := by
-    intro h
-    exact hij (congrArg (fun q => q.1) ((N.crossingChart p).axis.injective h))
-  cases ha : (N.crossingChart p).axis ⟨i, hi⟩ <;> cases hb : (N.crossingChart p).axis ⟨j, hj⟩ <;>
-    simp_all
-
-/-- Coordinates of a tube point in a crossing chart. -/
-theorem lsuE_crossing {j : Fin B.numComponents} {x : M} {b : B.component j} {t : ℝ}
-    (h : lsuE_over N j x b t) {p : B.crossings} (hp : C.inclusion x ∈ lsuE_source N p) :
-    letI := N.ambientCharts
-    ∃ hj : p.1 ∈ B.component j,
-      let c := (N.crossingChart p).chart
-      let a := (N.crossingChart p).axis ⟨j, hj⟩
-      ‖if a then (c (C.inclusion x)).2 else (c (C.inclusion x)).1‖ = t ∧
-      b.1 = c.symm (if a then ((c (C.inclusion x)).1, 0) else (0, (c (C.inclusion x)).2)) ∧
-      b.1 ∈ lsuE_source N p ∧
-      lsuE_size N p b.1 = ‖if a then (c (C.inclusion x)).1 else (c (C.inclusion x)).2‖ :=
-  lsuE_crossing_amb h hp
-
-/-- Two tubes of different components overlap only near crossings. -/
-theorem lsuE_overlap {i j : Fin B.numComponents} (hij : i ≠ j) {x : M} {b : B.component i}
-    {b' : B.component j} {t t' : ℝ} (h : lsuE_over N i x b t) (h' : lsuE_over N j x b' t') :
-    ∃ p : B.crossings, b.1 ∈ lsuE_source N p ∧ lsuE_size N p b.1 = t' :=
-  lsuE_overlap_amb hij h h'
-
-theorem lsuE_tube_disjoint_same {j : Fin B.numComponents} {s s' : Set (B.component j)} (hs : Disjoint s s')
-    {r₁ r₂ : ℝ} (h₂ : r₂ ≤ 1) : Disjoint (lsuTube N j s r₁ r₂) (lsuTube N j s' r₁ r₂) := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  rw [Set.disjoint_left]
-  intro x hx hx'
-  obtain ⟨b, hb, t, -, -, h⟩ := (lsuE_mem_tube h₂).mp hx
-  obtain ⟨b', hb', t', -, -, h'⟩ := (lsuE_mem_tube h₂).mp hx'
-  have := (lsuE_at_unique (N.tube j) h h').1
-  subst this
-  exact Set.disjoint_left.mp hs hb hb'
-
-theorem lsuE_tube_disjoint_ne {i j : Fin B.numComponents} (hij : i ≠ j) {s : Set (B.component i)}
-    {s' : Set (B.component j)} {R r₁ r₂ : ℝ} (hs : s ⊆ lsuCore N i R) (hR : R ≤ 1) (h₂ : r₂ ≤ R) :
-    Disjoint (lsuTube N i s r₁ r₂) (lsuTube N j s' r₁ r₂) := by
-  rw [Set.disjoint_left]
-  intro x hx hx'
-  obtain ⟨b, hb, t, -, -, h⟩ := (lsuE_mem_tube (h₂.trans hR)).mp hx
-  obtain ⟨b', hb', t', -, ht', h'⟩ := (lsuE_mem_tube (h₂.trans hR)).mp hx'
-  obtain ⟨p, hp, hsz⟩ := lsuE_overlap hij h h'
-  have := hs hb p hp
-  linarith
-
-/-- A tube piece over base points of size at least `R` in the crossing chart misses the bidisk of radius `R`. -/
-theorem lsuE_tube_disjoint_bidisk {j : Fin B.numComponents} {s : Set (B.component j)} {p : B.crossings}
-    {R r r₁ r₂ : ℝ} (hs : ∀ x ∈ s, x.1 ∈ lsuE_source N p → R ≤ lsuE_size N p x.1) (h₂ : r₂ ≤ 1) :
-    Disjoint (lsuTube N j s r₁ r₂) (crossingBaseRegion N p (crossingTruncatedBidisk R r)) := by
-  letI := N.ambientCharts
-  rw [Set.disjoint_left]
-  rintro x hx ⟨hx1, hx2⟩
-  obtain ⟨b, hb, t, -, -, h⟩ := (lsuE_mem_tube h₂).mp hx
-  obtain ⟨hj, -, -, h3, h4⟩ := lsuE_crossing h hx1
-  have h5 := hs b hb h3
-  rw [h4] at h5
-  have h6 : (N.crossingChart p).chart (C.inclusion x) ∈ crossingTruncatedBidisk R r := hx2
-  split_ifs at h5
-  · exact absurd h6.1.2 (not_lt.mpr h5)
-  · exact absurd h6.2.2 (not_lt.mpr h5)
-
-theorem lsuE_crossing_disjoint {p q : B.crossings} (hpq : p ≠ q) (V W : Set (ℂ × ℂ)) :
-    Disjoint (crossingBaseRegion N p V) (crossingBaseRegion N q W) := by
-  letI := N.ambientCharts
-  rw [Set.disjoint_left]
-  rintro x ⟨hx, -⟩ ⟨hx', -⟩
-  exact Set.disjoint_left.mp (N.crossing_disjoint p q hpq) hx hx'
-
-theorem lsuE_tube_subset_annulus {j : Fin B.numComponents} {s : Set (B.component j)} {R r₁ r₂ : ℝ}
-    (hs : s ⊆ lsuCore N j R) (hR : R ≤ 1) (h₂R : r₂ ≤ R) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂)
-    (h₂ : r₂ ≤ normalTubeCutoffRadius) : lsuTube N j s r₁ r₂ ⊆ N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂ := by
-  letI := N.ambientCharts
-  letI := N.componentCharts
-  intro x hx
-  obtain ⟨b, hb, t, ht1, ht2, h⟩ := (lsuE_mem_tube (h₂R.trans hR)).mp hx
-  refine ⟨lsuE_mem_openTubeUnion.mpr ⟨j, b, t, h, ht2⟩, fun hcl => ?_⟩
-  obtain ⟨s₀, hs1, hs2⟩ := exists_between ht1
-  have hmem := uvShell_closureTube N h₁ hs1 (by linarith : s₀ ≤ 1) hcl
-  obtain ⟨j', b', t', h', ht'⟩ := lsuE_mem_openTubeUnion.mp hmem
-  by_cases hj : j = j'
-  · subst hj
-    have := (lsuE_at_unique (N.tube j) h h').2
-    linarith
-  · obtain ⟨p, hp, hsz⟩ := lsuE_overlap hj h h'
-    have := hs hb p hp
-    linarith
-
-theorem lsuE_inclusion_continuous (N : C.NormalTubes B) : Continuous C.inclusion := by
-  letI := N.ambientCharts
-  exact (poincareInclusionHolomorphic N).continuous
-
-theorem lsuE_tube_isOpen {j : Fin B.numComponents} {s : Set (B.component j)} (hs : IsOpen s) {r₁ r₂ : ℝ}
-    (h₂ : r₂ ≤ 1) : IsOpen (lsuTube N j s r₁ r₂) := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  have h : lsuTube N j s r₁ r₂ = C.inclusion ⁻¹' (⋃ a : B.component j, (N.tube j).productChart a ''
-      ((s ∩ ((N.tube j).base a : Set (B.component j))) ×ˢ {z : ℂ | r₁ < ‖z‖ ∧ ‖z‖ < r₂})) := by
-    ext x
-    rw [lsuE_mem_tube h₂]
-    constructor
-    · rintro ⟨b, hb, t, h1, h2, a, w, hba, -, rfl, hy⟩
-      exact Set.mem_iUnion.mpr ⟨a, (b, w), ⟨⟨hb, hba⟩, h1, h2⟩, hy.symm⟩
-    · intro hx
-      obtain ⟨a, ⟨b, w⟩, ⟨⟨hb, hba⟩, h1, h2⟩, hy⟩ := Set.mem_iUnion.mp hx
-      exact ⟨b, hb, ‖w‖, h1, h2, a, w, hba, h2.trans_le h₂, rfl, hy.symm⟩
-  rw [h]
-  refine IsOpen.preimage (lsuE_inclusion_continuous N) (isOpen_iUnion fun a => ?_)
-  apply OpenPartialHomeomorph.isOpen_image_of_subset_source
-  · exact (hs.inter ((N.tube j).base a).isOpen).prod
-      ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const))
-  · rw [(N.tube j).source_eq]
-    rintro ⟨b, w⟩ ⟨⟨-, hb⟩, -, hw⟩
-    exact ⟨hb, by simpa using hw.trans_le h₂⟩
-
-theorem lsuE_tube_measurable [MeasurableSpace M] [BorelSpace M] {j : Fin B.numComponents}
-    {s : Set (B.component j)} (hs : @MeasurableSet _ (borel _) s) {r₁ r₂ : ℝ}
-    (h₂ : r₂ ≤ 1) : MeasurableSet (lsuTube N j s r₁ r₂) := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  letI : MeasurableSpace (B.component j) := borel _
-  haveI : BorelSpace (B.component j) := ⟨rfl⟩
-  have hO : IsOpen (lsuTube N j Set.univ r₁ r₂) := lsuE_tube_isOpen isOpen_univ h₂
-  have hreg : ∀ x : lsuTube N j Set.univ r₁ r₂, C.inclusion x.1 ∈ (N.tube j).region := fun x => by
-    obtain ⟨b, -, t, -, -, h⟩ := (lsuE_mem_tube h₂).mp x.2
-    exact (lsuE_at_region (N.tube j) h).1
-  let pr : lsuTube N j Set.univ r₁ r₂ → B.component j :=
-    fun x => (N.tube j).projection ⟨C.inclusion x.1, hreg x⟩
-  have hpr : Continuous pr := (N.tube j).projection.continuous.comp
-    (((lsuE_inclusion_continuous N).comp continuous_subtype_val).subtype_mk _)
-  have h : lsuTube N j s r₁ r₂ = Subtype.val '' (pr ⁻¹' s) := by
-    ext x
-    constructor
-    · intro hx
-      obtain ⟨b, hb, t, h1, h2, h⟩ := (lsuE_mem_tube h₂).mp hx
-      refine ⟨⟨x, (lsuE_mem_tube h₂).mpr ⟨b, trivial, t, h1, h2, h⟩⟩, ?_, rfl⟩
-      change (N.tube j).projection _ ∈ s
-      rw [(lsuE_at_region (N.tube j) h).2]; exact hb
-    · rintro ⟨⟨x, hx⟩, hx', rfl⟩
-      obtain ⟨b, -, t, h1, h2, h⟩ := (lsuE_mem_tube h₂).mp hx
-      refine (lsuE_mem_tube h₂).mpr ⟨b, ?_, t, h1, h2, h⟩
-      have h3 : (N.tube j).projection _ ∈ s := hx'
-      rwa [(lsuE_at_region (N.tube j) h).2] at h3
-  rw [h]
-  exact hO.measurableSet.subtype_image (hpr.measurable hs)
-
-theorem lsuE_crossingRegion_measurable [MeasurableSpace M] [BorelSpace M] (p : B.crossings) (R r₁ r₂ : ℝ) :
-    MeasurableSet (crossingBaseRegion N p (crossingShell R r₁ r₂)) := by
-  have ho : ∀ s : ℝ, IsOpen (crossingTruncatedBidisk R s) := fun s =>
-    ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)).prod
-      ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const))
-  have h : crossingBaseRegion N p (crossingShell R r₁ r₂) =
-      crossingBaseRegion N p (crossingTruncatedBidisk R r₁) \
-        crossingBaseRegion N p (crossingTruncatedBidisk R r₂) := by
-    ext x
-    constructor
-    · rintro ⟨h1, h2, h3⟩
-      exact ⟨⟨h1, h2⟩, fun h => h3 h.2⟩
-    · rintro ⟨⟨h1, h2⟩, h3⟩
-      exact ⟨h1, h2, fun h => h3 ⟨h1, h⟩⟩
-  rw [h]
-  exact (crossingBaseRegion_isOpen p (ho r₁)).measurableSet.diff
-    (crossingBaseRegion_isOpen p (ho r₂)).measurableSet
-
-/-- A tube piece described from a fixed frame centre. -/
-theorem lsuE_image_eq_tube {j : Fin B.numComponents} {s : Set (B.component j)} (a : B.component j)
-    (ha : letI := N.ambientCharts; letI := N.componentCharts j
-      s ⊆ ((N.tube j).base a : Set (B.component j))) {r₁ r₂ : ℝ} (h₂ : r₂ ≤ 1) :
-    (letI := N.ambientCharts; letI := N.componentCharts j
-      C.inclusion ⁻¹' ((N.tube j).productChart a '' (s ×ˢ complexAnnulus r₁ r₂))) = lsuTube N j s r₁ r₂ := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  ext x
-  rw [lsuE_mem_tube h₂]
-  constructor
-  · rintro ⟨⟨b, w⟩, ⟨hb, h1, h2⟩, hy⟩
-    exact ⟨b, hb, ‖w‖, h1, h2, a, w, ha hb, h2.trans_le h₂, rfl, hy.symm⟩
-  · rintro ⟨b, hb, t, h1, h2, h⟩
-    have h3 := lsuE_at_target (N.tube j) h (ha hb)
-    refine ⟨((N.tube j).productChart a).symm (C.inclusion x), ⟨?_, ?_, ?_⟩,
-      ((N.tube j).productChart a).right_inv h3.1⟩
-    · rw [h3.2.1]; exact hb
-    · rw [h3.2.2]; exact h1
-    · rw [h3.2.2]; exact h2
-
-/-- A boundary component meets a crossing chart only along its own axis. -/
-theorem lsuE_component_source {j : Fin B.numComponents} (x : B.component j) {p : B.crossings}
-    (hp : x.1 ∈ lsuE_source N p) :
-    letI := N.ambientCharts
-    ∃ hj : p.1 ∈ B.component j,
-      (if (N.crossingChart p).axis ⟨j, hj⟩ then ((N.crossingChart p).chart x.1).2
-        else ((N.crossingChart p).chart x.1).1) = 0 := by
-  letI := N.ambientCharts
-  have hj : p.1 ∈ B.component j := by
-    by_contra hj
-    exact Set.disjoint_left.mp ((N.crossingChart p).absent j hj) x.2 hp
-  exact ⟨hj, ((N.crossingChart p).component_eq ⟨j, hj⟩ ⟨x.1, hp⟩).mp x.2⟩
-
-/-- At a smooth point of a component the remaining crossing coordinate does not vanish. -/
-theorem lsuE_smooth_coord {j : Fin B.numComponents} (x : B.component j) (hx : x ∈ B.smoothComponent j)
-    {p : B.crossings} (hp : x.1 ∈ lsuE_source N p) (hj : p.1 ∈ B.component j) :
-    letI := N.ambientCharts
-    (if (N.crossingChart p).axis ⟨j, hj⟩ then ((N.crossingChart p).chart x.1).1
-        else ((N.crossingChart p).chart x.1).2) ≠ 0 ∧
-    ∃ j' : {i : Fin B.numComponents // p.1 ∈ B.component i}, j'.1 ≠ j ∧
-      (N.crossingChart p).axis j' = !(N.crossingChart p).axis ⟨j, hj⟩ := by
-  letI := N.ambientCharts
-  let j' := (N.crossingChart p).axis.symm (!(N.crossingChart p).axis ⟨j, hj⟩)
-  have ha : (N.crossingChart p).axis j' = !(N.crossingChart p).axis ⟨j, hj⟩ := Equiv.apply_symm_apply _ _
-  have hne : j'.1 ≠ j := by
-    intro h
-    have h' : j' = ⟨j, hj⟩ := Subtype.ext h
-    rw [h'] at ha
-    simp at ha
-  refine ⟨fun h0 => ?_, j', hne, ha⟩
-  have h1 := ((N.crossingChart p).component_eq j' ⟨x.1, hp⟩).mpr (by
-    rw [ha]
-    cases h : (N.crossingChart p).axis ⟨j, hj⟩ <;> simp_all)
-  exact hx (Set.mem_iUnion.mpr ⟨⟨j'.1, hne⟩, h1⟩)
-
-theorem lsuE_mem_range {y : C.analyticSpace} {p : B.crossings} (hp : y ∈ lsuE_source N p)
-    (h1 : letI := N.ambientCharts; ((N.crossingChart p).chart y).1 ≠ 0)
-    (h2 : letI := N.ambientCharts; ((N.crossingChart p).chart y).2 ≠ 0) : y ∈ Set.range C.inclusion := by
-  letI := N.ambientCharts
-  by_contra hy
-  have hb : y ∈ C.boundary := hy
-  rw [B.boundary_eq] at hb
-  obtain ⟨l, hl⟩ := Set.mem_iUnion.mp hb
-  obtain ⟨hj, h⟩ := lsuE_component_source (N := N) (⟨y, hl⟩ : B.component l) hp
-  split_ifs at h
-  · exact h2 h
-  · exact h1 h
-
-theorem lsuE_subset_core {j : Fin B.numComponents} {s : Set (B.component j)} (hs : IsOpen s)
-    (hsm : s ⊆ (B.smoothComponent j : Set (B.component j))) {R : ℝ} (hR0 : 0 < R) (hR1 : R ≤ 1)
-    (hRr : letI := N.ambientCharts
-      ∀ p : B.crossings, R ≤ (N.crossingChart p).firstRadius ∧ R ≤ (N.crossingChart p).secondRadius)
-    (hsub : ∀ r₁, 0 < r₁ → r₁ < R → ∀ O : Set M, IsOpen O → O ⊆ lsuTube N j s r₁ R →
-      O ⊆ closure (N.openTubeUnion r₁) → O = ∅) : s ⊆ lsuCore N j R := by
-  letI := N.ambientCharts
-  letI := N.componentCharts
-  intro x hx p hp
-  by_contra hlt
-  rw [not_le] at hlt
-  obtain ⟨hj, h0⟩ := lsuE_component_source x hp
-  obtain ⟨hz, j', hj', ha'⟩ := lsuE_smooth_coord x (hsm hx) hp hj
-  set c := (N.crossingChart p).chart with hc
-  set a := (N.crossingChart p).axis ⟨j, hj⟩ with ha
-  set z : ℂ := if a then (c x.1).1 else (c x.1).2 with hzdef
-  have hsize : lsuE_size N p x.1 = ‖z‖ := by
-    unfold lsuE_size
-    rw [hzdef]
-    split_ifs with h
-    · rw [if_pos h] at h0; rw [← hc, h0]; simp
-    · rw [if_neg h] at h0; rw [← hc, h0]; simp
-  rw [hsize] at hlt
-  have hxc : c x.1 = if a then (z, 0) else (0, z) := by
-    rw [hzdef]
-    split_ifs with h
-    · rw [if_pos h] at h0; exact Prod.ext rfl h0
-    · rw [if_neg h] at h0; exact Prod.ext h0 rfl
-  have hzpos : 0 < ‖z‖ := norm_pos_iff.mpr hz
-  set r₁ := (‖z‖ + R) / 2 with hr₁
-  set ρ := (r₁ + R) / 2 with hρ
-  have hρ1 : r₁ < ρ := by rw [hρ, hr₁]; linarith
-  have hρ2 : ρ < R := by rw [hρ, hr₁]; linarith
-  have hr1z : ‖z‖ < r₁ := by rw [hr₁]; linarith
-  have hr1R : r₁ < R := by rw [hr₁]; linarith
-  have hρ0 : 0 < ρ := by linarith
-  let w : ℂ := (ρ : ℂ)
-  have hw : ‖w‖ = ρ := by simp [w, abs_of_pos hρ0]
-  let q : ℂ × ℂ := if a then (z, w) else (w, z)
-  have hq1 : ‖q.1‖ < R ∧ ‖q.2‖ < R := by
-    simp only [q]; split_ifs
-    · exact ⟨hlt, hw ▸ hρ2⟩
-    · exact ⟨hw ▸ hρ2, hlt⟩
-  have hqt : q ∈ c.target := by
-    rw [hc, (N.crossingChart p).target_eq]
-    exact ⟨by simpa using hq1.1.trans_le (hRr p).1, by simpa using hq1.2.trans_le (hRr p).2⟩
-  have hys : c.symm q ∈ lsuE_source N p := c.map_target hqt
-  have hcy : c (c.symm q) = q := c.right_inv hqt
-  have hw0 : w ≠ 0 := by rw [← norm_pos_iff, hw]; exact hρ0
-  have hqne : q.1 ≠ 0 ∧ q.2 ≠ 0 := by
-    simp only [q]; split_ifs
-    · exact ⟨hz, hw0⟩
-    · exact ⟨hw0, hz⟩
-  obtain ⟨x', hx'⟩ := lsuE_mem_range (N := N) hys (by rw [← hc, hcy]; exact hqne.1) (by rw [← hc, hcy]; exact hqne.2)
-  have hrad := (N.crossing_radius p ⟨j, hj⟩ R hR0 hR1 (c.symm q) hys).mpr (by
-    rw [← hc, ← ha, hcy]
-    simp only [q]; split_ifs
-    · exact hw ▸ hρ2
-    · exact hw ▸ hρ2)
-  obtain ⟨b, t, hbt, htR⟩ := lsuE_mem_radiusRegion (N.tube j) hrad
-  rw [← hx'] at hbt
-  obtain ⟨_, h1, h2, -, -⟩ := lsuE_crossing (N := N) (j := j) hbt (p := p) (by rw [hx']; exact hys)
-  rw [← hc, ← ha, hx', hcy] at h1 h2
-  have ht : t = ρ := by
-    rw [← h1]; simp only [q]; split_ifs <;> exact hw
-  have hbx : b = x := by
-    apply Subtype.ext
-    rw [h2]
-    have : (if a = true then (q.1, (0:ℂ)) else (0, q.2)) = c x.1 := by
-      rw [hxc]; simp only [q]; split_ifs <;> rfl
-    rw [this]; exact c.left_inv hp
-  subst hbx
-  have hmem1 : x' ∈ lsuTube N j s r₁ R :=
-    (lsuE_mem_tube hR1).mpr ⟨b, hx, t, by rw [ht]; exact hρ1, by rw [ht]; exact hρ2, hbt⟩
-  have hrad' := (N.crossing_radius p j' r₁ (by linarith) (by linarith) (c.symm q) hys).mpr (by
-    rw [← hc, ha', hcy]
-    simp only [q]
-    cases a <;> simpa using hr1z)
-  obtain ⟨b', t', hbt', htR'⟩ := lsuE_mem_radiusRegion (N.tube j'.1) hrad'
-  rw [← hx'] at hbt'
-  have hmem2 : x' ∈ N.openTubeUnion r₁ := lsuE_mem_openTubeUnion.mpr ⟨j'.1, b', t', hbt', htR'⟩
-  have := hsub r₁ (by linarith) hr1R (lsuTube N j s r₁ R ∩ N.openTubeUnion r₁)
-    ((lsuE_tube_isOpen hs hR1).inter (uvShell_openTube N r₁)) Set.inter_subset_left
-    (Set.inter_subset_right.trans subset_closure)
-  exact Set.notMem_empty x' (this ▸ ⟨hmem1, hmem2⟩)
-
-theorem lsuE_size_continuousOn (N : C.NormalTubes B) (p : B.crossings) :
-    ContinuousOn (lsuE_size N p) (lsuE_source N p) := by
-  letI := N.ambientCharts
-  have h := (N.crossingChart p).chart.continuousOn
-  exact (continuous_fst.comp_continuousOn h).norm.add (continuous_snd.comp_continuousOn h).norm
-
-theorem lsuE_disc_isOpen (N : C.NormalTubes B) (p : B.crossings) (R : ℝ) :
-    IsOpen {y | y ∈ lsuE_source N p ∧ lsuE_size N p y < R} := by
-  letI := N.ambientCharts
-  exact (lsuE_size_continuousOn N p).isOpen_inter_preimage (N.crossingChart p).chart.open_source
-    (isOpen_Iio (a := R))
-
-theorem lsuE_core_isClosed (N : C.NormalTubes B) (j : Fin B.numComponents) (R : ℝ) :
-    IsClosed (lsuCore N j R) := by
-  have h : (lsuCore N j R)ᶜ = ⋃ p : B.crossings, (Subtype.val : B.component j → C.analyticSpace) ⁻¹'
-      {y | y ∈ lsuE_source N p ∧ lsuE_size N p y < R} := by
-    ext x
-    simp [lsuCore]
-  rw [← isOpen_compl_iff, h]
-  exact isOpen_iUnion fun p => (lsuE_disc_isOpen N p R).preimage continuous_subtype_val
-
-theorem lsuE_component_compact (j : Fin B.numComponents) : CompactSpace (B.component j) :=
-  isCompact_iff_compactSpace.mp (B.component_closed j).isCompact
-
-theorem lsuE_core_isCompact (N : C.NormalTubes B) (j : Fin B.numComponents) (R : ℝ) :
-    IsCompact (lsuCore N j R) := by
-  haveI := lsuE_component_compact (B := B) j
-  exact (lsuE_core_isClosed N j R).isCompact
-
-theorem lsuE_core_smooth {j : Fin B.numComponents} {R : ℝ} (hR : 0 < R) :
-    lsuCore N j R ⊆ (B.smoothComponent j : Set (B.component j)) := by
-  letI := N.ambientCharts
-  intro x hx
-  by_contra h
-  have h' : x ∈ (⋃ l : {l : Fin B.numComponents // l ≠ j},
-      (Subtype.val : B.component j → C.analyticSpace) ⁻¹' B.component l.1) := by
-    by_contra h2; exact h h2
-  obtain ⟨⟨l, hl⟩, hxl⟩ := Set.mem_iUnion.mp h'
-  let p : B.crossings := ⟨x.1, l, j, hl, hxl, x.2⟩
-  have h1 := hx p (N.crossingChart p).center_mem
-  have h2 : lsuE_size N p x.1 = 0 := by
-    unfold lsuE_size
-    rw [show (N.crossingChart p).chart x.1 = 0 from (N.crossingChart p).center_eq]
-    simp
-  linarith
-
-theorem lsuE_smooth_cover {j : Fin B.numComponents} {R : ℝ} (x : B.component j)
-    (hx : x ∈ B.smoothComponent j) {p : B.crossings} (hp : x.1 ∈ lsuE_source N p)
-    (hR : lsuE_size N p x.1 < R) {R₀ : ℝ} (hR₀ : R₀ ≤ lsuE_size N p x.1) :
-    x ∈ lsuAxis₁ N p j {z | R₀ ≤ ‖z‖ ∧ 0 < ‖z‖ ∧ ‖z‖ < R} ∪ lsuAxis₂ N p j {z | R₀ ≤ ‖z‖ ∧ 0 < ‖z‖ ∧ ‖z‖ < R} := by
-  letI := N.ambientCharts
-  obtain ⟨hj, h0⟩ := lsuE_component_source x hp
-  obtain ⟨hz, -⟩ := lsuE_smooth_coord x hx hp hj
-  unfold lsuE_size at hR hR₀
-  have hl := (N.crossingChart p).chart.left_inv hp
-  by_cases h : (N.crossingChart p).axis ⟨j, hj⟩ = true
-  · rw [if_pos h] at h0 hz
-    rw [h0, norm_zero, add_zero] at hR hR₀
-    refine Or.inl ⟨((N.crossingChart p).chart x.1).1, ⟨hR₀, norm_pos_iff.mpr hz, hR⟩, ?_⟩
-    rw [← h0]; exact hl.symm
-  · rw [if_neg h] at h0 hz
-    rw [h0, norm_zero, zero_add] at hR hR₀
-    refine Or.inr ⟨((N.crossingChart p).chart x.1).2, ⟨hR₀, norm_pos_iff.mpr hz, hR⟩, ?_⟩
-    rw [← h0]; exact hl.symm
-
-theorem lsuE_axis₁_empty {p : B.crossings} {R₀ : ℝ} (A : CrossingAxisParametrizations N p R₀)
-    {j : Fin B.numComponents} (hj : j ≠ A.j.1) {V : Set ℂ} (hV : ∀ z ∈ V, 0 < ‖z‖ ∧ ‖z‖ < R₀) :
-    lsuAxis₁ N p j V = ∅ := by
-  letI := N.ambientCharts
-  rw [Set.eq_empty_iff_forall_notMem]
-  rintro x ⟨z, hz, hx⟩
-  obtain ⟨h1, h2⟩ := hV z hz
-  have ht : (z, (0:ℂ)) ∈ (N.crossingChart p).chart.target := by
-    rw [(N.crossingChart p).target_eq]
-    exact ⟨by simpa using h2.trans_le A.radius_first, Metric.mem_ball_self (N.crossingChart p).secondRadius_pos⟩
-  have hp : x.1 ∈ lsuE_source N p := by rw [hx]; exact (N.crossingChart p).chart.map_target ht
-  obtain ⟨hj', h0⟩ := lsuE_component_source x hp
-  rw [hx, (N.crossingChart p).chart.right_inv ht] at h0
-  split_ifs at h0 with h
-  · exact hj (congrArg (fun q => q.1) ((N.crossingChart p).axis.injective (h.trans A.axis_j.symm)))
-  · simp only at h0; rw [h0] at h1; simp at h1
-
-theorem lsuE_axis₂_empty {p : B.crossings} {R₀ : ℝ} (A : CrossingAxisParametrizations N p R₀)
-    {j : Fin B.numComponents} (hj : j ≠ A.i.1) {V : Set ℂ} (hV : ∀ z ∈ V, 0 < ‖z‖ ∧ ‖z‖ < R₀) :
-    lsuAxis₂ N p j V = ∅ := by
-  letI := N.ambientCharts
-  rw [Set.eq_empty_iff_forall_notMem]
-  rintro x ⟨z, hz, hx⟩
-  obtain ⟨h1, h2⟩ := hV z hz
-  have ht : ((0:ℂ), z) ∈ (N.crossingChart p).chart.target := by
-    rw [(N.crossingChart p).target_eq]
-    exact ⟨Metric.mem_ball_self (N.crossingChart p).firstRadius_pos, by simpa using h2.trans_le A.radius_second⟩
-  have hp : x.1 ∈ lsuE_source N p := by rw [hx]; exact (N.crossingChart p).chart.map_target ht
-  obtain ⟨hj', h0⟩ := lsuE_component_source x hp
-  rw [hx, (N.crossingChart p).chart.right_inv ht] at h0
-  split_ifs at h0 with h
-  · simp only at h0; rw [h0] at h1; simp at h1
-  · exact hj (congrArg (fun q => q.1) ((N.crossingChart p).axis.injective
-      ((Bool.eq_false_iff.mpr h).trans A.axis_i.symm)))
-
-theorem lsuE_shell_mono {R R' r₁ r₂ : ℝ} (h : R' ≤ R) : crossingShell R' r₁ r₂ ⊆ crossingShell R r₁ r₂ := by
-  rintro z ⟨⟨⟨h1, h2⟩, h3, h4⟩, h5⟩
-  exact ⟨⟨⟨h1, h2.trans_le h⟩, h3, h4.trans_le h⟩, fun h6 => h5 ⟨⟨h6.1.1, h2⟩, h6.2.1, h4⟩⟩
-
-theorem lsuE_region_mono {p : B.crossings} {V W : Set (ℂ × ℂ)} (h : V ⊆ W) :
-    crossingBaseRegion N p V ⊆ crossingBaseRegion N p W := fun _ hx => ⟨hx.1, h hx.2⟩
-
-theorem lsuE_wing_measurable (N : C.NormalTubes B) (p : B.crossings) (j : Fin B.numComponents) (R' ρ : ℝ) :
-    @MeasurableSet _ (borel _) (lsuCore N j R' ∩ {x | x.1 ∈ lsuE_source N p ∧ lsuE_size N p x.1 < ρ}) := by
-  letI : MeasurableSpace (B.component j) := borel _
-  haveI : BorelSpace (B.component j) := ⟨rfl⟩
-  exact (lsuE_core_isClosed N j R').measurableSet.inter
-    ((lsuE_disc_isOpen N p ρ).preimage continuous_subtype_val).measurableSet
-
-end PartE
-
-section PartF
-set_option linter.style.haveILetI false
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-  {X G Z : Type*} [EMetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-  [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-  [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [IsRiemannianManifold 𝓘(ℝ, E) X] [SimplyConnectedSpace X]
-  [Group G] [MulAction G X] [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {proj : X → M} {ρ : G →* (Z ≃ᵢ Z)}
-
-/-- The energy measure dominates the crossing model on the shells of small crossing bidisks. -/
-theorem lsuF_crossing_lower [MeasurableSpace M] [BorelSpace M] (K : C.PoincareKahler P)
-    {p : B.crossings} {R : ℝ} (A : CrossingAxisParametrizations N p R) (k : FlatBundleSection ρ X)
-    (V : PrototypeSectionData («π» := proj) N k) (hR : R ≤ V.innerRadius)
-    (hproj : IsQuotientCoveringMap proj G)
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
-    (u : FlatBundleSection ρ X) (hu : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ (u : X → Z)) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ R →
-      A.modelMeasure K (ρ (V.crossing p).meridian₁) (ρ (V.crossing p).meridian₂) (crossingShell R r₁ r₂) ≤
-        uvShell_energyMeasure proj F hu (crossingBaseRegion N p (crossingShell R r₁ r₂)) +
-          ENNReal.ofReal L := by
-  obtain ⟨L, hL, hv, h⟩ := crossingShell_estimates K A k V hR hproj hsmooth hmetric hF
-  refine ⟨L, hL, fun r₁ r₂ h₁ h₁₂ h₂ => ?_⟩
-  have hcont : Continuous proj := hproj.toIsQuotientMap.continuous
-  have hU := (crossingBidisk_isOpen (N := N) p R).preimage hcont
-  have hf' := HasLocallyFiniteKSEnergy.restrict 𝓘(ℝ, E) hu hU (Set.subset_univ _)
-  refine ((h r₁ r₂ h₁ h₁₂ h₂).2 u hf').trans (add_le_add (le_of_eq ?_) le_rfl)
-  have hWm := lsuE_crossingRegion_measurable (N := N) p R r₁ r₂
-  have hsub : crossingBaseRegion N p (crossingShell R r₁ r₂) ⊆
-      crossingBaseRegion N p (crossingTruncatedBidisk R 0) := by
-    refine lsuE_region_mono ?_
-    rintro z ⟨⟨⟨h3, h4⟩, h5, h6⟩, -⟩
-    exact ⟨⟨h₁.trans h3, h4⟩, h₁.trans h5, h6⟩
-  rw [sectionEnergyOpen_eq_ksEnergy 𝓘(ℝ, E) proj _ _ hf' hF hsub,
-    uvShell_energyMeasure_apply hcont.measurable hu hWm]
-  unfold ksEnergy
-  have hae := ksEnergyDensity_restrict 𝓘(ℝ, E) hu hU (Set.subset_univ _)
-  refine lintegral_congr_ae ?_
-  have hsub' : proj ⁻¹' crossingBaseRegion N p (crossingShell R r₁ r₂) ∩ F ⊆
-      proj ⁻¹' crossingBaseRegion N p (crossingTruncatedBidisk R 0) := fun x hx => hsub hx.1
-  filter_upwards [ae_restrict_of_ae_restrict_of_subset hsub' hae] with x hx
-  rw [hx]
-
-end PartF
-
-section PartG
-set_option linter.style.haveILetI false
-
-/-- Shifting the logarithmic scale changes the logarithmic term by a bounded amount. -/
-theorem lsuG_log_shift {σ t₁ t₂ : ℝ} (hσ : 0 ≤ σ) (h2 : 2 * σ ≤ t₂) (h0 : 0 < t₂) (h12 : t₂ ≤ t₁) :
-    |Real.log ((t₁ - σ) / (t₂ - σ)) - Real.log (t₁ / t₂)| ≤ Real.log 2 := by
-  have key : ∀ t, 2 * σ ≤ t → 0 < t → Real.log t - Real.log 2 ≤ Real.log (t - σ) ∧
-      Real.log (t - σ) ≤ Real.log t := by
-    intro t ht ht0
-    have h3 : 0 < t - σ := by linarith
-    refine ⟨?_, Real.log_le_log h3 (by linarith)⟩
-    rw [← Real.log_div ht0.ne' two_ne_zero]
-    exact Real.log_le_log (by positivity) (by linarith)
-  have h1 := key t₁ (h2.trans h12) (h0.trans_le h12)
-  have h2' := key t₂ h2 h0
-  have h3 : 0 < t₁ - σ := by linarith
-  have h4 : 0 < t₂ - σ := by linarith
-  rw [Real.log_div h3.ne' h4.ne', Real.log_div (h0.trans_le h12).ne' h0.ne', abs_le]
-  constructor <;> linarith [h1.1, h1.2, h2'.1, h2'.2]
-
-theorem lsuG_diskLog_div {r ε : ℝ} (hr : 0 < r) (hε : 0 < ε) :
-    diskLogRadius (r / ε) = diskLogRadius r - Real.log (1 / ε) := by
-  unfold diskLogRadius
-  rw [← Real.log_div (one_div_pos.mpr hr).ne' (one_div_pos.mpr hε).ne']
-  congr 1
-  field_simp
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} {N : C.NormalTubes B} {P : C.PoincareKahlerInput N}
-  {X G Z : Type*} [EMetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
-  [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-  [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [IsRiemannianManifold 𝓘(ℝ, E) X] [SimplyConnectedSpace X]
-  [Group G] [MulAction G X] [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {proj : X → M} {ρ : G →* (Z ≃ᵢ Z)}
-
-/-- The localized curvature statement in the form used below. -/
-def LsuCurv (P : C.PoincareKahlerInput N) (j : Fin B.numComponents)
-    (μ : @Measure (B.component j) (borel _)) (φ : B.component j → ℝ) : Prop :=
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  letI : MeasurableSpace (B.component j) := borel _
-  Integrable φ μ ∧
-  (∀ c : OpenPartialHomeomorph (B.component j) ℂ,
-        MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c c.source →
-        MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target →
-        ∀ (i : (P.sectionNorm j).line.Index) (U : Set ℂ), MeasurableSet U → U ⊆ c.target →
-          (∀ z ∈ U, ((c.symm z).1 : C.analyticSpace) ∈ (P.sectionNorm j).line.domain i) →
-          ∫ x in c.symm '' U, φ x ∂μ = ∫ z in U, lsuBaseKappa P j i c z)
-
-/-- Local lower bound for the energy of a harmonic section around a smooth point. -/
-theorem lsuG_local_lower [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
-    (hfin : B.crossings.Finite) (K : C.PoincareKahler P)
-    (hproj : IsQuotientCoveringMap proj G)
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
-    (u : FlatBundleSection ρ X) (hu : IsHarmonicSection 𝓘(ℝ, E) u)
-    (j : Fin B.numComponents) (μ : @Measure (B.component j) (borel _)) (φ : B.component j → ℝ)
-    (hφ : LsuCurv P j μ φ) (p : B.component j) (hp : p ∈ B.smoothComponent j) :
-    ∃ (O : Set (B.component j)) (g : G) (r₀ C₀ : ℝ), IsOpen O ∧ p ∈ O ∧ LsuCircle N proj j g ∧
-      0 < r₀ ∧ 0 ≤ C₀ ∧ ∀ c : ℝ, 0 ≤ c → c ≤ circleEnergy (ρ g) →
-        ∀ s ⊆ O, @MeasurableSet _ (borel _) s → ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ r₀ →
-          ENNReal.ofReal (c * (lsuAreaMeasure K j s).toReal * (diskLogRadius r₁ - diskLogRadius r₂)
-            - c / 2 * (@integral _ _ _ _ (borel _) (@Measure.restrict _ (borel _) μ s) φ) *
-              Real.log (diskLogRadius r₁ / diskLogRadius r₂) - C₀) ≤
-          uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy (lsuTube N j s r₁ r₂) := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  letI := N.componentComplex j
-  letI : MeasurableSpace (B.component j) := borel _
-  haveI : BorelSpace (B.component j) := ⟨rfl⟩
-  have hA := lsu_shrunk_patch hfin K j p hp
-  dsimp only at hA
-  have hpsrc₀ : p ∈ (chartAt ℂ p).source := mem_chart_source ℂ p
-  have hhol₀ : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) (chartAt ℂ p) (chartAt ℂ p).source :=
-    mdifferentiableOn_atlas (chart_mem_atlas ℂ p)
-  have hhol₀' : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) (chartAt ℂ p).symm (chartAt ℂ p).target :=
-    mdifferentiableOn_atlas_symm (chart_mem_atlas ℂ p)
-  generalize hc₀ : chartAt ℂ p = c₀ at hA hpsrc₀ hhol₀ hhol₀'
-  obtain ⟨N', P', K', s₀, ε, i, D, hs₀, hε, hε1, htar, hbase, hpair, hpt, hin, hlam, hkap⟩ := hA
-  have hcl : closure (Metric.ball (c₀ p) s₀) = Metric.closedBall (c₀ p) s₀ := closure_ball _ hs₀.ne'
-  have hmetric' : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K'.openData.pair.metric.inner (proj x) (d a) (d b) := by
-    rw [hpair]; exact hmetric
-  obtain ⟨f, g, Ψ, hf, hmon, hfc, hΨc, hΨp, hΨt, hen⟩ := lsu_lift_energy K' hproj hsmooth hmetric' hF u hu D
-    (convex_ball _ _) ⟨c₀ p, Metric.mem_ball_self hs₀⟩ (by rw [hcl]; exact hin)
-  obtain ⟨r₀, C₀, hr₀, hr₀4, hr₀p, hC₀, hlow⟩ := lsu_section_lower D f hf hfc
-  have hinv : c₀.symm (c₀ p) = p := c₀.left_inv hpsrc₀
-  have hbp : c₀ p ∈ Metric.ball (c₀ p) s₀ := Metric.mem_ball_self hs₀
-  have hbcp := Metric.ball_subset_closedBall hbp
-  have hO : IsOpen (c₀.source ∩ c₀ ⁻¹' Metric.ball (c₀ p) s₀) := c₀.isOpen_inter_preimage Metric.isOpen_ball
-  have hσ : 0 ≤ Real.log (1 / ε) := Real.log_nonneg (one_le_one_div hε hε1)
-  refine ⟨_, g, min (ε * r₀) (ε ^ 2), C₀ + circleEnergy (ρ g) / 2 * (∫ x, |φ x| ∂μ) * Real.log 2, hO,
-    ⟨hpsrc₀, hbp⟩, ?_, by positivity, ?_, ?_⟩
-  · -- the lifted circle at `p`
-    refine ⟨⟨p, hp⟩, ε / 2, fun s => Ψ (normalTubeCylinderPoint (c₀ p) (Real.log 2) (2 * Real.pi * s)),
-      by positivity, by linarith, ?_, ?_, ?_, ?_⟩
-    · refine hΨc.comp (Continuous.continuousOn ?_) ?_
-      · unfold normalTubeCylinderPoint
-        fun_prop
-      · intro s _
-        exact ⟨by simpa [normalTubeCylinderPoint] using hbp, by simpa [normalTubeCylinderPoint] using Real.log_pos one_lt_two⟩
-    · intro z hz hzr
-      have h1 : ‖(ε : ℂ)⁻¹ * z‖ < 1 := by
-        rw [norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hε.le, inv_mul_lt_iff₀ hε]
-        linarith
-      have h2 := hin (c₀ p) hbcp ((ε : ℂ)⁻¹ * z)
-        (mul_ne_zero (inv_ne_zero (by exact_mod_cast hε.ne')) (norm_pos_iff.mp hz)) h1
-      rw [hpt (c₀ p) hbcp _ h1, hinv, mul_inv_cancel_left₀ (by exact_mod_cast hε.ne')] at h2
-      rw [(N.tube j).extended_agrees p (by
-        rw [(N.tube j).source_eq]; exact ⟨(N.tube j).base_mem p, by simpa using by linarith⟩)]
-      exact h2
-    · intro s _
-      have hdom : normalTubeCylinderPoint (c₀ p) (Real.log 2) (2 * Real.pi * s) ∈
-          normalTubeCylinderDomain (Metric.ball (c₀ p) s₀) :=
-        ⟨by simpa [normalTubeCylinderPoint] using hbp, by simpa [normalTubeCylinderPoint] using Real.log_pos one_lt_two⟩
-      rw [hΨp _ hdom]
-      have h1 : normalTubeCylinderProjection (normalTubeCylinderPoint (c₀ p) (Real.log 2) (2 * Real.pi * s)) =
-          (c₀ p, ksLogPolarPoint (Real.log 2) (2 * Real.pi * s)) := by
-        unfold normalTubeCylinderProjection normalTubeCylinderPoint ksLogPolarPoint
-        simp
-      have h2 : ‖ksLogPolarPoint (Real.log 2) (2 * Real.pi * s)‖ = 1 / 2 := by
-        unfold ksLogPolarPoint
-        have h : (-((Real.log 2 : ℝ) : ℂ) + ((2 * Real.pi * s : ℝ) : ℂ) * Complex.I).re = -Real.log 2 := by
-          rw [Complex.add_re, Complex.neg_re, Complex.ofReal_re, Complex.re_ofReal_mul, Complex.I_re]
-          ring
-        rw [Complex.norm_exp, h, Real.exp_neg, Real.exp_log two_pos]
-        norm_num
-      have h3 : (ε : ℂ) * ksLogPolarPoint (Real.log 2) (2 * Real.pi * s) =
-          ksLogPolarPoint (diskLogRadius (ε / 2)) (2 * Real.pi * s) := by
-        unfold ksLogPolarPoint diskLogRadius
-        have : Real.log (1 / (ε / 2)) = Real.log 2 - Real.log ε := by
-          rw [one_div_div, Real.log_div two_ne_zero hε.ne']
-        rw [this, show (-((Real.log 2 - Real.log ε : ℝ) : ℂ) + ((2 * Real.pi * s : ℝ) : ℂ) * Complex.I) =
-          ((Real.log ε : ℝ) : ℂ) + (-((Real.log 2 : ℝ) : ℂ) + ((2 * Real.pi * s : ℝ) : ℂ) * Complex.I) by
-            push_cast; ring, Complex.exp_add ((Real.log ε : ℝ) : ℂ), ← Complex.ofReal_exp, Real.exp_log hε]
-      rw [h1, hpt (c₀ p) hbcp _ (by rw [h2]; norm_num), hinv, h3]
-      refine ((N.tube j).extended_agrees p ?_).symm
-      rw [(N.tube j).source_eq]
-      refine ⟨(N.tube j).base_mem p, ?_⟩
-      rw [mem_ball_zero_iff, ← h3, norm_mul, h2, Complex.norm_real, Real.norm_of_nonneg hε.le]
-      linarith
-    · have := hΨt (c₀ p) hbp (Real.log 2) (Real.log_pos one_lt_two) 0
-      simpa using this
-  · have h1 : 0 ≤ circleEnergy (ρ g) := by unfold circleEnergy; positivity
-    have h2 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
-    have h3 : 0 ≤ ∫ x, |φ x| ∂μ := integral_nonneg fun _ => abs_nonneg _
-    positivity
-  · intro c hc hcg s hsO hsm r₁ r₂ h₁ h₁₂ h₂
-    set U : Set ℂ := c₀.target ∩ c₀.symm ⁻¹' s with hU
-    have hsU : c₀.symm '' U = s := by
-      ext x
-      constructor
-      · rintro ⟨z, ⟨-, hz⟩, rfl⟩; exact hz
-      · intro hx
-        exact ⟨c₀ x, ⟨c₀.map_source (hsO hx).1, by
-          change c₀.symm (c₀ x) ∈ s; rw [c₀.left_inv (hsO hx).1]; exact hx⟩, c₀.left_inv (hsO hx).1⟩
-    have hUball : U ⊆ Metric.ball (c₀ p) s₀ := by
-      rintro z ⟨hz, hzs⟩
-      have := (hsO hzs).2
-      rwa [Set.mem_preimage, c₀.right_inv hz] at this
-    have hUm : MeasurableSet U := by
-      obtain ⟨f', hf'm, hf'⟩ : ∃ f' : ℂ → B.component j, Measurable f' ∧ Set.EqOn f' c₀.symm c₀.target := by
-        classical
-        refine ⟨c₀.target.piecewise c₀.symm (fun _ => p), ?_, fun z hz => Set.piecewise_eq_of_mem _ _ _ hz⟩
-        exact (c₀.continuousOn_symm.measurable_piecewise continuousOn_const c₀.open_target.measurableSet)
-      have : U = c₀.target ∩ f' ⁻¹' s := by
-        ext z
-        constructor
-        · rintro ⟨h1, h2⟩; exact ⟨h1, by rw [Set.mem_preimage, hf' h1]; exact h2⟩
-        · rintro ⟨h1, h2⟩; exact ⟨h1, by rw [Set.mem_preimage, hf' h1] at h2; exact h2⟩
-      rw [this]
-      exact c₀.open_target.measurableSet.inter (hf'm hsm)
-    have hUcb : U ⊆ Metric.closedBall (c₀ p) s₀ := hUball.trans Metric.ball_subset_closedBall
-    have hr2a : r₂ ≤ ε * r₀ := h₂.trans (min_le_left _ _)
-    have hr2b : r₂ ≤ ε ^ 2 := h₂.trans (min_le_right _ _)
-    have hB := hlow c hc (by rw [hmon]; exact hcg) U hUball hUm (r₁ / ε) (r₂ / ε) (by positivity)
-      (by gcongr) (by rw [div_le_iff₀ hε]; linarith)
-    have hVsub : poincareTubeShellChart U r₀ 0 ∩
-        normalTubeCylinderProjection ⁻¹' (U ×ˢ complexAnnulus (r₁ / ε) (r₂ / ε)) ⊆
-        poincareTubeShellChart (Metric.ball (c₀ p) s₀) r₀ 0 := by
-      rintro q ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, -⟩
-      exact ⟨⟨⟨hUball h1, h2⟩, h3⟩, h4⟩
-    have hVm : MeasurableSet (poincareTubeShellChart U r₀ 0 ∩
-        normalTubeCylinderProjection ⁻¹' (U ×ˢ complexAnnulus (r₁ / ε) (r₂ / ε))) := by
-      have hpr : Continuous normalTubeCylinderProjection := smoothDensity_projection_smooth.continuous
-      have : poincareTubeShellChart U r₀ 0 = poincareTubeShellChart Set.univ r₀ 0 ∩
-          normalTubeCylinderProjection ⁻¹' (U ×ˢ Set.univ) := by
-        ext q
-        constructor
-        · rintro ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩; exact ⟨⟨⟨⟨trivial, h2⟩, h3⟩, h4⟩, h1, trivial⟩
-        · rintro ⟨⟨⟨⟨-, h2⟩, h3⟩, h4⟩, h1, -⟩; exact ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
-      rw [this]
-      exact ((smoothDensity_shellChart_open isOpen_univ r₀ 0).measurableSet.inter
-        (hpr.measurable (hUm.prod MeasurableSet.univ))).inter (hpr.measurable (hUm.prod
-          ((measurableSet_lt measurable_const measurable_norm).inter
-            (measurableSet_lt measurable_norm measurable_const))))
-    refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hB.trans ((hen r₀ hr₀ hr₀p _ hVsub hVm).trans
-      (measure_mono ?_)))
-    · obtain ⟨hac, hap, haU⟩ := lsu_area_chart K j c₀ hhol₀ hhol₀'
-      have hUsub : U ⊆ c₀.target ∩ c₀.symm ⁻¹' (B.smoothComponent j : Set (B.component j)) :=
-        fun z hz => ⟨hz.1, (hbase z (hUcb hz)).1⟩
-      have hI1 : ∫ z in U, D.lambda z = (lsuAreaMeasure K j s).toReal := by
-        rw [setIntegral_congr_fun hUm (fun z hz => hlam z (hUball hz)),
-          integral_eq_lintegral_of_nonneg_ae ((ae_restrict_mem hUm).mono fun z hz => (hap z (hUsub hz)).le)
-            ((hac.mono hUsub).aestronglyMeasurable hUm), ← haU U hUm hUsub, hsU]
-      have hI2 : ∫ z in U, D.kappa z = ∫ x in s, φ x ∂μ := by
-        rw [setIntegral_congr_fun hUm (fun z hz => hkap z (hUball hz)),
-          ← hφ.2 c₀ hhol₀ hhol₀' i U hUm (fun z hz => hz.1) (fun z hz => (hbase z (hUcb hz)).2.2), hsU]
-      rw [hI1, hI2, lsuG_diskLog_div h₁ hε, lsuG_diskLog_div (h₁.trans h₁₂) hε]
-      have hr2 : 0 < r₂ := h₁.trans h₁₂
-      have hr21 : r₂ < 1 := by nlinarith
-      have ht2 : 0 < diskLogRadius r₂ := Real.log_pos ((one_lt_div hr2).mpr hr21)
-      have ht12 : diskLogRadius r₂ ≤ diskLogRadius r₁ :=
-        Real.log_le_log (by positivity) (one_div_le_one_div_of_le h₁ h₁₂.le)
-      have ht2' : 2 * Real.log (1 / ε) ≤ diskLogRadius r₂ := by
-        have : 2 * Real.log (1 / ε) = Real.log (1 / ε ^ 2) := by
-          rw [show (1 / ε ^ 2 : ℝ) = (1 / ε) ^ 2 by ring, Real.log_pow]; norm_num
-        rw [this]
-        exact Real.log_le_log (by positivity) (one_div_le_one_div_of_le hr2 hr2b)
-      have hsh := lsuG_log_shift hσ ht2' ht2 ht12
-      set L := Real.log (diskLogRadius r₁ / diskLogRadius r₂)
-      set L' := Real.log ((diskLogRadius r₁ - Real.log (1 / ε)) / (diskLogRadius r₂ - Real.log (1 / ε)))
-      set k := ∫ x in s, φ x ∂μ
-      have hk : |k| ≤ ∫ x, |φ x| ∂μ :=
-        (abs_integral_le_integral_abs).trans
-          (setIntegral_le_integral hφ.1.abs (Filter.Eventually.of_forall fun _ => abs_nonneg _))
-      have h4 : c / 2 * k * (L' - L) ≤ circleEnergy (ρ g) / 2 * (∫ x, |φ x| ∂μ) * Real.log 2 := by
-        calc c / 2 * k * (L' - L) ≤ |c / 2 * k * (L' - L)| := le_abs_self _
-          _ = c / 2 * |k| * |L' - L| := by rw [abs_mul, abs_mul, abs_of_nonneg (by positivity : 0 ≤ c / 2)]
-          _ ≤ _ := by
-            have h5 : 0 ≤ ∫ x, |φ x| ∂μ := integral_nonneg fun _ => abs_nonneg _
-            have h6 : 0 ≤ circleEnergy (ρ g) := hc.trans hcg
-            gcongr
-      have h7 : c / 2 * k * (L' - L) = c / 2 * k * L' - c / 2 * k * L := by ring
-      have h8 : diskLogRadius r₁ - Real.log (1 / ε) - (diskLogRadius r₂ - Real.log (1 / ε)) =
-        diskLogRadius r₁ - diskLogRadius r₂ := by ring
-      rw [h8]
-      linarith
-    · rintro x ⟨_, ⟨q, ⟨-, hq1, hq2⟩, rfl⟩, hx⟩
-      have hr2 : r₂ / ε ≤ r₀ := by rw [div_le_iff₀ hε]; linarith
-      have hz1 : ‖(normalTubeCylinderProjection q).2‖ < 1 := by
-        have := hq2.2; linarith
-      have hx' := (hpt _ (hUcb hq1) _ hz1).symm.trans hx
-      have hn : ‖(ε : ℂ) * (normalTubeCylinderProjection q).2‖ = ε * ‖(normalTubeCylinderProjection q).2‖ := by
-        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hε.le]
-      refine (lsuE_mem_tube (by nlinarith)).mpr ⟨c₀.symm (normalTubeCylinderProjection q).1, hq1.2,
-        ε * ‖(normalTubeCylinderProjection q).2‖, ?_, ?_, p, (ε : ℂ) * (normalTubeCylinderProjection q).2,
-        (hbase _ (hUcb hq1)).2.1, ?_, hn, hx'.symm⟩
-      · have := hq2.1; rwa [div_lt_iff₀ hε, mul_comm] at this
-      · have := hq2.2; rwa [lt_div_iff₀ hε, mul_comm] at this
-      · rw [hn]; nlinarith [norm_nonneg (normalTubeCylinderProjection q).2]
-
-theorem lsuG_tube_mono {j : Fin B.numComponents} {s s' : Set (B.component j)} (h : s ⊆ s') (r₁ r₂ : ℝ) :
-    lsuTube N j s r₁ r₂ ⊆ lsuTube N j s' r₁ r₂ := fun _ ⟨b, hb, z⟩ => ⟨b, h hb, z⟩
-
-/-- Uniform lower bound over all measurable subsets of the part of a component away from the crossings. -/
-theorem lsuG_core_lower [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
-    (hfin : B.crossings.Finite) (K : C.PoincareKahler P)
-    (hproj : IsQuotientCoveringMap proj G)
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
-    (u : FlatBundleSection ρ X) (hu : IsHarmonicSection 𝓘(ℝ, E) u)
-    (j : Fin B.numComponents) (μ : @Measure (B.component j) (borel _)) (φ : B.component j → ℝ)
-    (hφ : LsuCurv P j μ φ) {R : ℝ} (hR : 0 < R) :
-    ∃ (𝒢 : Set G) (r₀ C₀ : ℝ), 𝒢.Finite ∧ (∀ g ∈ 𝒢, LsuCircle N proj j g) ∧ 0 < r₀ ∧ r₀ ≤ 1 ∧ 0 ≤ C₀ ∧
-      ∀ c : ℝ, 0 ≤ c → (∀ g ∈ 𝒢, c ≤ circleEnergy (ρ g)) →
-        ∀ s ⊆ lsuCore N j R, @MeasurableSet _ (borel _) s →
-          ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ r₀ →
-          ENNReal.ofReal (c * (lsuAreaMeasure K j s).toReal * (diskLogRadius r₁ - diskLogRadius r₂)
-            - c / 2 * (@integral _ _ _ _ (borel _) (@Measure.restrict _ (borel _) μ s) φ) *
-              Real.log (diskLogRadius r₁ / diskLogRadius r₂) - C₀) ≤
-          uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy (lsuTube N j s r₁ r₂) := by
-  letI : MeasurableSpace (B.component j) := borel _
-  haveI : BorelSpace (B.component j) := ⟨rfl⟩
-  have hfinA : lsuAreaMeasure K j (lsuCore N j R) < ⊤ :=
-    lsu_area_compact K j (lsuE_core_isCompact N j R) (lsuE_core_smooth hR)
-  have key := (lsuE_core_isCompact N j R).induction_on (p := fun T => ∃ T' : Set (B.component j), T ⊆ T' ∧
-    MeasurableSet T' ∧ ∃ (𝒢 : Set G) (r₀ C₀ : ℝ), 𝒢.Finite ∧ (∀ g ∈ 𝒢, LsuCircle N proj j g) ∧ 0 < r₀ ∧
-      r₀ ≤ 1 ∧ 0 ≤ C₀ ∧
-      ∀ c : ℝ, 0 ≤ c → (∀ g ∈ 𝒢, c ≤ circleEnergy (ρ g)) →
-        ∀ s ⊆ T' ∩ lsuCore N j R, MeasurableSet s →
-          ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ r₀ →
-          ENNReal.ofReal (c * (lsuAreaMeasure K j s).toReal * (diskLogRadius r₁ - diskLogRadius r₂)
-            - c / 2 * (∫ x in s, φ x ∂μ) * Real.log (diskLogRadius r₁ / diskLogRadius r₂) - C₀) ≤
-          uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy (lsuTube N j s r₁ r₂)) ?_ ?_ ?_ ?_
-  · obtain ⟨T', hT, hTm, 𝒢, r₀, C₀, h1, h2, h3, h4, h5, h6⟩ := key
-    exact ⟨𝒢, r₀, C₀, h1, h2, h3, h4, h5, fun c hc hcg s hs => h6 c hc hcg s (Set.subset_inter (hs.trans hT) hs)⟩
-  · refine ⟨∅, le_rfl, MeasurableSet.empty, ∅, 1, 0, Set.finite_empty, by simp, one_pos, le_rfl, le_rfl, ?_⟩
-    intro c hc _ s hs _ r₁ r₂ _ _ _
-    have : s = ∅ := by simpa using hs
-    subst this
-    simp
-  · rintro s t hst ⟨T', hT, h⟩
-    exact ⟨T', hst.trans hT, h⟩
-  · rintro s t ⟨T₁, hT₁, hm₁, 𝒢₁, r₁', C₁, a1, a2, a3, a4, a5, a6⟩ ⟨T₂, hT₂, hm₂, 𝒢₂, r₂', C₂, b1, b2, b3, b4, b5, b6⟩
-    refine ⟨T₁ ∪ T₂, Set.union_subset_union hT₁ hT₂, hm₁.union hm₂, 𝒢₁ ∪ 𝒢₂, min r₁' r₂', C₁ + C₂,
-      a1.union b1, ?_, lt_min a3 b3, (min_le_left _ _).trans a4, add_nonneg a5 b5, ?_⟩
-    · rintro g (hg | hg)
-      · exact a2 g hg
-      · exact b2 g hg
-    · intro c hc hcg s hs hsm r₁ r₂ h₁ h₁₂ h₂
-      have e1 := a6 c hc (fun g hg => hcg g (Or.inl hg)) (s ∩ T₁) (fun x hx => ⟨hx.2, (hs hx.1).2⟩)
-        (hsm.inter hm₁) r₁ r₂ h₁ h₁₂ (h₂.trans (min_le_left _ _))
-      have e2 := b6 c hc (fun g hg => hcg g (Or.inr hg)) (s \ T₁)
-        (fun x hx => ⟨(hs hx.1).1.resolve_left hx.2, (hs hx.1).2⟩)
-        (hsm.diff hm₁) r₁ r₂ h₁ h₁₂ (h₂.trans (min_le_right _ _))
-      have hfs : lsuAreaMeasure K j s < ⊤ := (measure_mono (fun x hx => (hs hx).2)).trans_lt hfinA
-      have hA : (lsuAreaMeasure K j s).toReal = (lsuAreaMeasure K j (s ∩ T₁)).toReal +
-          (lsuAreaMeasure K j (s \ T₁)).toReal := by
-        rw [← measure_inter_add_diff s hm₁, ENNReal.toReal_add]
-        · exact ((measure_mono Set.inter_subset_left).trans_lt hfs).ne
-        · exact ((measure_mono Set.diff_subset).trans_lt hfs).ne
-      have hk : ∫ x in s, φ x ∂μ = (∫ x in s ∩ T₁, φ x ∂μ) + ∫ x in s \ T₁, φ x ∂μ :=
-        (integral_inter_add_diff hm₁ hφ.1.integrableOn).symm
-      have h1 : r₂ ≤ 1 := h₂.trans ((min_le_left _ _).trans a4)
-      have hdis : Disjoint (lsuTube N j (s ∩ T₁) r₁ r₂) (lsuTube N j (s \ T₁) r₁ r₂) :=
-        lsuE_tube_disjoint_same Set.disjoint_sdiff_inter.symm h1
-      calc _ ≤ ENNReal.ofReal _ + ENNReal.ofReal _ := by
-            refine le_trans (ENNReal.ofReal_le_ofReal (le_of_eq ?_)) ENNReal.ofReal_add_le
-            rw [hA, hk]; ring
-        _ ≤ _ := add_le_add e1 e2
-        _ = _ := (measure_union hdis (lsuE_tube_measurable (hsm.diff hm₁) h1)).symm
-        _ ≤ _ := measure_mono (Set.union_subset (lsuG_tube_mono Set.inter_subset_left _ _)
-            (lsuG_tube_mono Set.diff_subset _ _))
-  · intro p hp
-    obtain ⟨O, g, r₀, C₀, hO, hpO, hg, hr₀, hC₀, h⟩ := lsuG_local_lower hfin K hproj hsmooth hmetric hF u hu j μ φ hφ p
-      (lsuE_core_smooth hR hp)
-    refine ⟨O, mem_nhdsWithin_of_mem_nhds (hO.mem_nhds hpO), O, le_rfl, hO.measurableSet, {g}, min r₀ 1, C₀,
-      Set.finite_singleton g, by simpa using hg, lt_min hr₀ one_pos, min_le_right _ _, hC₀, ?_⟩
-    intro c hc hcg s hs hsm r₁ r₂ h₁ h₁₂ h₂
-    exact h c hc (hcg g rfl) s (hs.trans Set.inter_subset_left) hsm r₁ r₂ h₁ h₁₂ (h₂.trans (min_le_left _ _))
-
-theorem lsuG_exists_radius {ι : Type*} [Finite ι] (r : ι → ℝ) (hr : ∀ i, 0 < r i) :
-    ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ i, r₀ ≤ r i := by
-  rcases isEmpty_or_nonempty ι with h | h
-  · exact ⟨1, one_pos, fun i => (h.false i).elim⟩
-  · obtain ⟨i₀, hi₀⟩ := Finite.exists_min r
-    exact ⟨r i₀, hr i₀, hi₀⟩
-
-/-- The area of a component is at most the area away from the crossings plus the crossing disks. -/
-theorem lsuG_total_area (hfin : B.crossings.Finite) (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    {R : ℝ} (hR : 0 < R) :
-    haveI := hfin.fintype
-    poincareComponentArea K j ≤ (lsuAreaMeasure K j (lsuCore N j R)).toReal +
-      ∑ p : B.crossings, ((lsuAreaMeasure K j (lsuAxis₁ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal +
-        (lsuAreaMeasure K j (lsuAxis₂ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal) := by
-  classical
-  letI := hfin.fintype
-  letI : MeasurableSpace (B.component j) := borel _
-  haveI : BorelSpace (B.component j) := ⟨rfl⟩
-  have hval : @Measurable _ _ (borel _) (borel _) (Subtype.val : B.smoothComponent j → B.component j) := by
-    letI : MeasurableSpace (B.smoothComponent j) := borel _
-    haveI : BorelSpace (B.smoothComponent j) := ⟨rfl⟩
-    exact continuous_subtype_val.measurable
-  have h1 : poincareComponentArea K j = (lsuAreaMeasure K j Set.univ).toReal := by
-    unfold poincareComponentArea lsuAreaMeasure
-    dsimp only
-    rw [Measure.map_apply hval MeasurableSet.univ, Set.preimage_univ]
-  have h2 : lsuAreaMeasure K j (B.smoothComponent j : Set (B.component j))ᶜ = 0 := by
-    unfold lsuAreaMeasure
-    dsimp only
-    rw [Measure.map_apply hval (B.smoothComponent j).isOpen.measurableSet.compl]
-    have : (Subtype.val : B.smoothComponent j → B.component j) ⁻¹'
-        (B.smoothComponent j : Set (B.component j))ᶜ = ∅ := by
-      ext x; simp
-    rw [this, measure_empty]
-  have h3 : (Set.univ : Set (B.component j)) ⊆ (B.smoothComponent j : Set (B.component j))ᶜ ∪ (lsuCore N j R ∪
-      ⋃ p ∈ (Finset.univ : Finset B.crossings), (lsuAxis₁ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R} ∪
-        lsuAxis₂ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R})) := by
-    intro x _
-    by_cases hx : x ∈ (B.smoothComponent j : Set (B.component j))
-    · refine Or.inr ?_
-      by_cases hc : x ∈ lsuCore N j R
-      · exact Or.inl hc
-      · refine Or.inr ?_
-        simp only [lsuCore, Set.mem_setOf_eq, not_forall, not_le] at hc
-        obtain ⟨p, hp, hlt⟩ := hc
-        have h0 : 0 ≤ lsuE_size N p x.1 := by unfold lsuE_size; positivity
-        have := lsuE_smooth_cover x hx hp hlt h0
-        refine Set.mem_biUnion (Finset.mem_coe.mpr (Finset.mem_univ p)) ?_
-        rcases this with ⟨z, hz, h⟩ | ⟨z, hz, h⟩
-        · exact Or.inl ⟨z, hz.2, h⟩
-        · exact Or.inr ⟨z, hz.2, h⟩
-    · exact Or.inl hx
-  rw [h1]
-  by_cases hinf : lsuAreaMeasure K j Set.univ = ⊤
-  · rw [hinf, ENNReal.toReal_top]
-    exact add_nonneg ENNReal.toReal_nonneg (Finset.sum_nonneg fun p _ =>
-      add_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
-  have hf : ∀ s, lsuAreaMeasure K j s ≠ ⊤ := fun s =>
-    ne_top_of_le_ne_top hinf (measure_mono (Set.subset_univ s))
-  have h4 : lsuAreaMeasure K j Set.univ ≤ lsuAreaMeasure K j (lsuCore N j R) +
-      ∑ p : B.crossings, (lsuAreaMeasure K j (lsuAxis₁ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R}) +
-        lsuAreaMeasure K j (lsuAxis₂ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R})) := by
-    calc _ ≤ _ := measure_mono h3
-      _ ≤ _ := measure_union_le _ _
-      _ = _ := by rw [h2, zero_add]
-      _ ≤ _ := measure_union_le _ _
-      _ ≤ _ := add_le_add le_rfl ((measure_biUnion_finset_le _ _).trans
-          (Finset.sum_le_sum fun p _ => measure_union_le _ _))
-  refine (ENNReal.toReal_mono (by
-    refine ENNReal.add_ne_top.mpr ⟨hf _, (ENNReal.sum_ne_top.mpr fun p _ => ENNReal.add_ne_top.mpr ⟨hf _, hf _⟩)⟩) h4).trans
-      (le_of_eq ?_)
-  rw [ENNReal.toReal_add (hf _) (ENNReal.sum_ne_top.mpr fun p _ => ENNReal.add_ne_top.mpr ⟨hf _, hf _⟩),
-    ENNReal.toReal_sum (fun p _ => ENNReal.add_ne_top.mpr ⟨hf _, hf _⟩)]
-  congr 1
-  exact Finset.sum_congr rfl fun p _ => ENNReal.toReal_add (hf _) (hf _)
-
-/-- Upper bound for a piece: the total energy minus the lower bounds on all other pieces. -/
-theorem lsuG_subtract [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
-    (hfin : B.crossings.Finite) (K : C.PoincareKahler P)
-    (hproj : IsQuotientCoveringMap proj G)
-    (hsmooth : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) 1 proj)
-    (hmetric : ∀ (x : X) (a b : TangentSpace 𝓘(ℝ, E) x),
-      let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
-      inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
-    {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
-    (u : FlatBundleSection ρ X) (hu : IsHarmonicSection 𝓘(ℝ, E) u)
-    {R : ℝ} (hR : 0 < R) (hR1 : R ≤ normalTubeCutoffRadius)
-    (μ : ∀ j, @Measure (B.component j) (borel _)) (φ : ∀ j, B.component j → ℝ)
-    (hφ : ∀ j, LsuCurv P j (μ j) (φ j)) (hφ0 : ∀ j x, x ∉ lsuCore N j R → φ j x = 0)
-    (σ : Fin B.numComponents → ℝ)
-    (hφt : ∀ j, @integral _ _ _ _ (borel _) (μ j) (φ j) = Real.pi * σ j)
-    (hexp : ∀ meridian : Fin B.numComponents → G, (∀ j, LsuCircle N proj j (meridian j)) →
-      ∃ C₁ : ℝ, ∀ (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius),
-        uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy (N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂) < ⊤ ∧
-        (uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy (N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂)).toReal ≤
-          (∑ j, circleEnergy (ρ (meridian j)) * poincareComponentArea K j) *
-            (diskLogRadius r₁ - diskLogRadius r₂) -
-          (Real.pi / 2 * ∑ j, circleEnergy (ρ (meridian j)) * σ j) *
-            Real.log (diskLogRadius r₁ / diskLogRadius r₂) + C₁)
-    (A : ∀ p : B.crossings, CrossingAxisParametrizations N p R) (γ₁ γ₂ : B.crossings → G)
-    (hγ₁ : ∀ p, LsuCircle N proj (A p).j.1 (γ₁ p)) (hγ₂ : ∀ p, LsuCircle N proj (A p).i.1 (γ₂ p))
-    (hcr : ∀ p, ∃ L : ℝ, ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ R →
-      (circleEnergy (ρ (γ₁ p)) *
-          (lsuAreaMeasure K (A p).j.1 (lsuAxis₁ N p (A p).j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal +
-        circleEnergy (ρ (γ₂ p)) *
-          (lsuAreaMeasure K (A p).i.1 (lsuAxis₂ N p (A p).i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal) *
-        (diskLogRadius r₁ - diskLogRadius r₂) - L ≤
-      (uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy
-        (crossingBaseRegion N p (crossingShell R r₁ r₂))).toReal)
-    (𝒬 : Fin B.numComponents → Set G) (h𝒬f : ∀ j, (𝒬 j).Finite) (h𝒬 : ∀ j, ∀ g ∈ 𝒬 j, LsuCircle N proj j g) :
-    ∃ (c : Fin B.numComponents → ℝ) (r₀ C₀ : ℝ), (∀ j, 0 ≤ c j) ∧
-      (∀ j, ∀ g ∈ 𝒬 j, c j ≤ circleEnergy (ρ g)) ∧
-      (∀ p, c (A p).j.1 ≤ circleEnergy (ρ (γ₁ p)) ∧ c (A p).i.1 ≤ circleEnergy (ρ (γ₂ p))) ∧
-      0 < r₀ ∧ r₀ ≤ R ∧ 0 ≤ C₀ ∧
-      ∀ (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (_ : r₂ ≤ r₀) (h₂ : r₂ ≤ normalTubeCutoffRadius),
-        (∀ p, uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy
-          (crossingBaseRegion N p (crossingShell R r₁ r₂) \ N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂) = 0) →
-        ∀ (s : ∀ j, Set (B.component j)) (e : Option B.crossings) (W : Set M),
-          (∀ j, @MeasurableSet _ (borel _) (s j)) → (∀ j, s j ⊆ lsuCore N j R) → MeasurableSet W →
-          uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy (W \ N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂) = 0 →
-          (∀ j, Disjoint W (lsuTube N j (lsuCore N j R \ s j) r₁ r₂)) →
-          (∀ p, some p ≠ e → Disjoint W (crossingBaseRegion N p (crossingShell R r₁ r₂))) →
-          uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy W < ⊤ ∧
-          (uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy W).toReal ≤
-            ∑ j, (c j * (lsuAreaMeasure K j (s j)).toReal * (diskLogRadius r₁ - diskLogRadius r₂) -
-              c j / 2 * (@integral _ _ _ _ (borel _) (@Measure.restrict _ (borel _) (μ j) (s j)) (φ j)) *
-                Real.log (diskLogRadius r₁ / diskLogRadius r₂)) +
-            e.elim 0 (fun p => (c (A p).j.1 *
-              (lsuAreaMeasure K (A p).j.1 (lsuAxis₁ N p (A p).j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal +
-              c (A p).i.1 *
-              (lsuAreaMeasure K (A p).i.1 (lsuAxis₂ N p (A p).i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal) *
-              (diskLogRadius r₁ - diskLogRadius r₂)) + C₀ := by
-  classical
-  letI : Fintype B.crossings := hfin.fintype
-  set ν := uvShell_energyMeasure proj F hu.hasLocallyFiniteKSEnergy with hν
-  have hR1' : R ≤ 1 := hR1.trans (by unfold normalTubeCutoffRadius; norm_num)
-  choose 𝒢 rr CC g1 g2 g3 g4 g5 g6 using fun j =>
-    lsuG_core_lower hfin K hproj hsmooth hmetric hF u hu j (μ j) (φ j) (hφ j) hR
-  choose L hL using hcr
-  obtain ⟨m₀, hm₀⟩ := uvShell_meridians N hproj
-  let H : Fin B.numComponents → Set G := fun j =>
-    𝒢 j ∪ 𝒬 j ∪ (γ₁ '' {p | (A p).j.1 = j} ∪ γ₂ '' {p | (A p).i.1 = j}) ∪ {m₀ j}
-  have hHf : ∀ j, (H j).Finite := fun j => (((g1 j).union (h𝒬f j)).union
-    (((Set.toFinite _).image _).union ((Set.toFinite _).image _))).union (Set.finite_singleton _)
-  have hHc : ∀ j, ∀ g ∈ H j, LsuCircle N proj j g := by
-    rintro j g (((hg | hg) | (⟨p, hp, rfl⟩ | ⟨p, hp, rfl⟩)) | hg)
-    · exact g2 j g hg
-    · exact h𝒬 j g hg
-    · exact hp ▸ hγ₁ p
-    · exact hp ▸ hγ₂ p
-    · rw [Set.mem_singleton_iff.mp hg]; exact hm₀ j
-  choose m hmH hmin using fun j => Set.exists_min_image (H j) (fun g => circleEnergy (ρ g)) (hHf j)
-    ⟨m₀ j, Or.inr rfl⟩
-  obtain ⟨C₁, hC₁⟩ := hexp m fun j => hHc j _ (hmH j)
-  obtain ⟨r₀, hr₀, hr₀le⟩ := lsuG_exists_radius rr g3
-  have hc0 : ∀ j, 0 ≤ circleEnergy (ρ (m j)) := fun j => by unfold circleEnergy; positivity
-  have hcγ : ∀ p, circleEnergy (ρ (m (A p).j.1)) ≤ circleEnergy (ρ (γ₁ p)) ∧
-      circleEnergy (ρ (m (A p).i.1)) ≤ circleEnergy (ρ (γ₂ p)) := fun p =>
-    ⟨hmin _ _ (Or.inl (Or.inr (Or.inl ⟨p, rfl, rfl⟩))), hmin _ _ (Or.inl (Or.inr (Or.inr ⟨p, rfl, rfl⟩)))⟩
-  refine ⟨fun j => circleEnergy (ρ (m j)), min r₀ R, |C₁| + ∑ j, CC j + ∑ p, |L p|, hc0,
-    fun j g hg => hmin j g (Or.inl (Or.inl (Or.inr hg))), hcγ, lt_min hr₀ hR, min_le_right _ _,
-    add_nonneg (add_nonneg (abs_nonneg _) (Finset.sum_nonneg fun j _ => g5 j))
-      (Finset.sum_nonneg fun p _ => abs_nonneg _), ?_⟩
-  intro r₁ r₂ h₁ h₁₂ h₂r h₂ hshell s e W hsm hsc hWm hWD hW1 hW2
-  obtain ⟨hDfin, hDle⟩ := hC₁ r₁ r₂ h₁ h₁₂ h₂
-  set D := N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂ with hD
-  set t := diskLogRadius r₁ - diskLogRadius r₂ with ht
-  set ℓ := Real.log (diskLogRadius r₁ / diskLogRadius r₂) with hℓ
-  have h2R : r₂ ≤ R := h₂r.trans (min_le_right _ _)
-  have ht0 : 0 ≤ t := sub_nonneg.mpr
-    (Real.log_le_log (one_div_pos.mpr (h₁.trans h₁₂)) (one_div_le_one_div_of_le h₁ h₁₂.le))
-  let U : Fin B.numComponents → Set M := fun j => lsuTube N j (lsuCore N j R \ s j) r₁ r₂
-  let Sh : B.crossings → Set M := fun p => crossingBaseRegion N p (crossingShell R r₁ r₂)
-  let T : Finset B.crossings := Finset.univ.filter fun p => some p ≠ e
-  have hUm : ∀ j, MeasurableSet (U j) := fun j =>
-    lsuE_tube_measurable (@MeasurableSet.diff _ (borel _) _ _
-      (by letI : MeasurableSpace (B.component j) := borel _
-          haveI : BorelSpace (B.component j) := ⟨rfl⟩
-          exact (lsuE_core_isClosed N j R).measurableSet) (hsm j)) (h2R.trans hR1')
-  have hShm : ∀ p, MeasurableSet (Sh p) := fun p => lsuE_crossingRegion_measurable p R r₁ r₂
-  have hUU : ∀ i j, i ≠ j → Disjoint (U i) (U j) := fun i j hij =>
-    lsuE_tube_disjoint_ne hij Set.diff_subset hR1' h2R
-  have hUS : ∀ j p, Disjoint (U j) (Sh p) := fun j p =>
-    (lsuE_tube_disjoint_bidisk (s := lsuCore N j R \ s j) (r := r₁) (fun x hx => hx.1 p) (h2R.trans hR1')).mono_right
-      (lsuE_region_mono Set.diff_subset)
-  have hSS : ∀ p q, p ≠ q → Disjoint (Sh p) (Sh q) := fun p q hpq => lsuE_crossing_disjoint hpq _ _
-  have hUD : ∀ j, U j ⊆ D := fun j =>
-    lsuE_tube_subset_annulus Set.diff_subset hR1' h2R h₁ h₁₂ h₂
-  -- total mass of the disjoint pieces
-  have hsum : ν W + (∑ j, ν (U j) + ∑ p ∈ T, ν (Sh p)) ≤ ν D := by
-    have e1 : ν (⋃ j ∈ (Finset.univ : Finset (Fin B.numComponents)), U j) = ∑ j, ν (U j) :=
-      measure_biUnion_finset (fun i _ j _ hij => hUU i j hij) fun j _ => hUm j
-    have e2 : ν (⋃ p ∈ T, Sh p) = ∑ p ∈ T, ν (Sh p) :=
-      measure_biUnion_finset (fun i _ j _ hij => hSS i j hij) fun j _ => hShm j
-    have m2 : MeasurableSet (⋃ p ∈ T, Sh p) := T.measurableSet_biUnion fun p _ => hShm p
-    have m1 : MeasurableSet (⋃ j ∈ (Finset.univ : Finset (Fin B.numComponents)), U j) :=
-      Finset.measurableSet_biUnion _ fun j _ => hUm j
-    have d1 : Disjoint (⋃ j ∈ (Finset.univ : Finset (Fin B.numComponents)), U j) (⋃ p ∈ T, Sh p) := by
-      simp only [Set.disjoint_iUnion_left, Set.disjoint_iUnion_right]
-      exact fun j _ p _ => hUS _ _
-    have d2 : Disjoint W ((⋃ j ∈ (Finset.univ : Finset (Fin B.numComponents)), U j) ∪ ⋃ p ∈ T, Sh p) := by
-      rw [Set.disjoint_union_right]
-      simp only [Set.disjoint_iUnion_right]
-      exact ⟨fun j _ => hW1 j, fun p hp => hW2 p (Finset.mem_filter.mp hp).2⟩
-    rw [← e1, ← e2, ← measure_union d1 m2, ← measure_union d2 (m1.union m2)]
-    have hnull : ν ((W ∪ ((⋃ j ∈ (Finset.univ : Finset (Fin B.numComponents)), U j) ∪ ⋃ p ∈ T, Sh p)) \ D) = 0 := by
-      rw [Set.union_diff_distrib, Set.union_diff_distrib]
-      refine measure_union_null hWD (measure_union_null ?_ ?_)
-      · rw [Set.diff_eq_empty.mpr (Set.iUnion₂_subset fun j _ => hUD j), measure_empty]
-      · refine measure_mono_null (t := ⋃ p ∈ T, (Sh p \ D)) (fun x hx => ?_)
-          ((measure_biUnion_null_iff T.countable_toSet).mpr fun p _ => hshell p)
-        obtain ⟨p, hp, hxp⟩ := Set.mem_iUnion₂.mp hx.1
-        exact Set.mem_iUnion₂.mpr ⟨p, hp, hxp, hx.2⟩
-    refine (measure_le_inter_add_diff ν _ D).trans ?_
-    rw [hnull, add_zero]
-    exact measure_mono Set.inter_subset_right
-  have hWle : ν W ≤ ν D := le_self_add.trans hsum
-  have hrest : ∑ j, ν (U j) + ∑ p ∈ T, ν (Sh p) ≤ ν D := le_add_self.trans hsum
-  have hUf : ∀ j, ν (U j) ≠ ⊤ := fun j => ne_top_of_le_ne_top hDfin.ne
-    ((Finset.single_le_sum (f := fun j => ν (U j)) (fun _ _ => zero_le) (Finset.mem_univ j)).trans
-      (le_self_add.trans hrest))
-  have hSf : ∀ p ∈ T, ν (Sh p) ≠ ⊤ := fun p hp => ne_top_of_le_ne_top hDfin.ne
-    ((Finset.single_le_sum (f := fun p => ν (Sh p)) (fun _ _ => zero_le) hp).trans
-      (le_add_self.trans hrest))
-  have hreal : (ν W).toReal + (∑ j, (ν (U j)).toReal + ∑ p ∈ T, (ν (Sh p)).toReal) ≤ (ν D).toReal := by
-    rw [← ENNReal.toReal_sum fun j _ => hUf j, ← ENNReal.toReal_sum hSf,
-      ← ENNReal.toReal_add (ENNReal.sum_ne_top.mpr fun j _ => hUf j) (ENNReal.sum_ne_top.mpr hSf),
-      ← ENNReal.toReal_add (hWle.trans_lt hDfin).ne (hrest.trans_lt hDfin).ne]
-    exact ENNReal.toReal_mono hDfin.ne hsum
-  refine ⟨hWle.trans_lt hDfin, ?_⟩
-  let c : Fin B.numComponents → ℝ := fun j => circleEnergy (ρ (m j))
-  let a₁ : ∀ (_ : B.crossings) (j : Fin B.numComponents), ℝ := fun p j =>
-    (lsuAreaMeasure K j (lsuAxis₁ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal
-  let a₂ : ∀ (_ : B.crossings) (j : Fin B.numComponents), ℝ := fun p j =>
-    (lsuAreaMeasure K j (lsuAxis₂ N p j {z | 0 < ‖z‖ ∧ ‖z‖ < R})).toReal
-  let κ : B.crossings → ℝ := fun p => c (A p).j.1 * a₁ p (A p).j.1 + c (A p).i.1 * a₂ p (A p).i.1
-  let Y : Fin B.numComponents → ℝ := fun j => c j * (lsuAreaMeasure K j (lsuCore N j R)).toReal * t -
-    c j / 2 * (Real.pi * σ j) * ℓ
-  let Xj : Fin B.numComponents → ℝ := fun j => c j * (lsuAreaMeasure K j (s j)).toReal * t -
-    c j / 2 * (@integral _ _ _ _ (borel _) (@Measure.restrict _ (borel _) (μ j) (s j)) (φ j)) * ℓ
-  have hUlow : ∀ j, Y j - Xj j - CC j ≤ (ν (U j)).toReal := by
-    intro j
-    letI : MeasurableSpace (B.component j) := borel _
-    haveI : BorelSpace (B.component j) := ⟨rfl⟩
-    have hcm := (lsuE_core_isClosed N j R).measurableSet
-    have h := g6 j (c j) (hc0 j) (fun g hg => hmin j g (Or.inl (Or.inl (Or.inl hg)))) (lsuCore N j R \ s j)
-      Set.diff_subset (hcm.diff (hsm j)) r₁ r₂ h₁ h₁₂ ((h₂r.trans (min_le_left _ _)).trans (hr₀le j))
-    have h' := (ENNReal.ofReal_le_iff_le_toReal (hUf j)).mp h
-    have hcf : lsuAreaMeasure K j (lsuCore N j R) < ⊤ :=
-      lsu_area_compact K j (lsuE_core_isCompact N j R) (lsuE_core_smooth hR)
-    have e1 : (lsuAreaMeasure K j (lsuCore N j R \ s j)).toReal =
-        (lsuAreaMeasure K j (lsuCore N j R)).toReal - (lsuAreaMeasure K j (s j)).toReal := by
-      have := measure_inter_add_diff (μ := lsuAreaMeasure K j) (lsuCore N j R) (hsm j)
-      rw [Set.inter_eq_self_of_subset_right (hsc j)] at this
-      rw [← this, ENNReal.toReal_add ((measure_mono (hsc j)).trans_lt hcf).ne
-        ((measure_mono Set.diff_subset).trans_lt hcf).ne]
-      ring
-    have e2 : ∫ x in lsuCore N j R \ s j, φ j x ∂(μ j) = Real.pi * σ j - ∫ x in s j, φ j x ∂(μ j) := by
-      rw [setIntegral_diff (hsm j) (hφ j).1.integrableOn (hsc j),
-        setIntegral_eq_integral_of_forall_compl_eq_zero (hφ0 j), hφt j]
-    rw [e1, e2] at h'
-    refine le_trans (le_of_eq ?_) h'
-    simp only [Y, Xj]
-    ring
-  have hSlow : ∀ p, κ p * t - |L p| ≤ (ν (Sh p)).toReal := by
-    intro p
-    have h := hL p r₁ r₂ h₁ h₁₂ h2R
-    have h1 : κ p ≤ circleEnergy (ρ (γ₁ p)) * a₁ p (A p).j.1 + circleEnergy (ρ (γ₂ p)) * a₂ p (A p).i.1 :=
-      add_le_add (mul_le_mul_of_nonneg_right (hcγ p).1 ENNReal.toReal_nonneg)
-        (mul_le_mul_of_nonneg_right (hcγ p).2 ENNReal.toReal_nonneg)
-    have h2 := mul_le_mul_of_nonneg_right h1 ht0
-    have h3 := le_abs_self (L p)
-    simp only [a₁, a₂] at h2
-    linarith
-  have hareas : ∑ j, c j * poincareComponentArea K j ≤
-      ∑ j, c j * (lsuAreaMeasure K j (lsuCore N j R)).toReal + ∑ p, κ p := by
-    have e1 : ∀ j, c j * poincareComponentArea K j ≤ c j * (lsuAreaMeasure K j (lsuCore N j R)).toReal +
-        ∑ p, (c j * a₁ p j + c j * a₂ p j) := by
-      intro j
-      have h := mul_le_mul_of_nonneg_left (lsuG_total_area hfin K j hR) (hc0 j)
-      rw [mul_add, Finset.mul_sum] at h
-      simpa only [mul_add] using h
-    refine (Finset.sum_le_sum fun j _ => e1 j).trans (le_of_eq ?_)
-    rw [Finset.sum_add_distrib, Finset.sum_comm]
-    congr 1
-    refine Finset.sum_congr rfl fun p _ => ?_
-    rw [Finset.sum_add_distrib]
-    congr 1
-    · refine Finset.sum_eq_single _ (fun j _ hj => ?_) (fun h => (h (Finset.mem_univ _)).elim)
-      simp only [a₁]
-      rw [lsuE_axis₁_empty (A p) hj fun z hz => hz]
-      simp
-    · refine Finset.sum_eq_single _ (fun j _ hj => ?_) (fun h => (h (Finset.mem_univ _)).elim)
-      simp only [a₂]
-      rw [lsuE_axis₂_empty (A p) hj fun z hz => hz]
-      simp
-  have hup : (ν D).toReal ≤ ∑ j, Y j + ∑ p, κ p * t + C₁ := by
-    refine hDle.trans ?_
-    have h1 := mul_le_mul_of_nonneg_right hareas ht0
-    have h2 : ∑ j, Y j = (∑ j, c j * (lsuAreaMeasure K j (lsuCore N j R)).toReal) * t -
-        (Real.pi / 2 * ∑ j, c j * σ j) * ℓ := by
-      simp only [Y]
-      rw [Finset.sum_sub_distrib, Finset.sum_mul, Finset.mul_sum, Finset.sum_mul]
-      congr 1
-      exact Finset.sum_congr rfl fun j _ => by ring
-    rw [h2, ← Finset.sum_mul]
-    rw [add_mul] at h1
-    linarith
-  have hsplit : ∑ p, κ p * t = ∑ p ∈ T, κ p * t + e.elim 0 (fun p => κ p * t) := by
-    cases e with
-    | none => simp [T]
-    | some q =>
-      have : T = Finset.univ.erase q := by
-        ext p; simp [T]
-      rw [this, Option.elim_some, Finset.sum_erase_add _ _ (Finset.mem_univ q)]
-  have hs1 : ∑ j, Y j - ∑ j, Xj j - ∑ j, CC j ≤ ∑ j, (ν (U j)).toReal := by
-    rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-    exact Finset.sum_le_sum fun j _ => hUlow j
-  have hs2 : ∑ p ∈ T, κ p * t - ∑ p, |L p| ≤ ∑ p ∈ T, (ν (Sh p)).toReal := by
-    have h1 : ∑ p ∈ T, (κ p * t - |L p|) ≤ ∑ p ∈ T, (ν (Sh p)).toReal := Finset.sum_le_sum fun p _ => hSlow p
-    have h2 : ∑ p ∈ T, |L p| ≤ ∑ p, |L p| :=
-      Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun p _ _ => abs_nonneg _
-    rw [Finset.sum_sub_distrib] at h1
-    linarith
-  have hC1 := le_abs_self C₁
-  change _ ≤ ∑ j, Xj j + e.elim 0 (fun p => κ p * t) + _
-  linarith
-
-end PartG
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
@@ -26652,477 +17010,6 @@ noncomputable def SmoothShellPatch.model (Q : SmoothShellPatch P proj G R)
     else 0
   exact d.modelAnnulusIntegral area g Q.base r₁ r₂
 
-section PartH
-set_option linter.style.haveILetI false
-
-theorem lsuH_log {a k : ℝ} (ha : 0 ≤ a) (hak : a = 0 → k = 0) :
-    ∃ C₀ : ℝ, 0 ≤ C₀ ∧ ∀ t₁ t₂ : ℝ, 1 ≤ t₂ → t₂ ≤ t₁ → -C₀ ≤ a * (t₁ - t₂) - k * Real.log (t₁ / t₂) := by
-  rcases ha.eq_or_lt with h | h
-  · exact ⟨0, le_rfl, fun t₁ t₂ _ _ => by rw [← h, hak h.symm]; simp⟩
-  · set m := |k| / a + 1 with hm
-    have hm1 : 1 ≤ m := by rw [hm]; have := div_nonneg (abs_nonneg k) h.le; linarith
-    have hm0 : 0 < m := by linarith
-    refine ⟨|k| * (1 / m + Real.log m), mul_nonneg (abs_nonneg k)
-      (add_nonneg (by positivity) (Real.log_nonneg hm1)), fun t₁ t₂ h2 h12 => ?_⟩
-    have ht2 : 0 < t₂ := by linarith
-    have hx : 0 < t₁ / t₂ := div_pos (by linarith) ht2
-    have h1 : t₁ / t₂ ≤ t₁ - t₂ + 1 := by
-      rw [div_le_iff₀ ht2]; nlinarith
-    have hx1 : 1 ≤ t₁ / t₂ := (one_le_div ht2).mpr h12
-    have h3 : Real.log (t₁ / t₂) ≤ (t₁ - t₂ + 1) / m + Real.log m := by
-      have h4 : Real.log (t₁ / t₂) = Real.log (t₁ / t₂ / m) + Real.log m := by
-        rw [← Real.log_mul (by positivity) hm0.ne', div_mul_cancel₀ _ hm0.ne']
-      rw [h4]
-      have h5 := Real.log_le_sub_one_of_pos (show 0 < t₁ / t₂ / m by positivity)
-      have h6 : t₁ / t₂ / m ≤ (t₁ - t₂ + 1) / m := by gcongr
-      linarith
-    have h0 : 0 ≤ Real.log (t₁ / t₂) := Real.log_nonneg hx1
-    have h7 : k * Real.log (t₁ / t₂) ≤ |k| * ((t₁ - t₂ + 1) / m + Real.log m) :=
-      (mul_le_mul_of_nonneg_right (le_abs_self k) h0).trans (mul_le_mul_of_nonneg_left h3 (abs_nonneg k))
-    have h8 : |k| / m ≤ a := by
-      rw [div_le_iff₀ hm0, hm, mul_add, mul_one, mul_div_cancel₀ _ h.ne']
-      linarith
-    have h9 : |k| * ((t₁ - t₂ + 1) / m + Real.log m) = |k| / m * (t₁ - t₂) + |k| * (1 / m + Real.log m) := by
-      ring
-    have h10 := mul_le_mul_of_nonneg_right h8 (sub_nonneg.mpr h12)
-    linarith
-
-theorem lsuH_diskLog_ge {r R : ℝ} (hr : 0 < r) (h : r ≤ R) (hR : R ≤ normalTubeCutoffRadius) :
-    1 ≤ diskLogRadius r := by
-  unfold normalTubeCutoffRadius at hR
-  unfold diskLogRadius
-  rw [Real.le_log_iff_exp_le (by positivity), le_div_iff₀ hr]
-  have := Real.exp_one_lt_d9
-  nlinarith
-
-theorem lsuH_diskLog_mono {r₁ r₂ : ℝ} (h₁ : 0 < r₁) (h : r₁ ≤ r₂) : diskLogRadius r₂ ≤ diskLogRadius r₁ :=
-  Real.log_le_log (one_div_pos.mpr (h₁.trans_le h)) (one_div_le_one_div_of_le h₁ h)
-
-/-- The model of a smooth patch in terms of the coordinate densities. -/
-theorem lsuH_model (Q : SmoothShellPatch P proj G R) (hR : 0 < R) (K : C.PoincareKahler P)
-    {Z : Type*} [MetricSpace Z] (g : Z ≃ᵢ Z) (r₁ r₂ : ℝ) :
-    Q.model K g r₁ r₂ = circleEnergy g * (∫ z in Q.base, lsuBaseArea K Q.component Q.chart z) *
-        (diskLogRadius r₁ - diskLogRadius r₂) -
-      circleEnergy g / 2 * (∫ z in Q.base, lsuBaseKappa P Q.component Q.frame Q.chart z) *
-        Real.log (diskLogRadius r₁ / diskLogRadius r₂) := by
-  letI := N.ambientCharts
-  letI := N.componentCharts Q.component
-  unfold SmoothShellPatch.model PoincareTubeScalars.modelAnnulusIntegral diskLogRadius
-  dsimp only
-  congr 1
-  congr 2
-  refine setIntegral_congr_fun Q.base_open.measurableSet fun z hz => ?_
-  unfold PoincareTubeScalars.kappa lsuBaseKappa leviForm
-  have h : PoincareTubeScalars.logBaseB
-      { c₀ := P.c₀
-        a₀ := fun z => (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) ((P.sectionNorm Q.component).equation Q.frame ∘ Q.point) (z, 0) (0, 1))⁻¹
-        weight := (P.sectionNorm Q.component).weight Q.frame ∘ Q.point } =ᶠ[nhds z]
-      fun w : ℂ => Real.log (((P.sectionNorm Q.component).weight Q.frame (Q.chart.symm w).1)⁻¹) := by
-    filter_upwards [Q.base_open.mem_nhds hz] with w hw
-    unfold PoincareTubeScalars.logBaseB PoincareTubeScalars.b SmoothShellPatch.point
-    dsimp only [Function.comp]
-    rw [(N.tube Q.component).zero_section _ _ (Q.base_tube w (subset_closure hw))]
-  exact congrArg (fun T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ => (T.toBilinForm.leviForm 1 1).re)
-    ((h.fderiv (𝕜 := ℝ)).fderiv_eq (𝕜 := ℝ))
-
-/-- Off the crossing disks nothing is lost: the curvature density vanishes on every crossing chart. -/
-theorem lsuH_curv_zero {j : Fin B.numComponents} {φ : B.component j → ℝ}
-    (h : letI := N.ambientCharts; ∀ (x : B.component j) (i : (P.sectionNorm j).line.Index),
-        (x.1 : C.analyticSpace) ∈ (P.sectionNorm j).line.domain i →
-        (∀ᶠ y in nhds (x.1 : C.analyticSpace), (P.sectionNorm j).weight i y = 1) → φ x = 0)
-    (x : B.component j) {p : B.crossings} (hp : x.1 ∈ lsuE_source N p) : φ x = 0 := by
-  letI := N.ambientCharts
-  obtain ⟨hj, -⟩ := lsuE_component_source x hp
-  obtain ⟨i, hi, hw⟩ := P.crossing_unit p ⟨j, hj⟩
-  refine h x i (by rw [hi]; exact hp) ?_
-  filter_upwards [(N.crossingChart p).chart.open_source.mem_nhds hp] with y hy
-  exact (hw y hy).1
-
-/-- Punctured normal disks over smooth points stay in the open manifold. -/
-theorem lsuH_fiber_range {j : Fin B.numComponents} (p : B.smoothComponent j) {z : ℂ} (hz : z ≠ 0)
-    (hz1 : ‖z‖ < 1) :
-    (letI := N.ambientCharts; letI := N.componentCharts j
-      (N.tube j).productChart p.1 (p.1, z)) ∈ Set.range C.inclusion := by
-  letI := N.ambientCharts
-  letI := N.componentCharts
-  set y : C.analyticSpace := (N.tube j).productChart p.1 (p.1, z) with hy
-  have hat : lsuE_at (N.tube j) y p.1 ‖z‖ := ⟨p.1, z, (N.tube j).base_mem p.1, hz1, rfl, rfl⟩
-  by_contra hr
-  have hb : y ∈ C.boundary := hr
-  rw [B.boundary_eq] at hb
-  obtain ⟨l, hl⟩ := Set.mem_iUnion.mp hb
-  have hat' : lsuE_at (N.tube l) y ⟨y, hl⟩ 0 :=
-    ⟨⟨y, hl⟩, 0, (N.tube l).base_mem _, by simp, by simp, ((N.tube l).zero_section ⟨y, hl⟩ ⟨y, hl⟩ ((N.tube l).base_mem _)).symm⟩
-  by_cases hjl : j = l
-  · subst hjl
-    exact hz (norm_eq_zero.mp (lsuE_at_unique (N.tube j) hat hat').2)
-  · obtain ⟨q, hq, hsz⟩ := lsuE_overlap_amb hjl hat hat'
-    obtain ⟨hj, h0⟩ := lsuE_component_source p.1 hq
-    obtain ⟨h1, -⟩ := lsuE_smooth_coord p.1 p.2 hq hj
-    unfold lsuE_size at hsz
-    have h2 := norm_eq_zero.mp (le_antisymm (by linarith [norm_nonneg ((N.crossingChart q).chart p.1.1).2]) (norm_nonneg ((N.crossingChart q).chart p.1.1).1))
-    have h3 := norm_eq_zero.mp (le_antisymm (by linarith [norm_nonneg ((N.crossingChart q).chart p.1.1).1]) (norm_nonneg ((N.crossingChart q).chart p.1.1).2))
-    split_ifs at h1
-    · exact h1 h2
-    · exact h1 h3
-
-/-- A lifted normal circle seen in any unitary frame gives a circle in the sense of `LsuCircle`. -/
-theorem lsuH_circle {j : Fin B.numComponents} (p : B.smoothComponent j) (d : B.component j)
-    (hd : letI := N.ambientCharts; letI := N.componentCharts j; p.1 ∈ (N.tube j).base d)
-    {r : ℝ} (hr : 0 < r) (hr1 : r < 1) (l₀ : ℝ → X) (hl₀ : Continuous l₀) {g : G}
-    (hl : letI := N.ambientCharts; letI := N.componentCharts j
-      ∀ θ, C.inclusion (proj (l₀ θ)) =
-        (N.tube j).productChart d (p.1, ksLogPolarPoint (diskLogRadius r) θ))
-    (hg : ∀ θ, l₀ (θ + 2 * Real.pi) = g • l₀ θ) : LsuCircle N proj j g := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  have hP : ∀ θ, ‖ksLogPolarPoint (diskLogRadius r) θ‖ = r := by
-    intro θ
-    unfold ksLogPolarPoint diskLogRadius
-    have h : (-((Real.log (1 / r) : ℝ) : ℂ) + (θ : ℂ) * Complex.I).re = Real.log r := by
-      rw [Complex.add_re, Complex.neg_re, Complex.ofReal_re, Complex.re_ofReal_mul, Complex.I_re,
-        one_div, Real.log_inv]
-      ring
-    rw [Complex.norm_exp, h, Real.exp_log hr]
-  have hp' := (N.tube j).base_mem p.1
-  set L : ℂ →ₗ[ℂ] ℂ := (((N.tube j).frame d ⟨p.1, hd⟩).trans ((N.tube j).frame p.1 ⟨p.1, hp'⟩).symm).toLinearMap
-  have hLn : ∀ z, ‖L z‖ = ‖z‖ := by
-    intro z
-    have h1 := (N.tube j).normSq_frame p.1 ⟨p.1, hp'⟩ (L z)
-    have h2 : (N.tube j).frame p.1 ⟨p.1, hp'⟩ (L z) = (N.tube j).frame d ⟨p.1, hd⟩ z :=
-      LinearEquiv.apply_symm_apply _ _
-    rw [h2, (N.tube j).normSq_frame d ⟨p.1, hd⟩ z] at h1
-    exact ((sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h1).symm
-  have hLz : ∀ z, L z = L 1 * z := fun z => by
-    have := L.map_smul z 1
-    rw [smul_eq_mul, mul_one, smul_eq_mul] at this
-    rw [this, mul_comm]
-  obtain ⟨φ, hφ⟩ := (Complex.norm_eq_one_iff (L 1)).mp (by rw [hLn]; simp)
-  have hsrc : ∀ (a : B.component j) (_ : p.1 ∈ (N.tube j).base a) (z : ℂ), ‖z‖ < 1 →
-      (p.1, z) ∈ ((N.tube j).productChart a).source := fun a ha z hz => by
-    rw [(N.tube j).source_eq]; exact ⟨ha, by simpa using hz⟩
-  refine ⟨p, r, fun s => l₀ (2 * Real.pi * s - φ), hr, hr1, (hl₀.comp (by fun_prop)).continuousOn, ?_, ?_, ?_⟩
-  · intro z hz hzr
-    rw [(N.tube j).extended_agrees p.1 (hsrc _ hp' z (by linarith))]
-    exact lsuH_fiber_range p (norm_pos_iff.mp hz) (by linarith)
-  · intro s _
-    rw [hl, ← (N.tube j).extended_agrees d (hsrc d hd _ (by rw [hP]; exact hr1)),
-      (N.tube j).extended_transition d p.1 p.1 hd hp' _ (by rw [hP]; exact hr1.trans (N.tube j).one_lt_extensionRadius)]
-    congr 2
-    change L _ = _
-    rw [hLz, ← hφ]
-    unfold ksLogPolarPoint
-    rw [← Complex.exp_add]
-    congr 1
-    push_cast
-    ring
-  · have h := hg (-φ)
-    simp only
-    rw [show 2 * Real.pi * 1 - φ = -φ + 2 * Real.pi by ring, h]
-    congr 2
-    ring
-
-theorem lsuH_circle_patch (Q : SmoothShellPatch P proj G R) (hR : 0 < R) (hR1 : R ≤ 1)
-    (hne : Q.base.Nonempty) : LsuCircle N proj Q.component Q.meridian := by
-  letI := N.ambientCharts
-  letI := N.componentCharts Q.component
-  obtain ⟨z₀, hz₀⟩ := hne
-  have hlt : diskLogRadius R < diskLogRadius (R / 2) := by
-    unfold diskLogRadius
-    exact Real.log_lt_log (by positivity) (one_div_lt_one_div_of_lt (by positivity) (by linarith))
-  have hcl := subset_closure hz₀
-  refine lsuH_circle (N := N) (r := R / 2) ⟨Q.chart.symm z₀, Q.base_smooth z₀ hcl⟩ Q.center (Q.base_tube z₀ hcl)
-    (by positivity) (by linarith) (fun θ => Q.liftPoint (z₀, ⟨diskLogRadius (R / 2), θ⟩)) ?_ ?_ ?_
-  · have hc : Continuous fun θ : ℝ => ((z₀, (⟨diskLogRadius (R / 2), θ⟩ : ℂ)) : ℂ × ℂ) := by
-      exact continuous_const.prodMk ((show Continuous fun θ : ℝ =>
-        ((diskLogRadius (R / 2) : ℝ) : ℂ) + (θ : ℂ) * Complex.I by fun_prop).congr
-          fun θ => by simp [Complex.ext_iff])
-    exact Q.lift_continuous.comp_continuous hc fun θ => ⟨hz₀, hlt⟩
-  · intro θ
-    exact Q.lift_projection z₀ hz₀ ⟨diskLogRadius (R / 2), θ⟩ hlt
-  · intro θ
-    have := Q.lift_shift z₀ hz₀ ⟨diskLogRadius (R / 2), θ⟩ hlt
-    rw [← this]
-    congr 2
-    apply Complex.ext <;> simp
-
-/-- Outside the compact core only the part of a tube piece below radius `r₀` survives. -/
-theorem lsuH_tube_split {j : Fin B.numComponents} {s : Set (B.component j)} {R₁ r₀ r₁ r₂ : ℝ}
-    (hs : s ⊆ lsuCore N j R₁) (hr₀ : r₀ ≤ R₁) (hR₁ : R₁ ≤ 1) (h₂ : r₂ ≤ 1) :
-    lsuTube N j s r₁ r₂ ⊆ lsuTube N j s r₁ r₀ ∪ N.truncatedManifold r₀ := by
-  letI := N.ambientCharts
-  letI := N.componentCharts
-  intro x hx
-  by_cases hc : x ∈ N.openTubeUnion r₀
-  · left
-    obtain ⟨b, hb, t, h1, h2, h⟩ := (lsuE_mem_tube h₂).mp hx
-    obtain ⟨j', b', t', h', ht'⟩ := lsuE_mem_openTubeUnion.mp hc
-    by_cases hj : j = j'
-    · subst hj
-      have := (lsuE_at_unique (N.tube j) h h').2
-      exact (lsuE_mem_tube (hr₀.trans hR₁)).mpr ⟨b, hb, t, h1, by linarith, h⟩
-    · obtain ⟨p, hp, hsz⟩ := lsuE_overlap hj h h'
-      have := hs hb p hp
-      linarith
-  · exact Or.inr hc
-
-theorem lsuH_shell_split {p : B.crossings} {ρ₀ r₀ r₁ r₂ : ℝ} :
-    crossingBaseRegion N p (crossingShell ρ₀ r₁ r₂) ⊆
-      crossingBaseRegion N p (crossingShell ρ₀ r₁ r₀) ∪ N.truncatedManifold r₀ := by
-  letI := N.ambientCharts
-  intro x hx
-  by_cases hc : x ∈ N.openTubeUnion r₀
-  · left
-    refine ⟨hx.1, hx.2.1, fun h => ?_⟩
-    obtain ⟨l, b, t, h', ht⟩ := lsuE_mem_openTubeUnion.mp hc
-    obtain ⟨hj, h1, -⟩ := lsuE_crossing h' hx.1
-    have h2 : r₀ < ‖((N.crossingChart p).chart (C.inclusion x)).1‖ := h.1.1
-    have h3 : r₀ < ‖((N.crossingChart p).chart (C.inclusion x)).2‖ := h.2.1
-    split_ifs at h1 <;> linarith
-  · exact Or.inr hc
-
-theorem lsuH_axis_finite (K : C.PoincareKahler P) {b : B.crossings} {R₀ : ℝ}
-    (A : CrossingAxisParametrizations N b R₀) (j : Fin B.numComponents) {r : ℝ} (hr : 0 < r) {W : Set ℂ}
-    (hW : ∀ z ∈ W, r < ‖z‖ ∧ ‖z‖ < R₀) :
-    lsuAreaMeasure K j (lsuAxis₁ N b j W) < ⊤ ∧ lsuAreaMeasure K j (lsuAxis₂ N b j W) < ⊤ := by
-  letI := N.ambientCharts
-  constructor
-  · refine lsuD_axis_area_finite K j b (fun z => (z, 0)) (fun z => by simp [Prod.norm_def]) hr
-      (fun z hz => (hW z hz).1) fun z hz => ?_
-    rw [(N.crossingChart b).target_eq]
-    exact ⟨by simpa using (hW z hz).2.trans_le A.radius_first, Metric.mem_ball_self (N.crossingChart b).secondRadius_pos⟩
-  · refine lsuD_axis_area_finite K j b (fun z => (0, z)) (fun z => by simp [Prod.norm_def]) hr
-      (fun z hz => (hW z hz).1) fun z hz => ?_
-    rw [(N.crossingChart b).target_eq]
-    exact ⟨Metric.mem_ball_self (N.crossingChart b).firstRadius_pos, by simpa using (hW z hz).2.trans_le A.radius_second⟩
-
-theorem lsuH_model_finite (K : C.PoincareKahler P) {b : B.crossings} {R₀ : ℝ}
-    (A : CrossingAxisParametrizations N b R₀) {Y : Type*} [MetricSpace Y] (gi gj : Y ≃ᵢ Y) {r : ℝ}
-    (hr : 0 < r) (hrR : r < R₀) (r₂ : ℝ) : A.modelMeasure K gi gj (crossingShell R₀ r r₂) < ⊤ := by
-  refine (measure_mono Set.diff_subset).trans_lt ?_
-  obtain ⟨hm1, hm2, hd⟩ := lsu_axis_density K A
-  have hS : MeasurableSet (complexAnnulus r R₀) :=
-    (measurableSet_lt measurable_const measurable_norm).inter (measurableSet_lt measurable_norm measurable_const)
-  have hsub : complexAnnulus r R₀ ⊆ (crossingPuncturedDisk R₀ : Set ℂ) := fun z hz => ⟨hr.trans hz.1, hz.2⟩
-  have hfin := fun j => lsuH_axis_finite K A j hr (W := complexAnnulus r R₀) fun z hz => hz
-  have hμ : crossingLogPolarMeasure (complexAnnulus r R₀) < ⊤ := by
-    rw [lsuD_logPolar_annulus hr hrR]
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
-  unfold CrossingAxisParametrizations.modelMeasure crossingTruncatedBidisk
-  rw [lsuD_model_rect gi gj hm1 hm2 hS hS, (hd _ hS hsub).1, (hd _ hS hsub).2]
-  refine ENNReal.div_lt_top (ENNReal.add_lt_top.mpr ⟨?_, ?_⟩).ne
-    (ENNReal.ofReal_pos.mpr (by positivity)).ne'
-  · exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.mul_lt_top (hfin _).1 hμ)
-  · exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.mul_lt_top hμ (hfin _).2)
-
-variable {Z' : Type*}
-
-/-- The crossing meridian around the component with axis value `true`. -/
-theorem lsuH_circle_crossing_true [MetricSpace Z'] [CompleteSpace Z'] [IsCATZeroSpace Z']
-    {ρ' : G →* (Z' ≃ᵢ Z')} {b : B.crossings}
-    (H : PrototypeCrossingModel («π» := proj) (ρ := ρ') N b) (j : Fin B.numComponents)
-    (hj : b.1 ∈ B.component j)
-    (ha : letI := N.ambientCharts; (N.crossingChart b).axis ⟨j, hj⟩ = true) :
-    LsuCircle N proj j H.meridian₂ := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  set c := (N.crossingChart b).chart with hc
-  obtain ⟨r, hr, hr1, hrf, hrs⟩ : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ r < (N.crossingChart b).firstRadius ∧
-      r < (N.crossingChart b).secondRadius := by
-    obtain ⟨r, h1, h2⟩ := exists_between (lt_min one_pos (lt_min (N.crossingChart b).firstRadius_pos
-      (N.crossingChart b).secondRadius_pos))
-    exact ⟨r, h1, h2.trans_le (min_le_left _ _), h2.trans_le ((min_le_right _ _).trans (min_le_left _ _)),
-      h2.trans_le ((min_le_right _ _).trans (min_le_right _ _))⟩
-  have hT : ∀ R₀ : ℝ, r < R₀ → diskLogRadius R₀ < diskLogRadius r := fun R₀ h => by
-    unfold diskLogRadius
-    exact Real.log_lt_log (one_div_pos.mpr (hr.trans h)) (one_div_lt_one_div_of_lt hr h)
-  have hP0 : ksLogPolarPoint (diskLogRadius r) 0 = (r : ℂ) := by
-    unfold ksLogPolarPoint diskLogRadius
-    rw [one_div, Real.log_inv, Complex.ofReal_neg, neg_neg, Complex.ofReal_zero, zero_mul, add_zero,
-      ← Complex.ofReal_exp, Real.exp_log hr]
-  have hP : ∀ θ, ‖ksLogPolarPoint (diskLogRadius r) θ‖ = r := by
-    intro θ
-    unfold ksLogPolarPoint diskLogRadius
-    have h : (-((Real.log (1 / r) : ℝ) : ℂ) + (θ : ℂ) * Complex.I).re = Real.log r := by
-      rw [Complex.add_re, Complex.neg_re, Complex.ofReal_re, Complex.re_ofReal_mul, Complex.I_re,
-        one_div, Real.log_inv]
-      ring
-    rw [Complex.norm_exp, h, Real.exp_log hr]
-  have hrn : ‖(r : ℂ)‖ = r := by simp [abs_of_pos hr]
-  have htar : ∀ q : ℂ × ℂ, ‖q.1‖ ≤ r → ‖q.2‖ ≤ r → q ∈ c.target := fun q h1 h2 => by
-    rw [hc, (N.crossingChart b).target_eq]
-    exact ⟨by simpa using h1.trans_lt hrf, by simpa using h2.trans_lt hrs⟩
-  have h0t : ((r : ℂ), (0 : ℂ)) ∈ c.target := htar _ (by simp [abs_of_pos hr, hr.le]) (by simp [abs_of_pos hr, hr.le])
-  have h0s : c.symm ((r : ℂ), (0 : ℂ)) ∈ c.source := c.map_target h0t
-  have hcomp : c.symm ((r : ℂ), (0 : ℂ)) ∈ B.component j := by
-    refine ((N.crossingChart b).component_eq ⟨j, hj⟩ ⟨_, h0s⟩).mpr ?_
-    rw [ha]
-    change (c (c.symm ((r : ℂ), (0 : ℂ)))).2 = 0
-    rw [c.right_inv h0t]
-  let p : B.component j := ⟨c.symm ((r : ℂ), (0 : ℂ)), hcomp⟩
-  have hsm : p ∈ B.smoothComponent j := by
-    intro hp
-    obtain ⟨⟨l, hl⟩, hpl⟩ := Set.mem_iUnion.mp hp
-    obtain ⟨hl', h0⟩ := lsuE_component_source (N := N) (⟨p.1, hpl⟩ : B.component l) (p := b) h0s
-    have hax : (N.crossingChart b).axis ⟨l, hl'⟩ ≠ true := fun h =>
-      hl (congrArg (fun q => q.1) ((N.crossingChart b).axis.injective (h.trans ha.symm)))
-    have h1 : (c (c.symm ((r : ℂ), (0 : ℂ)))).1 = 0 := by
-      cases h2 : (N.crossingChart b).axis ⟨l, hl'⟩
-      · rw [h2] at h0; exact h0
-      · exact absurd h2 hax
-    rw [c.right_inv h0t] at h1
-    simp [hr.ne'] at h1
-  let w : ℝ → ℂ × ℂ := fun θ => (⟨diskLogRadius r, 0⟩, ⟨diskLogRadius r, θ⟩)
-  have hw : Continuous w := by
-    have h1 : Continuous fun θ : ℝ => ((diskLogRadius r : ℝ) : ℂ) + (θ : ℂ) * Complex.I := by fun_prop
-    have h2 : Continuous fun θ : ℝ => (⟨diskLogRadius r, θ⟩ : ℂ) := h1.congr fun θ => by simp [Complex.ext_iff]
-    exact continuous_const.prodMk h2
-  have hproj : ∀ θ, C.inclusion (proj (H.liftPoint (w θ))) =
-      c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ) := by
-    intro θ
-    rw [H.projection_eq (w θ) (hT _ hrf) (hT _ hrs), ← hP0]
-  have hkey : ∀ θ, p ∈ (N.tube j).base (N.crossingProductBase b ⟨j, hj⟩) ∧ c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ) =
-      (N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩) (p, ksLogPolarPoint (diskLogRadius r) θ) := by
-    intro θ
-    have hqt : ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ) ∈ c.target := htar _ (by simp [hP, abs_of_pos hr]) (by simp [hP, abs_of_pos hr])
-    have hqs := c.map_target hqt
-    have hrad := (N.crossing_radius b ⟨j, hj⟩ 1 one_pos le_rfl _ hqs).mpr (by
-      rw [ha]
-      change ‖(c (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ))).2‖ < 1
-      rw [c.right_inv hqt, hP]; exact hr1)
-    obtain ⟨b', t', hat, -⟩ := lsuE_mem_radiusRegion (N.tube j) hrad
-    have hreg := (lsuE_at_region (N.tube j) hat).1
-    have hm := N.crossing_product_mem b ⟨j, hj⟩ ⟨_, hqs⟩ hreg
-    have h := N.crossing_product b ⟨j, hj⟩ ⟨_, hqs⟩ hreg
-    dsimp only at h
-    rw [ha] at h
-    have h1 : (((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ))).2 =
-        (c (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ))).2 := h.1
-    have h2 : (((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ))).1.1 =
-        c.symm ((c (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ))).1, 0) := h.2
-    rw [c.right_inv hqt] at h1 h2
-    have h3 : ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ)) =
-        (p, ksLogPolarPoint (diskLogRadius r) θ) := Prod.ext (Subtype.ext h2) h1
-    have h4 := ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).map_target hm
-    have h5 := ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).right_inv hm
-    change ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ)) ∈ _ at h4
-    change (N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)
-      (((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ))) = c.symm ((r : ℂ), ksLogPolarPoint (diskLogRadius r) θ) at h5
-    rw [h3] at h4 h5
-    rw [(N.tube j).source_eq] at h4
-    exact ⟨h4.1, h5.symm⟩
-  refine lsuH_circle (N := N) ⟨p, hsm⟩ (N.crossingProductBase b ⟨j, hj⟩) (hkey 0).1 hr hr1
-    (fun θ => H.liftPoint (w θ)) (H.continuous_lift.comp_continuous hw fun θ => ⟨hT _ hrf, hT _ hrs⟩)
-    (fun θ => (hproj θ).trans (hkey θ).2) fun θ => ?_
-  rw [← (H.shifts (w θ) (hT _ hrf) (hT _ hrs)).2]
-  congr 1
-  simp only [w]
-  refine Prod.ext ?_ ?_ <;> apply Complex.ext <;> simp
-
-/-- The crossing meridian around the component with axis value `false`. -/
-theorem lsuH_circle_crossing_false [MetricSpace Z'] [CompleteSpace Z'] [IsCATZeroSpace Z']
-    {ρ' : G →* (Z' ≃ᵢ Z')} {b : B.crossings}
-    (H : PrototypeCrossingModel («π» := proj) (ρ := ρ') N b) (j : Fin B.numComponents)
-    (hj : b.1 ∈ B.component j)
-    (ha : letI := N.ambientCharts; (N.crossingChart b).axis ⟨j, hj⟩ = false) :
-    LsuCircle N proj j H.meridian₁ := by
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  set c := (N.crossingChart b).chart with hc
-  obtain ⟨r, hr, hr1, hrf, hrs⟩ : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ r < (N.crossingChart b).firstRadius ∧
-      r < (N.crossingChart b).secondRadius := by
-    obtain ⟨r, h1, h2⟩ := exists_between (lt_min one_pos (lt_min (N.crossingChart b).firstRadius_pos
-      (N.crossingChart b).secondRadius_pos))
-    exact ⟨r, h1, h2.trans_le (min_le_left _ _), h2.trans_le ((min_le_right _ _).trans (min_le_left _ _)),
-      h2.trans_le ((min_le_right _ _).trans (min_le_right _ _))⟩
-  have hT : ∀ R₀ : ℝ, r < R₀ → diskLogRadius R₀ < diskLogRadius r := fun R₀ h => by
-    unfold diskLogRadius
-    exact Real.log_lt_log (one_div_pos.mpr (hr.trans h)) (one_div_lt_one_div_of_lt hr h)
-  have hP0 : ksLogPolarPoint (diskLogRadius r) 0 = (r : ℂ) := by
-    unfold ksLogPolarPoint diskLogRadius
-    rw [one_div, Real.log_inv, Complex.ofReal_neg, neg_neg, Complex.ofReal_zero, zero_mul, add_zero,
-      ← Complex.ofReal_exp, Real.exp_log hr]
-  have hP : ∀ θ, ‖ksLogPolarPoint (diskLogRadius r) θ‖ = r := by
-    intro θ
-    unfold ksLogPolarPoint diskLogRadius
-    have h : (-((Real.log (1 / r) : ℝ) : ℂ) + (θ : ℂ) * Complex.I).re = Real.log r := by
-      rw [Complex.add_re, Complex.neg_re, Complex.ofReal_re, Complex.re_ofReal_mul, Complex.I_re,
-        one_div, Real.log_inv]
-      ring
-    rw [Complex.norm_exp, h, Real.exp_log hr]
-  have hrn : ‖(r : ℂ)‖ = r := by simp [abs_of_pos hr]
-  have htar : ∀ q : ℂ × ℂ, ‖q.1‖ ≤ r → ‖q.2‖ ≤ r → q ∈ c.target := fun q h1 h2 => by
-    rw [hc, (N.crossingChart b).target_eq]
-    exact ⟨by simpa using h1.trans_lt hrf, by simpa using h2.trans_lt hrs⟩
-  have h0t : ((0 : ℂ), (r : ℂ)) ∈ c.target := htar _ (by simp [abs_of_pos hr, hr.le]) (by simp [abs_of_pos hr, hr.le])
-  have h0s : c.symm ((0 : ℂ), (r : ℂ)) ∈ c.source := c.map_target h0t
-  have hcomp : c.symm ((0 : ℂ), (r : ℂ)) ∈ B.component j := by
-    refine ((N.crossingChart b).component_eq ⟨j, hj⟩ ⟨_, h0s⟩).mpr ?_
-    rw [ha]
-    change (c (c.symm ((0 : ℂ), (r : ℂ)))).1 = 0
-    rw [c.right_inv h0t]
-  let p : B.component j := ⟨c.symm ((0 : ℂ), (r : ℂ)), hcomp⟩
-  have hsm : p ∈ B.smoothComponent j := by
-    intro hp
-    obtain ⟨⟨l, hl⟩, hpl⟩ := Set.mem_iUnion.mp hp
-    obtain ⟨hl', h0⟩ := lsuE_component_source (N := N) (⟨p.1, hpl⟩ : B.component l) (p := b) h0s
-    have hax : (N.crossingChart b).axis ⟨l, hl'⟩ ≠ false := fun h =>
-      hl (congrArg (fun q => q.1) ((N.crossingChart b).axis.injective (h.trans ha.symm)))
-    have h1 : (c (c.symm ((0 : ℂ), (r : ℂ)))).2 = 0 := by
-      cases h2 : (N.crossingChart b).axis ⟨l, hl'⟩
-      · exact absurd h2 hax
-      · rw [h2] at h0; exact h0
-    rw [c.right_inv h0t] at h1
-    simp [hr.ne'] at h1
-  let w : ℝ → ℂ × ℂ := fun θ => (⟨diskLogRadius r, θ⟩, ⟨diskLogRadius r, 0⟩)
-  have hw : Continuous w := by
-    have h1 : Continuous fun θ : ℝ => ((diskLogRadius r : ℝ) : ℂ) + (θ : ℂ) * Complex.I := by fun_prop
-    have h2 : Continuous fun θ : ℝ => (⟨diskLogRadius r, θ⟩ : ℂ) := h1.congr fun θ => by simp [Complex.ext_iff]
-    exact h2.prodMk continuous_const
-  have hproj : ∀ θ, C.inclusion (proj (H.liftPoint (w θ))) =
-      c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)) := by
-    intro θ
-    rw [H.projection_eq (w θ) (hT _ hrf) (hT _ hrs), ← hP0]
-  have hkey : ∀ θ, p ∈ (N.tube j).base (N.crossingProductBase b ⟨j, hj⟩) ∧ c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)) =
-      (N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩) (p, ksLogPolarPoint (diskLogRadius r) θ) := by
-    intro θ
-    have hqt : (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)) ∈ c.target := htar _ (by simp [hP, abs_of_pos hr]) (by simp [hP, abs_of_pos hr])
-    have hqs := c.map_target hqt
-    have hrad := (N.crossing_radius b ⟨j, hj⟩ 1 one_pos le_rfl _ hqs).mpr (by
-      rw [ha]
-      change ‖(c (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)))).1‖ < 1
-      rw [c.right_inv hqt, hP]; exact hr1)
-    obtain ⟨b', t', hat, -⟩ := lsuE_mem_radiusRegion (N.tube j) hrad
-    have hreg := (lsuE_at_region (N.tube j) hat).1
-    have hm := N.crossing_product_mem b ⟨j, hj⟩ ⟨_, hqs⟩ hreg
-    have h := N.crossing_product b ⟨j, hj⟩ ⟨_, hqs⟩ hreg
-    dsimp only at h
-    rw [ha] at h
-    have h1 : (((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)))).2 =
-        (c (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)))).1 := h.1
-    have h2 : (((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)))).1.1 =
-        c.symm (0, (c (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)))).2) := h.2
-    rw [c.right_inv hqt] at h1 h2
-    have h3 : ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ))) =
-        (p, ksLogPolarPoint (diskLogRadius r) θ) := Prod.ext (Subtype.ext h2) h1
-    have h4 := ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).map_target hm
-    have h5 := ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).right_inv hm
-    change ((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ))) ∈ _ at h4
-    change (N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)
-      (((N.tube j).productChart (N.crossingProductBase b ⟨j, hj⟩)).symm (c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)))) = c.symm (ksLogPolarPoint (diskLogRadius r) θ, (r : ℂ)) at h5
-    rw [h3] at h4 h5
-    rw [(N.tube j).source_eq] at h4
-    exact ⟨h4.1, h5.symm⟩
-  refine lsuH_circle (N := N) ⟨p, hsm⟩ (N.crossingProductBase b ⟨j, hj⟩) (hkey 0).1 hr hr1
-    (fun θ => H.liftPoint (w θ)) (H.continuous_lift.comp_continuous hw fun θ => ⟨hT _ hrf, hT _ hrs⟩)
-    (fun θ => (hproj θ).trans (hkey θ).2) fun θ => ?_
-  rw [← (H.shifts (w θ) (hT _ hrf) (hT _ hrs)).1]
-  congr 1
-  simp only [w]
-  refine Prod.ext ?_ ?_ <;> apply Complex.ext <;> simp
-
-end PartH
-
 omit [TopologicalSpace X] in
 /-- The upper local shell estimate for the surface-existence section, uniformly
 on all pieces of a fixed finite adapted covering of the shells. -/
@@ -27174,505 +17061,7 @@ theorem harmonicSection_local_shell_upper
           let W := crossingBaseRegion N b D
           let m := (A b).modelMeasure K (ρ (V.crossing b).meridian₁) (ρ (V.crossing b).meridian₂) D
           Eu W < ⊤ ∧ (Eu W).toReal ≤ m.toReal + C₀) := by
-  classical
-  intro I hper V v Eu hv Ev hL
-  letI : MeasurableSpace M := borel M
-  haveI : BorelSpace M := ⟨rfl⟩
-  have hcont : Continuous projY := hproj.toIsQuotientMap.continuous
-  have hsurj : Function.Surjective projY := hproj.toIsQuotientMap.surjective
-  haveI : LindelofSpace M := by
-    have h := (isLindelof_univ (X := Y)).image hcont
-    rw [Set.image_univ, hsurj.range_eq] at h
-    exact isLindelof_univ_iff.mp h
-  set ν := uvShell_energyMeasure projY F hu.hasLocallyFiniteKSEnergy with hν
-  have hEu : ∀ W, MeasurableSet W → Eu W = ν W := fun W hW =>
-    (uvShell_energyMeasure_apply hcont.measurable hu.hasLocallyFiniteKSEnergy hW).symm
-  have hRc : R ≤ 1 := hRmax.trans (by unfold normalTubeCutoffRadius; norm_num)
-  have hrad : letI := N.ambientCharts
-      ∀ p : B.crossings, R ≤ (N.crossingChart p).firstRadius ∧ R ≤ (N.crossingChart p).secondRadius :=
-    fun p => ⟨(_houter p).trans (A p).radius_first, (_houter p).trans (A p).radius_second⟩
-  -- null sets coming from the covering
-  have hnull : ∀ (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ R) (W : Set M),
-      W ⊆ (⋃ i, (Q i).annulus r₁ r₂) ∪ ⋃ b, crossingBaseRegion N b (crossingShell (outer b) r₁ r₂) →
-      riemannianVolume 𝓘(ℝ, E) Y (projY ⁻¹' (W \ N.tubeAnnulus r₁ r₂ h₁ h₁₂ (h₂.trans hRmax))) = 0 := by
-    intro r₁ r₂ h₁ h₁₂ h₂ W hW
-    refine measure_mono_null ?_ (ae_eq_set.mp (_cover r₁ r₂ h₁ h₁₂ h₂)).2
-    exact fun y hy => ⟨hW hy.1, hy.2⟩
-  have hνnull : ∀ W : Set M, MeasurableSet W → riemannianVolume 𝓘(ℝ, E) Y (projY ⁻¹' W) = 0 → ν W = 0 := by
-    intro W hW h
-    rw [hν, uvShell_energyMeasure_apply hcont.measurable hu.hasLocallyFiniteKSEnergy hW]
-    exact setLIntegral_measure_zero _ _ (measure_mono_null Set.inter_subset_left h)
-  have hAm : ∀ (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius),
-      MeasurableSet (N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂) := fun r₁ r₂ h₁ h₁₂ h₂ =>
-    (normalTubeAnnulus_isOpen N h₁ h₁₂ h₂).measurableSet
-  -- the smooth pieces as tube pieces
-  let Es : ∀ i, Set (B.component (Q i).component) := fun i => (Q i).chart.symm '' (Q i).base
-  have hEo : ∀ i, IsOpen (Es i) := fun i =>
-    (Q i).chart.symm.isOpen_image_of_subset_source (Q i).base_open (subset_closure.trans (Q i).base_target)
-  have hEsm : ∀ i, Es i ⊆ (B.smoothComponent (Q i).component : Set (B.component (Q i).component)) := by
-    rintro i _ ⟨z, hz, rfl⟩
-    exact (Q i).base_smooth z (subset_closure hz)
-  have hQa : ∀ i (r₁ r₂ : ℝ), r₂ ≤ 1 → (Q i).annulus r₁ r₂ = lsuTube N (Q i).component (Es i) r₁ r₂ := by
-    intro i r₁ r₂ h₂
-    letI := N.ambientCharts
-    letI := N.componentCharts (Q i).component
-    rw [← lsuE_image_eq_tube (N := N) (Q i).center (by
-      rintro _ ⟨z, hz, rfl⟩; exact (Q i).base_tube z (subset_closure hz)) h₂]
-    unfold SmoothShellPatch.annulus
-    congr 1
-    ext y
-    constructor
-    · rintro ⟨⟨z, w⟩, ⟨hz, hw⟩, rfl⟩
-      exact ⟨((Q i).chart.symm z, w), ⟨⟨z, hz, rfl⟩, hw⟩, rfl⟩
-    · rintro ⟨⟨_, w⟩, ⟨⟨z, hz, rfl⟩, hw⟩, rfl⟩
-      exact ⟨(z, w), ⟨hz, hw⟩, rfl⟩
-  have hEcore : ∀ i, Es i ⊆ lsuCore N (Q i).component R := by
-    intro i
-    refine lsuE_subset_core (hEo i) (hEsm i) _hR hRc hrad fun r₁ h₁ h₁₂ O hO hO1 hO2 => ?_
-    by_contra hne
-    have hne' := Set.nonempty_iff_ne_empty.mpr hne
-    have h0 : riemannianVolume 𝓘(ℝ, E) Y (projY ⁻¹' O) = 0 := by
-      refine measure_mono_null (fun y hy => ?_) (hnull r₁ R h₁ h₁₂ le_rfl
-        (lsuTube N (Q i).component (Es i) r₁ R) ?_)
-      · exact ⟨hO1 hy, fun h => h.2 (hO2 hy)⟩
-      · rw [← hQa i r₁ R hRc]
-        exact (Set.subset_iUnion (fun i => (Q i).annulus r₁ R) i).trans Set.subset_union_left
-    exact ((hO.preimage hcont).measure_pos _ (hne'.preimage hsurj)).ne' h0
-  -- the smaller radius used for the crossings
-  obtain ⟨R', hR'0, hR'R, hR'V⟩ : ∃ R' : ℝ, 0 < R' ∧ R' ≤ R ∧ R' ≤ V.innerRadius :=
-    ⟨min R V.innerRadius, lt_min _hR V.inner_pos, min_le_left _ _, min_le_right _ _⟩
-  have hstrict : letI := N.ambientCharts
-      ∀ p : B.crossings, R' < (N.crossingChart p).firstRadius ∧ R' < (N.crossingChart p).secondRadius := by
-    letI := N.ambientCharts
-    intro p
-    have h1 := V.model_small_crossing p
-    have h2 := V.inner_small
-    have h3 := (N.crossingChart p).firstRadius_pos
-    have h4 := (N.crossingChart p).secondRadius_pos
-    constructor <;> linarith [h1.1, h1.2]
-  let A' : ∀ p, CrossingAxisParametrizations N p R' := fun p =>
-    lsuRestrictAxis (A p) hR'0 (hR'R.trans (_houter p))
-  have hcoremono : ∀ j, lsuCore N j R ⊆ lsuCore N j R' := fun j x hx p hp => hR'R.trans (hx p hp)
-  -- curvature
-  have hC := fun j => lsu_curvature_total P j
-  choose μ φ c1 c2 c3 c4 using hC
-  have hφs : ∀ j (x : B.component j) (p : B.crossings), x.1 ∈ lsuE_source N p → φ j x = 0 :=
-    fun j x p hp => lsuH_curv_zero (c4 j) x hp
-  have hφ0 : ∀ j x, x ∉ lsuCore N j R' → φ j x = 0 := by
-    intro j x hx
-    simp only [lsuCore, Set.mem_setOf_eq, not_forall] at hx
-    obtain ⟨p, hp, -⟩ := hx
-    exact hφs j x p hp
-  -- the expansion of the total energy
-  let σ : Fin B.numComponents → ℝ := fun j =>
-    letI := N.ambientCharts
-    letI := N.componentCharts j
-    ((uvShell_divisorRestriction N P j).selfIntersection : ℝ)
-  have hexp : ∀ meridian : Fin B.numComponents → G, (∀ j, LsuCircle N projY j (meridian j)) →
-      ∃ C₁ : ℝ, ∀ (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius),
-        ν (N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂) < ⊤ ∧ (ν (N.tubeAnnulus r₁ r₂ h₁ h₁₂ h₂)).toReal ≤
-          (∑ j, circleEnergy (ρ (meridian j)) * poincareComponentArea K j) *
-            (diskLogRadius r₁ - diskLogRadius r₂) -
-          (Real.pi / 2 * ∑ j, circleEnergy (ρ (meridian j)) * σ j) *
-            Real.log (diskLogRadius r₁ / diskLogRadius r₂) + C₁ := by
-    intro meridian hm
-    obtain ⟨C₁, -, h⟩ := harmonicSection_shell_expansion _hSurface N _hBoundary K hproj _hsmooth _hmetric hF
-      _hproper hss k hk (uvShell_divisorRestriction N P) meridian hm u hu hv hL
-    refine ⟨C₁, fun r₁ r₂ h₁ h₁₂ h₂ => ?_⟩
-    have h' := h r₁ r₂ h₁ h₁₂ h₂
-    rw [← hEu _ (hAm r₁ r₂ h₁ h₁₂ h₂)]
-    exact ⟨h'.1, sub_le_iff_le_add'.mp (abs_le.mp h'.2).2⟩
-  -- finiteness on pieces of the covering
-  obtain ⟨m₀, hm₀⟩ := uvShell_meridians N hproj
-  obtain ⟨C₂, hC₂⟩ := hexp m₀ hm₀
-  have hWnull : ∀ (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ R) (W : Set M), MeasurableSet W →
-      W ⊆ (⋃ i, (Q i).annulus r₁ r₂) ∪ ⋃ b, crossingBaseRegion N b (crossingShell (outer b) r₁ r₂) →
-      ν (W \ N.tubeAnnulus r₁ r₂ h₁ h₁₂ (h₂.trans hRmax)) = 0 := fun r₁ r₂ h₁ h₁₂ h₂ W hWm hW =>
-    hνnull _ (hWm.diff (hAm _ _ _ _ _)) (hnull r₁ r₂ h₁ h₁₂ h₂ W hW)
-  have hWfin : ∀ (r₁ r₂ : ℝ) (_ : 0 < r₁) (_ : r₁ < r₂) (_ : r₂ ≤ R) (W : Set M), MeasurableSet W →
-      W ⊆ (⋃ i, (Q i).annulus r₁ r₂) ∪ ⋃ b, crossingBaseRegion N b (crossingShell (outer b) r₁ r₂) →
-      ν W < ⊤ := by
-    intro r₁ r₂ h₁ h₁₂ h₂ W hWm hW
-    calc ν W ≤ ν (W ∩ N.tubeAnnulus r₁ r₂ h₁ h₁₂ (h₂.trans hRmax)) +
-          ν (W \ N.tubeAnnulus r₁ r₂ h₁ h₁₂ (h₂.trans hRmax)) := measure_le_inter_add_diff ν W _
-      _ ≤ ν (N.tubeAnnulus r₁ r₂ h₁ h₁₂ (h₂.trans hRmax)) + 0 :=
-        add_le_add (measure_mono Set.inter_subset_right) (hWnull r₁ r₂ h₁ h₁₂ h₂ W hWm hW).le
-      _ < ⊤ := by rw [add_zero]; exact (hC₂ r₁ r₂ h₁ h₁₂ _).1
-  have hQsub : ∀ i r₁ r₂, (Q i).annulus r₁ r₂ ⊆ (⋃ i, (Q i).annulus r₁ r₂) ∪
-      ⋃ b, crossingBaseRegion N b (crossingShell (outer b) r₁ r₂) := fun i r₁ r₂ =>
-    (Set.subset_iUnion (fun i => (Q i).annulus r₁ r₂) i).trans Set.subset_union_left
-  have hBsub : ∀ p r₁ r₂, crossingBaseRegion N p (crossingShell (outer p) r₁ r₂) ⊆
-      (⋃ i, (Q i).annulus r₁ r₂) ∪ ⋃ b, crossingBaseRegion N b (crossingShell (outer b) r₁ r₂) :=
-    fun p r₁ r₂ => (Set.subset_iUnion (fun b => crossingBaseRegion N b (crossingShell (outer b) r₁ r₂)) p).trans
-      Set.subset_union_right
-  have hShsub : ∀ p r₁ r₂, crossingBaseRegion N p (crossingShell R' r₁ r₂) ⊆
-      (⋃ i, (Q i).annulus r₁ r₂) ∪ ⋃ b, crossingBaseRegion N b (crossingShell (outer b) r₁ r₂) :=
-    fun p r₁ r₂ => (lsuE_region_mono (lsuE_shell_mono (hR'R.trans (_houter p)))).trans (hBsub p r₁ r₂)
-  -- lower bound on the small crossing shells
-  have hcr : ∀ p, ∃ L : ℝ, ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ R' →
-      (circleEnergy (ρ (V.crossing p).meridian₂) *
-          (lsuAreaMeasure K (A' p).j.1 (lsuAxis₁ N p (A' p).j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal +
-        circleEnergy (ρ (V.crossing p).meridian₁) *
-          (lsuAreaMeasure K (A' p).i.1 (lsuAxis₂ N p (A' p).i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal) *
-        (diskLogRadius r₁ - diskLogRadius r₂) - L ≤
-      (ν (crossingBaseRegion N p (crossingShell R' r₁ r₂))).toReal := by
-    intro p
-    obtain ⟨L₁, hL₁, h1⟩ := lsuF_crossing_lower K (A' p) k V hR'V hproj _hsmooth _hmetric hF u
-      hu.hasLocallyFiniteKSEnergy
-    obtain ⟨L₂, hL₂, h2⟩ := lsu_crossing_model_lower K (A' p) hR'0 le_rfl (hstrict p)
-      (ρ (V.crossing p).meridian₁) (ρ (V.crossing p).meridian₂)
-    refine ⟨L₁ + L₂, fun r₁ r₂ h₁ h₁₂ h₂ => ?_⟩
-    have e1 := h1 r₁ r₂ h₁ h₁₂ h₂
-    have e2 := (h2 r₁ r₂ h₁ h₁₂ h₂).2
-    have hf := hWfin r₁ r₂ h₁ h₁₂ (h₂.trans hR'R) _ (lsuE_crossingRegion_measurable p R' r₁ r₂) (hShsub p r₁ r₂)
-    have e3 := ENNReal.toReal_mono (ENNReal.add_lt_top.mpr ⟨hf, ENNReal.ofReal_lt_top⟩).ne e1
-    rw [ENNReal.toReal_add hf.ne ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hL₁] at e3
-    have hempty : {z : ℂ | R' ≤ ‖z‖ ∧ ‖z‖ < R'} = ∅ := by
-      ext z; simp
-    have e4 : ∀ j, lsuAxis₁ N p j (∅ : Set ℂ) = ∅ := fun j => by ext x; simp [lsuAxis₁]
-    have e5 : ∀ j, lsuAxis₂ N p j (∅ : Set ℂ) = ∅ := fun j => by ext x; simp [lsuAxis₂]
-    rw [hempty, e4, e5, measure_empty, measure_empty, ENNReal.toReal_zero, zero_add, zero_add] at e2
-    linarith
-  -- circles of the smooth patches
-  let 𝒬 : Fin B.numComponents → Set G := fun j =>
-    {g | ∃ i, (Q i).component = j ∧ (Q i).base.Nonempty ∧ (Q i).meridian = g}
-  have h𝒬f : ∀ j, (𝒬 j).Finite := fun j => (Set.finite_range fun i => (Q i).meridian).subset (by
-    rintro g ⟨i, -, -, rfl⟩; exact ⟨i, rfl⟩)
-  have h𝒬 : ∀ j, ∀ g ∈ 𝒬 j, LsuCircle N projY j g := by
-    rintro _ g ⟨i, rfl, hne, rfl⟩
-    exact lsuH_circle_patch (Q i) _hR hRc hne
-  obtain ⟨c, r₀, C₀, hc0, hc𝒬, hcγ, hr₀, hr₀R, hC₀, hmain⟩ := lsuG_subtract _finiteCrossings K hproj _hsmooth
-    _hmetric hF u hu hR'0 (hR'R.trans hRmax) μ φ (fun j => ⟨c1 j, c3 j⟩) hφ0
-    σ c2 hexp A'
-    (fun p => (V.crossing p).meridian₂) (fun p => (V.crossing p).meridian₁)
-    (fun p => lsuH_circle_crossing_true (V.crossing p) (A' p).j.1 (A' p).j.2 (A' p).axis_j)
-    (fun p => lsuH_circle_crossing_false (V.crossing p) (A' p).i.1 (A' p).i.2 (A' p).axis_i) hcr 𝒬 h𝒬f h𝒬
-  -- the compact core
-  have hTm : MeasurableSet (N.truncatedManifold r₀) := (uvShell_openTube N r₀).measurableSet.compl
-  have hTf : ν (N.truncatedManifold r₀) < ⊤ := by
-    rw [← hEu _ hTm]
-    exact uvShell_sectionEnergy_compact N K hproj _hsmooth _hmetric hF hu.hasLocallyFiniteKSEnergy
-      (fun g y => u.map_smul' g y) (uvShell_coreCompact N r₀ hr₀)
-  set M₀ := (ν (N.truncatedManifold r₀)).toReal with hM₀
-  have hM₀0 : 0 ≤ M₀ := ENNReal.toReal_nonneg
-  have hr₀1 : r₀ ≤ 1 := (hr₀R.trans hR'R).trans hRc
-  have hshnull : ∀ (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ R) (p : B.crossings),
-      ν (crossingBaseRegion N p (crossingShell R' r₁ r₂) \ N.tubeAnnulus r₁ r₂ h₁ h₁₂ (h₂.trans hRmax)) = 0 :=
-    fun r₁ r₂ h₁ h₁₂ h₂ p => hWnull r₁ r₂ h₁ h₁₂ h₂ _ (lsuE_crossingRegion_measurable p R' r₁ r₂) (hShsub p r₁ r₂)
-  have hI : ∀ i, ∃ C' : ℝ, 0 ≤ C' ∧ ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ R →
-      ν ((Q i).annulus r₁ r₂) < ⊤ ∧ (ν ((Q i).annulus r₁ r₂)).toReal ≤
-        (Q i).model K (ρ (Q i).meridian) r₁ r₂ + C' := by
-    intro i
-    rcases (Q i).base.eq_empty_or_nonempty with hb | hb
-    · refine ⟨0, le_rfl, fun r₁ r₂ h₁ h₁₂ h₂ => ?_⟩
-      have hW : (Q i).annulus r₁ r₂ = ∅ := by
-        rw [hQa i r₁ r₂ (h₂.trans hRc)]
-        have h0 : Es i = ∅ := by simp only [Es, hb, Set.image_empty]
-        rw [h0]; ext x; simp [lsuTube]
-      rw [hW, lsuH_model (Q i) _hR K, hb]
-      simp
-    letI : MeasurableSpace (B.component (Q i).component) := borel _
-    haveI : BorelSpace (B.component (Q i).component) := ⟨rfl⟩
-    obtain ⟨hac, hap, haU⟩ := lsu_area_chart K (Q i).component (Q i).chart (Q i).holomorphic (Q i).holomorphic_inv
-    have hbsub : (Q i).base ⊆ (Q i).chart.target ∩ (Q i).chart.symm ⁻¹'
-        (B.smoothComponent (Q i).component : Set (B.component (Q i).component)) := fun z hz =>
-      ⟨(Q i).base_target (subset_closure hz), (Q i).base_smooth z (subset_closure hz)⟩
-    have hbm := (Q i).base_open.measurableSet
-    have hArea := haU (Q i).base hbm hbsub
-    have hEm : MeasurableSet (Es i) := (hEo i).measurableSet
-    have hcoreE' : Es i ⊆ lsuCore N (Q i).component R' := (hEcore i).trans (hcoremono _)
-    have hfE : lsuAreaMeasure K (Q i).component (Es i) < ⊤ := (measure_mono hcoreE').trans_lt
-      (lsu_area_compact K _ (lsuE_core_isCompact N _ R') (lsuE_core_smooth hR'0))
-    obtain ⟨a, ha⟩ : ∃ a : ℝ, a = (lsuAreaMeasure K (Q i).component (Es i)).toReal := ⟨_, rfl⟩
-    obtain ⟨kk, hkk⟩ : ∃ kk : ℝ, kk = ∫ x in Es i, φ (Q i).component x ∂(μ (Q i).component) := ⟨_, rfl⟩
-    have hIa : ∫ z in (Q i).base, lsuBaseArea K (Q i).component (Q i).chart z = a := by
-      rw [integral_eq_lintegral_of_nonneg_ae ((ae_restrict_mem hbm).mono fun z hz => (hap z (hbsub hz)).le)
-        ((hac.mono hbsub).aestronglyMeasurable hbm), ← hArea, ha]
-    have hIk : ∫ z in (Q i).base, lsuBaseKappa P (Q i).component (Q i).frame (Q i).chart z = kk := by
-      rw [hkk]
-      refine (c3 (Q i).component (Q i).chart (Q i).holomorphic (Q i).holomorphic_inv (Q i).frame (Q i).base hbm
-        (fun z hz => (hbsub hz).1) fun z hz => ?_).symm
-      letI := N.ambientCharts
-      letI := N.componentCharts (Q i).component
-      have h := (Q i).frame_covers z (subset_closure hz) 0 (by simpa using _hR.le)
-      rwa [(N.tube (Q i).component).zero_section _ _ ((Q i).base_tube z (subset_closure hz))] at h
-    have hapos : 0 < a := by
-      rw [ha]
-      refine ENNReal.toReal_pos (fun h0 => ?_) hfE.ne
-      rw [hArea, lintegral_eq_zero_iff' ((hac.mono hbsub).aemeasurable hbm).ennreal_ofReal] at h0
-      have h1 : volume (Q i).base = 0 := by
-        have h2 : ∀ᵐ z ∂(volume.restrict (Q i).base), False := by
-          filter_upwards [h0, ae_restrict_mem hbm] with z hz hzb
-          have h3 := hap z (hbsub hzb)
-          have h4 : ENNReal.ofReal (lsuBaseArea K (Q i).component (Q i).chart z) = 0 := hz
-          rw [ENNReal.ofReal_eq_zero] at h4
-          linarith
-        have h5 := ae_iff.mp h2
-        simpa using h5
-      exact ((Q i).base_open.measure_pos _ hb).ne' h1
-    obtain ⟨g, hg⟩ : ∃ g : ℝ, g = circleEnergy (ρ (Q i).meridian) := ⟨_, rfl⟩
-    have hg0 : 0 ≤ g := by rw [hg]; unfold circleEnergy; positivity
-    have hcg : c (Q i).component ≤ g := hg ▸ hc𝒬 _ _ ⟨i, rfl, hb, rfl⟩
-    obtain ⟨C₃, hC₃, h3⟩ := lsuH_log (a := g * a) (k := g / 2 * kk) (by positivity) (fun h => by
-      rcases mul_eq_zero.mp h with h | h
-      · rw [h]; simp
-      · exact absurd h hapos.ne')
-    obtain ⟨C₄, hC₄, h4⟩ := lsuH_log (a := (g - c (Q i).component) * a) (k := (g - c (Q i).component) / 2 * kk)
-      (mul_nonneg (sub_nonneg.mpr hcg) hapos.le) (fun h => by
-        rcases mul_eq_zero.mp h with h | h
-        · rw [h]; simp
-        · exact absurd h hapos.ne')
-    have small : ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ r₀ →
-        (ν (lsuTube N (Q i).component (Es i) r₁ r₂)).toReal ≤ g * a * (diskLogRadius r₁ - diskLogRadius r₂) -
-          g / 2 * kk * Real.log (diskLogRadius r₁ / diskLogRadius r₂) + C₄ + C₀ := by
-      intro r₁ r₂ h₁ h₁₂ h₂
-      have h2R' : r₂ ≤ R' := h₂.trans hr₀R
-      have h2R : r₂ ≤ R := h2R'.trans hR'R
-      have hW := hQsub i r₁ r₂
-      rw [hQa i r₁ r₂ (h2R.trans hRc)] at hW
-      have hWm : MeasurableSet (lsuTube N (Q i).component (Es i) r₁ r₂) := lsuE_tube_measurable hEm (h2R.trans hRc)
-      have h := (hmain r₁ r₂ h₁ h₁₂ h₂ (h2R.trans hRmax) (hshnull r₁ r₂ h₁ h₁₂ h2R)
-        (Function.update (fun l => (∅ : Set (B.component l))) (Q i).component (Es i)) none _
-        (fun l => by
-          rcases eq_or_ne l (Q i).component with rfl | hl
-          · rw [Function.update_self]; exact hEm
-          · rw [Function.update_of_ne hl]; exact @MeasurableSet.empty _ (borel _))
-        (fun l => by
-          rcases eq_or_ne l (Q i).component with rfl | hl
-          · rw [Function.update_self]; exact hcoreE'
-          · rw [Function.update_of_ne hl]; exact Set.empty_subset _)
-        hWm (hWnull r₁ r₂ h₁ h₁₂ h2R _ hWm hW)
-        (fun l => by
-          rcases eq_or_ne l (Q i).component with rfl | hl
-          · rw [Function.update_self]
-            exact lsuE_tube_disjoint_same Set.disjoint_sdiff_right (h2R.trans hRc)
-          · exact lsuE_tube_disjoint_ne hl.symm hcoreE' (hR'R.trans hRc) h2R')
-        (fun p _ => (lsuE_tube_disjoint_bidisk (r := r₁) (fun x hx => hcoreE' hx p) (h2R.trans hRc)).mono_right
-          (lsuE_region_mono Set.diff_subset))).2
-      rw [Finset.sum_eq_single (Q i).component (fun l _ hl => by rw [Function.update_of_ne hl]; simp)
-        (fun h => (h (Finset.mem_univ _)).elim), Function.update_self, Option.elim_none, add_zero, ← ha] at h
-      change _ ≤ c (Q i).component * a * _ - c (Q i).component / 2 * (∫ x in Es i, φ (Q i).component x ∂(μ (Q i).component)) *
-        _ + C₀ at h
-      rw [← hkk] at h
-      have e := h4 (diskLogRadius r₁) (diskLogRadius r₂) (lsuH_diskLog_ge (h₁.trans h₁₂) h2R hRmax)
-        (lsuH_diskLog_mono h₁ h₁₂.le)
-      have e' : (g - c (Q i).component) * a * (diskLogRadius r₁ - diskLogRadius r₂) -
-          (g - c (Q i).component) / 2 * kk * Real.log (diskLogRadius r₁ / diskLogRadius r₂) =
-          (g * a * (diskLogRadius r₁ - diskLogRadius r₂) -
-            g / 2 * kk * Real.log (diskLogRadius r₁ / diskLogRadius r₂)) -
-          (c (Q i).component * a * (diskLogRadius r₁ - diskLogRadius r₂) -
-            c (Q i).component / 2 * kk * Real.log (diskLogRadius r₁ / diskLogRadius r₂)) := by ring
-      linarith
-    refine ⟨C₀ + C₃ + C₄ + M₀, by positivity, fun r₁ r₂ h₁ h₁₂ h₂ => ?_⟩
-    have hW := hQsub i r₁ r₂
-    rw [lsuH_model (Q i) _hR K, hIa, hIk, ← hg]
-    rw [hQa i r₁ r₂ (h₂.trans hRc)] at hW ⊢
-    have hWm : MeasurableSet (lsuTube N (Q i).component (Es i) r₁ r₂) := lsuE_tube_measurable hEm (h₂.trans hRc)
-    refine ⟨hWfin r₁ r₂ h₁ h₁₂ h₂ _ hWm hW, ?_⟩
-    have hT2 := lsuH_diskLog_ge (h₁.trans h₁₂) h₂ hRmax
-    by_cases h2 : r₂ ≤ r₀
-    · have := small r₁ r₂ h₁ h₁₂ h2
-      linarith
-    · rw [not_le] at h2
-      have hsplit := lsuH_tube_split (N := N) (r₁ := r₁) (r₂ := r₂) hcoreE' hr₀R (hR'R.trans hRc) (h₂.trans hRc)
-      by_cases h1 : r₁ < r₀
-      · have hW1 := hQsub i r₁ r₀
-        rw [hQa i r₁ r₀ hr₀1] at hW1
-        have hf1 := hWfin r₁ r₀ h₁ h1 (hr₀R.trans hR'R) _ (lsuE_tube_measurable hEm hr₀1) hW1
-        have hle : (ν (lsuTube N (Q i).component (Es i) r₁ r₂)).toReal ≤
-            (ν (lsuTube N (Q i).component (Es i) r₁ r₀)).toReal + M₀ := by
-          rw [hM₀, ← ENNReal.toReal_add hf1.ne hTf.ne]
-          exact ENNReal.toReal_mono (ENNReal.add_lt_top.mpr ⟨hf1, hTf⟩).ne
-            ((measure_mono hsplit).trans (measure_union_le _ _))
-        have hs := small r₁ r₀ h₁ h1 le_rfl
-        have hT0 := lsuH_diskLog_mono hr₀ h2.le
-        have hT1 := lsuH_diskLog_mono h₁ h1.le
-        have e := h3 (diskLogRadius r₀) (diskLogRadius r₂) hT2 hT0
-        have hlog : Real.log (diskLogRadius r₁ / diskLogRadius r₂) =
-            Real.log (diskLogRadius r₁ / diskLogRadius r₀) + Real.log (diskLogRadius r₀ / diskLogRadius r₂) := by
-          have p2 : 0 < diskLogRadius r₂ := by linarith
-          have p0 : 0 < diskLogRadius r₀ := by linarith
-          have p1 : 0 < diskLogRadius r₁ := by linarith
-          rw [Real.log_div p1.ne' p2.ne', Real.log_div p1.ne' p0.ne', Real.log_div p0.ne' p2.ne']
-          ring
-        rw [hlog]
-        have e' : g * a * (diskLogRadius r₁ - diskLogRadius r₂) - g / 2 * kk *
-            (Real.log (diskLogRadius r₁ / diskLogRadius r₀) + Real.log (diskLogRadius r₀ / diskLogRadius r₂)) =
-            (g * a * (diskLogRadius r₁ - diskLogRadius r₀) - g / 2 * kk * Real.log (diskLogRadius r₁ / diskLogRadius r₀)) +
-            (g * a * (diskLogRadius r₀ - diskLogRadius r₂) - g / 2 * kk * Real.log (diskLogRadius r₀ / diskLogRadius r₂)) := by
-          ring
-        rw [e']
-        linarith
-      · rw [not_lt] at h1
-        have hemp : lsuTube N (Q i).component (Es i) r₁ r₀ = ∅ := by
-          ext x
-          simp only [lsuTube, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
-          rintro ⟨b, -, z, h5, h6, -⟩
-          linarith
-        rw [hemp, Set.empty_union] at hsplit
-        have hle := ENNReal.toReal_mono hTf.ne (measure_mono (μ := ν) hsplit)
-        have e := h3 (diskLogRadius r₁) (diskLogRadius r₂) hT2 (lsuH_diskLog_mono h₁ h₁₂.le)
-        linarith
-  have hII : ∀ p, ∃ C' : ℝ, 0 ≤ C' ∧ ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ R →
-      ν (crossingBaseRegion N p (crossingShell (outer p) r₁ r₂)) < ⊤ ∧
-      (ν (crossingBaseRegion N p (crossingShell (outer p) r₁ r₂))).toReal ≤
-        ((A p).modelMeasure K (ρ (V.crossing p).meridian₁) (ρ (V.crossing p).meridian₂)
-          (crossingShell (outer p) r₁ r₂)).toReal + C' := by
-    intro p
-    obtain ⟨L, hL0, hLm⟩ := lsu_crossing_model_lower K (A p) hR'0 (hR'R.trans (_houter p)) (hstrict p)
-      (ρ (V.crossing p).meridian₁) (ρ (V.crossing p).meridian₂)
-    have hwing : ∀ z ∈ {z : ℂ | R' ≤ ‖z‖ ∧ ‖z‖ < outer p}, R' / 2 < ‖z‖ ∧ ‖z‖ < outer p := fun z hz =>
-      ⟨by linarith [hz.1], hz.2⟩
-    have hwf := fun j => lsuH_axis_finite K (A p) j (half_pos hR'0) hwing
-    have small : ∀ r₁ r₂ : ℝ, 0 < r₁ → r₁ < r₂ → r₂ ≤ r₀ →
-        (ν (crossingBaseRegion N p (crossingShell (outer p) r₁ r₂))).toReal ≤
-          ((A p).modelMeasure K (ρ (V.crossing p).meridian₁) (ρ (V.crossing p).meridian₂)
-            (crossingShell (outer p) r₁ r₂)).toReal + L + C₀ := by
-      intro r₁ r₂ h₁ h₁₂ h₂
-      have h2R' : r₂ ≤ R' := h₂.trans hr₀R
-      have h2R : r₂ ≤ R := h2R'.trans hR'R
-      have hWm := lsuE_crossingRegion_measurable (N := N) p (outer p) r₁ r₂
-      let s : ∀ l, Set (B.component l) := fun l =>
-        lsuCore N l R' ∩ {x | x.1 ∈ lsuE_source N p ∧ lsuE_size N p x.1 < outer p}
-      have ht0 : 0 ≤ diskLogRadius r₁ - diskLogRadius r₂ := sub_nonneg.mpr (lsuH_diskLog_mono h₁ h₁₂.le)
-      have h := (hmain r₁ r₂ h₁ h₁₂ h₂ (h2R.trans hRmax) (hshnull r₁ r₂ h₁ h₁₂ h2R) s (some p) _
-        (fun l => lsuE_wing_measurable N p l R' (outer p)) (fun l => Set.inter_subset_left)
-        hWm (hWnull r₁ r₂ h₁ h₁₂ h2R _ hWm (hBsub p r₁ r₂))
-        (fun l => ((lsuE_tube_disjoint_bidisk (s := lsuCore N l R' \ s l) (r := r₁)
-          (fun x hx hxp => not_lt.mp fun hlt => hx.2 ⟨hx.1, hxp, hlt⟩) (h2R.trans hRc)).mono_right
-            (lsuE_region_mono Set.diff_subset)).symm)
-        (fun q hq => lsuE_crossing_disjoint (fun h => hq (congrArg some h.symm)) _ _)).2
-      have hsum : ∑ l, (c l * (lsuAreaMeasure K l (s l)).toReal * (diskLogRadius r₁ - diskLogRadius r₂) -
-          c l / 2 * (@integral _ _ _ _ (borel _) (@Measure.restrict _ (borel _) (μ l) (s l)) (φ l)) *
-            Real.log (diskLogRadius r₁ / diskLogRadius r₂)) ≤
-          (c (A p).j.1 * (lsuAreaMeasure K (A p).j.1 (lsuAxis₁ N p (A p).j.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal +
-            c (A p).i.1 * (lsuAreaMeasure K (A p).i.1 (lsuAxis₂ N p (A p).i.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal) *
-          (diskLogRadius r₁ - diskLogRadius r₂) := by
-        have e1 : ∀ l, c l * (lsuAreaMeasure K l (s l)).toReal * (diskLogRadius r₁ - diskLogRadius r₂) -
-            c l / 2 * (@integral _ _ _ _ (borel _) (@Measure.restrict _ (borel _) (μ l) (s l)) (φ l)) *
-              Real.log (diskLogRadius r₁ / diskLogRadius r₂) ≤
-            (c l * (lsuAreaMeasure K l (lsuAxis₁ N p l {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal +
-              c l * (lsuAreaMeasure K l (lsuAxis₂ N p l {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal) *
-            (diskLogRadius r₁ - diskLogRadius r₂) := by
-          intro l
-          letI : MeasurableSpace (B.component l) := borel _
-          have e2 : ∫ x in s l, φ l x ∂(μ l) = 0 :=
-            setIntegral_eq_zero_of_forall_eq_zero fun x hx => hφs l x p hx.2.1
-          have e3 : s l ⊆ lsuAxis₁ N p l {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p} ∪
-              lsuAxis₂ N p l {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p} := by
-            intro x hx
-            rcases lsuE_smooth_cover x (lsuE_core_smooth hR'0 hx.1) hx.2.1 hx.2.2 (hx.1 p hx.2.1) with
-              ⟨z, hz, h⟩ | ⟨z, hz, h⟩
-            · exact Or.inl ⟨z, ⟨hz.1, hz.2.2⟩, h⟩
-            · exact Or.inr ⟨z, ⟨hz.1, hz.2.2⟩, h⟩
-          have e4 : (lsuAreaMeasure K l (s l)).toReal ≤
-              (lsuAreaMeasure K l (lsuAxis₁ N p l {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal +
-              (lsuAreaMeasure K l (lsuAxis₂ N p l {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal := by
-            rw [← ENNReal.toReal_add (hwf l).1.ne (hwf l).2.ne]
-            exact ENNReal.toReal_mono (ENNReal.add_lt_top.mpr (hwf l)).ne
-              ((measure_mono e3).trans (measure_union_le _ _))
-          rw [e2, mul_zero, zero_mul, sub_zero, ← mul_add]
-          exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left e4 (hc0 l)) ht0
-        refine (Finset.sum_le_sum fun l _ => e1 l).trans (le_of_eq ?_)
-        rw [← Finset.sum_mul, Finset.sum_add_distrib]
-        congr 2
-        · refine Finset.sum_eq_single _ (fun j _ hj => ?_) (fun h => (h (Finset.mem_univ _)).elim)
-          rw [lsuE_axis₁_empty (A p) (V := {z : ℂ | R' ≤ ‖z‖ ∧ ‖z‖ < outer p}) hj
-            fun z hz => ⟨hR'0.trans_le hz.1, hz.2⟩]
-          simp
-        · refine Finset.sum_eq_single _ (fun j _ hj => ?_) (fun h => (h (Finset.mem_univ _)).elim)
-          rw [lsuE_axis₂_empty (A p) (V := {z : ℂ | R' ≤ ‖z‖ ∧ ‖z‖ < outer p}) hj
-            fun z hz => ⟨hR'0.trans_le hz.1, hz.2⟩]
-          simp
-      rw [Option.elim_some] at h
-      have hm := (hLm r₁ r₂ h₁ h₁₂ h2R').2
-      have h7 := h.trans (add_le_add_left (add_le_add_left hsum _) _)
-      obtain ⟨g1, g2⟩ := hcγ p
-      change c (A p).j.1 ≤ _ at g1
-      change c (A p).i.1 ≤ _ at g2
-      set w₁ := (lsuAreaMeasure K (A p).j.1 (lsuAxis₁ N p (A p).j.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal
-      set w₂ := (lsuAreaMeasure K (A p).i.1 (lsuAxis₂ N p (A p).i.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p})).toReal
-      have h8 : (c (A p).j.1 * w₁ + c (A p).i.1 * w₂) * (diskLogRadius r₁ - diskLogRadius r₂) +
-          (c (A p).j.1 * (lsuAreaMeasure K (A p).j.1 (lsuAxis₁ N p (A p).j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal +
-            c (A p).i.1 * (lsuAreaMeasure K (A p).i.1 (lsuAxis₂ N p (A p).i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal) *
-          (diskLogRadius r₁ - diskLogRadius r₂) ≤
-          (circleEnergy (ρ (V.crossing p).meridian₂) * (w₁ +
-            (lsuAreaMeasure K (A p).j.1 (lsuAxis₁ N p (A p).j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal) +
-            circleEnergy (ρ (V.crossing p).meridian₁) * (w₂ +
-            (lsuAreaMeasure K (A p).i.1 (lsuAxis₂ N p (A p).i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal)) *
-          (diskLogRadius r₁ - diskLogRadius r₂) := by
-        rw [← add_mul]
-        refine mul_le_mul_of_nonneg_right ?_ ht0
-        have q1 := mul_le_mul_of_nonneg_right g1 (add_nonneg (ENNReal.toReal_nonneg (a := lsuAreaMeasure K (A p).j.1
-          (lsuAxis₁ N p (A p).j.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p}))) (ENNReal.toReal_nonneg (a := lsuAreaMeasure K (A p).j.1
-          (lsuAxis₁ N p (A p).j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'}))))
-        have q2 := mul_le_mul_of_nonneg_right g2 (add_nonneg (ENNReal.toReal_nonneg (a := lsuAreaMeasure K (A p).i.1
-          (lsuAxis₂ N p (A p).i.1 {z | R' ≤ ‖z‖ ∧ ‖z‖ < outer p}))) (ENNReal.toReal_nonneg (a := lsuAreaMeasure K (A p).i.1
-          (lsuAxis₂ N p (A p).i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'}))))
-        refine le_trans (le_of_eq ?_) (add_le_add q1 q2)
-        ring
-      change _ ≤ (c (A p).j.1 * w₁ + c (A p).i.1 * w₂) * (diskLogRadius r₁ - diskLogRadius r₂) +
-          (c (A p).j.1 * (lsuAreaMeasure K (A p).j.1 (lsuAxis₁ N p (A p).j.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal +
-            c (A p).i.1 * (lsuAreaMeasure K (A p).i.1 (lsuAxis₂ N p (A p).i.1 {z | 0 < ‖z‖ ∧ ‖z‖ < R'})).toReal) *
-          (diskLogRadius r₁ - diskLogRadius r₂) + C₀ at h7
-      linarith
-    refine ⟨C₀ + L + M₀, by positivity, fun r₁ r₂ h₁ h₁₂ h₂ => ?_⟩
-    have hWm := lsuE_crossingRegion_measurable (N := N) p (outer p) r₁ r₂
-    refine ⟨hWfin r₁ r₂ h₁ h₁₂ h₂ _ hWm (hBsub p r₁ r₂), ?_⟩
-    by_cases h2 : r₂ ≤ r₀
-    · have := small r₁ r₂ h₁ h₁₂ h2
-      linarith
-    · rw [not_le] at h2
-      have hsplit := lsuH_shell_split (N := N) (p := p) (ρ₀ := outer p) (r₀ := r₀) (r₁ := r₁) (r₂ := r₂)
-      by_cases h1 : r₁ < r₀
-      · have hf1 := hWfin r₁ r₀ h₁ h1 (hr₀R.trans hR'R) _ (lsuE_crossingRegion_measurable p (outer p) r₁ r₀)
-          (hBsub p r₁ r₀)
-        have hle : (ν (crossingBaseRegion N p (crossingShell (outer p) r₁ r₂))).toReal ≤
-            (ν (crossingBaseRegion N p (crossingShell (outer p) r₁ r₀))).toReal + M₀ := by
-          rw [hM₀, ← ENNReal.toReal_add hf1.ne hTf.ne]
-          exact ENNReal.toReal_mono (ENNReal.add_lt_top.mpr ⟨hf1, hTf⟩).ne
-            ((measure_mono hsplit).trans (measure_union_le _ _))
-        have hs := small r₁ r₀ h₁ h1 le_rfl
-        have hmono := ENNReal.toReal_mono (lsuH_model_finite K (A p) (ρ (V.crossing p).meridian₁)
-          (ρ (V.crossing p).meridian₂) h₁ (h₁₂.trans_le (h₂.trans (_houter p))) r₂).ne
-          (measure_mono (μ := (A p).modelMeasure K (ρ (V.crossing p).meridian₁) (ρ (V.crossing p).meridian₂))
-            (show crossingShell (outer p) r₁ r₀ ⊆ crossingShell (outer p) r₁ r₂ from fun z hz =>
-              ⟨hz.1, fun h => hz.2 ⟨⟨h2.trans h.1.1, h.1.2⟩, h2.trans h.2.1, h.2.2⟩⟩))
-        linarith
-      · rw [not_lt] at h1
-        have hemp : crossingBaseRegion N p (crossingShell (outer p) r₁ r₀) = ∅ := by
-          rw [Set.eq_empty_iff_forall_notMem]
-          rintro x ⟨-, h5, h6⟩
-          exact h6 ⟨⟨h1.trans_lt h5.1.1, h5.1.2⟩, h1.trans_lt h5.2.1, h5.2.2⟩
-        rw [hemp, Set.empty_union] at hsplit
-        have hle := ENNReal.toReal_mono hTf.ne (measure_mono (μ := ν) hsplit)
-        have hm0 : 0 ≤ ((A p).modelMeasure K (ρ (V.crossing p).meridian₁) (ρ (V.crossing p).meridian₂)
-          (crossingShell (outer p) r₁ r₂)).toReal := ENNReal.toReal_nonneg
-        linarith
-  choose CI hCI0 hCI using hI
-  choose CII hCII0 hCII using hII
-  letI := _finiteCrossings.fintype
-  refine ⟨∑ i, CI i + ∑ p, CII p, add_nonneg (Finset.sum_nonneg fun i _ => hCI0 i)
-    (Finset.sum_nonneg fun p _ => hCII0 p), fun r₁ r₂ h₁ h₁₂ h₂ => ⟨fun i => ?_, fun p => ?_⟩⟩
-  · have hm : MeasurableSet ((Q i).annulus r₁ r₂) := by
-      rw [hQa i r₁ r₂ (h₂.trans hRc)]
-      exact lsuE_tube_measurable (by
-        letI : MeasurableSpace (B.component (Q i).component) := borel _
-        haveI : BorelSpace (B.component (Q i).component) := ⟨rfl⟩
-        exact (hEo i).measurableSet) (h₂.trans hRc)
-    have h := hCI i r₁ r₂ h₁ h₁₂ h₂
-    have h1 : CI i ≤ ∑ i, CI i := Finset.single_le_sum (fun i _ => hCI0 i) (Finset.mem_univ i)
-    have h2 : 0 ≤ ∑ p, CII p := Finset.sum_nonneg fun p _ => hCII0 p
-    intro W
-    rw [hEu _ hm]
-    exact ⟨h.1, by linarith [h.2]⟩
-  · have hm := lsuE_crossingRegion_measurable (N := N) p (outer p) r₁ r₂
-    have h := hCII p r₁ r₂ h₁ h₁₂ h₂
-    have h1 : CII p ≤ ∑ p, CII p := Finset.single_le_sum (fun p _ => hCII0 p) (Finset.mem_univ p)
-    have h2 : 0 ≤ ∑ i, CI i := Finset.sum_nonneg fun i _ => hCI0 i
-    intro D W m
-    rw [hEu _ hm]
-    exact ⟨h.1, by linarith [h.2]⟩
+  sorry
 end
 
 /-! NODE
@@ -27697,6 +17086,28 @@ variable {E F M Y : Type*}
   [RiemannianBundle (fun y : Y => TangentSpace 𝓘(ℝ, F) y)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, F) 1 F (fun y : Y => TangentSpace 𝓘(ℝ, F) y)]
   {d m : ℕ}
+
+variable {n : ℕ}
+
+theorem modifiedBochnerMixedNorm_one (metric : Matrix (Fin m) (Fin m) ℂ)
+    (coeff : Fin n → Fin n → Fin m → ℂ) :
+    siuBochnerMixedNormSq 1 metric coeff =
+      ∑ j, ∑ k, siuBochnerFiberNormSq metric (coeff j k) := by
+  classical
+  simp [siuBochnerMixedNormSq, siuBochnerFiberNormSq, Matrix.one_apply,
+    ite_mul, Finset.sum_ite_irrel, Complex.re_sum]
+
+theorem modifiedBochnerMixed_eval (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (f : (Fin n → ℂ) → Fin m → ℂ) (z : Fin n → ℂ) (j k : Fin n) :
+    siuBochnerExteriorCovariantPart false h f (siuBochnerDifferential true f) z
+        ![Sum.inl j, Sum.inr k] =
+      pluriharmonicMixedDerivative (fun j : Fin n => Pi.single j (1 : ℂ)) f
+        (siuBochnerChristoffel h) z j k := by
+  have slot_eq : (![Sum.inl j, Sum.inr k] : Fin 2 → Fin n ⊕ Fin n)
+      ((0 : Fin 2).succAbove (0 : Fin 1)) = Sum.inr k := rfl
+  funext b
+  simp [siuBochnerExteriorCovariantPart, Fin.sum_univ_two, pluriharmonicMixedDerivative,
+    siuBochnerDifferential, Function.comp_apply, slot_eq]
 
 /-- The modified Bochner identity with the scalar Dolbeault derivative, evaluated in
 holomorphic coordinates in which the source Kähler form is standard at `x`.
@@ -27724,7 +17135,1510 @@ theorem modified_bochner_dolbeault
       siuBochnerWedgeKahler (r := d) (by omega) g
         (siuBochnerScalarExterior false
           (siuBochnerScalarExterior true (siuBochnerPairing h f β β)) z) t =
-        (4 * (normSq : ℂ) + (Q : ℂ)) * siuBochnerVolume g t := by sorry
+        (4 * (normSq : ℂ) + (Q : ℂ)) * siuBochnerVolume g t := by
+  dsimp only
+  intro t
+  have identity := (siu_bochner_identity om hω η hη e b u hu hh x t).1
+  rw [he, modifiedBochnerMixedNorm_one] at identity
+  rw [he]
+  simp_rw [modifiedBochnerMixed_eval]
+  exact identity
+
+noncomputable def modifiedBochnerWirtingerValue {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℂ V] (sign : ℂ)
+    (coeff : (Fin n → ℂ) → V) (z : Fin n → ℂ) (j : Fin n) : V :=
+  (2⁻¹ : ℂ) • (fderiv ℝ coeff z (Pi.single j 1) +
+    (sign * Complex.I) • fderiv ℝ coeff z (Pi.single j Complex.I))
+
+theorem modifiedBochnerWirtingerValue_inl (coeff : (Fin n → ℂ) → ℂ)
+    (z : Fin n → ℂ) (j : Fin n) :
+    pluriharmonicWirtinger (fun j : Fin n => Pi.single j (1 : ℂ)) coeff z (Sum.inl j) =
+      modifiedBochnerWirtingerValue (-1) coeff z j := by
+  have singleI : Complex.I • (Pi.single j 1 : Fin n → ℂ) = Pi.single j Complex.I := by
+    rw [← Pi.single_smul, smul_eq_mul, mul_one]
+  simp only [pluriharmonicWirtinger, Sum.elim_inl, singleI, modifiedBochnerWirtingerValue,
+    smul_eq_mul]
+  ring
+
+theorem modifiedBochnerWirtingerValue_inr (coeff : (Fin n → ℂ) → ℂ)
+    (z : Fin n → ℂ) (j : Fin n) :
+    pluriharmonicWirtinger (fun j : Fin n => Pi.single j (1 : ℂ)) coeff z (Sum.inr j) =
+      modifiedBochnerWirtingerValue 1 coeff z j := by
+  have singleI : Complex.I • (Pi.single j 1 : Fin n → ℂ) = Pi.single j Complex.I := by
+    rw [← Pi.single_smul, smul_eq_mul, mul_one]
+  simp only [pluriharmonicWirtinger, Sum.elim_inr, singleI, modifiedBochnerWirtingerValue,
+    smul_eq_mul]
+  ring
+
+noncomputable def modifiedBochnerChristoffel (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (w : Fin m → ℂ) (k : Fin m) : Matrix (Fin m) (Fin m) ℂ :=
+  Matrix.of (fun a j => modifiedBochnerWirtingerValue (-1) (fun y => h y a j) w k) * (h w)⁻¹
+
+theorem modifiedBochnerChristoffel_eq (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (w : Fin m → ℂ) (k a b : Fin m) :
+    siuBochnerChristoffel h w k a b = modifiedBochnerChristoffel h w k a b := by
+  simp only [siuBochnerChristoffel, modifiedBochnerChristoffel, modifiedBochnerWirtingerValue_inl,
+    Matrix.mul_apply, Matrix.of_apply]
+  exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+
+noncomputable def modifiedBochnerConnectionTerm
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (sign : ℂ) (x : Fin n → ℂ) (j : Fin n) (v : Fin m → ℂ) (b : Fin m) : ℂ :=
+  ∑ k, ∑ a, modifiedBochnerWirtingerValue sign f x j k *
+    modifiedBochnerChristoffel h (f x) k a b * v a
+
+theorem modifiedBochnerPairing_expand {p q : ℕ}
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : SiuBochnerForm n m p) (b : SiuBochnerForm n m q)
+    (x : Fin n → ℂ) (slots : Fin (p + q) → Fin n ⊕ Fin n) :
+    siuBochnerPairing h f a b x slots =
+      (∑ σ : Equiv.Perm (Fin (p + q)), (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : ℂ) *
+        ∑ i, ∑ j, h (f x) i j * a x (fun k => slots (σ (Fin.castAdd q k))) i *
+          star (b x (fun k => (slots (σ (Fin.natAdd p k))).swap) j)) /
+        ((p.factorial : ℂ) * (q.factorial : ℂ)) := by
+  let term (σ : Equiv.Perm (Fin (p + q))) (i j : Fin m) : ℂ :=
+    h (f x) i j * ((((Equiv.Perm.sign σ : ℤˣ) : ℤ) : ℂ) *
+      a x (fun k => slots (σ (Fin.castAdd q k))) i *
+      star (b x (fun k => (slots (σ (Fin.natAdd p k))).swap) j))
+  unfold siuBochnerPairing pluriharmonicFormPairing
+  simp only [smul_eq_mul, ← mul_div_assoc, Finset.mul_sum, ← Finset.sum_div]
+  congr 1
+  calc
+    (∑ i, ∑ j, ∑ σ, term σ i j) = ∑ i, ∑ σ, ∑ j, term σ i j :=
+      Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+    _ = ∑ σ, ∑ i, ∑ j, term σ i j := Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro σ _
+      simp only [term, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+
+theorem modifiedBochnerWedge_add {p r d : ℕ} (hd : p + 2 * r = d)
+    (metric : Matrix (Fin n) (Fin n) ℂ)
+    (first second : (Fin p → Sum (Fin n) (Fin n)) → ℂ)
+    (slots : Fin d → Sum (Fin n) (Fin n)) :
+    siuBochnerWedgeKahler hd metric (fun s => first s + second s) slots =
+      siuBochnerWedgeKahler hd metric first slots +
+        siuBochnerWedgeKahler hd metric second slots := by
+  simp only [siuBochnerWedgeKahler, mul_add, add_mul, Finset.sum_add_distrib, add_div]
+
+theorem modifiedBochnerWedge_not_injective {p r d : ℕ} (hd : p + 2 * r = d)
+    (metric : Matrix (Fin n) (Fin n) ℂ) (coeff : (Fin p → Sum (Fin n) (Fin n)) → ℂ)
+    (slots : Fin d → Sum (Fin n) (Fin n)) (hslots : ¬ Function.Injective slots) :
+    siuBochnerWedgeKahler hd metric coeff slots = 0 := by
+  classical
+  simp only [Function.Injective, not_forall, not_imp] at hslots
+  obtain ⟨first, second, hsame, hne⟩ := hslots
+  have unchanged (index : Fin d) : slots (Equiv.swap first second index) = slots index := by
+    rw [Equiv.swap_apply_def]
+    split_ifs <;> subst_vars <;> simp_all
+  unfold siuBochnerWedgeKahler
+  apply div_eq_zero_iff.mpr
+  left
+  let term (σ : Equiv.Perm (Fin d)) : ℂ :=
+    (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : ℂ) *
+      coeff (fun j => slots (σ ⟨j.val, by have := j.isLt; omega⟩)) *
+      ∏ k : Fin r, siuBochnerOmega metric
+        (slots (σ ⟨p + 2 * k.val, by have := k.isLt; omega⟩))
+        (slots (σ ⟨p + 2 * k.val + 1, by have := k.isLt; omega⟩))
+  change ∑ σ, term σ = 0
+  have negated (σ : Equiv.Perm (Fin d)) : term (Equiv.swap first second * σ) = -term σ := by
+    simp only [term, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hne, Units.val_mul,
+      Units.val_neg, Units.val_one, Int.cast_mul, Int.cast_neg, Int.cast_one, neg_one_mul,
+      Equiv.Perm.mul_apply, unchanged, neg_mul, one_mul]
+  have reindex := Equiv.sum_comp (Equiv.mulLeft (Equiv.swap first second)) term
+  change (∑ σ, term (Equiv.swap first second * σ)) = ∑ σ, term σ at reindex
+  simp only [negated, Finset.sum_neg_distrib] at reindex
+  linear_combination -(1 / 2 : ℂ) * reindex
+
+def modifiedBochnerHolWeight (slot : Sum (Fin n) (Fin n)) : ℕ :=
+  match slot with
+  | .inl _ => 1
+  | .inr _ => 0
+
+theorem modifiedBochnerWedge_congr_mixed {r : ℕ} (hd : 4 + 2 * r = 2 * n)
+    (metric : Matrix (Fin n) (Fin n) ℂ)
+    (first second : (Fin 4 → Sum (Fin n) (Fin n)) → ℂ)
+    (agree : ∀ s, ∑ j, modifiedBochnerHolWeight (s j) = 2 → first s = second s)
+    (slots : Fin (2 * n) → Sum (Fin n) (Fin n)) :
+    siuBochnerWedgeKahler hd metric first slots = siuBochnerWedgeKahler hd metric second slots := by
+  by_cases hslots : Function.Injective slots
+  · have bijective : Function.Bijective slots :=
+      (Fintype.bijective_iff_injective_and_card slots).2 ⟨hslots, by simp; omega⟩
+    unfold siuBochnerWedgeKahler
+    congr 1
+    apply Finset.sum_congr rfl
+    intro σ _
+    let frame (index : Fin (4 + 2 * r)) := slots (σ (Fin.cast hd index))
+    have frame_count : ∑ index, modifiedBochnerHolWeight (frame index) = n := by
+      let equiv := (finCongr hd).trans (σ.trans (Equiv.ofBijective slots bijective))
+      change (∑ index, modifiedBochnerHolWeight (equiv index)) = _
+      rw [Equiv.sum_comp, Fintype.sum_sum_type]
+      simp [modifiedBochnerHolWeight]
+    let lower (index : Fin r) : Fin (4 + 2 * r) := ⟨4 + 2 * index.val, by omega⟩
+    let upper (index : Fin r) : Fin (4 + 2 * r) := ⟨4 + 2 * index.val + 1, by omega⟩
+    change ((_ : ℂ) * first (fun j => frame (Fin.castAdd (2 * r) j))) *
+      (∏ k, siuBochnerOmega metric (frame (lower k)) (frame (upper k))) =
+      (_ * second (fun j => frame (Fin.castAdd (2 * r) j))) *
+      (∏ k, siuBochnerOmega metric (frame (lower k)) (frame (upper k)))
+    by_cases hprod : (∏ k, siuBochnerOmega metric (frame (lower k)) (frame (upper k))) = 0
+    · rw [hprod, mul_zero, mul_zero]
+    have pair_count (index : Fin r) :
+        modifiedBochnerHolWeight (frame (lower index)) +
+          modifiedBochnerHolWeight (frame (upper index)) = 1 := by
+      have nonzero := Finset.prod_ne_zero_iff.1 hprod index (Finset.mem_univ index)
+      cases hlo : frame (lower index) <;> cases hup : frame (upper index) <;>
+        simp_all [siuBochnerOmega, modifiedBochnerHolWeight]
+    let split : (Fin r × Fin 2) ≃ Fin (2 * r) :=
+      finProdFinEquiv.trans (finCongr (Nat.mul_comm r 2))
+    have count_tail : (∑ j : Fin (2 * r), modifiedBochnerHolWeight (frame (Fin.natAdd 4 j))) = r := by
+      rw [← Equiv.sum_comp split (fun j => modifiedBochnerHolWeight (frame (Fin.natAdd 4 j))),
+        Fintype.sum_prod_type]
+      simp_rw [Fin.sum_univ_two]
+      calc
+        _ = ∑ _ : Fin r, (1 : ℕ) := by
+          apply Finset.sum_congr rfl
+          intro k _
+          have lo : Fin.natAdd 4 (split (k, 0)) = lower k := by
+            apply Fin.ext
+            simp [split, lower, finProdFinEquiv, Nat.mul_comm 2]
+          have hi : Fin.natAdd 4 (split (k, 1)) = upper k := by
+            apply Fin.ext
+            simp [split, upper, finProdFinEquiv, Nat.add_assoc, Nat.mul_comm 2, Nat.add_comm 1]
+          rw [lo, hi, pair_count]
+        _ = r := by simp
+    rw [Fin.sum_univ_add, count_tail] at frame_count
+    rw [agree _ (by omega)]
+  · rw [modifiedBochnerWedge_not_injective hd _ _ _ hslots,
+      modifiedBochnerWedge_not_injective hd _ _ _ hslots]
+
+theorem modifiedBochnerPairing_sub_right {p q : ℕ}
+    (metric : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (map : (Fin n → ℂ) → Fin m → ℂ)
+    (first : SiuBochnerForm n m p)
+    (second third : SiuBochnerForm n m q) :
+    siuBochnerPairing metric map first (fun z s => second z s - third z s) =
+      fun z s => siuBochnerPairing metric map first second z s -
+        siuBochnerPairing metric map first third z s := by
+  funext z s
+  simp only [modifiedBochnerPairing_expand, Pi.sub_apply, star_sub, mul_sub, Finset.sum_sub_distrib,
+    sub_div]
+
+theorem modifiedBochnerWirtinger_mul (sign : ℂ) (z : Fin n → ℂ) (j : Fin n)
+    {first second : (Fin n → ℂ) → ℂ} (hf : DifferentiableAt ℝ first z)
+    (hs : DifferentiableAt ℝ second z) :
+    modifiedBochnerWirtingerValue sign (fun w => first w * second w) z j =
+      modifiedBochnerWirtingerValue sign first z j * second z +
+        first z * modifiedBochnerWirtingerValue sign second z j := by
+  simp only [modifiedBochnerWirtingerValue, fderiv_fun_mul hf hs, ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply, smul_eq_mul]
+  ring
+
+theorem modifiedBochnerWirtinger_conj (sign : ℂ) (z : Fin n → ℂ) (j : Fin n)
+    {coeff : (Fin n → ℂ) → ℂ} (smooth : DifferentiableAt ℝ coeff z) :
+    modifiedBochnerWirtingerValue (-star sign) (fun w => star (coeff w)) z j =
+      star (modifiedBochnerWirtingerValue sign coeff z j) := by
+  let conj := (Complex.conjCLE : ℂ →L[ℝ] ℂ)
+  change modifiedBochnerWirtingerValue (-star sign) (conj ∘ coeff) z j = _
+  unfold modifiedBochnerWirtingerValue
+  rw [conj.fderiv_comp_left smooth]
+  have hI : star (Complex.I : ℂ) = -Complex.I := Complex.conj_I
+  simp only [ContinuousLinearMap.comp_apply,
+    smul_eq_mul, conj, ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply, star_mul, star_add,
+    star_inv₀, star_ofNat, starRingEnd_apply, hI]
+  ring
+
+theorem modifiedBochnerWirtinger_commute (outer inner : ℂ) (z : Fin n → ℂ) (j k : Fin n)
+    {coeff : (Fin n → ℂ) → ℂ} (smooth : ContDiffAt ℝ 2 coeff z) :
+    modifiedBochnerWirtingerValue outer (fun y => modifiedBochnerWirtingerValue inner coeff y k) z j =
+      modifiedBochnerWirtingerValue inner (fun y => modifiedBochnerWirtingerValue outer coeff y j) z k := by
+  let realDir (i : Fin n) : Fin n → ℂ := Pi.single i 1
+  let imagDir (i : Fin n) : Fin n → ℂ := Pi.single i Complex.I
+  let eval (sign : ℂ) (i : Fin n) : ((Fin n → ℂ) →L[ℝ] ℂ) →L[ℝ] ℂ :=
+    (2⁻¹ : ℂ) • (ContinuousLinearMap.apply ℝ ℂ (realDir i) +
+      (sign * Complex.I) • ContinuousLinearMap.apply ℝ ℂ (imagDir i))
+  have eval_apply (sign : ℂ) (i : Fin n) (D : (Fin n → ℂ) →L[ℝ] ℂ) :
+      eval sign i D = (2⁻¹ : ℂ) * (D (realDir i) + sign * Complex.I * D (imagDir i)) := by
+    simp only [eval, ContinuousLinearMap.smul_apply, ContinuousLinearMap.add_apply,
+      ContinuousLinearMap.apply_apply, smul_eq_mul]
+  have diff : DifferentiableAt ℝ (fderiv ℝ coeff) z :=
+    (smooth.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
+  have deriv (sign : ℂ) (i : Fin n) :
+      fderiv ℝ (fun y => modifiedBochnerWirtingerValue sign coeff y i) z =
+        (eval sign i).comp (fderiv ℝ (fderiv ℝ coeff) z) := by
+    have eq_fn : (fun y => modifiedBochnerWirtingerValue sign coeff y i) =
+        eval sign i ∘ fderiv ℝ coeff := by
+      funext y
+      rw [Function.comp_apply, eval_apply]
+      rfl
+    rw [eq_fn, (eval sign i).fderiv_comp_left diff]
+  change (2⁻¹ : ℂ) *
+      (fderiv ℝ (fun y => modifiedBochnerWirtingerValue inner coeff y k) z (realDir j) +
+        outer * Complex.I * fderiv ℝ (fun y => modifiedBochnerWirtingerValue inner coeff y k) z (imagDir j)) =
+    (2⁻¹ : ℂ) *
+      (fderiv ℝ (fun y => modifiedBochnerWirtingerValue outer coeff y j) z (realDir k) +
+        inner * Complex.I * fderiv ℝ (fun y => modifiedBochnerWirtingerValue outer coeff y j) z (imagDir k))
+  have symm : IsSymmSndFDerivAt ℝ coeff z := smooth.isSymmSndFDerivAt (by simp)
+  simp only [deriv, ContinuousLinearMap.comp_apply, eval_apply]
+  rw [symm.eq (realDir j) (realDir k), symm.eq (realDir j) (imagDir k),
+    symm.eq (imagDir j) (realDir k), symm.eq (imagDir j) (imagDir k)]
+  ring
+
+theorem modifiedBochnerMapCoords_contDiffAt (e : E ≃L[ℂ] (Fin n → ℂ))
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (u : M → Y) (hu : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ u)
+    (x : M) : ContDiffAt ℝ ∞ (siuBochnerMapCoords e b u x) (e (extChartAt 𝓘(ℂ, E) x x)) := by
+  have localSmooth := (contMDiffAt_iff.1 (hu.contMDiffAt (x := x))).2
+  simp only [modelWithCornersSelf_coe, Set.range_id, contDiffWithinAt_univ] at localSmooth
+  let right := e.symm.toContinuousLinearMap.restrictScalars ℝ
+  let left := b.toContinuousLinearMap.restrictScalars ℝ
+  have point_eq : right (e (extChartAt 𝓘(ℂ, E) x x)) = extChartAt 𝓘(ℝ, E) x x :=
+    e.symm_apply_apply _
+  exact left.contDiff.contDiffAt.comp _ ((point_eq ▸ localSmooth).comp _ right.contDiff.contDiffAt)
+
+theorem modifiedBochnerHermitian_star (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (hη : IsSiuKahlerMetric (RiemannianBundle.g (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)) η)
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) (z : Fin m → ℂ) (i j : Fin m) :
+    star (siuBochnerHermitian η b x z i j) = siuBochnerHermitian η b x z j i := by
+  let point := siuBochnerChartInv b x z
+  let dir (k : Fin m) := mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F)
+    (siuBochnerChartInv b x) z (Pi.single k 1)
+  change star ((η.val point ![dir i, Complex.I • dir j] : ℂ) -
+    Complex.I * (η.val point ![dir i, dir j] : ℂ)) =
+    (η.val point ![dir j, Complex.I • dir i] : ℂ) -
+    Complex.I * (η.val point ![dir j, dir i] : ℂ)
+  let metric := RiemannianBundle.g (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)
+  have real_part : η.val point ![dir i, Complex.I • dir j] =
+      η.val point ![dir j, Complex.I • dir i] :=
+    (hη.2 point (dir i) (dir j)).symm.trans
+      ((metric.symm point (dir i) (dir j)).trans (hη.2 point (dir j) (dir i)))
+  have imag_part : η.val point ![dir j, dir i] = -η.val point ![dir i, dir j] :=
+    SmoothBundleForm.eval₂_swap η point (dir j) (dir i)
+  have hI : star (Complex.I : ℂ) = -Complex.I := Complex.conj_I
+  have hReal (a : ℝ) : star (a : ℂ) = a := Complex.conj_ofReal a
+  simp only [star_sub, star_mul, hI, hReal, real_part, imag_part, Complex.ofReal_neg]
+  ring
+
+theorem modifiedBochnerScalarExterior_germ {p : ℕ} (bar : Bool) (z : Fin n → ℂ)
+    {first second : (Fin n → ℂ) → (Fin p → Sum (Fin n) (Fin n)) → ℂ}
+    (agree : Filter.EventuallyEq (nhds z) first second)
+    (slots : Fin (p + 1) → Sum (Fin n) (Fin n)) :
+    siuBochnerScalarExterior bar first z slots = siuBochnerScalarExterior bar second z slots := by
+  unfold siuBochnerScalarExterior
+  apply Finset.sum_congr rfl
+  intro index _
+  have germ : Filter.EventuallyEq (nhds z)
+      (fun y => first y (slots ∘ index.succAbove)) (fun y => second y (slots ∘ index.succAbove)) :=
+    agree.mono fun y hy => congrFun hy _
+  have deriv := germ.fderiv_eq (𝕜 := ℝ)
+  cases slot : slots index <;> simp only [slot, pluriharmonicWirtinger, deriv]
+
+theorem modifiedBochnerScalarExterior_sub {p : ℕ} (bar : Bool) (z : Fin n → ℂ)
+    {first second : (Fin n → ℂ) → (Fin p → Sum (Fin n) (Fin n)) → ℂ}
+    (smooth_first : ∀ s, DifferentiableAt ℝ (fun y => first y s) z)
+    (smooth_second : ∀ s, DifferentiableAt ℝ (fun y => second y s) z)
+    (slots : Fin (p + 1) → Sum (Fin n) (Fin n)) :
+    siuBochnerScalarExterior bar (fun y s => first y s - second y s) z slots =
+      siuBochnerScalarExterior bar first z slots - siuBochnerScalarExterior bar second z slots := by
+  unfold siuBochnerScalarExterior
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro index _
+  have deriv := fderiv_fun_sub (smooth_first (slots ∘ index.succAbove))
+    (smooth_second (slots ∘ index.succAbove))
+  cases bar <;> cases slot : slots index <;>
+    simp [slot, pluriharmonicWirtinger, deriv] <;> ring
+
+theorem modifiedBochnerScalarExterior_support {p hol : ℕ} (bar : Bool) (z : Fin n → ℂ)
+    (coeff : (Fin n → ℂ) → (Fin p → Sum (Fin n) (Fin n)) → ℂ)
+    (support : ∀ y s, (∑ j, modifiedBochnerHolWeight (s j)) ≠ hol → coeff y s = 0)
+    (slots : Fin (p + 1) → Sum (Fin n) (Fin n))
+    (outside : ∑ j, modifiedBochnerHolWeight (slots j) ≠ hol + (if bar then 0 else 1)) :
+    siuBochnerScalarExterior bar coeff z slots = 0 := by
+  unfold siuBochnerScalarExterior
+  apply Finset.sum_eq_zero
+  intro index _
+  rw [Fin.sum_univ_succAbove (fun j => modifiedBochnerHolWeight (slots j)) index] at outside
+  cases bar <;> cases slot : slots index <;>
+    simp only [slot, ↓reduceIte, mul_zero, modifiedBochnerHolWeight, Bool.false_eq_true] at outside ⊢ <;>
+    try rfl
+  all_goals
+    have zero_coeff : (fun y => coeff y (slots ∘ index.succAbove)) = fun _ => 0 := by
+      funext y
+      exact support y _ (by
+        intro contradiction
+        exact outside (by simp only [Function.comp_apply, modifiedBochnerHolWeight] at contradiction; omega))
+    simp [zero_coeff, pluriharmonicWirtinger]
+
+theorem modifiedBochnerDifferential_support (bar : Bool) (map : (Fin n → ℂ) → Fin m → ℂ)
+    (z : Fin n → ℂ) (slots : Fin 1 → Sum (Fin n) (Fin n))
+    (outside : ∑ j, modifiedBochnerHolWeight (slots j) ≠ (if bar then 0 else 1)) :
+    siuBochnerDifferential bar map z slots = 0 := by
+  cases bar <;> cases slot : slots 0 <;>
+    simp_all [Fin.sum_univ_one, modifiedBochnerHolWeight, siuBochnerDifferential]
+
+theorem modifiedBochnerCovExterior_support {p hol : ℕ} (bar : Bool)
+    (metric : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (map : (Fin n → ℂ) → Fin m → ℂ) (coeff : SiuBochnerForm n m p)
+    (support : ∀ y s, (∑ j, modifiedBochnerHolWeight (s j)) ≠ hol → coeff y s = 0)
+    (z : Fin n → ℂ) (slots : Fin (p + 1) → Sum (Fin n) (Fin n))
+    (outside : ∑ j, modifiedBochnerHolWeight (slots j) ≠ hol + (if bar then 0 else 1)) :
+    siuBochnerExteriorCovariantPart bar metric map coeff z slots = 0 := by
+  funext fiber_index
+  unfold siuBochnerExteriorCovariantPart
+  apply Finset.sum_eq_zero
+  intro index _
+  rw [Fin.sum_univ_succAbove (fun j => modifiedBochnerHolWeight (slots j)) index] at outside
+  cases bar <;> cases slot : slots index <;>
+    simp only [slot, ↓reduceIte, mul_zero, modifiedBochnerHolWeight, Bool.false_eq_true] at outside ⊢ <;>
+    try rfl
+  all_goals
+    have zero_coeff (y : Fin n → ℂ) : coeff y (slots ∘ index.succAbove) = 0 := by
+      exact support y _ (by
+        intro contradiction
+        simp only [Function.comp_apply, modifiedBochnerHolWeight] at contradiction
+        omega)
+    simp [pluriharmonicCovariantDerivative, zero_coeff, pluriharmonicWirtinger]
+
+theorem modifiedBochnerPairing_support {p q hol_first hol_second : ℕ}
+    (metric : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (map : (Fin n → ℂ) → Fin m → ℂ)
+    (first : SiuBochnerForm n m p)
+    (second : SiuBochnerForm n m q)
+    (z : Fin n → ℂ) (slots : Fin (p + q) → Sum (Fin n) (Fin n))
+    (support_first : ∀ s, (∑ j, modifiedBochnerHolWeight (s j)) ≠ hol_first → first z s = 0)
+    (support_second : ∀ s, (∑ j, modifiedBochnerHolWeight (s j)) ≠ hol_second → second z s = 0)
+    (outside : ∑ j, modifiedBochnerHolWeight (slots j) ≠ hol_first + (q - hol_second)) :
+    siuBochnerPairing metric map first second z slots = 0 := by
+  rw [modifiedBochnerPairing_expand]
+  apply div_eq_zero_iff.mpr
+  left
+  apply Finset.sum_eq_zero
+  intro σ _
+  let firstSlots (j : Fin p) := slots (σ (Fin.castAdd q j))
+  let secondSlots (j : Fin q) := (slots (σ (Fin.natAdd p j))).swap
+  by_cases hf : (∑ j, modifiedBochnerHolWeight (firstSlots j)) = hol_first
+  · have hs : (∑ j, modifiedBochnerHolWeight (secondSlots j)) ≠ hol_second := by
+      intro heq
+      have total := Equiv.sum_comp σ (fun j => modifiedBochnerHolWeight (slots j))
+      rw [Fin.sum_univ_add] at total
+      have second_count : (∑ j : Fin q, modifiedBochnerHolWeight (slots (σ (Fin.natAdd p j)))) +
+          (∑ j, modifiedBochnerHolWeight (secondSlots j)) = q := by
+        rw [← Finset.sum_add_distrib]
+        calc
+          _ = ∑ _ : Fin q, (1 : ℕ) := by
+            apply Finset.sum_congr rfl
+            intro j _
+            dsimp only [secondSlots]
+            cases slots (σ (Fin.natAdd p j)) <;> rfl
+          _ = q := by simp
+      change (∑ j, modifiedBochnerHolWeight (firstSlots j)) + _ = _ at total
+      exact outside (by omega)
+    have zero_second := support_second secondSlots hs
+    change (_ : ℂ) * ∑ i, ∑ j, metric (map z) i j * first z firstSlots i *
+      star (second z secondSlots j) = 0
+    simp [zero_second]
+  · have zero_first := support_first firstSlots hf
+    change (_ : ℂ) * ∑ i, ∑ j, metric (map z) i j * first z firstSlots i *
+      star (second z secondSlots j) = 0
+    simp [zero_first]
+
+theorem modifiedBochnerPermFinTwo (term : Equiv.Perm (Fin 2) → ℂ) :
+    (∑ σ, term σ) = term 1 + term (Equiv.swap 0 1) := by
+  rw [Finset.univ_perm_fin_succ, Finset.sum_map, Fintype.sum_prod_type, Fin.sum_univ_two]
+  letI : Unique (Equiv.Perm (Fin 1)) :=
+    ⟨⟨1⟩, fun σ => Equiv.ext fun _ => Subsingleton.elim _ _⟩
+  simp only [Fintype.sum_unique]
+  change term (Equiv.Perm.decomposeFin.symm (0, 1)) +
+    term (Equiv.Perm.decomposeFin.symm (1, 1)) = _
+  simp [Equiv.Perm.decomposeFin_symm_of_one, Equiv.swap_self, Equiv.Perm.one_def]
+
+noncomputable def modifiedBochnerFiberPair (metric : Matrix (Fin m) (Fin m) ℂ)
+    (first second : Fin m → ℂ) : ℂ :=
+  ∑ i, ∑ j, metric i j * first i * star (second j)
+
+theorem modifiedBochnerPairingOneOne
+    (metric : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (map : (Fin n → ℂ) → Fin m → ℂ) (first second : SiuBochnerForm n m 1)
+    (z : Fin n → ℂ) (slots : Fin 2 → Sum (Fin n) (Fin n)) :
+    siuBochnerPairing metric map first second z slots =
+    modifiedBochnerFiberPair (metric (map z)) (first z (fun _ => slots 0))
+      (second z (fun _ => (slots 1).swap)) -
+    modifiedBochnerFiberPair (metric (map z)) (first z (fun _ => slots 1))
+      (second z (fun _ => (slots 0).swap)) := by
+  have cast_zero (j : Fin 1) : Fin.castAdd 1 j = (0 : Fin 2) := by
+    rw [show j = 0 from Subsingleton.elim _ _]
+    rfl
+  have cast_one (j : Fin 1) : Fin.natAdd 1 j = (1 : Fin 2) := by
+    rw [show j = 0 from Subsingleton.elim _ _]
+    rfl
+  have succ_one (j : Fin 1) : j.succ = (1 : Fin 2) := by
+    rw [show j = 0 from Subsingleton.elim _ _]
+    rfl
+  rw [modifiedBochnerPairing_expand, modifiedBochnerPermFinTwo]
+  norm_num [modifiedBochnerFiberPair, cast_zero, cast_one, succ_one, Equiv.Perm.sign_swap Fin.zero_ne_one,
+    sub_eq_add_neg]
+
+theorem modifiedBochnerFiberPair_star (metric : Matrix (Fin m) (Fin m) ℂ)
+    (hermitian : ∀ i j, star (metric i j) = metric j i) (first second : Fin m → ℂ) :
+    star (modifiedBochnerFiberPair metric first second) =
+      modifiedBochnerFiberPair metric second first := by
+  simp only [modifiedBochnerFiberPair, star_sum, star_mul, star_star, hermitian]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+theorem modifiedBochnerSelfPairing_star
+    (metric : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (map : (Fin n → ℂ) → Fin m → ℂ) (coeff : SiuBochnerForm n m 1)
+    (z : Fin n → ℂ) (slots : Fin 2 → Sum (Fin n) (Fin n))
+    (hermitian : ∀ i j, star (metric (map z) i j) = metric (map z) j i) :
+    star (siuBochnerPairing metric map coeff coeff z (fun j => (slots j).swap)) =
+      -siuBochnerPairing metric map coeff coeff z slots := by
+  simp only [modifiedBochnerPairingOneOne, Sum.swap_swap, star_sub,
+    modifiedBochnerFiberPair_star _ hermitian, neg_sub]
+
+noncomputable def modifiedBochnerSlotDeriv (bar : Bool) (slot : Sum (Fin n) (Fin n))
+    (coeff : (Fin n → ℂ) → ℂ) (z : Fin n → ℂ) : ℂ :=
+  match slot with
+  | .inl j => if bar then 0 else modifiedBochnerWirtingerValue (-1) coeff z j
+  | .inr j => if bar then modifiedBochnerWirtingerValue 1 coeff z j else 0
+
+theorem modifiedBochnerScalarExterior_expand {p : ℕ} (bar : Bool)
+    (coeff : (Fin n → ℂ) → (Fin p → Fin n ⊕ Fin n) → ℂ)
+    (z : Fin n → ℂ) (slots : Fin (p + 1) → Fin n ⊕ Fin n) :
+    siuBochnerScalarExterior bar coeff z slots =
+      ∑ i, (-1 : ℂ) ^ i.val * modifiedBochnerSlotDeriv bar (slots i)
+        (fun y => coeff y (slots ∘ i.succAbove)) z := by
+  unfold siuBochnerScalarExterior
+  apply Finset.sum_congr rfl
+  intro index _
+  cases slots index <;> simp only [modifiedBochnerSlotDeriv,
+    modifiedBochnerWirtingerValue_inl, modifiedBochnerWirtingerValue_inr]
+
+theorem modifiedBochnerSlotDeriv_const_mul (bar : Bool) (slot : Sum (Fin n) (Fin n))
+    (factor : ℂ) (coeff : (Fin n → ℂ) → ℂ) (z : Fin n → ℂ) :
+    modifiedBochnerSlotDeriv bar slot (fun y => factor * coeff y) z =
+      factor * modifiedBochnerSlotDeriv bar slot coeff z := by
+  have deriv : fderiv ℝ (fun y => factor * coeff y) z = factor • fderiv ℝ coeff z :=
+    congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := coeff) factor) z
+  cases bar <;> cases slot <;>
+    simp only [modifiedBochnerSlotDeriv, modifiedBochnerWirtingerValue, ↓reduceIte, Bool.false_eq_true,
+      deriv, ContinuousLinearMap.smul_apply, smul_eq_mul, mul_zero] <;> ring
+
+theorem modifiedBochnerSlotDeriv_sum {ι : Type*} [Fintype ι] (bar : Bool)
+    (slot : Sum (Fin n) (Fin n)) (coeff : ι → (Fin n → ℂ) → ℂ) (z : Fin n → ℂ)
+    (smooth : ∀ i, DifferentiableAt ℝ (coeff i) z) :
+    modifiedBochnerSlotDeriv bar slot (fun y => ∑ i, coeff i y) z =
+      ∑ i, modifiedBochnerSlotDeriv bar slot (coeff i) z := by
+  have deriv := fderiv_fun_sum (u := Finset.univ) (fun i _ => smooth i)
+  cases bar <;> cases slot <;>
+    simp only [modifiedBochnerSlotDeriv, modifiedBochnerWirtingerValue, ↓reduceIte, Bool.false_eq_true,
+      deriv, sum_apply, smul_eq_mul, Finset.sum_const_zero, mul_add, Finset.mul_sum,
+      Finset.sum_add_distrib]
+
+theorem modifiedBochnerSlotDeriv_differentiable (bar : Bool) (slot : Sum (Fin n) (Fin n))
+    (coeff : (Fin n → ℂ) → ℂ) (z : Fin n → ℂ) (smooth : ContDiffAt ℝ 2 coeff z) :
+    DifferentiableAt ℝ (modifiedBochnerSlotDeriv bar slot coeff) z := by
+  have diff : DifferentiableAt ℝ (fderiv ℝ coeff) z :=
+    (smooth.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero
+  have component (j : Fin n) (s : ℂ) :
+      DifferentiableAt ℝ (fun y => modifiedBochnerWirtingerValue s coeff y j) z := by
+    unfold modifiedBochnerWirtingerValue
+    exact ((diff.clm_apply (differentiableAt_const (Pi.single j 1))).add
+      ((diff.clm_apply (differentiableAt_const (Pi.single j Complex.I))).const_smul (s * Complex.I))).const_smul
+        (2⁻¹ : ℂ)
+  cases bar <;> cases slot <;>
+    first | exact component _ _ | exact differentiableAt_const _
+
+set_option maxHeartbeats 1000000 in
+theorem modifiedBochnerSlotDeriv_commute (bar_first bar_second : Bool)
+    (slot_first slot_second : Sum (Fin n) (Fin n)) (coeff : (Fin n → ℂ) → ℂ) (z : Fin n → ℂ)
+    (smooth : ContDiffAt ℝ 2 coeff z) :
+    modifiedBochnerSlotDeriv bar_first slot_first (modifiedBochnerSlotDeriv bar_second slot_second coeff) z =
+      modifiedBochnerSlotDeriv bar_second slot_second (modifiedBochnerSlotDeriv bar_first slot_first coeff) z := by
+  have zero (s : ℂ) (k : Fin n) : modifiedBochnerWirtingerValue s (fun _ => (0 : ℂ)) z k = 0 := by
+    simp [modifiedBochnerWirtingerValue]
+  have ll (j : Fin n) : modifiedBochnerSlotDeriv false (.inl j) coeff =
+      (fun y => modifiedBochnerWirtingerValue (-1) coeff y j) := rfl
+  have lr (j : Fin n) : modifiedBochnerSlotDeriv false (.inr j) coeff = (fun _ => 0) := rfl
+  have rl (j : Fin n) : modifiedBochnerSlotDeriv true (.inl j) coeff = (fun _ => 0) := rfl
+  have rr (j : Fin n) : modifiedBochnerSlotDeriv true (.inr j) coeff =
+      (fun y => modifiedBochnerWirtingerValue 1 coeff y j) := rfl
+  cases bar_first <;> cases bar_second <;> cases slot_first <;> cases slot_second <;>
+    simp only [ll, lr, rl, rr, modifiedBochnerSlotDeriv, ↓reduceIte, Bool.false_eq_true, zero] <;>
+    exact modifiedBochnerWirtinger_commute _ _ _ _ _ smooth
+
+theorem modifiedBochnerScalarExterior_twice {p : ℕ} (bar_first bar_second : Bool)
+    (coeff : (Fin n → ℂ) → (Fin p → Sum (Fin n) (Fin n)) → ℂ) (z : Fin n → ℂ)
+    (smooth : ∀ s, ContDiffAt ℝ 2 (fun y => coeff y s) z)
+    (slots : Fin (p + 2) → Sum (Fin n) (Fin n)) :
+    siuBochnerScalarExterior bar_first (siuBochnerScalarExterior bar_second coeff) z slots =
+      ∑ i : Fin (p + 2), ∑ j : Fin (p + 1),
+        (-1 : ℂ) ^ i.val * (-1 : ℂ) ^ j.val * modifiedBochnerSlotDeriv bar_first (slots i)
+          (modifiedBochnerSlotDeriv bar_second (slots (i.succAbove j))
+            (fun y => coeff y (slots ∘ i.succAbove ∘ j.succAbove))) z := by
+  simp only [modifiedBochnerScalarExterior_expand]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [modifiedBochnerSlotDeriv_sum, Finset.mul_sum]
+  · simp only [modifiedBochnerSlotDeriv_const_mul, mul_assoc, Function.comp_apply,
+      Function.comp_assoc]
+  · intro j
+    exact (modifiedBochnerSlotDeriv_differentiable _ _ _ _ (smooth _)).const_mul _
+
+theorem modifiedBochnerScalarExterior_anticommute {p : ℕ} (bar_first bar_second : Bool)
+    (coeff : (Fin n → ℂ) → (Fin p → Sum (Fin n) (Fin n)) → ℂ) (z : Fin n → ℂ)
+    (smooth : ∀ s, ContDiffAt ℝ 2 (fun y => coeff y s) z)
+    (slots : Fin (p + 2) → Sum (Fin n) (Fin n)) :
+    siuBochnerScalarExterior bar_first (siuBochnerScalarExterior bar_second coeff) z slots =
+      -siuBochnerScalarExterior bar_second (siuBochnerScalarExterior bar_first coeff) z slots := by
+  rw [modifiedBochnerScalarExterior_twice _ _ _ _ smooth,
+    modifiedBochnerScalarExterior_twice _ _ _ _ smooth]
+  let flip : (Fin (p + 2) × Fin (p + 1)) ≃ (Fin (p + 2) × Fin (p + 1)) :=
+    Function.Involutive.toPerm (fun pair => (pair.1.succAbove pair.2, pair.2.predAbove pair.1)) (by
+      rintro ⟨i, j⟩
+      exact Prod.ext (Fin.succAbove_succAbove_predAbove i j) (Fin.predAbove_predAbove_succAbove i j))
+  let term (first second : Bool) (pair : Fin (p + 2) × Fin (p + 1)) : ℂ :=
+    (-1 : ℂ) ^ pair.1.val * (-1 : ℂ) ^ pair.2.val * modifiedBochnerSlotDeriv first (slots pair.1)
+      (modifiedBochnerSlotDeriv second (slots (pair.1.succAbove pair.2))
+        (fun y => coeff y (slots ∘ pair.1.succAbove ∘ pair.2.succAbove))) z
+  change (∑ i, ∑ j, term bar_first bar_second (i, j)) =
+    -(∑ i, ∑ j, term bar_second bar_first (i, j))
+  rw [← Fintype.sum_prod_type (term bar_first bar_second),
+    ← Fintype.sum_prod_type (term bar_second bar_first),
+    ← Equiv.sum_comp flip (term bar_second bar_first), ← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  rintro ⟨i, j⟩ _
+  have erase : slots ∘ (i.succAbove j).succAbove ∘ (j.predAbove i).succAbove =
+      slots ∘ i.succAbove ∘ j.succAbove := by
+    funext index
+    simp only [Function.comp_apply, Fin.succAbove_succAbove_succAbove_predAbove]
+  have flip_eq : flip (i, j) = (i.succAbove j, j.predAbove i) := rfl
+  change term _ _ (i,j) = -term _ _ (flip (i,j))
+  rw [flip_eq]
+  simp only [term, erase, Fin.succAbove_succAbove_predAbove]
+  rw [modifiedBochnerSlotDeriv_commute _ _ _ _ _ _ (smooth _), ← pow_add, ← pow_add,
+    Fin.neg_one_pow_succAbove_add_predAbove]
+  ring
+
+theorem modifiedBochnerChartInv_contMDiffAt (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y)
+    {w : Fin m → ℂ} (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) :
+    ContMDiffAt 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) ⊤ (siuBochnerChartInv b x) w :=
+  ((contMDiffOn_extChartAt_symm x _ hw).contMDiffAt
+    ((isOpen_extChartAt_target x).mem_nhds hw)).comp w
+      b.symm.toContinuousLinearMap.contDiff.contDiffAt.contMDiffAt
+
+theorem modifiedBochnerChartInv_injective_deriv (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y)
+    {w : Fin m → ℂ} (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) :
+    Function.Injective (mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) (siuBochnerChartInv b x) w) := by
+  let chart := extChartAt 𝓘(ℂ, F) x
+  have ds : MDifferentiableAt 𝓘(ℂ, F) 𝓘(ℂ, F) chart.symm (b.symm w) :=
+    (mdifferentiableWithinAt_extChartAt_symm hw).mdifferentiableAt
+      (by simp [modelWithCornersSelf_coe])
+  have leftInv := mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm hw
+  simp only [modelWithCornersSelf_coe, Set.range_id, mfderivWithin_univ] at leftInv
+  have inj : Function.Injective (mfderiv 𝓘(ℂ, F) 𝓘(ℂ, F) chart.symm (b.symm w)) :=
+    Function.LeftInverse.injective fun v =>
+      DFunLike.congr_fun leftInv v
+  change Function.Injective (mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) (chart.symm ∘ b.symm) w)
+  have db : MDifferentiableAt 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) b.symm w :=
+    b.symm.toContinuousLinearMap.hasFDerivAt.differentiableAt.mdifferentiableAt
+  rw [mfderiv_comp w ds db]
+  have fd : fderiv ℂ (⇑b.symm) w = b.symm.toContinuousLinearMap :=
+    b.symm.toContinuousLinearMap.fderiv
+  rw [mfderiv_eq_fderiv, fd]
+  exact inj.comp b.symm.injective
+
+noncomputable def modifiedBochnerChartForm (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) :
+    (Fin m → ℂ) → (Fin m → ℂ) [⋀^Fin 2]→L[ℝ] ℝ :=
+  mpullback 𝓘(ℝ, Fin m → ℂ) 𝓘(ℝ, F) (siuBochnerChartInv b x) η.val
+
+set_option backward.isDefEq.respectTransparency false in
+theorem modifiedBochnerChartForm_apply (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) (v : Fin 2 → Fin m → ℂ) :
+    modifiedBochnerChartForm η b x w v =
+      η.val (siuBochnerChartInv b x w) (fun j =>
+        mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) (siuBochnerChartInv b x) w (v j)) := by
+  have diff := (modifiedBochnerChartInv_contMDiffAt b x hw).mdifferentiableAt (by simp)
+  calc
+    _ = η.val (siuBochnerChartInv b x w) (fun j =>
+        mfderiv 𝓘(ℝ, Fin m → ℂ) 𝓘(ℝ, F) (siuBochnerChartInv b x) w (v j)) :=
+      mpullback_apply (siuBochnerChartInv b x) η.val w v
+    _ = _ := by
+      congr 1
+      funext j
+      exact (diff.mfderiv_restrictScalarsSelf_apply ℝ (v j)).symm
+
+theorem modifiedBochnerChartForm_smooth_closed (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (closed : η.IsClosed) (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) :
+    ContDiffAt ℝ ∞ (modifiedBochnerChartForm η b x) w ∧
+      extDeriv (modifiedBochnerChartForm η b x) w = 0 := by
+  have diff : ContMDiffAt 𝓘(ℝ, Fin m → ℂ) 𝓘(ℝ, F) ⊤ (siuBochnerChartInv b x) w :=
+    (modifiedBochnerChartInv_contMDiffAt b x hw).restrictScalars ℝ
+  constructor
+  · exact (RoughForm.contDiffWithinAt_of_contMDiffWithinAt_modelSpace
+      ((η.contMDiff (siuBochnerChartInv b x w)).mpullback_form diff (by simp)).contMDiffWithinAt).contDiffAt
+        Filter.univ_mem
+  · let q := mpullback 𝓘(ℝ, Fin m → ℂ) 𝓘(ℝ, F) (siuBochnerChartInv b x) η.val
+    change extDeriv q w = 0
+    rw [← mextDeriv_eq_extDeriv q w]
+    change mextDeriv (mpullback 𝓘(ℝ, Fin m → ℂ) 𝓘(ℝ, F) (siuBochnerChartInv b x) η.val) w = 0
+    rw [← mpullback_mextDeriv_at (diff.of_le (by simp))
+        ((η.contMDiff (siuBochnerChartInv b x w)).of_le (by simp)),
+      (SmoothForm.isClosed_def η).mp closed, mpullback_zero]
+    rfl
+
+theorem modifiedBochnerChartForm_invariant (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (hη : η.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold F Y))
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) (v u : Fin m → ℂ) :
+    modifiedBochnerChartForm η b x w ![Complex.I • v, Complex.I • u] =
+      modifiedBochnerChartForm η b x w ![v, u] := by
+  rw [modifiedBochnerChartForm_apply η b x hw, modifiedBochnerChartForm_apply η b x hw]
+  let L : (Fin m → ℂ) →L[ℂ] F := mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) (siuBochnerChartInv b x) w
+  have eq_pair (a d : Fin m → ℂ) : (fun j => L (![a, d] j)) = ![L a, L d] := by
+    funext j
+    fin_cases j <;> rfl
+  change η.val _ (fun j => L (![Complex.I • v, Complex.I • u] j)) =
+    η.val _ (fun j => L (![v, u] j))
+  rw [eq_pair, eq_pair, map_smul, map_smul]
+  exact hη.compatible.invariant _ (L v) (L u)
+
+theorem modifiedBochnerRealBasis (v : Fin m → ℂ) :
+    (∑ j, ((v j).re • (Pi.single j 1 : Fin m → ℂ) +
+      (v j).im • (Complex.I • (Pi.single j 1 : Fin m → ℂ)))) = v := by
+  calc
+    _ = ∑ j, Pi.single j (v j) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      ext k
+      by_cases hj : k = j
+      · subst k
+        simpa only [Pi.add_apply, Pi.smul_apply, Pi.single_eq_same, Complex.real_smul,
+          smul_eq_mul, mul_one, one_mul, mul_comm Complex.I] using Complex.re_add_im (v j)
+      · simp [Pi.single_eq_of_ne hj]
+    _ = v := LinearMap.sum_single_apply _ v
+
+theorem modifiedBochnerFormEvalCLM_contDiffAt {Z : Type*}
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {form : Z → (Fin m → ℂ) [⋀^Fin 2]→L[ℝ] ℝ} {y : Z} {k : ℕ∞ω}
+    (smooth : ContDiffAt ℝ k form y) (v u : Fin m → ℂ) :
+    ContDiffAt ℝ k (fun w => form w ![v, u]) y := by
+  exact (ContinuousAlternatingMap.apply ℝ (Fin m → ℂ) ℝ ![v, u]).contDiff.contDiffAt.comp y smooth
+
+theorem modifiedBochnerFormEvalCLM_pair {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (q : V [⋀^Fin 2]→L[ℝ] ℝ) (v : V) : ∃ L : V →L[ℝ] ℝ, ∀ u, L u = q ![v, u] := by
+  refine ⟨q.toContinuousMultilinearMap.toContinuousLinearMap ![v, 0] 1, fun u => ?_⟩
+  change q (Function.update ![v, 0] 1 u) = _
+  congr 1
+  funext i
+  fin_cases i <;> simp [Matrix.cons_val_zero, Matrix.cons_val_one]
+
+theorem modifiedBochnerFormEval_swap (q : (Fin m → ℂ) [⋀^Fin 2]→L[ℝ] ℝ)
+    (v u : Fin m → ℂ) : q ![v, u] = -q ![u, v] := q.apply_vecCons_swap u v
+
+theorem modifiedBochnerChartHermitian_coeff (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) (i j : Fin m) :
+    siuBochnerHermitian η b x w i j =
+      (modifiedBochnerChartForm η b x w ![Pi.single i 1, Complex.I • (Pi.single j 1)] : ℂ) -
+        Complex.I * (modifiedBochnerChartForm η b x w ![Pi.single i 1, Pi.single j 1] : ℂ) := by
+  rw [modifiedBochnerChartForm_apply η b x hw, modifiedBochnerChartForm_apply η b x hw]
+  let L : (Fin m → ℂ) →L[ℂ] F := mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) (siuBochnerChartInv b x) w
+  have eq_pair (a d : Fin m → ℂ) : (fun j => L (![a, d] j)) = ![L a, L d] := by
+    funext j
+    fin_cases j <;> rfl
+  change _ = (η.val _ (fun j => L (![_, _] j)) : ℂ) -
+    Complex.I * (η.val _ (fun j => L (![_, _] j)) : ℂ)
+  rw [eq_pair, eq_pair, map_smul]
+  rfl
+
+open scoped Topology
+
+theorem modifiedBochnerEventually_chart (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) :
+    ∀ᶠ y in 𝓝 w, b.symm y ∈ (extChartAt 𝓘(ℂ, F) x).target :=
+  b.symm.continuous.continuousAt.preimage_mem_nhds ((isOpen_extChartAt_target x).mem_nhds hw)
+
+theorem modifiedBochnerChartHermitian_contDiffAt (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (closed : η.IsClosed) (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) (i j : Fin m) :
+    ContDiffAt ℝ ∞ (fun y => siuBochnerHermitian η b x y i j) w := by
+  have smooth := (modifiedBochnerChartForm_smooth_closed η closed b x hw).1
+  have smoothCast (v u : Fin m → ℂ) :
+      ContDiffAt ℝ ∞ (fun y => (modifiedBochnerChartForm η b x y ![v, u] : ℂ)) w :=
+    Complex.ofRealCLM.contDiff.contDiffAt.comp w (modifiedBochnerFormEvalCLM_contDiffAt smooth v u)
+  exact ((smoothCast _ _).sub (contDiffAt_const.mul (smoothCast _ _))).congr_of_eventuallyEq
+    ((modifiedBochnerEventually_chart b x hw).mono fun _ hy =>
+      modifiedBochnerChartHermitian_coeff η b x hy i j)
+
+theorem modifiedBochnerChartHermitian_unit (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (hη : IsSiuKahlerMetric (RiemannianBundle.g (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)) η)
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) :
+    IsUnit (siuBochnerHermitian η b x w) := by
+  classical
+  let q := modifiedBochnerChartForm η b x w
+  let R (i : Fin m) := (Pi.single i 1 : Fin m → ℂ)
+  let J (v : Fin m → ℂ) := Complex.I • v
+  have Jsq (v : Fin m → ℂ) : J (J v) = -v := by simp [J, smul_smul, Complex.I_mul_I]
+  have skewJ (v u : Fin m → ℂ) : q ![J v, u] = -q ![v, J u] := by
+    obtain ⟨L, hL⟩ := modifiedBochnerFormEvalCLM_pair q (J v)
+    have eqv := modifiedBochnerChartForm_invariant η hη.1 b x hw v (J u)
+    change q ![J v, J (J u)] = q ![v, J u] at eqv
+    rw [Jsq, ← hL, map_neg, hL] at eqv
+    exact neg_eq_iff_eq_neg.mp eqv
+  let Hess (v u : Fin m → ℂ) : ℂ := (q ![v, J u] : ℂ) - Complex.I * (q ![v, u] : ℂ)
+  have Hess_col (u : Fin m → ℂ) (v : Fin m → ℂ) :
+      Hess v u = ∑ i, v i * Hess (R i) u := by
+    obtain ⟨Lv, hv⟩ := modifiedBochnerFormEvalCLM_pair q u
+    obtain ⟨LJv, hJv⟩ := modifiedBochnerFormEvalCLM_pair q (J u)
+    have first (v : Fin m → ℂ) : Hess v u = -(LJv v : ℂ) + Complex.I * (Lv v : ℂ) := by
+      dsimp only [Hess]
+      rw [hv, hJv, modifiedBochnerFormEval_swap q v (J u), modifiedBochnerFormEval_swap q v u]
+      push_cast
+      ring
+    have HessJ (v : Fin m → ℂ) : Hess (J v) u = Complex.I * Hess v u := by
+      have inv : q ![J v, J u] = q ![v, u] := modifiedBochnerChartForm_invariant η hη.1 b x hw v u
+      simp only [Hess, inv, skewJ, Complex.ofReal_neg]
+      linear_combination (q ![v, u] : ℂ) * Complex.I_mul_I
+    let lin : (Fin m → ℂ) →L[ℝ] ℂ :=
+      -(Complex.ofRealCLM.comp LJv) + Complex.I • (Complex.ofRealCLM.comp Lv)
+    have lin_eq (v : Fin m → ℂ) : lin v = Hess v u := (first v).symm
+    conv_lhs => rw [← lin_eq, ← modifiedBochnerRealBasis v]
+    simp only [map_sum, map_add, map_smul]
+    simp only [lin_eq]
+    apply Finset.sum_congr rfl
+    intro i _
+    have reconstruct : (v i : ℂ) = ((v i).re : ℂ) + Complex.I * ((v i).im : ℂ) := by
+      simpa only [mul_comm Complex.I] using (Complex.re_add_im (v i)).symm
+    change (v i).re • Hess (R i) u + (v i).im • Hess (J (R i)) u = _
+    rw [HessJ, congrArg (· * Hess (R i) u) reconstruct]
+    simp only [Complex.real_smul]
+    ring
+  have zero_kernel : ∀ v, Matrix.vecMul v (siuBochnerHermitian η b x w) = 0 → v = 0 := by
+    intro v hv
+    have col (i : Fin m) : Hess v (R i) = 0 := by
+      rw [Hess_col]
+      simp only [Hess, R, q, J, ← modifiedBochnerChartHermitian_coeff η b x hw]
+      exact congrFun hv i
+    obtain ⟨L, hL⟩ := modifiedBochnerFormEvalCLM_pair q v
+    have zeroR (i : Fin m) : L (R i) = 0 := by
+      have hi := congrArg Complex.im (col i)
+      simpa [Hess, hL, modifiedBochnerFormEval_swap q v (R i), Complex.mul_im] using hi
+    have zeroJ (i : Fin m) : L (J (R i)) = 0 := by
+      have hi := congrArg Complex.re (col i)
+      simpa [Hess, hL, modifiedBochnerFormEval_swap q v (J (R i)), Complex.mul_re] using hi
+    have zeroSelf : q ![v, J v] = 0 := by
+      rw [← hL, ← modifiedBochnerRealBasis (J v)]
+      simp only [map_sum, map_add, map_smul, show ∀ i, Pi.single i (1 : ℂ) = R i from fun _ => rfl,
+        show ∀ i, Complex.I • R i = J (R i) from fun _ => rfl, zeroR, zeroJ, smul_zero, add_zero,
+        Finset.sum_const_zero]
+    let D : (Fin m → ℂ) →L[ℂ] F := mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) (siuBochnerChartInv b x) w
+    have metric_zero : RiemannianBundle.g.inner (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)
+        (siuBochnerChartInv b x w) (D v) (D v) = 0 := by
+      rw [hη.2 (siuBochnerChartInv b x w) (D v) (D v), ← zeroSelf]
+      change η.val _ ![D v, Complex.I • D v] = modifiedBochnerChartForm η b x w ![v, J v]
+      rw [modifiedBochnerChartForm_apply η b x hw]
+      congr 1
+      funext i
+      fin_cases i
+      · rfl
+      · exact (D.map_smul Complex.I v).symm
+    by_contra ne
+    have ne' : D v ≠ 0 := by
+      intro eq
+      exact ne (modifiedBochnerChartInv_injective_deriv b x hw (eq.trans (map_zero D).symm))
+    exact (RiemannianBundle.g.pos (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)
+      (siuBochnerChartInv b x w) (D v) ne').ne' metric_zero
+  apply Matrix.vecMul_injective_iff_isUnit.mp
+  intro v u eq
+  apply sub_eq_zero.mp
+  apply zero_kernel
+  change Matrix.vecMul v _ = Matrix.vecMul u _ at eq
+  rw [Matrix.sub_vecMul, eq, sub_self]
+
+theorem modifiedBochnerClosed_cycle
+    (q : (Fin m → ℂ) → (Fin m → ℂ) [⋀^Fin 2]→L[ℝ] ℝ) (w : Fin m → ℂ)
+    (diff : DifferentiableAt ℝ q w) (closed : extDeriv q w = 0) (a b c : Fin m → ℂ) :
+    fderiv ℝ (fun y => q y ![b, c]) w a - fderiv ℝ (fun y => q y ![a, c]) w b +
+      fderiv ℝ (fun y => q y ![a, b]) w c = 0 := by
+  have eval := DFunLike.congr_fun closed ![a, b, c]
+  have omitZero : (0 : Fin 3).removeNth ![a, b, c] = ![b, c] := by
+    funext i; fin_cases i <;> rfl
+  have omitOne : (1 : Fin 3).removeNth ![a, b, c] = ![a, c] := by
+    funext i; fin_cases i <;> rfl
+  have omitTwo : (2 : Fin 3).removeNth ![a, b, c] = ![a, b] := by
+    funext i; fin_cases i <;> rfl
+  rw [extDeriv_apply diff, Fin.sum_univ_three, omitZero, omitOne, omitTwo] at eval
+  norm_num [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, sub_eq_add_neg] at eval ⊢
+  exact eval
+
+set_option maxHeartbeats 1000000 in
+theorem modifiedBochnerChartHermitian_deriv_symm (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (hη : η.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold F Y))
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) {w : Fin m → ℂ}
+    (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) x).target) (i j k : Fin m) :
+    modifiedBochnerWirtingerValue (-1) (fun y => siuBochnerHermitian η b x y j k) w i =
+    modifiedBochnerWirtingerValue (-1) (fun y => siuBochnerHermitian η b x y i k) w j := by
+  let q := modifiedBochnerChartForm η b x
+  let R (j : Fin m) := (Pi.single j 1 : Fin m → ℂ)
+  let J (v : Fin m → ℂ) := Complex.I • v
+  let D (a b c : Fin m → ℂ) := fderiv ℝ (fun y => q y ![b, c]) w a
+  have squared (v : Fin m → ℂ) : J (J v) = -v := by simp [J, smul_smul, Complex.I_mul_I]
+  have hi := modifiedBochnerChartForm_smooth_closed η hη.isClosed b x hw
+  have qdiff (a b : Fin m → ℂ) : DifferentiableAt ℝ (fun y => q y ![a,b]) w :=
+    (modifiedBochnerFormEvalCLM_contDiffAt hi.1 a b).differentiableAt (by simp)
+  have cycle (a b c : Fin m → ℂ) : D a b c - D b a c + D c a b = 0 :=
+    modifiedBochnerClosed_cycle q w (hi.1.differentiableAt (by simp)) hi.2 a b c
+  have invariant (a v c : Fin m → ℂ) : D a (J v) (J c) = D a v c := by
+    have eqv : (fun y => q y ![J v,J c]) =ᶠ[𝓝 w] (fun y => q y ![v,c]) :=
+      (modifiedBochnerEventually_chart b x hw).mono fun _ hy =>
+        modifiedBochnerChartForm_invariant η hη b x hy v c
+    exact DFunLike.congr_fun (eqv.fderiv_eq) a
+  have mixed (a v c : Fin m → ℂ) : D a (J v) c = -D a v (J c) := by
+    have eqv : (fun y => q y ![J v,c]) =ᶠ[𝓝 w] (fun y => -q y ![v,J c]) := by
+      filter_upwards [modifiedBochnerEventually_chart b x hw] with y hy
+      have inv := modifiedBochnerChartForm_invariant η hη b x hy v (J c)
+      change q y ![J v, J (J c)] = q y ![v, J c] at inv
+      obtain ⟨L, eqL⟩ := modifiedBochnerFormEvalCLM_pair (q y) (J v)
+      rw [squared, ← eqL, map_neg, eqL] at inv
+      exact neg_eq_iff_eq_neg.mp inv
+    exact (DFunLike.congr_fun eqv.fderiv_eq a).trans (by
+      rw [fderiv_fun_neg]; rfl)
+  have real_eq : D (R i) (R j) (J (R k)) - D (J (R i)) (R j) (R k) =
+      D (R j) (R i) (J (R k)) - D (J (R j)) (R i) (R k) := by
+    have first := cycle (R i) (R j) (J (R k))
+    have second := cycle (J (R i)) (J (R j)) (J (R k))
+    rw [invariant, invariant, invariant] at second
+    linarith only [first, second]
+  have imag_eq : D (R i) (R j) (R k) + D (J (R i)) (R j) (J (R k)) =
+      D (R j) (R i) (R k) + D (J (R j)) (R i) (J (R k)) := by
+    have first := cycle (R i) (R j) (R k)
+    have second := cycle (J (R i)) (J (R j)) (R k)
+    rw [mixed, mixed, invariant] at second
+    linarith only [first, second]
+  have coeff_deriv (a d : Fin m) (v : Fin m → ℂ) :
+      fderiv ℝ (fun y => siuBochnerHermitian η b x y a d) w v =
+        (D v (R a) (J (R d)) : ℂ) - Complex.I * (D v (R a) (R d) : ℂ) := by
+    have eqv : (fun y => siuBochnerHermitian η b x y a d) =ᶠ[𝓝 w]
+        (fun y => (q y ![R a, J (R d)] : ℂ) - Complex.I * (q y ![R a,R d] : ℂ)) :=
+      (modifiedBochnerEventually_chart b x hw).mono fun _ hy =>
+        modifiedBochnerChartHermitian_coeff η b x hy a d
+    rw [eqv.fderiv_eq]
+    have cast_fderiv (a d : Fin m → ℂ) : fderiv ℝ (fun y => (q y ![a,d] : ℂ)) w =
+        Complex.ofRealCLM.comp (fderiv ℝ (fun y => q y ![a,d]) w) :=
+      Complex.ofRealCLM.fderiv_comp_left (qdiff a d)
+    have cast_diff (a d : Fin m → ℂ) : DifferentiableAt ℝ (fun y => (q y ![a,d] : ℂ)) w :=
+      Complex.ofRealCLM.differentiableAt.comp w (qdiff a d)
+    rw [fderiv_fun_sub (cast_diff ..) ((cast_diff ..).const_mul _), fderiv_const_mul (cast_diff ..) _,
+      cast_fderiv, cast_fderiv]
+    rfl
+  have singleI (a : Fin m) : (Pi.single a Complex.I : Fin m → ℂ) = J (R a) := by
+    change _ = Complex.I • (Pi.single a 1 : Fin m → ℂ)
+    rw [← Pi.single_smul, smul_eq_mul, mul_one]
+  unfold modifiedBochnerWirtingerValue
+  simp only [smul_eq_mul, singleI, coeff_deriv]
+  apply congrArg ((2⁻¹ : ℂ) * ·)
+  apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;>
+    first | linarith only [real_eq] | linarith only [imag_eq]
+
+theorem modifiedBochnerWirtinger_eval (s : ℂ) {f : (Fin n → ℂ) → Fin m → ℂ}
+    (x : Fin n → ℂ) (j : Fin n) (k : Fin m) (diff : DifferentiableAt ℝ f x) :
+    modifiedBochnerWirtingerValue s (fun y => f y k) x j = modifiedBochnerWirtingerValue s f x j k := by
+  let proj := (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin m => ℂ) k)
+  have deriv : fderiv ℝ (fun y => f y k) x = proj.comp (fderiv ℝ f x) :=
+    (proj.fderiv_comp_left diff : fderiv ℝ (proj ∘ f) x = _)
+  rw [modifiedBochnerWirtingerValue, modifiedBochnerWirtingerValue, deriv]
+  rfl
+
+theorem modifiedBochnerWirtinger_contDiffAt {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedSpace ℝ V] [IsScalarTower ℝ ℂ V]
+    (s : ℂ) (j : Fin n) {f : (Fin n → ℂ) → V} {x : Fin n → ℂ}
+    {a c : ℕ∞ω} (hf : ContDiffAt ℝ a f x) (hc : c + 1 ≤ a) :
+    ContDiffAt ℝ c (fun y => modifiedBochnerWirtingerValue s f y j) x := by
+  rename_i realSpace _
+  have scalar_eq : realSpace = NormedSpace.complexToReal := by
+    apply NormedSpace.ext
+    funext scalar vector
+    exact (IsScalarTower.algebraMap_smul ℂ scalar vector).symm
+  subst realSpace
+  have smooth := hf.fderiv_right hc
+  unfold modifiedBochnerWirtingerValue
+  exact ContDiffAt.const_smul (2⁻¹ : ℂ) ((smooth.clm_apply
+    (contDiffAt_const (c := (Pi.single j 1 : Fin n → ℂ)))).add
+      (ContDiffAt.const_smul (s * Complex.I) (smooth.clm_apply
+        (contDiffAt_const (c := (Pi.single j Complex.I : Fin n → ℂ))))))
+
+theorem modifiedBochnerWirtinger_sum {ι : Type*} [Fintype ι] (s : ℂ)
+    (a : ι → (Fin n → ℂ) → ℂ) (x : Fin n → ℂ) (j : Fin n)
+    (smooth : ∀ i, DifferentiableAt ℝ (a i) x) :
+    modifiedBochnerWirtingerValue s (fun y => ∑ i, a i y) x j =
+      ∑ i, modifiedBochnerWirtingerValue s (a i) x j := by
+  have deriv := fderiv_fun_sum (u := Finset.univ) (fun i _ => smooth i)
+  simp only [modifiedBochnerWirtingerValue, deriv, sum_apply, smul_eq_mul,
+    mul_add, Finset.mul_sum, Finset.sum_add_distrib]
+
+theorem modifiedBochnerWirtinger_chain (s : ℂ) {f : (Fin n → ℂ) → Fin m → ℂ}
+    {h : (Fin m → ℂ) → ℂ} (x : Fin n → ℂ) (j : Fin n)
+    (hf : DifferentiableAt ℝ f x) (hh : DifferentiableAt ℝ h (f x)) :
+    modifiedBochnerWirtingerValue s (fun y => h (f y)) x j =
+      ∑ k, (modifiedBochnerWirtingerValue s f x j k * modifiedBochnerWirtingerValue (-1) h (f x) k +
+        star (modifiedBochnerWirtingerValue (-star s) f x j k) * modifiedBochnerWirtingerValue 1 h (f x) k) := by
+  let R (k : Fin m) := (Pi.single k 1 : Fin m → ℂ)
+  let D := fderiv ℝ h (f x)
+  have eval (v : Fin m → ℂ) : D v = ∑ k,
+      (v k * modifiedBochnerWirtingerValue (-1) h (f x) k + star (v k) * modifiedBochnerWirtingerValue 1 h (f x) k) := by
+    conv_lhs => rw [← modifiedBochnerRealBasis v]
+    simp only [map_sum, map_add, map_smul, Complex.real_smul]
+    apply Finset.sum_congr rfl
+    intro k _
+    have singleI : (Complex.I • R k) = Pi.single k Complex.I := by
+      change Complex.I • (Pi.single k 1 : Fin m → ℂ) = _
+      rw [← Pi.single_smul, smul_eq_mul, mul_one]
+    change _ * D (R k) + _ * D (Complex.I • R k) = _
+    rw [singleI]
+    have decomposition : v k = ((v k).re : ℂ) + ((v k).im : ℂ) * Complex.I :=
+      (Complex.re_add_im (v k)).symm
+    have conjugate : star (v k) = ((v k).re : ℂ) - ((v k).im : ℂ) * Complex.I := by
+      conv_lhs => rw [decomposition]
+      have starR (r : ℝ) : star (r : ℂ) = r := Complex.conj_ofReal r
+      have starI : star (Complex.I : ℂ) = -Complex.I := Complex.conj_I
+      simp only [star_add, star_mul, starR, starI]
+      ring
+    rw [congrArg (· * modifiedBochnerWirtingerValue (-1) h (f x) k) decomposition, conjugate]
+    simp only [modifiedBochnerWirtingerValue, smul_eq_mul, R, D]
+    have imaginarySquare : Complex.I * Complex.I = -1 := Complex.I_mul_I
+    linear_combination ((v k).im : ℂ) * (fderiv ℝ h (f x) (Pi.single k Complex.I)) * imaginarySquare
+  have chain : fderiv ℝ (fun y => h (f y)) x = D.comp (fderiv ℝ f x) := fderiv_comp x hh hf
+  conv_lhs =>
+    rw [modifiedBochnerWirtingerValue, chain]
+    simp only [ContinuousLinearMap.comp_apply, eval, smul_eq_mul, mul_add, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  have hI : star (Complex.I : ℂ) = -Complex.I := Complex.conj_I
+  simp only [modifiedBochnerWirtingerValue, Pi.smul_apply, Pi.add_apply, smul_eq_mul, star_mul, star_add,
+    star_inv₀, star_ofNat, star_neg, star_star, hI]
+  ring
+
+theorem modifiedBochnerChristoffel_contract
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (w : Fin m → ℂ)
+    (unit : IsUnit (h w)) (k a b : Fin m) :
+    (∑ d, modifiedBochnerChristoffel h w k a d * h w d b) =
+      modifiedBochnerWirtingerValue (-1) (fun y => h y a b) w k := by
+  change (modifiedBochnerChristoffel h w k * h w) a b = _
+  rw [modifiedBochnerChristoffel, Matrix.mul_assoc, Matrix.nonsing_inv_mul _
+    ((Matrix.isUnit_iff_isUnit_det _).mp unit), Matrix.mul_one]
+  rfl
+
+theorem modifiedBochnerChristoffel_symm
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (w : Fin m → ℂ)
+    (hs : ∀ k a b, modifiedBochnerWirtingerValue (-1) (fun y => h y a b) w k =
+      modifiedBochnerWirtingerValue (-1) (fun y => h y k b) w a) (k a b : Fin m) :
+    modifiedBochnerChristoffel h w k a b = modifiedBochnerChristoffel h w a k b := by
+  simp only [modifiedBochnerChristoffel, Matrix.mul_apply, Matrix.of_apply]
+  exact Finset.sum_congr rfl (fun l _ => by rw [hs k a l])
+
+theorem modifiedBochnerMetric_derivative
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (x : Fin n → ℂ) (hf : DifferentiableAt ℝ f x)
+    (hh : ∀ a b, DifferentiableAt ℝ (fun y => h y a b) (f x)) (unit : IsUnit (h (f x)))
+    (herm : ∀ y a b, star (h y a b) = h y b a) (s : ℂ) (j : Fin n) (a b : Fin m) :
+    modifiedBochnerWirtingerValue s (fun y => h (f y) a b) x j =
+      (∑ k, ∑ d, modifiedBochnerWirtingerValue s f x j k *
+        modifiedBochnerChristoffel h (f x) k a d * h (f x) d b) +
+      (∑ k, ∑ d, star (modifiedBochnerWirtingerValue (-star s) f x j k *
+        modifiedBochnerChristoffel h (f x) k b d) * h (f x) a d) := by
+  rw [modifiedBochnerWirtinger_chain s x j hf (hh a b), ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  have star_deriv := modifiedBochnerWirtinger_conj (-1) (f x) k (hh b a)
+  simp only [star_neg, star_one, neg_neg, herm] at star_deriv
+  rw [star_deriv, ← modifiedBochnerChristoffel_contract h (f x) unit k a b,
+    ← modifiedBochnerChristoffel_contract h (f x) unit k b a]
+  simp only [star_sum, star_mul, herm, Finset.mul_sum]
+  refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun d _ => ?_) (Finset.sum_congr rfl fun d _ => ?_) <;> ring
+
+theorem modifiedBochnerDiffAt_eval {a : (Fin n → ℂ) → Fin m → ℂ} {x : Fin n → ℂ}
+    (ha : DifferentiableAt ℝ a x) (i : Fin m) : DifferentiableAt ℝ (fun y => a y i) x :=
+  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin m => ℂ) i).differentiableAt.comp x ha
+
+theorem modifiedBochnerFiberPair_add_left (h : Matrix (Fin m) (Fin m) ℂ)
+    (v w u : Fin m → ℂ) :
+    modifiedBochnerFiberPair h (v + w) u =
+      modifiedBochnerFiberPair h v u + modifiedBochnerFiberPair h w u := by
+  simp only [modifiedBochnerFiberPair, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
+
+theorem modifiedBochnerFiberPair_add_right (h : Matrix (Fin m) (Fin m) ℂ)
+    (v w u : Fin m → ℂ) :
+    modifiedBochnerFiberPair h v (w + u) =
+      modifiedBochnerFiberPair h v w + modifiedBochnerFiberPair h v u := by
+  simp only [modifiedBochnerFiberPair, Pi.add_apply, star_add, mul_add, Finset.sum_add_distrib]
+
+theorem modifiedBochnerFiberPair_sub_left (h : Matrix (Fin m) (Fin m) ℂ)
+    (v w u : Fin m → ℂ) :
+    modifiedBochnerFiberPair h (v - w) u =
+      modifiedBochnerFiberPair h v u - modifiedBochnerFiberPair h w u := by
+  simp only [modifiedBochnerFiberPair, Pi.sub_apply, mul_sub, sub_mul, Finset.sum_sub_distrib]
+
+theorem modifiedBochnerFiberPair_neg_left (h : Matrix (Fin m) (Fin m) ℂ) (v u : Fin m → ℂ) :
+    modifiedBochnerFiberPair h (-v) u = -modifiedBochnerFiberPair h v u := by
+  simp only [modifiedBochnerFiberPair, Pi.neg_apply, mul_neg, neg_mul, Finset.sum_neg_distrib]
+
+theorem modifiedBochnerFiberPair_deriv
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f v u : (Fin n → ℂ) → Fin m → ℂ)
+    (x : Fin n → ℂ) (hf : DifferentiableAt ℝ f x)
+    (hh : ∀ a b, DifferentiableAt ℝ (fun y => h y a b) (f x)) (unit : IsUnit (h (f x)))
+    (herm : ∀ y a b, star (h y a b) = h y b a)
+    (hv : DifferentiableAt ℝ v x) (hu : DifferentiableAt ℝ u x) (s : ℂ) (j : Fin n) :
+    let cov (t : ℂ) (a : (Fin n → ℂ) → Fin m → ℂ) := modifiedBochnerWirtingerValue t a x j +
+      modifiedBochnerConnectionTerm h f t x j (a x)
+    modifiedBochnerWirtingerValue s (fun y => modifiedBochnerFiberPair (h (f y)) (v y) (u y)) x j =
+      modifiedBochnerFiberPair (h (f x)) (cov s v) (u x) +
+      modifiedBochnerFiberPair (h (f x)) (v x) (cov (-star s) u) := by
+  let D (t : ℂ) (a : (Fin n → ℂ) → Fin m → ℂ) := modifiedBochnerWirtingerValue t a x j
+  let C (t : ℂ) (a : Fin m → ℂ) := modifiedBochnerConnectionTerm h f t x j a
+  let μ := modifiedBochnerFiberPair (h (f x))
+  let v' := v x
+  let u' := u x
+  let t := -star s
+  change _ = μ (D s v + C s v') u' + μ v' (D t u + C t u')
+  have metricDiff (a b : Fin m) : DifferentiableAt ℝ (fun y => h (f y) a b) x := (hh a b).comp x hf
+  have vDiff (a : Fin m) : DifferentiableAt ℝ (fun y => v y a) x := modifiedBochnerDiffAt_eval hv a
+  have uDiff (b : Fin m) : DifferentiableAt ℝ (fun y => u y b) x := modifiedBochnerDiffAt_eval hu b
+  have starDiff (b : Fin m) : DifferentiableAt ℝ (fun y => star (u y b)) x :=
+    (Complex.conjCLE : ℂ →L[ℝ] ℂ).differentiableAt.comp x (uDiff b)
+  have split_first : μ (C s v') u' = ∑ a, ∑ b,
+      (∑ k, ∑ d, modifiedBochnerWirtingerValue s f x j k *
+        modifiedBochnerChristoffel h (f x) k a d * h (f x) d b) * v' a * star (u' b) := by
+    simp only [μ, modifiedBochnerFiberPair, C, modifiedBochnerConnectionTerm,
+      Finset.mul_sum, Finset.sum_mul]
+    rw [Finset.sum_comm (f := fun a b => ∑ k, ∑ d, h (f x) a b *
+      (modifiedBochnerWirtingerValue s f x j k * modifiedBochnerChristoffel h (f x) k d a * v' d) * star (u' b))]
+    rw [Finset.sum_comm (f := fun a b => ∑ k, ∑ d, modifiedBochnerWirtingerValue s f x j k *
+      modifiedBochnerChristoffel h (f x) k a d * h (f x) d b * v' a * star (u' b))]
+    refine Finset.sum_congr rfl fun b _ => ?_
+    rw [Finset.sum_comm, Finset.sum_comm (f := fun a k => ∑ d, _ *_ * h (f x) d b * v' a * star (u' b))]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun d _ => ?_
+    ring
+  have split_second : μ v' (C t u') = ∑ a, ∑ b,
+      (∑ k, ∑ d, star (modifiedBochnerWirtingerValue t f x j k *
+        modifiedBochnerChristoffel h (f x) k b d) * h (f x) a d) * v' a * star (u' b) := by
+    simp only [μ, modifiedBochnerFiberPair, C, modifiedBochnerConnectionTerm,
+      star_sum, star_mul, Finset.mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.sum_comm, Finset.sum_comm (f := fun b k => ∑ d,
+      star (modifiedBochnerChristoffel h (f x) k b d) * star (modifiedBochnerWirtingerValue t f x j k) *
+        h (f x) a d * v' a * star (u' b))]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun d _ => ?_
+    ring
+  have addL : μ (D s v + C s v') u' = μ (D s v) u' + μ (C s v') u' :=
+    modifiedBochnerFiberPair_add_left ..
+  have addR : μ v' (D t u + C t u') = μ v' (D t u) + μ v' (C t u') :=
+    modifiedBochnerFiberPair_add_right ..
+  rw [addL, addR, split_first, split_second]
+  unfold modifiedBochnerFiberPair
+  rw [modifiedBochnerWirtinger_sum]
+  · simp only [μ, modifiedBochnerFiberPair, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [modifiedBochnerWirtinger_sum]
+    · apply Finset.sum_congr rfl
+      intro b _
+      have prodDiff : DifferentiableAt ℝ (fun y => h (f y) a b * v y a) x :=
+        (metricDiff a b).mul (vDiff a)
+      rw [modifiedBochnerWirtinger_mul s x j prodDiff (starDiff b),
+        modifiedBochnerWirtinger_mul s x j (metricDiff a b) (vDiff a),
+        modifiedBochnerWirtinger_eval s x j a hv]
+      have starDeriv := modifiedBochnerWirtinger_conj t x j (uDiff b)
+      simp only [t, star_neg, star_star, neg_neg, modifiedBochnerWirtinger_eval _ _ _ _ hu] at starDeriv
+      rw [starDeriv, modifiedBochnerMetric_derivative h f x hf hh unit herm]
+      dsimp only [D, t, v', u']
+      ring
+    · intro b
+      exact ((metricDiff a b).mul (vDiff a)).mul (starDiff b)
+  · intro a
+    exact DifferentiableAt.fun_sum fun b _ => ((metricDiff a b).mul (vDiff a)).mul (starDiff b)
+
+noncomputable def modifiedBochnerCovValue (sign : ℂ)
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : (Fin n → ℂ) → Fin m → ℂ) (x : Fin n → ℂ) (j : Fin n) (b : Fin m) : ℂ :=
+  modifiedBochnerWirtingerValue sign (fun y => a y b) x j +
+    ∑ k, ∑ c, modifiedBochnerWirtingerValue sign (fun y => f y k) x j *
+      modifiedBochnerChristoffel h (f x) k c b * a x c
+
+theorem modifiedBochnerCovValue_vector (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ)
+    (f a : (Fin n → ℂ) → Fin m → ℂ) (x : Fin n → ℂ)
+    (hf : DifferentiableAt ℝ f x) (ha : DifferentiableAt ℝ a x) (sign : ℂ) (j : Fin n) :
+    modifiedBochnerCovValue sign h f a x j =
+      modifiedBochnerWirtingerValue sign a x j + modifiedBochnerConnectionTerm h f sign x j (a x) := by
+  funext b
+  simp only [modifiedBochnerCovValue, modifiedBochnerConnectionTerm, Pi.add_apply,
+    modifiedBochnerWirtinger_eval _ _ _ _ hf, modifiedBochnerWirtinger_eval _ _ _ _ ha]
+
+theorem modifiedBochnerCovValue_eq (bar : Bool)
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f a : (Fin n → ℂ) → Fin m → ℂ)
+    (x : Fin n → ℂ) (j : Fin n) (b : Fin m) :
+    pluriharmonicCovariantDerivative (fun j : Fin n => Pi.single j (1 : ℂ))
+      (pluriharmonicPullbackConnection (fun j : Fin n => Pi.single j (1 : ℂ)) f
+        (siuBochnerChristoffel h)) a x (if bar then Sum.inr j else Sum.inl j) b =
+      modifiedBochnerCovValue (if bar then 1 else -1) h f a x j b := by
+  cases bar <;>
+    simp only [↓reduceIte, Bool.false_eq_true, pluriharmonicCovariantDerivative,
+      pluriharmonicPullbackConnection, pluriharmonicDifferential, modifiedBochnerCovValue,
+      modifiedBochnerWirtingerValue_inl, modifiedBochnerWirtingerValue_inr,
+      modifiedBochnerChristoffel_eq, Finset.sum_mul] <;>
+    exact congrArg (_ + ·) Finset.sum_comm
+
+noncomputable def modifiedBochnerCovSlot (bar : Bool) (slot : Sum (Fin n) (Fin n))
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : (Fin n → ℂ) → Fin m → ℂ) (x : Fin n → ℂ) : Fin m → ℂ :=
+  match slot with
+  | .inl j => if bar then 0 else modifiedBochnerCovValue (-1) h f a x j
+  | .inr j => if bar then modifiedBochnerCovValue 1 h f a x j else 0
+
+theorem modifiedBochnerCovExteriorOne (bar : Bool)
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : SiuBochnerForm n m 1) (x : Fin n → ℂ)
+    (t : Fin 2 → Sum (Fin n) (Fin n)) :
+    siuBochnerExteriorCovariantPart bar h f a x t =
+      modifiedBochnerCovSlot bar (t 0) h f (fun y => a y (fun _ => t 1)) x -
+      modifiedBochnerCovSlot bar (t 1) h f (fun y => a y (fun _ => t 0)) x := by
+  have omitZero : t ∘ (0 : Fin 2).succAbove = fun _ => t 1 := by
+    funext j
+    fin_cases j
+    rfl
+  have omitOne : t ∘ (1 : Fin 2).succAbove = fun _ => t 0 := by
+    funext j
+    fin_cases j
+    rfl
+  funext b
+  rw [siuBochnerExteriorCovariantPart, Fin.sum_univ_two, omitZero, omitOne, Pi.sub_apply]
+  have left_eq := modifiedBochnerCovValue_eq false h f
+  have right_eq := modifiedBochnerCovValue_eq true h f
+  simp only [↓reduceIte, Bool.false_eq_true] at left_eq right_eq
+  cases h0 : t 0 <;> cases h1 : t 1 <;> cases bar <;>
+    simp [modifiedBochnerCovSlot, h0, h1, left_eq, right_eq, sub_eq_add_neg] <;> abel
+
+theorem modifiedBochnerCovExterior_flip (bar : Bool)
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : SiuBochnerForm n m 1) (x : Fin n → ℂ)
+    (v w : Sum (Fin n) (Fin n)) :
+    siuBochnerExteriorCovariantPart bar h f a x ![v,w] =
+      -siuBochnerExteriorCovariantPart bar h f a x ![w,v] := by
+  simp only [modifiedBochnerCovExteriorOne, Matrix.cons_val_zero, Matrix.cons_val_one, neg_sub]
+
+theorem modifiedBochnerPermFinThree (term : Equiv.Perm (Fin 3) → ℂ) :
+    (∑ σ, term σ) = term 1 + term (Equiv.swap 0 1) + term (Equiv.swap 0 2) +
+      term (Equiv.swap 1 2) + term (Equiv.swap 0 1 * Equiv.swap 1 2) +
+      term (Equiv.swap 1 2 * Equiv.swap 0 1) := by
+  let s01 : Equiv.Perm (Fin 3) := Equiv.swap 0 1
+  let s02 : Equiv.Perm (Fin 3) := Equiv.swap 0 2
+  let s12 : Equiv.Perm (Fin 3) := Equiv.swap 1 2
+  have enumeration : Finset.univ = {1, s01, s02, s12, s01 * s12, s12 * s01} := by decide
+  have first : 1 ∉ ({s01, s02, s12, s01 * s12, s12 * s01} : Finset _) := by decide
+  have second : s01 ∉ ({s02, s12, s01 * s12, s12 * s01} : Finset _) := by decide
+  have third : s02 ∉ ({s12, s01 * s12, s12 * s01} : Finset _) := by decide
+  have fourth : s12 ∉ ({s01 * s12, s12 * s01} : Finset _) := by decide
+  have fifth : s01 * s12 ∉ ({s12 * s01} : Finset _) := by decide
+  rw [enumeration, Finset.sum_insert first, Finset.sum_insert second, Finset.sum_insert third,
+    Finset.sum_insert fourth, Finset.sum_insert fifth, Finset.sum_singleton]
+  change _ = term 1 + term s01 + term s02 + term s12 + term (s01 * s12) + term (s12 * s01)
+  abel
+
+theorem modifiedBochnerPairingTwoOne
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : SiuBochnerForm n m 2) (c : SiuBochnerForm n m 1)
+    (x : Fin n → ℂ) (t : Fin 3 → Sum (Fin n) (Fin n))
+    (alt : ∀ v w, a x ![v,w] = -a x ![w,v]) :
+    siuBochnerPairing h f a c x t =
+      modifiedBochnerFiberPair (h (f x)) (a x ![t 1, t 2]) (c x (fun _ => (t 0).swap)) -
+      modifiedBochnerFiberPair (h (f x)) (a x ![t 0, t 2]) (c x (fun _ => (t 1).swap)) +
+      modifiedBochnerFiberPair (h (f x)) (a x ![t 0, t 1]) (c x (fun _ => (t 2).swap)) := by
+  let μ := modifiedBochnerFiberPair (h (f x))
+  let term (σ : Equiv.Perm (Fin 3)) : ℂ := (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : ℂ) *
+    μ (a x ![t (σ 0), t (σ 1)]) (c x (fun _ => (t (σ 2)).swap))
+  have numerator : siuBochnerPairing h f a c x t = (∑ σ, term σ) / 2 := by
+    rw [modifiedBochnerPairing_expand]
+    have arr (σ : Equiv.Perm (Fin 3)) : (fun k : Fin 2 => t (σ (Fin.castAdd 1 k))) =
+        ![t (σ 0), t (σ 1)] := by funext k; fin_cases k <;> rfl
+    have arr' (σ : Equiv.Perm (Fin 3)) : (fun k : Fin 1 => (t (σ (Fin.natAdd 2 k))).swap) =
+        fun _ => (t (σ 2)).swap := by funext k; fin_cases k; rfl
+    simp only [arr, arr', term, μ, modifiedBochnerFiberPair]
+    norm_num
+  rw [numerator, modifiedBochnerPermFinThree]
+  have ne01 : (0 : Fin 3) ≠ 1 := by decide
+  have ne02 : (0 : Fin 3) ≠ 2 := by decide
+  have ne12 : (1 : Fin 3) ≠ 2 := by decide
+  have ev (σ : Equiv.Perm (Fin 3)) : term σ = (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : ℂ) *
+      μ (a x ![t (σ 0), t (σ 1)]) (c x (fun _ => (t (σ 2)).swap)) := rfl
+  simp only [ev, map_one, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap ne01, Equiv.Perm.sign_swap ne02,
+    Equiv.Perm.sign_swap ne12, Equiv.Perm.mul_apply, Equiv.Perm.one_apply]
+  have sw01 : (Equiv.swap (0 : Fin 3) 1 0 = 1) ∧ (Equiv.swap (0 : Fin 3) 1 1 = 0) ∧
+      (Equiv.swap (0 : Fin 3) 1 2 = 2) := by decide
+  have sw02 : (Equiv.swap (0 : Fin 3) 2 0 = 2) ∧ (Equiv.swap (0 : Fin 3) 2 1 = 1) ∧
+      (Equiv.swap (0 : Fin 3) 2 2 = 0) := by decide
+  have sw12 : (Equiv.swap (1 : Fin 3) 2 0 = 0) ∧ (Equiv.swap (1 : Fin 3) 2 1 = 2) ∧
+      (Equiv.swap (1 : Fin 3) 2 2 = 1) := by decide
+  simp only [sw01.1, sw01.2.1, sw01.2.2, sw02.1, sw02.2.1, sw02.2.2, sw12.1, sw12.2.1, sw12.2.2]
+  rw [alt (t 1) (t 0), alt (t 2) (t 1), alt (t 2) (t 0)]
+  simp only [μ, modifiedBochnerFiberPair_neg_left]
+  norm_num
+  ring
+
+set_option maxHeartbeats 3000000 in
+theorem modifiedBochnerCovSlot_map_symm
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (x : Fin n → ℂ) (hf : ContDiffAt ℝ 2 f x)
+    (hs : ∀ k a b, modifiedBochnerChristoffel h (f x) k a b = modifiedBochnerChristoffel h (f x) a k b)
+    (first second : Bool) (v w : Sum (Fin n) (Fin n)) :
+    modifiedBochnerCovSlot first v h f (fun y => siuBochnerDifferential second f y (fun _ => w)) x =
+      modifiedBochnerCovSlot second w h f (fun y => siuBochnerDifferential first f y (fun _ => v)) x := by
+  have symm (s t : ℂ) (i j : Fin n) :
+      modifiedBochnerCovValue s h f
+          (fun y b => modifiedBochnerWirtingerValue t (fun w => f w b) y j) x i =
+        modifiedBochnerCovValue t h f
+          (fun y b => modifiedBochnerWirtingerValue s (fun w => f w b) y i) x j := by
+    funext b
+    unfold modifiedBochnerCovValue
+    refine congrArg₂ (· + ·) (modifiedBochnerWirtinger_commute s t x i j
+      ((contDiffAt_apply ℝ (fun _ : Fin m => ℂ) b (f x)).comp x hf)) ?_
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro k _
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [hs k a b]
+    ring
+  have zero (s : ℂ) (i : Fin n) :
+      modifiedBochnerCovValue s h f (fun _ => 0) x i = 0 := by
+    funext b
+    simp [modifiedBochnerCovValue, modifiedBochnerWirtingerValue]
+  have diff_left (i : Fin n) :
+      (fun y => siuBochnerDifferential false f y (fun _ => Sum.inl i)) =
+        fun y b => modifiedBochnerWirtingerValue (-1) (fun w => f w b) y i := by
+    funext y b
+    exact modifiedBochnerWirtingerValue_inl _ y i
+  have diff_right (i : Fin n) :
+      (fun y => siuBochnerDifferential true f y (fun _ => Sum.inr i)) =
+        fun y b => modifiedBochnerWirtingerValue 1 (fun w => f w b) y i := by
+    funext y b
+    exact modifiedBochnerWirtingerValue_inr _ y i
+  have diff_zero_left (i : Fin n) :
+      (fun y => siuBochnerDifferential true f y (fun _ => Sum.inl i)) = fun _ => 0 := rfl
+  have diff_zero_right (i : Fin n) :
+      (fun y => siuBochnerDifferential false f y (fun _ => Sum.inr i)) = fun _ => 0 := rfl
+  cases first <;> cases second <;> cases v <;> cases w <;>
+    simp only [modifiedBochnerCovSlot, ↓reduceIte, Bool.false_eq_true,
+      diff_left, diff_right, diff_zero_left, diff_zero_right, zero]
+  case false.false.inl.inl i j => exact symm (-1) (-1) i j
+  case false.true.inl.inr i j => exact symm (-1) 1 i j
+  case true.false.inr.inl i j => exact symm 1 (-1) i j
+  case true.true.inr.inr i j => exact symm 1 1 i j
+
+theorem modifiedBochnerCovExterior_map_neg
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (x : Fin n → ℂ) (hf : ContDiffAt ℝ 2 f x)
+    (hs : ∀ k a b, modifiedBochnerChristoffel h (f x) k a b = modifiedBochnerChristoffel h (f x) a k b)
+    (first second : Bool) (t : Fin 2 → Sum (Fin n) (Fin n)) :
+    siuBochnerExteriorCovariantPart first h f (siuBochnerDifferential second f) x t =
+      -siuBochnerExteriorCovariantPart second h f (siuBochnerDifferential first f) x t := by
+  simp only [modifiedBochnerCovExteriorOne, neg_sub]
+  rw [modifiedBochnerCovSlot_map_symm h f x hf hs first second (t 0) (t 1),
+    modifiedBochnerCovSlot_map_symm h f x hf hs first second (t 1) (t 0)]
+
+theorem modifiedBochnerCovExterior_map_zero
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (x : Fin n → ℂ) (hf : ContDiffAt ℝ 2 f x)
+    (hs : ∀ k a b, modifiedBochnerChristoffel h (f x) k a b = modifiedBochnerChristoffel h (f x) a k b)
+    (bar : Bool) (t : Fin 2 → Sum (Fin n) (Fin n)) :
+    siuBochnerExteriorCovariantPart bar h f (siuBochnerDifferential bar f) x t = 0 := by
+  simp only [modifiedBochnerCovExteriorOne]
+  exact sub_eq_zero.mpr (modifiedBochnerCovSlot_map_symm h f x hf hs bar bar (t 0) (t 1))
+
+theorem modifiedBochnerSlotDeriv_sub (bar : Bool) (slot : Sum (Fin n) (Fin n))
+    {a b : (Fin n → ℂ) → ℂ} (x : Fin n → ℂ) (ha : DifferentiableAt ℝ a x)
+    (hb : DifferentiableAt ℝ b x) :
+    modifiedBochnerSlotDeriv bar slot (fun y => a y - b y) x =
+      modifiedBochnerSlotDeriv bar slot a x - modifiedBochnerSlotDeriv bar slot b x := by
+  cases bar <;> cases slot <;>
+    simp only [modifiedBochnerSlotDeriv, modifiedBochnerWirtingerValue, ↓reduceIte, Bool.false_eq_true,
+      fderiv_fun_sub ha hb, sub_apply, smul_eq_mul, sub_zero] <;> ring
+
+theorem modifiedBochnerSlotDeriv_pair
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f v u : (Fin n → ℂ) → Fin m → ℂ)
+    (x : Fin n → ℂ) (hf : DifferentiableAt ℝ f x)
+    (hh : ∀ a b, DifferentiableAt ℝ (fun y => h y a b) (f x)) (unit : IsUnit (h (f x)))
+    (herm : ∀ y a b, star (h y a b) = h y b a)
+    (hv : DifferentiableAt ℝ v x) (hu : DifferentiableAt ℝ u x) (bar : Bool)
+    (slot : Sum (Fin n) (Fin n)) :
+    modifiedBochnerSlotDeriv bar slot (fun y => modifiedBochnerFiberPair (h (f y)) (v y) (u y)) x =
+      modifiedBochnerFiberPair (h (f x)) (modifiedBochnerCovSlot bar slot h f v x) (u x) +
+      modifiedBochnerFiberPair (h (f x)) (v x) (modifiedBochnerCovSlot (!bar) slot.swap h f u x) := by
+  have W (s : ℂ) (j : Fin n) := modifiedBochnerFiberPair_deriv h f v u x hf hh unit herm hv hu s j
+  have swapL (j : Fin n) : (Sum.inl j : Fin n ⊕ Fin n).swap = Sum.inr j := rfl
+  have swapR (j : Fin n) : (Sum.inr j : Fin n ⊕ Fin n).swap = Sum.inl j := rfl
+  cases bar <;> cases slot <;>
+    simp only [modifiedBochnerSlotDeriv, modifiedBochnerCovSlot, swapL, swapR, Bool.not_true, Bool.not_false,
+      ↓reduceIte, Bool.false_eq_true, modifiedBochnerCovValue_vector h f v x hf hv,
+      modifiedBochnerCovValue_vector h f u x hf hu]
+  · simpa only [star_neg, star_one, neg_neg] using W (-1) _
+  · simp [modifiedBochnerFiberPair]
+  · simp [modifiedBochnerFiberPair]
+  · simpa only [star_one] using W 1 _
+
+set_option maxHeartbeats 1000000 in
+theorem modifiedBochnerPairingSelf_contDiffAt
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : SiuBochnerForm n m 1) (x : Fin n → ℂ) {k : ℕ∞ω}
+    (hf : ContDiffAt ℝ k f x) (hh : ∀ i j, ContDiffAt ℝ k (fun y => h y i j) (f x))
+    (ha : ∀ s, ContDiffAt ℝ k (fun y => a y s) x) (t : Fin 2 → Sum (Fin n) (Fin n)) :
+    ContDiffAt ℝ k (fun y => siuBochnerPairing h f a a y t) x := by
+  have smooth (s r : Fin 1 → Sum (Fin n) (Fin n)) :
+      ContDiffAt ℝ k (fun y => modifiedBochnerFiberPair (h (f y)) (a y s) (a y r)) x := by
+    unfold modifiedBochnerFiberPair
+    refine ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ => ?_
+    have metric : ContDiffAt ℝ k (fun y => h (f y) i j) x := (hh i j).comp x hf
+    have proj (i : Fin m) (t : Fin 1 → Sum (Fin n) (Fin n)) :
+        ContDiffAt ℝ k (fun y => a y t i) x := by
+      have clm : ContDiffAt ℝ k (fun u : Fin m → ℂ => u i) (a x t) :=
+        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin m => ℂ) i).contDiff.contDiffAt
+      exact clm.comp x (ha t)
+    have conj : ContDiffAt ℝ k (fun y => star (a y r j)) x :=
+      (Complex.conjCLE : ℂ →L[ℝ] ℂ).contDiff.contDiffAt.comp x (proj j r)
+    exact (metric.mul (proj i s)).mul conj
+  simp only [modifiedBochnerPairingOneOne]
+  exact (smooth _ _).sub (smooth _ _)
+
+set_option maxHeartbeats 1000000 in
+theorem modifiedBochnerPairingSelf_deriv
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a : SiuBochnerForm n m 1) (x : Fin n → ℂ) (bar : Bool)
+    (hf : DifferentiableAt ℝ f x) (hh : ∀ i j, DifferentiableAt ℝ (fun y => h y i j) (f x))
+    (unit : IsUnit (h (f x))) (herm : ∀ y a b, star (h y a b) = h y b a)
+    (ha : ∀ s, DifferentiableAt ℝ (fun y => a y s) x)
+    (closed : ∀ s, siuBochnerExteriorCovariantPart (!bar) h f a x s = 0)
+    (t : Fin 3 → Sum (Fin n) (Fin n)) :
+    siuBochnerScalarExterior bar (siuBochnerPairing h f a a) x t =
+      siuBochnerPairing h f (siuBochnerExteriorCovariantPart bar h f a) a x t := by
+  let A (v : Sum (Fin n) (Fin n)) := fun y => a y (fun _ => v)
+  let μ := modifiedBochnerFiberPair (h (f x))
+  have smooth (v w : Sum (Fin n) (Fin n)) :
+      DifferentiableAt ℝ (fun y => modifiedBochnerFiberPair (h (f y)) (A v y) (A w y)) x := by
+    unfold modifiedBochnerFiberPair
+    refine DifferentiableAt.fun_sum fun i _ => DifferentiableAt.fun_sum fun j _ => ?_
+    exact (((hh i j).comp x hf).mul (modifiedBochnerDiffAt_eval (ha _) i)).mul
+      ((Complex.conjCLE : ℂ →L[ℝ] ℂ).differentiableAt.comp x (modifiedBochnerDiffAt_eval (ha _) j))
+  have deriv (v w u : Sum (Fin n) (Fin n)) :
+      modifiedBochnerSlotDeriv bar v (fun y => modifiedBochnerFiberPair (h (f y)) (A w y) (A u y)) x =
+        μ (modifiedBochnerCovSlot bar v h f (A w) x) (A u x) +
+        μ (A w x) (modifiedBochnerCovSlot (!bar) v.swap h f (A u) x) :=
+    modifiedBochnerSlotDeriv_pair h f (A w) (A u) x hf hh unit herm (ha _) (ha _) bar v
+  have cancel (v w : Sum (Fin n) (Fin n)) :
+      modifiedBochnerCovSlot (!bar) v h f (A w) x = modifiedBochnerCovSlot (!bar) w h f (A v) x := by
+    have eq := closed ![v,w]
+    rw [modifiedBochnerCovExteriorOne] at eq
+    exact sub_eq_zero.mp eq
+  have exteriorSlot (v w u : Sum (Fin n) (Fin n)) :
+      modifiedBochnerSlotDeriv bar v (fun y => siuBochnerPairing h f a a y ![w,u]) x =
+        (μ (modifiedBochnerCovSlot bar v h f (A w) x) (A u.swap x) +
+          μ (A w x) (modifiedBochnerCovSlot (!bar) v.swap h f (A u.swap) x)) -
+        (μ (modifiedBochnerCovSlot bar v h f (A u) x) (A w.swap x) +
+          μ (A u x) (modifiedBochnerCovSlot (!bar) v.swap h f (A w.swap) x)) := by
+    simp only [modifiedBochnerPairingOneOne, Matrix.cons_val_zero, Matrix.cons_val_one]
+    change modifiedBochnerSlotDeriv bar v (fun y =>
+      modifiedBochnerFiberPair (h (f y)) (A w y) (A u.swap y) -
+      modifiedBochnerFiberPair (h (f y)) (A u y) (A w.swap y)) x = _
+    rw [modifiedBochnerSlotDeriv_sub bar v x (smooth _ _) (smooth _ _), deriv, deriv]
+  have exteriorCov (v w : Sum (Fin n) (Fin n)) :
+      siuBochnerExteriorCovariantPart bar h f a x ![v,w] =
+        modifiedBochnerCovSlot bar v h f (A w) x - modifiedBochnerCovSlot bar w h f (A v) x := by
+    simp only [modifiedBochnerCovExteriorOne, Matrix.cons_val_zero, Matrix.cons_val_one, A]
+  rw [modifiedBochnerPairingTwoOne _ _ _ _ _ _ (modifiedBochnerCovExterior_flip bar h f a x)]
+  rw [modifiedBochnerScalarExterior_expand]
+  rw [Fin.sum_univ_three]
+  have omitZero : t ∘ (0 : Fin 3).succAbove = ![t 1,t 2] := by funext j; fin_cases j <;> rfl
+  have omitOne : t ∘ (1 : Fin 3).succAbove = ![t 0,t 2] := by funext j; fin_cases j <;> rfl
+  have omitTwo : t ∘ (2 : Fin 3).succAbove = ![t 0,t 1] := by funext j; fin_cases j <;> rfl
+  rw [omitZero, omitOne, omitTwo]
+  simp only [exteriorSlot, exteriorCov, modifiedBochnerFiberPair_sub_left]
+  dsimp only [μ]
+  rw [cancel (t 0).swap (t 2).swap, cancel (t 0).swap (t 1).swap, cancel (t 1).swap (t 2).swap]
+  norm_num <;> ring
+
+theorem modifiedBochnerPairing_neg_left_at {p q : ℕ}
+    (h : (Fin m → ℂ) → Matrix (Fin m) (Fin m) ℂ) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (a c : SiuBochnerForm n m p) (b : SiuBochnerForm n m q)
+    (x : Fin n → ℂ) (negate : ∀ r, a x r = -c x r) (s : Fin (p + q) → Sum (Fin n) (Fin n)) :
+    siuBochnerPairing h f a b x s = -siuBochnerPairing h f c b x s := by
+  simp only [modifiedBochnerPairing_expand, negate, Pi.neg_apply, mul_neg, neg_mul, Finset.sum_neg_distrib,
+    neg_div]
+
+theorem modifiedBochnerScalarExterior_neg {p : ℕ} (bar : Bool) (z : Fin n → ℂ)
+    (a : (Fin n → ℂ) → (Fin p → Sum (Fin n) (Fin n)) → ℂ) :
+    siuBochnerScalarExterior bar (fun y s => -a y s) z =
+      fun t => -siuBochnerScalarExterior bar a z t := by
+  funext t
+  simp only [siuBochnerScalarExterior, ← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  cases bar <;> cases slot : t i <;>
+    simp [slot, pluriharmonicWirtinger, fderiv_fun_neg, smul_eq_mul] <;> ring
+
+theorem modifiedBochnerScalarExterior_differentiable {p : ℕ} (bar : Bool) (z : Fin n → ℂ)
+    (a : (Fin n → ℂ) → (Fin p → Sum (Fin n) (Fin n)) → ℂ)
+    (smooth : ∀ s, ContDiffAt ℝ 2 (fun y => a y s) z) (t : Fin (p + 1) → Sum (Fin n) (Fin n)) :
+    DifferentiableAt ℝ (fun y => siuBochnerScalarExterior bar a y t) z := by
+  simp only [modifiedBochnerScalarExterior_expand]
+  exact DifferentiableAt.fun_sum fun i _ =>
+    (modifiedBochnerSlotDeriv_differentiable _ _ _ _ (smooth _)).const_mul _
+
+theorem modifiedBochnerDifferential_contDiffAt (bar : Bool) (f : (Fin n → ℂ) → Fin m → ℂ)
+    (z : Fin n → ℂ) {a k : ℕ∞ω} (smooth : ContDiffAt ℝ a f z) (ord : k + 1 ≤ a)
+    (t : Fin 1 → Sum (Fin n) (Fin n)) :
+    ContDiffAt ℝ k (fun y => siuBochnerDifferential bar f y t) z := by
+  cases ht : t 0 <;> cases bar <;>
+    simp only [siuBochnerDifferential, ht, ↓reduceIte, Bool.false_eq_true] <;>
+    first
+    | exact contDiffAt_const
+    | apply contDiffAt_pi.mpr
+      intro j
+      simp only [pluriharmonicDifferential, modifiedBochnerWirtingerValue_inl,
+        modifiedBochnerWirtingerValue_inr]
+      exact modifiedBochnerWirtinger_contDiffAt _ _
+        ((contDiffAt_apply ℝ (fun _ : Fin m => ℂ) j (f z)).comp z smooth) ord
+
+theorem modifiedBochnerMetric_eq (η : SmoothTwoForm 𝓘(ℝ, F) Y)
+    (hη : IsSiuKahlerMetric (RiemannianBundle.g (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)) η)
+    (b : F ≃L[ℂ] (Fin m → ℂ)) (x : Y) (w : Fin m → ℂ) (i j : Fin m) :
+    siuMetricCoeffs (RiemannianBundle.g (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)) b x w i j =
+      (2⁻¹ : ℂ) * siuBochnerHermitian η b x w i j := by
+  let point := siuBochnerChartInv b x w
+  let D : (Fin m → ℂ) →L[ℂ] F := mfderiv 𝓘(ℂ, Fin m → ℂ) 𝓘(ℂ, F) (siuBochnerChartInv b x) w
+  let v : F := D (Pi.single i 1)
+  let u : F := D (Pi.single j 1)
+  let metric := RiemannianBundle.g (E := fun y : Y => TangentSpace 𝓘(ℝ, F) y)
+  change ((metric.inner point v u : ℂ) + Complex.I * (metric.inner point v (Complex.I • u) : ℂ)) / 2 =
+    (2⁻¹ : ℂ) * ((η.val point ![v, Complex.I • u] : ℂ) - Complex.I * (η.val point ![v, u] : ℂ))
+  have metric_form (a : F) : metric.inner point v a = η.val point ![v, Complex.I • a] :=
+    hη.2 point v a
+  rw [metric_form u, metric_form (Complex.I • u), smul_smul, Complex.I_mul_I, neg_one_smul]
+  obtain ⟨L, eval⟩ := modifiedBochnerFormEvalCLM_pair (V := F) (η.val point) v
+  have neg_eval : η.val point ![v, -u] = -η.val point ![v, u] :=
+    (eval (-u)).symm.trans ((map_neg L u).trans (congrArg Neg.neg (eval u)))
+  rw [neg_eval, Complex.ofReal_neg]
+  ring
 
 /-- The exterior-derivative version. Hessian symmetry is supplied by
 `TauCeti.Manifold.mapSecondFundamentalForm_symm`, and metric compatibility by
@@ -27753,7 +18667,154 @@ theorem modified_bochner_exterior
     ∀ t : Fin (2 * (d + 2)) → Sum (Fin (d + 2)) (Fin (d + 2)),
       siuBochnerWedgeKahler (r := d) (by omega) g
         (fun s => siuBochnerScalarExterior false P z s + siuBochnerScalarExterior true P z s) t =
-        (8 * (normSq : ℂ) + 2 * (Q : ℂ)) * siuBochnerVolume g t := by sorry
+        (8 * (normSq : ℂ) + 2 * (Q : ℂ)) * siuBochnerVolume g t := by
+  intro f h z g α β B P H normSq Q t
+  let dolbeaultβ := siuBochnerScalarExterior false
+    (siuBochnerScalarExterior true (siuBochnerPairing h f β β)) z
+  let dolbeaultα := siuBochnerScalarExterior false (siuBochnerScalarExterior true
+    (fun y s => star (siuBochnerPairing h f α α y (fun j => (s j).swap)))) z
+  let pairedβ := siuBochnerPairing h f B β
+  let pairedα := siuBochnerPairing h f B α
+  have local_calculus :
+      (∀ s, DifferentiableAt ℝ (fun y => pairedβ y s) z) ∧
+      (∀ s, DifferentiableAt ℝ (fun y => pairedα y s) z) ∧
+      siuBochnerScalarExterior true pairedβ z = dolbeaultβ ∧
+      (fun s => -siuBochnerScalarExterior false pairedα z s) = dolbeaultα := by
+    have mapSmooth : ContDiffAt ℝ ∞ f z := modifiedBochnerMapCoords_contDiffAt e b u hu x
+    have chartPoint : b.symm (f z) ∈ (extChartAt 𝓘(ℂ, F) (u x)).target := by
+      simpa only [f, z, siuBochnerMapCoords, siuBochnerChartInv, e.symm_apply_apply, extChartAt_to_inv,
+        b.symm_apply_apply] using mem_extChartAt_target (I := 𝓘(ℂ, F)) (u x)
+    have h_eq (w : Fin m → ℂ) (i j : Fin m) :
+        h w i j = (2⁻¹ : ℂ) * siuBochnerHermitian η b (u x) w i j :=
+      modifiedBochnerMetric_eq η hη b (u x) w i j
+    have smooth_at {w : Fin m → ℂ} (hw : b.symm w ∈ (extChartAt 𝓘(ℂ, F) (u x)).target)
+        (i j : Fin m) : ContDiffAt ℝ ∞ (fun y => h y i j) w := by
+      simp only [h_eq]
+      exact contDiffAt_const.mul
+        (modifiedBochnerChartHermitian_contDiffAt η hη.1.isClosed b (u x) hw i j)
+    have herm (y : Fin m → ℂ) (i j : Fin m) : star (h y i j) = h y j i := by
+      simp only [h_eq, star_mul, star_inv₀, star_ofNat, modifiedBochnerHermitian_star η hη]
+      exact mul_comm _ _
+    have scalarSmoothβ : ∀ s, ContDiffAt ℝ 2 (fun y => siuBochnerPairing h f β β y s) z :=
+      modifiedBochnerPairingSelf_contDiffAt h f β z (mapSmooth.of_le (by simp))
+        (fun i j => (smooth_at chartPoint i j).of_le (by simp))
+        (modifiedBochnerDifferential_contDiffAt true f z mapSmooth (by simp))
+    have scalarSmoothα : ∀ s, ContDiffAt ℝ 2 (fun y => siuBochnerPairing h f α α y s) z :=
+      modifiedBochnerPairingSelf_contDiffAt h f α z (mapSmooth.of_le (by simp))
+        (fun i j => (smooth_at chartPoint i j).of_le (by simp))
+        (modifiedBochnerDifferential_contDiffAt false f z mapSmooth (by simp))
+    have germ : ∀ᶠ y in 𝓝 z,
+        (∀ s, pairedβ y s = -siuBochnerScalarExterior false (siuBochnerPairing h f β β) y s) ∧
+        (∀ s, pairedα y s = siuBochnerScalarExterior true (siuBochnerPairing h f α α) y s) := by
+      filter_upwards [(mapSmooth.of_le (show (2 : ℕ∞ω) ≤ ∞ by simp)).eventually (by norm_num),
+        mapSmooth.continuousAt.tendsto.eventually (modifiedBochnerEventually_chart b (u x) chartPoint)] with y smooth hy
+      have unit : IsUnit (h (f y)) := by
+        have eq : h (f y) = (2⁻¹ : ℂ) • siuBochnerHermitian η b (u x) (f y) := by
+          ext i j
+          exact h_eq (f y) i j
+        rw [eq]
+        exact IsUnit.smul (Units.mk0 (2⁻¹ : ℂ) (by norm_num))
+          (modifiedBochnerChartHermitian_unit η hη b (u x) hy)
+      have scale (i j k : Fin m) :
+          modifiedBochnerWirtingerValue (-1) (fun w => h w j k) (f y) i =
+            (2⁻¹ : ℂ) * modifiedBochnerWirtingerValue (-1)
+              (fun w => siuBochnerHermitian η b (u x) w j k) (f y) i := by
+        simp only [h_eq]
+        exact modifiedBochnerSlotDeriv_const_mul false (Sum.inl i) _ _ _
+      have hs := modifiedBochnerChristoffel_symm h (f y) (fun i j k => by
+        rw [scale, scale, modifiedBochnerChartHermitian_deriv_symm η hη.1 b (u x) hy])
+      have hdiff (i j : Fin m) : DifferentiableAt ℝ (fun w => h w i j) (f y) :=
+        (smooth_at hy i j).differentiableAt (by simp)
+      have mapDeriv := smooth.differentiableAt (by norm_num)
+      have eqβ := modifiedBochnerPairingSelf_deriv h f β y false mapDeriv hdiff unit herm
+        (fun s => (modifiedBochnerDifferential_contDiffAt true f y smooth (k := 1) (by norm_num) s).differentiableAt
+          one_ne_zero) (modifiedBochnerCovExterior_map_zero h f y smooth hs true)
+      have eqα := modifiedBochnerPairingSelf_deriv h f α y true mapDeriv hdiff unit herm
+        (fun s => (modifiedBochnerDifferential_contDiffAt false f y smooth (k := 1) (by norm_num) s).differentiableAt
+          one_ne_zero) (modifiedBochnerCovExterior_map_zero h f y smooth hs false)
+      constructor
+      · intro s
+        rw [eqβ]
+        exact modifiedBochnerPairing_neg_left_at h f B _ β y
+          (modifiedBochnerCovExterior_map_neg h f y smooth hs true false) s
+      · intro s
+        exact (eqα s).symm
+    have germβ : ∀ s, (fun y => pairedβ y s) =ᶠ[𝓝 z]
+        (fun y => -siuBochnerScalarExterior false (siuBochnerPairing h f β β) y s) :=
+      fun s => germ.mono (fun _ eq => eq.1 s)
+    have germα : ∀ s, (fun y => pairedα y s) =ᶠ[𝓝 z]
+        (fun y => siuBochnerScalarExterior true (siuBochnerPairing h f α α) y s) :=
+      fun s => germ.mono (fun _ eq => eq.2 s)
+    refine ⟨fun s => ((modifiedBochnerScalarExterior_differentiable _ _ _ scalarSmoothβ s).neg).congr_of_eventuallyEq
+      (germβ s), fun s => (modifiedBochnerScalarExterior_differentiable _ _ _ scalarSmoothα s).congr_of_eventuallyEq
+      (germα s), ?_, ?_⟩
+    · have eqDeriv : siuBochnerScalarExterior true pairedβ z =
+          siuBochnerScalarExterior true (fun y s => -siuBochnerScalarExterior false
+            (siuBochnerPairing h f β β) y s) z :=
+        funext (modifiedBochnerScalarExterior_germ true z (germ.mono fun _ eq => funext eq.1))
+      rw [eqDeriv, modifiedBochnerScalarExterior_neg]
+      funext s
+      exact neg_eq_iff_eq_neg.mpr
+        (modifiedBochnerScalarExterior_anticommute true false _ z scalarSmoothβ s)
+    · have conjugate_eq : (fun y s => star (siuBochnerPairing h f α α y (fun j => (s j).swap))) =
+          (fun y s => -siuBochnerPairing h f α α y s) := by
+        funext y s
+        exact modifiedBochnerSelfPairing_star h f α y s (herm (f y))
+      have eqDeriv : siuBochnerScalarExterior false pairedα z = siuBochnerScalarExterior false
+          (siuBochnerScalarExterior true (siuBochnerPairing h f α α)) z :=
+        funext (modifiedBochnerScalarExterior_germ false z (germ.mono fun _ eq => funext eq.2))
+      rw [eqDeriv]
+      dsimp only [dolbeaultα]
+      rw [conjugate_eq]
+      have negate (bar : Bool) {p : ℕ}
+          (a : (Fin (d + 2) → ℂ) → (Fin p → Sum (Fin (d + 2)) (Fin (d + 2))) → ℂ) :
+          siuBochnerScalarExterior bar (fun y s => -a y s) =
+            fun y s => -siuBochnerScalarExterior bar a y s := funext fun y =>
+        modifiedBochnerScalarExterior_neg bar y a
+      rw [negate true, modifiedBochnerScalarExterior_neg]
+  obtain ⟨smoothβ, smoothα, derivativeβ, derivativeα⟩ := local_calculus
+  have supportB : ∀ y s, (∑ j, modifiedBochnerHolWeight (s j)) ≠ 1 → B y s = 0 := by
+    intro y s outside
+    exact modifiedBochnerCovExterior_support (hol := 1) true h f α
+      (fun w v hv => modifiedBochnerDifferential_support false f w v hv) y s outside
+  have supportβ : ∀ y s, (∑ j, modifiedBochnerHolWeight (s j)) ≠ 2 → pairedβ y s = 0 := by
+    intro y s outside
+    exact modifiedBochnerPairing_support (hol_first := 1) (hol_second := 0) h f B β y s
+      (supportB y) (modifiedBochnerDifferential_support true f y) outside
+  have supportα : ∀ y s, (∑ j, modifiedBochnerHolWeight (s j)) ≠ 1 → pairedα y s = 0 := by
+    intro y s outside
+    exact modifiedBochnerPairing_support (hol_first := 1) (hol_second := 1) h f B α y s
+      (supportB y) (modifiedBochnerDifferential_support false f y) outside
+  have localIdentity : ∀ slots : Fin 4 → Sum (Fin (d + 2)) (Fin (d + 2)),
+      (∑ j, modifiedBochnerHolWeight (slots j)) = 2 →
+      siuBochnerScalarExterior false P z slots + siuBochnerScalarExterior true P z slots =
+        dolbeaultβ slots + dolbeaultα slots := by
+    intro slots balanced
+    have p_eq : P = fun y s => pairedβ y s - pairedα y s :=
+      modifiedBochnerPairing_sub_right h f B β α
+    have vanishβ := modifiedBochnerScalarExterior_support false z pairedβ supportβ slots
+      (by rw [balanced]; decide)
+    have vanishα := modifiedBochnerScalarExterior_support true z pairedα supportα slots
+      (by rw [balanced]; decide)
+    rw [p_eq, modifiedBochnerScalarExterior_sub false z smoothβ smoothα,
+      modifiedBochnerScalarExterior_sub true z smoothβ smoothα, vanishβ, vanishα, derivativeβ,
+      zero_sub, sub_zero, ← congrFun derivativeα slots]
+    exact add_comm ..
+  let A := pluriharmonicMixedDerivative (fun j : Fin (d + 2) => Pi.single j (1 : ℂ))
+    f (siuBochnerChristoffel h) z
+  have norm_id : siuBochnerMixedNormSq g (h (f z)) A = normSq := by
+    rw [show g = 1 from he, modifiedBochnerMixedNorm_one]
+    dsimp only [normSq, H, A, β]
+    simp_rw [modifiedBochnerMixed_eval]
+  have identity := siu_bochner_identity om hω η hη e b u hu hh x t
+  change (siuBochnerWedgeKahler (r := d) (by omega) g dolbeaultβ t =
+      (4 * (siuBochnerMixedNormSq g (h (f z)) A : ℂ) + (Q : ℂ)) * siuBochnerVolume g t) ∧
+    ((4 * (siuBochnerMixedNormSq g (h (f z)) A : ℂ) + (Q : ℂ)) * siuBochnerVolume g t =
+      siuBochnerWedgeKahler (r := d) (by omega) g dolbeaultα t) at identity
+  rw [norm_id] at identity
+  rw [modifiedBochnerWedge_congr_mixed (r := d) (by omega) g _ _ localIdentity t,
+    modifiedBochnerWedge_add, identity.1, ← identity.2]
+  ring
 end
 
 /-! NODE
@@ -28504,142 +19565,6 @@ open scoped Manifold ContDiff ENNReal TauCeti.ComplexManifold
 
 attribute [local instance] IsometryEquiv.instMulAction
 
-section SurfaceRechart
-variable {E V X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
-  [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-  [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) ⊤ X]
-  [ChartedSpace V X] [IsManifold 𝓘(ℝ, V) ⊤ X]
-  [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, V) x)]
-  [IsContinuousRiemannianBundle E (fun x : X => TangentSpace 𝓘(ℝ, E) x)]
-  [IsContinuousRiemannianBundle V (fun x : X => TangentSpace 𝓘(ℝ, V) x)]
-
-set_option maxHeartbeats 1000000 in
-theorem surfaceRechart_volume (e : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, E) X X ⊤)
-    (he : (e : X → X) = id)
-    (hi : ∀ x (v w : TangentSpace 𝓘(ℝ, V) x),
-      inner ℝ (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) e x v) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) e x w) = inner ℝ v w)
-    (dim : Module.finrank ℝ E = Module.finrank ℝ V) :
-    riemannianVolume 𝓘(ℝ, E) X = riemannianVolume 𝓘(ℝ, V) X := by
-  letI : MeasurableSpace E := borel E
-  letI : BorelSpace E := ⟨rfl⟩
-  letI : MeasurableSpace V := borel V
-  letI : BorelSpace V := ⟨rfl⟩
-  apply eq_riemannianVolume_iff.mpr
-  intro center
-  rw [← riemannianVolume_restrict_source]
-  ext region hm
-  rw [Measure.restrict_apply hm, Measure.restrict_apply hm]
-  let chart := chartAt V center
-  let area := chart '' (region ∩ chart.source)
-  have ha : MeasurableSet area := by
-    exact (measurableSet_image_extChartAt_iff (I := 𝓘(ℝ, V)) center
-      (s := region ∩ chart.source) (by rw [extChartAt_source]; exact Set.inter_subset_right)).mpr
-        (hm.inter chart.open_source.measurableSet)
-  have ht : area ⊆ chart.target := Set.image_subset_iff.mpr fun _ h => chart.map_source h.2
-  have hd : ∀ p ∈ area, MDifferentiableAt 𝓘(ℝ, V) 𝓘(ℝ, V) chart.symm p :=
-    fun _ hp => (mdifferentiable_chart center).mdifferentiableAt_symm (ht hp)
-  have hinj := chart.symm.injOn.mono ht
-  have left := smoothDensity_volume_image_basis (V := E) (Module.finBasis ℝ V) (finCongr dim)
-    (f := e ∘ chart.symm) ha (e.injective.comp_injOn hinj)
-    (fun p hp => (e.mdifferentiable (by simp) _).comp p (hd p hp))
-  have right := smoothDensity_volume_image_model (V := V) ha hinj hd
-  have him : chart.symm '' area = region ∩ chart.source :=
-    chart.toPartialEquiv.symm_image_image_of_subset_source Set.inter_subset_right
-  have him' : (e ∘ chart.symm) '' area = region ∩ chart.source := by
-    rw [Set.image_comp, him, he, Set.image_id]
-  rw [him'] at left
-  rw [him] at right
-  refine left.trans (Eq.trans ?_ right.symm)
-  apply setLIntegral_congr_fun ha
-  intro p hp
-  unfold smoothDensity_jacobian
-  simp only [mfderiv_comp p (e.mdifferentiable (by simp) _) (hd p hp)]
-  congr 3
-  ext i j
-  exact hi _ _ _
-
-variable [IsRiemannianManifold 𝓘(ℝ, E) X] [IsRiemannianManifold 𝓘(ℝ, V) X]
-  {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-
-set_option maxHeartbeats 1500000 in
-theorem surfaceRechart_harmonic
-    (hve : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, E) ⊤ (id : X → X))
-    (hev : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V) ⊤ (id : X → X))
-    (hi : ∀ (x : X) (v w : TangentSpace 𝓘(ℝ, V) x),
-      inner ℝ (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) id x v) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) id x w) = inner ℝ v w)
-    (dim : Module.finrank ℝ E = Module.finrank ℝ V)
-    (f : X → Z) (hf : IsKSHarmonicOn 𝓘(ℝ, E) Set.univ f) :
-    IsKSHarmonicOn 𝓘(ℝ, V) Set.univ f := by
-  let e : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, E) X X ⊤ := ⟨Equiv.refl X, hve, hev⟩
-  have vol := surfaceRechart_volume e rfl hi dim
-  have energy : ∀ (w : X → Z) (hw : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ w)
-      (hv : HasLocallyFiniteKSEnergy 𝓘(ℝ, V) Set.univ w) (B : Set X),
-      ksEnergy 𝓘(ℝ, E) hw B = ksEnergy 𝓘(ℝ, V) hv B := by
-    intro w hw hv B
-    obtain ⟨_, hform⟩ := ksPullbackTensor_comp_diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, V) hw e
-    unfold ksEnergy
-    rw [vol]
-    apply lintegral_congr_ae
-    simp only [Set.preimage_univ, Measure.restrict_univ] at hform
-    filter_upwards [ae_restrict_of_ae hform] with x hx
-    let b := stdOrthonormalBasis ℝ (TangentSpace 𝓘(ℝ, V) x)
-    let A := (e.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.isometryOfInner (hi x)
-    change ENNReal.ofReal (ksEnergyDensity 𝓘(ℝ, E) hw x) = ENNReal.ofReal (ksEnergyDensity 𝓘(ℝ, V) hv x)
-    apply congrArg ENNReal.ofReal
-    refine (bilinFormTrace_eq_sum ((ksPullbackTensor 𝓘(ℝ, E) hw).form x) (b.map A)).trans ?_
-    refine Eq.trans ?_ (bilinFormTrace_eq_sum ((ksPullbackTensor 𝓘(ℝ, V) hv).form x) b).symm
-    exact Finset.sum_congr rfl fun i _ => (hx (b i) (b i)).symm
-  obtain ⟨hc, hu, hmin⟩ := hf
-  have hv : HasLocallyFiniteKSEnergy 𝓘(ℝ, V) Set.univ f :=
-    (ksPullbackTensor_comp_diffeomorph 𝓘(ℝ, E) 𝓘(ℝ, V) hu e).choose
-  refine ⟨hc, hv, ?_⟩
-  intro x hx
-  obtain ⟨B, ho, hb, hcomp, hsub, hB⟩ := hmin x hx
-  refine ⟨B, ho, hb, hcomp, hsub, ?_⟩
-  intro w hw hsupport
-  have hw' : HasLocallyFiniteKSEnergy 𝓘(ℝ, E) Set.univ w :=
-    (ksPullbackTensor_comp_diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, E) hw e.symm).choose
-  rw [← energy f hu hv B, ← energy w hw' hw B]
-  exact hB w hw' hsupport
-
-end SurfaceRechart
-
-set_option maxHeartbeats 1000000 in
-theorem surfaceRechart_charts {E V X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace X] [ChartedSpace E X]
-    [IsManifold 𝓘(ℝ, E) ⊤ X] (a : E ≃L[ℝ] V) :
-    ∃ _ : ChartedSpace V X, IsManifold 𝓘(ℝ, V) ⊤ X ∧
-      ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, E) ⊤ (id : X → X) ∧
-      ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V) ⊤ (id : X → X) := by
-  let change := fun c : OpenPartialHomeomorph X E => c.trans a.toHomeomorph.toOpenPartialHomeomorph
-  letI charts : ChartedSpace V X := {
-    atlas := change '' atlas E X
-    chartAt := fun x => change (chartAt E x)
-    mem_chart_source := fun x => ⟨mem_chart_source E x, Set.mem_univ _⟩
-    chart_mem_atlas := fun x => ⟨_, chart_mem_atlas E x, rfl⟩ }
-  refine ⟨charts, ?_, ?_, ?_⟩
-  · apply isManifold_of_contDiffOn
-    rintro _ _ ⟨c, hc, rfl⟩ ⟨d, hd, rfl⟩
-    refine a.contDiff.comp_contDiffOn
-      ((((contDiffGroupoid ⊤ 𝓘(ℝ, E)).compatible hc hd).1).comp a.symm.contDiff.contDiffOn ?_)
-    intro y hy
-    exact ⟨⟨hy.1.1.2, hy.1.2.1⟩, Set.mem_range_self _⟩
-  · intro x
-    refine contMDiffWithinAt_iff'.2 ⟨continuousWithinAt_id, ?_⟩
-    refine a.symm.contDiff.contDiffWithinAt.congr_of_mem (fun y hy => ?_) ?_
-    · exact (chartAt E x).right_inv (show a.symm y ∈ (chartAt E x).target from hy.1.2.2)
-    · exact ⟨(extChartAt _ x).map_source (mem_extChartAt_source x), trivial,
-        by simp only [mfld_simps]⟩
-  · intro x
-    refine contMDiffWithinAt_iff'.2 ⟨continuousWithinAt_id, ?_⟩
-    refine a.contDiff.contDiffWithinAt.congr_of_mem (fun y hy => ?_) ?_
-    · exact congrArg a ((chartAt E x).right_inv (show y ∈ (chartAt E x).target from hy.1.2))
-    · exact ⟨(extChartAt _ x).map_source (mem_extChartAt_source x), trivial,
-        by simp only [mfld_simps]⟩
-
-set_option maxHeartbeats 3000000 in
 /-- The section supplied by surface existence has constant lift or a smooth lift
 into a single exact WP stratum preserved by the monodromy. The energy hypotheses
 are the comparison bounds of surface existence, with finite total energy in the
@@ -28700,70 +19625,13 @@ theorem harmonicSection_surface_constant_or_smooth_stratum {E S : Type}
         ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, WPStratumModel L.1) ∞
           (fun x : X => (⟨f x, hσ ⟨x, rfl⟩⟩ : wpStratum σ)) ∧
         ∀ γ : G, (mcgCompletionAction g (ρ γ)) '' wpStratum σ = wpStratum σ := by
-  let f : X → UniformSpace.Completion (TeichmullerSpace g) := u.lift
-  obtain ⟨base⟩ := (inferInstance : Nonempty X)
-  by_cases hconst : ∀ x, f x = f base
-  · exact Or.inl ⟨f base, hconst⟩
-  push Not at hconst
-  obtain ⟨point, hpoint⟩ := hconst
-  have hsingle : ∃ (σ : Multicurve g) (hσ : Set.range f ⊆ wpStratum σ),
-      let L := wpStratumKahlerData σ
-      letI := L.2.charts
-      ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, WPStratumModel L.1) ∞
-        (fun x : X => (⟨f x, hσ ⟨x, rfl⟩⟩ : wpStratum σ)) := by
-    let V := EuclideanSpace ℝ (Fin 4)
-    have dim : Module.finrank ℝ E = Module.finrank ℝ V := by
-      rw [smoothDensity_model_finrank N (proj base)]
-      simp [V]
-    obtain ⟨charts, hman, hve, hev⟩ := surfaceRechart_charts (X := X)
-      (ContinuousLinearEquiv.ofFinrankEq dim)
-    let e : Diffeomorph 𝓘(ℝ, V) 𝓘(ℝ, E) X X ⊤ := ⟨Equiv.refl X, hve, hev⟩
-    have hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x) :=
-      fun x => (_hsmooth.mfderivToContinuousLinearEquiv (by simp) x).injective
-    let metric := K.openData.pair.metric.pullback proj (_hsmooth.contMDiff.of_le (by simp)) hinj
-    let metricV := metric.pullback e (e.contMDiff.of_le (by simp))
-      (fun x => (e.mfderivToContinuousLinearEquiv (by simp) x).injective)
-    letI : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, V) x) := ⟨metricV.toRiemannianMetric⟩
-    letI : IsContMDiffRiemannianBundle 𝓘(ℝ, V) ∞ V (fun x : X => TangentSpace 𝓘(ℝ, V) x) :=
-      ⟨metricV.inner, metricV.contMDiff, fun _ _ _ => rfl⟩
-    letI : IsContinuousRiemannianBundle V (fun x : X => TangentSpace 𝓘(ℝ, V) x) :=
-      Bundle.instIsContinuousRiemannianBundle metricV.toContinuousRiemannianMetric
-    let iso : RiemannianIsometry 𝓘(ℝ, V) 𝓘(ℝ, E) X X :=
-      ⟨⟨Equiv.refl X, hve.of_le le_top, hev.of_le le_top⟩,
-        fun x v w => _hmetric x (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) e x v) (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) e x w)⟩
-    letI : IsRiemannianManifold 𝓘(ℝ, V) X := by
-      constructor
-      intro x y
-      rw [IsRiemannianManifold.out (I := 𝓘(ℝ, E))]
-      apply le_antisymm
-      · simpa only [ENNReal.coe_one, one_mul] using!
-          TauCeti.Manifold.riemannianEDist_le_mul (iso.toDiffeomorph.contMDiff.of_le (by simp))
-            (C := 1) one_ne_zero (fun z v => by rw [iso.coe_toDiffeomorph, iso.norm_mfderiv]; simp) x y
-      · simpa only [ENNReal.coe_one, one_mul] using!
-          TauCeti.Manifold.riemannianEDist_le_mul (iso.symm.toDiffeomorph.contMDiff.of_le (by simp))
-            (C := 1) one_ne_zero (fun z v => by rw [iso.symm.coe_toDiffeomorph, iso.symm.norm_mfderiv]; simp) x y
-    letI := wpCompletion_isCATZeroSpace g
-    have harmonic := surfaceRechart_harmonic hve hev iso.inner_mfderiv dim f hu
-    obtain ⟨σ, hσ, hs⟩ := wp_harmonic_single_smooth_stratum (m := 4) f harmonic
-      ⟨point, base, hpoint⟩
-    refine ⟨σ, hσ, ?_⟩
-    letI := (wpStratumKahlerData σ).2.charts
-    exact hs.comp (hev.of_le le_top)
-  obtain ⟨σ, hσ, hsmooth⟩ := hsingle
-  refine Or.inr ⟨σ, hσ, hsmooth, ?_⟩
-  intro γ
-  rw [wpStratum_image_mcgCompletionAction]
-  suffices ρ γ • σ = σ by rw [this]
-  by_contra hne
-  apply Set.disjoint_left.mp (wpStratum_pairwise_disjoint g hne) _ (hσ ⟨γ • base, rfl⟩)
-  rw [← wpStratum_image_mcgCompletionAction]
-  exact ⟨f base, hσ ⟨base, rfl⟩, (u.map_smul' γ base).symm⟩
+  sorry
 end
 
 /-! NODE
   \title: Energy estimates near smooth points of the divisor
   \source_id: theorem_smooth_points
-  \inputs: ["poincareTube_shell_annulus", "SmoothShellPatch", "SmoothShellPatch.point", "SmoothShellPatch.annulus", "SmoothShellPatch.model", "harmonicSection_local_shell_upper", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "exists_harmonicSection_surface", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed"]
+  \inputs: ["poincareTube_shell_annulus", "SmoothShellPatch", "SmoothShellPatch.point", "SmoothShellPatch.annulus", "SmoothShellPatch.model", "harmonicSection_local_shell_upper", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "exists_harmonicSection_surface", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "PrototypeTubeDiskPatch", "PrototypeTubeDiskPatch.disk", "PrototypeTubeDiskPatch.cylinderSection", "prototypeSection_uniform_normalExcess", "prototypeSection_weighted_parallelEnergy", "crossingCoordinate", "crossingBaseRegion", "crossingBaseRegion_isOpen", "crossingBidisk_isOpen", "crossingLogPolarFrame", "CrossingAxisParametrizations.area\u2081", "CrossingAxisParametrizations.area\u2082", "crossingEnergyDensity_estimate", "crossingShell_estimates", "crossingShellModelAsymptotic", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle"]
   \type: theorem
   \natural: Write $e_\perp=e_\perp(u)$, $e_\parallel=e_\parallel(u)$ and $F=F(u;p,t)$, and let $\Omega$ be a disk whose closure lies in a coordinate disk of $\Sigma_j^\circ$ over which the normal bundle is trivialized. For $t_0$ sufficiently large, \[ \int_\Omega\int_{t_0}^\infty F\,dt\,dA<\infty,\qquad\int_{\Omega\times(t_0,\infty)\times\Sp^1}\frac{e_\parallel+e_\perp}{t^2}\,dA\,dt\,d\theta<\infty . \] Both estimates also hold in a smaller holomorphic chart $(w,\zeta=e^{-s+i\alpha})$ with $\Sigma_j=\{\zeta=0\}$, using $(w,s,\alpha)$ in place of $(p,t,\theta)$. Moreover, for almost every $w$ there is $C(w)<\infty$ with \[ 0\leq E^{u(w,\cdot)}[\{l<s<h\}]-\mathsf E_j(h-l)\leq C(w),\qquad s_0\leq l<h . \] [context: Section surface-existence setting with Σ ≠ ∅; e_⊥, e_∥, F are computed for f = u in a unitary trivialization (definition_prose_72f392f8cd).]
   \NL_proof: Apply Lemma~\ref{lem:shell-annulus}(iii) with $f=u$ on $\Omega\times\D_{e^{-T},e^{-t_0}}$ and compare with \eqref{eq:local-shell-upper}. This gives \[ \int_\Omega\int_{t_0}^TF\,dt\,dA+\int_{\Omega\times(t_0,T)\times\Sp^1}t^{-2}e_\parallel\,dA\,dt\,d\theta\leq C \] independently of $T$. Let $T\to\infty$; integrating $t^{-2}(\mathsf E_j+F)$ gives the estimate for $t^{-2}e_\perp$. In the holomorphic chart, choose $p=w$ on the divisor. Since the normal differential is complex linear and invertible along the divisor, $\zeta=\eta/a_0(p)+O(|\eta|^2)$, so \[ w=p+O(e^{-t}),\qquad s=t+\log|a_0(p)|+O(e^{-t}),\qquad\alpha=\theta-\arg a_0(p)+O(e^{-t}), \] with first derivatives of the errors $O(e^{-t})$ and Jacobian $1+O(e^{-t})$. With primes for the energies in the holomorphic chart, $|e'_\perp-e_\perp|\leq Ce^{-t}(e_\parallel+e_\perp)$ and $e'_\parallel\leq C(e_\parallel+e_\perp)$. Since $s=t+O(1)$, the weighted estimate follows. For the unweighted one, take a cutoff $\xi(w)$ equal to one on the smaller patch. In the integral of $\xi(w)e'_\perp$ over $s_0<s<T$, replacing the Jacobian, the energy and the cutoff by $1$, $e_\perp$ and $\xi(p)$ costs at most $C\int e^{-t}(e_\parallel+e_\perp)\,dV_0<\infty$, and shifting the ends by a bounded amount costs $O(1)$. Hence the integral is at most $\mathsf E_j(T-s_0)\int\xi\,dA+O(1)$. Subtracting the leading term and letting $T\to\infty$, the nonnegativity of the circle excess and Fubini give a finite total excess for almost every $w$, hence the last bound.
@@ -28863,6 +19731,40 @@ noncomputable def HasSurfacePrototypeEnergyBound
         sectionEnergy I proj (ρ := ρ) (prototypeSection_equivariant V) hv hF
           (N.truncatedManifold s) + (A : ℝ≥0∞)
 
+/-- The shell covering used for the local upper bound, with the disk of interest
+included among the smooth pieces. The covering is independent of the shell radii. -/
+structure SmoothPointShellCover {R : ℝ} (Q : SmoothShellPatch P proj G R) where
+  radius_le : R ≤ normalTubeCutoffRadius
+  numPatches : ℕ
+  patches : Fin numPatches → SmoothShellPatch P proj G R
+  patchIndex : Fin numPatches
+  patch_eq : patches patchIndex = Q
+  finiteCrossings : Set.Finite B.crossings
+  outer : B.crossings → ℝ
+  outer_ge : ∀ b, R ≤ outer b
+  axes : ∀ b, CrossingAxisParametrizations N b (outer b)
+  cover : ∀ r₁ r₂ (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ R),
+    (proj ⁻¹' N.tubeAnnulus r₁ r₂ h₁ h₁₂ (h₂.trans radius_le)) =ᵐ[riemannianVolume 𝓘(ℝ, E) X]
+      proj ⁻¹' ((⋃ i, (patches i).annulus r₁ r₂) ∪
+        ⋃ b, crossingBaseRegion N b (crossingShell (outer b) r₁ r₂))
+
+/-- Compatible charts for the annular lower bound and the prototype estimates.
+The base is in the smooth divisor locus; no exclusion of whole crossing charts is imposed. -/
+structure SmoothPointShellCoordinates (K : C.PoincareKahler P) {R : ℝ}
+    (Q : SmoothShellPatch P proj G R) where
+  tube : PoincareTubeCoordinates K Q.component Q.base
+  center_eq : tube.center = Q.center
+  chart_eq : tube.chart = Q.chart
+  frame_eq : tube.frameIndex = Q.frame
+  prototypeDisk : PrototypeTubeDiskPatch (G := G) N proj
+  component_eq : prototypeDisk.component = Q.component
+  disk_eq : prototypeDisk.disk = Q.base
+  prototype_center_eq : HEq prototypeDisk.frameCenter Q.center
+  prototype_chart_eq : HEq prototypeDisk.chart Q.chart
+  meridian_eq : prototypeDisk.meridian = Q.meridian
+
+variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
+
 variable (_hSurface : Module.finrank ℂ E = 2) (_hBoundary : C.boundary.Nonempty)
     (K : C.PoincareKahler P)
     (hproj : IsQuotientCoveringMap proj G)
@@ -28871,16 +19773,24 @@ variable (_hSurface : Module.finrank ℂ E = 2) (_hBoundary : C.boundary.Nonempt
       let d := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) proj x
       inner ℝ a b = K.openData.pair.metric.inner (proj x) (d a) (d b))
     {F : Set X} (hF : IsFundamentalDomain G F (riemannianVolume 𝓘(ℝ, E) X))
+    {Λ : Finset G} {hgen : Subgroup.closure (Λ : Set G) = ⊤}
+    (_hproper : IsProperNPCRepresentation ρ Λ hgen)
     (hss : ∀ g : G, Metric.IsSemisimple (ρ g))
     (k : FlatBundleSection ρ X) (hk : PrototypeLocallyLipschitz E proj (k : X → Z))
+    (_hprototype :
+      let hper : PrototypePeripheralSemisimple N proj ρ := by
+        intro j a p hp r hr hr' θ l g hl he hg
+        exact hss g
+      PrototypeLocallyLipschitz E proj
+        (prototypeSection N k (buildPrototypeSection N k hproj hk hper) : X → Z))
     (u : FlatBundleSection ρ X) (hu : IsHarmonicSection 𝓘(ℝ, E) u)
     (hbound : HasSurfacePrototypeEnergyBound (N := N) hproj hF hss k hk u hu)
 
-include _hSurface _hBoundary _hsmooth _hmetric hbound in
+include _hSurface _hBoundary _hsmooth _hmetric _hproper _hprototype hbound in
 /-- Tail integrability at a smooth point in unitary normal coordinates. -/
 theorem harmonicSection_smooth_points {R : ℝ} (_hR : 0 < R)
-    (_hRmax : R ≤ normalTubeCutoffRadius) (Q : SmoothShellPatch P proj G R)
-    (_hdisk : ∃ (p : ℂ) (r : ℝ), 0 < r ∧ Q.base = Metric.ball p r) :
+    (Q : SmoothShellPatch P proj G R) (_shellCover : SmoothPointShellCover Q)
+    (_coordinates : SmoothPointShellCoordinates K Q) :
     let b := diskLogRadius R
     let f := smoothPointCylinderSection u b Q.liftPoint Q.meridian Q.lift_shift
     let μ := smoothPointBaseArea K Q.component (fun p : Q.base => Q.point (p.1, 0))
@@ -28888,11 +19798,13 @@ theorem harmonicSection_smooth_points {R : ℝ} (_hR : 0 < R)
         (normalTubeCylinderDomain Q.base) f.lift,
       ∃ t₀ : ℝ, max 0 b < t₀ ∧ ∀ t ≥ t₀, SmoothPointTailBounds f hf μ b t := by sorry
 
-include _hSurface _hBoundary _hsmooth _hmetric hbound in
-/-- Tail integrability in holomorphic coordinates, and the annular energy
-excess estimate for almost every holomorphic transverse slice. -/
+include _hSurface _hBoundary _hsmooth _hmetric _hproper _hprototype hbound in
+/-- Tail integrability in any smaller adapted holomorphic chart, and the annular
+energy excess estimate for almost every holomorphic transverse slice. -/
 theorem harmonicSection_smooth_points_holomorphic
-    (j : Fin B.numComponents) (χ : OpenPartialHomeomorph C.analyticSpace (ℂ × ℂ))
+    {R : ℝ} (_hR : 0 < R) (Q : SmoothShellPatch P proj G R)
+    (_shellCover : SmoothPointShellCover Q) (_coordinates : SmoothPointShellCoordinates K Q)
+    (χ : OpenPartialHomeomorph C.analyticSpace (ℂ × ℂ))
     (_hχ : letI := N.ambientCharts
       MDifferentiableOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) χ χ.source)
     (_hχinv : letI := N.ambientCharts
@@ -28900,7 +19812,7 @@ theorem harmonicSection_smooth_points_holomorphic
     (c : ℂ) (r b : ℝ) (_hr : 0 < r)
     (_hcompact : Metric.closedBall c r ×ˢ Metric.closedBall (0 : ℂ) (Real.exp (-b)) ⊆ χ.target)
     (_hzero : ∀ w ∈ Metric.closedBall c r,
-      χ.symm (w, 0) ∈ range (B.smoothComponentInclusion j))
+      χ.symm (w, 0) ∈ Q.point '' (Q.base ×ˢ ({0} : Set ℂ)))
     (L : ℂ × ℂ → X) (m : G)
     (_hL : ContinuousOn L (Metric.ball c r ×ˢ {z : ℂ | b < z.re}))
     (_hLproj : ∀ w ∈ Metric.ball c r, ∀ z : ℂ, b < z.re →
@@ -28908,7 +19820,7 @@ theorem harmonicSection_smooth_points_holomorphic
     (hm : ∀ w ∈ Metric.ball c r, ∀ z : ℂ, b < z.re →
       L (w, z + ⟨0, 2 * Real.pi⟩) = m • L (w, z)) :
     let f := smoothPointCylinderSection u b L m hm
-    let μ := smoothPointBaseArea K j (fun w : Metric.ball c r => χ.symm (w.1, 0))
+    let μ := smoothPointBaseArea K Q.component (fun w : Metric.ball c r => χ.symm (w.1, 0))
     ∃ hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder)
         (normalTubeCylinderDomain (Metric.ball c r)) f.lift,
       ∃ s₀ : ℝ, max 0 b < s₀ ∧
@@ -30594,7 +21506,7 @@ end
 /-! NODE
   \title: Cutoff estimate for the Bochner boundary term
   \source_id: lemma_cutoff
-  \inputs: ["PoincareCutoffProfile", "QPCompactification.PoincareKahlerInput.cutoff", "poincareDifferentialSupport", "poincareCutoff_bounds_smooth", "smoothPointBaseArea", "smoothPointCylinderSection", "SmoothPointTailBounds", "SmoothPointSliceBounds", "HasSurfacePrototypeEnergyBound", "harmonicSection_smooth_points", "harmonicSection_smooth_points_holomorphic", "crossingLogRadiusMeasure", "crossingAngleMeasure", "crossingCylinderMeasure", "crossingCircleDefect", "crossingSectionForm", "crossing_weighted_energy_finite", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "harmonicSection_surface_constant_or_smooth_stratum", "ksClassicalEnergyDensity", "ksClassicalDirichletEnergy", "ksDirectionalEnergy_weakLimit_of_hasFiniteKSEnergy", "ksEnergyDensity_eq_sum_directionalEnergy", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "wpStratum_riemannianEDist_eq", "poincareCutoff_contMDiff", "poincareCutoff_hasCompactSupport", "poincareCutoff_monotone", "poincareCutoff_tendsto_one", "poincareCutoff_differentialSupport_eventually_disjoint", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "wpStratumMCGRestriction", "WPMarkedNodedFiber", "wpMarkedNodedToCompletion", "wpCompletion_markedNoded", "wpCompletionMCGHomeomorph", "wpCompletion_mcg_changeMarking", "wpPunctured_mcg_changeMarking", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed"]
+  \inputs: ["PoincareCutoffProfile", "QPCompactification.PoincareKahlerInput.cutoff", "poincareDifferentialSupport", "poincareCutoff_bounds_smooth", "smoothPointBaseArea", "smoothPointCylinderSection", "SmoothPointTailBounds", "SmoothPointSliceBounds", "HasSurfacePrototypeEnergyBound", "SmoothPointShellCover", "SmoothPointShellCoordinates", "harmonicSection_smooth_points", "harmonicSection_smooth_points_holomorphic", "crossingLogRadiusMeasure", "crossingAngleMeasure", "crossingCylinderMeasure", "crossingCircleDefect", "crossingSectionForm", "crossing_weighted_energy_finite", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "harmonicSection_surface_constant_or_smooth_stratum", "ksClassicalEnergyDensity", "ksClassicalDirichletEnergy", "ksDirectionalEnergy_weakLimit_of_hasFiniteKSEnergy", "ksEnergyDensity_eq_sum_directionalEnergy", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "wpStratum_riemannianEDist_eq", "poincareCutoff_contMDiff", "poincareCutoff_hasCompactSupport", "poincareCutoff_monotone", "poincareCutoff_tendsto_one", "poincareCutoff_differentialSupport_eventually_disjoint", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "wpStratumMCGRestriction", "WPMarkedNodedFiber", "wpMarkedNodedToCompletion", "wpCompletion_markedNoded", "wpCompletionMCGHomeomorph", "wpCompletion_mcg_changeMarking", "wpPunctured_mcg_changeMarking", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed"]
   \type: lemma
   \natural: There is $C$ independent of $N$ with $\displaystyle\int_S|d\chi_N\wedge du\circ J|_g^2\,dV_g\leq C$. [context: Section surface-pluri setting: u the harmonic section of theorem_surface_existence on S = S̄ \ D, J the complex structure of S, χ_N the cutoff of definition_prose_6cf8ac478a, g the Poincaré-type metric. Render with these Lean carriers (fixed by the plan): inlib_fubini_tonelli ↦ MeasureTheory.lintegral_prod, MeasureTheory.integral_prod]
   \NL_proof: Use a finite cover of a neighborhood of $D$. Away from the crossings, choose holomorphic coordinates $(w,\zeta=e^{-s+i\theta})$ with $D=\{\zeta=0\}$ and $dV_0=dA(w)\,ds\,d\theta$. There $T_j=c_0+2s+\varphi$ with $\varphi$ smooth, the other cutoff factors equal one for large $N$, the metric is comparable to $|dw|^2+s^{-2}(ds^2+d\theta^2)$, and $d\chi_N$ is supported in $cN\leq s\leq CN$. By Theorem~\ref{thm:smooth-points}, \[ \int_{cN\leq s\leq CN}e_\perp\,dV_0=O(N),\qquad\int\Bigl(\Bigl|\frac{\partial u}{\partial s}\Bigr|^2+s^{-2}e_\parallel+s^{-2}e_\perp\Bigr)dV_0<\infty , \] since after integration in $\theta$ the angular energy is its constant leading term plus an integrable excess. The normal part of $du\circ J$ is $-\frac{\partial u}{\partial\theta}\,ds+\frac{\partial u}{\partial s}\,d\theta$, so $ds$ annihilates its $\partial_\theta$-component and \[ |ds\wedge du\circ J|^2_g\,dV_g\leq C\Bigl(s^2\Bigl|\frac{\partial u}{\partial s}\Bigr|^2+e_\parallel\Bigr)dV_0 . \] Since $|d\chi_N|\leq CN^{-1}(|ds|+|d\varphi|)$ on the strip and $|d\varphi|_g$ is bounded, the integral of $|d\chi_N\wedge du\circ J|_g^2\,dV_g$ there is at most $CN^{-2}\int_{cN\leq s\leq CN}\bigl(s^2|\partial u/\partial s|^2+e_\parallel+e_\perp\bigr)dV_0$, which is bounded by the two displayed estimates. At a crossing, with the notation of Theorem~\ref{thm:crossings}, $\chi_N=\prod_{a=1}^2\eta((c_0+2s_a)/N)$, and the summand $d[\eta((c_0+2s_a)/N)]\,\eta((c_0+2s_b)/N)$ of $d\chi_N$ is supported in $D_{a,N}=\{cN\leq s_a\leq CN,\ s_0\leq s_b\leq CN\}$, $b\neq a$. We have $N^{-2}\int_{D_{a,N}}e_b\,dV_0\leq C$, since the $\theta_b$-integral of $e_b$ is $\mathsf E_b+F_b$, the constant is integrated over a rectangle of area $O(N^2)$, and $\int F_b/s_a^2<\infty$. As before, $ds_a\wedge du\circ J$ eliminates $\frac{\partial u}{\partial\theta_a}\,ds_a$, and $|ds_a\wedge du\circ J|^2_g\,dV_g\leq C\bigl(s_a^2s_b^{-2}|\partial u/\partial s_a|^2+e_b\bigr)dV_0$. Multiplying by $N^{-2}$ on $D_{a,N}$ and using the radial estimate of Theorem~\ref{thm:crossings} gives the bound.
@@ -32494,7 +23406,7 @@ end
 /-! NODE
   \title: Energy estimate on disks transverse to the divisor
   \source_id: lemma_transverse_disk
-  \inputs: ["harmonicSection_surface_pluriharmonic", "smoothPointBaseArea", "smoothPointCylinderSection", "SmoothPointTailBounds", "SmoothPointSliceBounds", "HasSurfacePrototypeEnergyBound", "harmonicSection_smooth_points", "harmonicSection_smooth_points_holomorphic", "diskRadialUpperSpeedSq", "DiskSection.IsInteriorHarmonic", "diskSection_dirichlet", "diskSection_dirichlet_unique", "DiskSection.hasSublogarithmicGrowth_of_harmonic_of_hasLogarithmicEnergyGrowth", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "ksHarmonic_lipschitzOnWith_halfBall", "IsKSHarmonicOn.locallyLipschitzOn", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "mcgCompletionAction_isElliptic_or_isHyperbolic", "mcgCompletionAction_isSemisimple", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "LocalMonodromyDisc", "localMeridianPoint", "localPositiveMeridian", "localMeridianClass", "localMonodromy", "localMonodromy_eq_unop", "LocalMonodromyHalfPlane", "localMonodromyExp", "localMonodromyLogPoint", "localMonodromyShift", "localMonodromy_eq_iff_shift", "localMonodromy_change_lift", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "smoothVariationEnergyDensity", "smoothVariationEnergy", "IsSmoothCompactVariation", "smoothVariationVelocity", "smooth_dirichletEnergy_first_variation", "smooth_harmonic_iff_dirichletEnergy_stationary", "ksEnergy_geodesic_convexity_with_same_trace", "HasSmoothKSBoundary", "IsNormalCoordinateW12Differential", "normalCoordinateDirichletEnergy", "KSNormalBallPoint", "KSBallHasInducedLengthMetric", "KSConvexNormalBall", "ksNormalBall_metric_comparable", "ksNormalBall_sobolev_energy", "ksNormalBall_same_trace_iff", "smooth_harmonic_minimizes_ksEnergy_in_normalBall", "IsKahlerPluriharmonicMap", "IsPluriharmonicMap.isHarmonicMap_comp", "pluriharmonicWirtinger", "pluriharmonicDifferential", "pluriharmonicPullbackConnection", "pluriharmonicCovariantDerivative", "pluriharmonicMixedDerivative", "PluriharmonicMixedDerivativeVanishesOn", "pluriharmonicFormPairing", "harmonicSection_surface_constant_or_smooth_stratum", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "IsWPPinchedCurve", "WPStratumData", "wpStratumData", "wpStratum", "wpStratum_empty_eq_range", "wpCompletion_coe_mem_emptyStratum", "wpEmptyStratumInclusion", "wpEmptyStratumInclusion_isometry", "wpEmptyStratumInclusion_surjective", "wpEmptyStratumHomeomorph", "WPStratumModel", "WPStratumMetric", "WPStratumKahlerProperties", "WPStratumKahlerData", "wpEmptyStratumCharts", "wpEmptyStratumIsManifold", "wpEmptyStratumMetric_contMDiff", "wpEmptyStratumInverse_contMDiff", "wpEmptyStratumInverse_mfderiv_injective", "wpEmptyStratumSmoothMetric", "wpEmptyStratumMetric", "wpFundamentalFormData", "wpFundamentalForm", "wpFundamentalForm_isClosed", "wpEmptyStratumInverse_contMDiff_complex", "wpEmptyStratumInclusion_contMDiff_complex", "wpEmptyStratumInverseBiholomorph", "wpEmptyStratumInverse_isLocalDiffeomorph", "wpEmptyStratumInverse_mfderiv_complexLinear", "wpEmptyStratumKahlerForm", "wpEmptyStratumKahlerForm_metric_eq", "wpEmptyStratumKahlerForm_compatible", "wpEmptyStratumMetric_isContMDiffRiemannianBundle", "wpEmptyStratumKahlerProperties", "wpEmptyStratumKahlerData", "wpStratumCutSurface", "IsWPPuncturedMarking", "WPPuncturedTeichmullerSpace", "mkWPPuncturedTeichmuller", "WPPuncturedModel", "IsWPPuncturedBersDifferential", "IsWPPuncturedBersSchwarzian", "IsWPPuncturedBeltramiVelocity", "WPPuncturedFactorMetric", "WPSmoothTangentMetric", "WPPuncturedFactorMetric.smoothMetric", "WPSmoothTangentMetric.prod", "wpSmoothVectorSpaceMetric", "WPProductPoint", "wpProductPointMetric", "wpNestedProduct", "instWPNestedProductTopology", "wpNestTuple", "wpNestedProductMetric", "wpPuncturedProductMetric", "wpStratumProductSmoothMetric", "IsWPMarkedCutComponent", "IsWPStratumRestriction", "WPStratumProductData", "WPStratumProductData.data", "wpNonemptyStratumKahlerData", "wpStratumKahlerData", "wpStratum_isGeodesicallyConvex", "wpStratum_riemannianEDist_eq", "WPStratumKahlerData.smoothMetric", "WPPuncturedFactorMetric.KahlerPair", "wpPunctured_complexity_of_hyperbolic", "wpPunctured_pairOfPants_unique", "wpPunctured_siuStronglyNegative", "siuProductMetricCoeffs", "siuCurvatureValue_product", "wpPuncturedProduct_siuStronglyNonpositive", "wpCompletion_isCATZeroSpace", "ksClassicalEnergyDensity", "ksClassicalDirichletEnergy", "ksDirectionalEnergy_weakLimit_of_hasFiniteKSEnergy", "ksEnergyDensity_eq_sum_directionalEnergy", "ksEuclideanUnitBallVolume", "ksSphereApproxEnergy", "ksSphereApproxEnergy_weakLimit", "ksFlowApproxEnergy", "ksFlowApproxEnergy_weakLimit", "ksTrace_transverseLimit", "ksTrace_l2_stable", "ksTrace_eq_continuousExtension", "ksEnergy_glue", "ksTrace_locality", "IsKSLipschitzDomain", "ksBoundaryMeasure", "ksTrace", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "IsMulticurve", "Multicurve", "Multicurve.empty_isMulticurve", "instEmptyCollectionMulticurve", "Multicurve.image", "Multicurve.image_isMulticurve", "instMulActionMappingClassGroupMulticurve", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed"]
+  \inputs: ["harmonicSection_surface_pluriharmonic", "smoothPointBaseArea", "smoothPointCylinderSection", "SmoothPointTailBounds", "SmoothPointSliceBounds", "HasSurfacePrototypeEnergyBound", "SmoothPointShellCover", "SmoothPointShellCoordinates", "harmonicSection_smooth_points", "harmonicSection_smooth_points_holomorphic", "diskRadialUpperSpeedSq", "DiskSection.IsInteriorHarmonic", "diskSection_dirichlet", "diskSection_dirichlet_unique", "DiskSection.hasSublogarithmicGrowth_of_harmonic_of_hasLogarithmicEnergyGrowth", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "ksHarmonic_lipschitzOnWith_halfBall", "IsKSHarmonicOn.locallyLipschitzOn", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "mcgCompletionAction_isElliptic_or_isHyperbolic", "mcgCompletionAction_isSemisimple", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "LocalMonodromyDisc", "localMeridianPoint", "localPositiveMeridian", "localMeridianClass", "localMonodromy", "localMonodromy_eq_unop", "LocalMonodromyHalfPlane", "localMonodromyExp", "localMonodromyLogPoint", "localMonodromyShift", "localMonodromy_eq_iff_shift", "localMonodromy_change_lift", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "smoothVariationEnergyDensity", "smoothVariationEnergy", "IsSmoothCompactVariation", "smoothVariationVelocity", "smooth_dirichletEnergy_first_variation", "smooth_harmonic_iff_dirichletEnergy_stationary", "ksEnergy_geodesic_convexity_with_same_trace", "HasSmoothKSBoundary", "IsNormalCoordinateW12Differential", "normalCoordinateDirichletEnergy", "KSNormalBallPoint", "KSBallHasInducedLengthMetric", "KSConvexNormalBall", "ksNormalBall_metric_comparable", "ksNormalBall_sobolev_energy", "ksNormalBall_same_trace_iff", "smooth_harmonic_minimizes_ksEnergy_in_normalBall", "IsKahlerPluriharmonicMap", "IsPluriharmonicMap.isHarmonicMap_comp", "pluriharmonicWirtinger", "pluriharmonicDifferential", "pluriharmonicPullbackConnection", "pluriharmonicCovariantDerivative", "pluriharmonicMixedDerivative", "PluriharmonicMixedDerivativeVanishesOn", "pluriharmonicFormPairing", "harmonicSection_surface_constant_or_smooth_stratum", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "IsWPPinchedCurve", "WPStratumData", "wpStratumData", "wpStratum", "wpStratum_empty_eq_range", "wpCompletion_coe_mem_emptyStratum", "wpEmptyStratumInclusion", "wpEmptyStratumInclusion_isometry", "wpEmptyStratumInclusion_surjective", "wpEmptyStratumHomeomorph", "WPStratumModel", "WPStratumMetric", "WPStratumKahlerProperties", "WPStratumKahlerData", "wpEmptyStratumCharts", "wpEmptyStratumIsManifold", "wpEmptyStratumMetric_contMDiff", "wpEmptyStratumInverse_contMDiff", "wpEmptyStratumInverse_mfderiv_injective", "wpEmptyStratumSmoothMetric", "wpEmptyStratumMetric", "wpFundamentalFormData", "wpFundamentalForm", "wpFundamentalForm_isClosed", "wpEmptyStratumInverse_contMDiff_complex", "wpEmptyStratumInclusion_contMDiff_complex", "wpEmptyStratumInverseBiholomorph", "wpEmptyStratumInverse_isLocalDiffeomorph", "wpEmptyStratumInverse_mfderiv_complexLinear", "wpEmptyStratumKahlerForm", "wpEmptyStratumKahlerForm_metric_eq", "wpEmptyStratumKahlerForm_compatible", "wpEmptyStratumMetric_isContMDiffRiemannianBundle", "wpEmptyStratumKahlerProperties", "wpEmptyStratumKahlerData", "wpStratumCutSurface", "IsWPPuncturedMarking", "WPPuncturedTeichmullerSpace", "mkWPPuncturedTeichmuller", "WPPuncturedModel", "IsWPPuncturedBersDifferential", "IsWPPuncturedBersSchwarzian", "IsWPPuncturedBeltramiVelocity", "WPPuncturedFactorMetric", "WPSmoothTangentMetric", "WPPuncturedFactorMetric.smoothMetric", "WPSmoothTangentMetric.prod", "wpSmoothVectorSpaceMetric", "WPProductPoint", "wpProductPointMetric", "wpNestedProduct", "instWPNestedProductTopology", "wpNestTuple", "wpNestedProductMetric", "wpPuncturedProductMetric", "wpStratumProductSmoothMetric", "IsWPMarkedCutComponent", "IsWPStratumRestriction", "WPStratumProductData", "WPStratumProductData.data", "wpNonemptyStratumKahlerData", "wpStratumKahlerData", "wpStratum_isGeodesicallyConvex", "wpStratum_riemannianEDist_eq", "WPStratumKahlerData.smoothMetric", "WPPuncturedFactorMetric.KahlerPair", "wpPunctured_complexity_of_hyperbolic", "wpPunctured_pairOfPants_unique", "wpPunctured_siuStronglyNegative", "siuProductMetricCoeffs", "siuCurvatureValue_product", "wpPuncturedProduct_siuStronglyNonpositive", "wpCompletion_isCATZeroSpace", "ksClassicalEnergyDensity", "ksClassicalDirichletEnergy", "ksDirectionalEnergy_weakLimit_of_hasFiniteKSEnergy", "ksEnergyDensity_eq_sum_directionalEnergy", "ksEuclideanUnitBallVolume", "ksSphereApproxEnergy", "ksSphereApproxEnergy_weakLimit", "ksFlowApproxEnergy", "ksFlowApproxEnergy_weakLimit", "ksTrace_transverseLimit", "ksTrace_l2_stable", "ksTrace_eq_continuousExtension", "ksEnergy_glue", "ksTrace_locality", "IsKSLipschitzDomain", "ksBoundaryMeasure", "ksTrace", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "IsMulticurve", "Multicurve", "Multicurve.empty_isMulticurve", "instEmptyCollectionMulticurve", "Multicurve.image", "Multicurve.image_isMulticurve", "instMulActionMappingClassGroupMulticurve", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "PrototypeNormalChart", "PrototypeNormalChart.diskModel", "PrototypeCrossingModel", "PrototypeCrossingModel.value", "prototypeAwayFromCrossings", "prototypeTangentialRadius", "PrototypeSectionData", "PrototypePeripheralSemisimple", "PrototypeLocallyLipschitz", "buildPrototypeSection", "prototypeSection", "prototypeSection_equivariant", "prototypeSection_agrees_models", "prototypeSection_agrees_fixed"]
   \type: lemma
   \natural: Let $f:\D\to\overline S$ be holomorphic with $f(\D^*)\subset S$, and suppose that $f(0)$ is a smooth point of $D$ at which $f$ is transverse to $D$. Let $I$ be the holonomy of $f^*u$ around a positive circle about $0$. Then for every $0<R<1$ there is $C_{f,R}$ with \[ 0\leq E^{f^*u}[\D_{r,R}]-\frac{\Delta_I^2}{2\pi}\log\frac Rr\leq C_{f,R},\qquad0<r<R . \] [context: Section surface-pluri setting: S = S̄ \ D with D SNC, ρ : π_1(S) → Γ proper on T̄, u the pluriharmonic section. Render with these Lean carriers (fixed by the plan): inlib_proj_fixes ↦ Metric.catZeroProj, Metric.catZeroProj_mem, Metric.catZeroProj_eq_self; inlib_proj_lipschitz ↦ Metric.lipschitzWith_one_catZeroProj; inlib_pullback_cover_bundle ↦ MulActionHom.orbitRelQuotientPullbackHomeomorph, MulActionHom.orbitRelQuotientPullbackHomeomorph_apply, MulActionHom.orbitRelQuotientPullback_val, TauCeti.AssociatedBundle.pullbackHomeomorph, TauCeti.AssociatedBundle.pullbackHomeomorph_apply, TauCeti.AssociatedBundle.pullbackEquiv_mk, TauCeti.AssociatedBundle.sectionEquiv, Quotient.instConnectedSpace; voc_holomorphic ↦ MDifferentiable (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E') f]
   \NL_proof: Choose holomorphic coordinates $(w,z)$ near $f(0)$ with $D=\{z=0\}$ and $f(\zeta)=(0,\zeta)$: transversality makes a defining function $z_1$ for $D$ a parameter on the disk, so use $z=(z_1\circ f)^{-1}\circ z_1$ as normal coordinate and subtract $w(f(z))$ from a tangential coordinate. On a product $W\times\D_\delta^*$, parallel transport along the simply connected $w$-disks identifies the restrictions $u_w=u(w,\cdot)$ with harmonic sections of one flat bundle with holonomy $I$; they are harmonic by Proposition~\ref{prop:surface-pluri}. Fix $R_0<\delta$. By Theorem~\ref{thm:smooth-points}, the annular estimate holds for $u_w$ for almost every $w$; choose such $w_j\to0$. By Theorem~\ref{thm:disk-dirichlet}, each $u_{w_j}$ has sub-logarithmic growth. Let $v$ be the solution of Theorem~\ref{thm:disk-dirichlet} on $\D^*_{R_0}$ with the outer values of $u_0$, which are Lipschitz by interior regularity. The distance $d(u_{w_j},v)$ is subharmonic and $o(\log(1/|z|))$, so Lemma~\ref{lem:sh-puncture} gives \[ \sup_{0<|z|<R_0}d(u_{w_j},v)\leq\max_{|z|=R_0}d(u_{w_j},u_0)\longrightarrow0 . \] Hence $u_0=v$, and Theorem~\ref{thm:disk-dirichlet}(i) gives the upper bound for $R\leq R_0$. For $R>R_0$ add the finite energy between the two circles. Lemma~\ref{lem:circle-lower} gives the lower bound.
@@ -42257,6 +33169,451 @@ open scoped Manifold
 
 attribute [local instance] hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact
 
+section
+open Bundle UniformSpace MulOpposite
+open scoped ContDiff
+
+attribute [local instance] IsometryEquiv.instMulAction hrTeichComplex hrTeichComplexAction
+  hrTeichMetricOne
+
+theorem propositionHol_diskGrowth_congr {Z : Type*} [MetricSpace Z] [CompleteSpace Z]
+    [IsCATZeroSpace Z] {A B : Z ≃ᵢ Z} (h : A = B) (s : DiskSection 1 A)
+    (t : DiskSection 1 B) (he : s.toFun = t.toFun) :
+    s.HasLogarithmicEnergyGrowth ↔ t.HasLogarithmicEnergyGrowth := by
+  subst B
+  have hst : s = t := by
+    cases s
+    cases t
+    cases he
+    rfl
+  rw [hst]
+
+theorem propositionHol_smooth_lift {g : ℕ} [Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (base : X) :
+    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, TeichmullerComplexModel g) ∞
+      (hrPluriharmonicDescent H S base).lift := by
+  let M := GrowthQuotient H X
+  let p : X → M := growthProjection H X
+  let hp : IsQuotientCoveringMap p H := hrSourceCovering H
+  let b := p base
+  let e : p ⁻¹' {b} := ⟨base, rfl⟩
+  let G := FundamentalGroup M b
+  let α : G ≃* H := (hp.fundamentalGroupEquiv e).trans (MulEquiv.inv' H).symm
+  letI : MulAction G X := MulAction.compHom X α.toMonoidHom
+  have hq : IsQuotientCoveringMap p G := by
+    refine ⟨hp.toIsQuotientMap, ⟨fun γ ↦ hp.continuous_const_smul (α γ)⟩, ?_, ?_⟩
+    · intro y z
+      rw [hp.apply_eq_iff_mem_orbit]
+      constructor
+      · rintro ⟨δ, hδ⟩
+        exact ⟨α.symm δ, by change α (α.symm δ) • z = y; rw [α.apply_symm_apply]; exact hδ⟩
+      · rintro ⟨γ, hγ⟩
+        exact ⟨α γ, hγ⟩
+    · intro y
+      obtain ⟨U, hU, hdisj⟩ := hp.disjoint y
+      exact ⟨U, hU, fun γ hγ ↦ α.injective ((hdisj (α γ) hγ).trans α.map_one.symm)⟩
+  have hend (γ : G) : hq.fundamentalGroupEquiv e γ = op γ⁻¹ := by
+    apply hq.fundamentalGroupToMulOpposite_apply_eq_iff.mpr
+    change α γ⁻¹ • base = _
+    rw [show α γ⁻¹ = (hp.fundamentalGroupEquiv e γ).unop by simp [α]]
+    exact hp.unop_fundamentalGroupToMulOpposite_smul (e := e) (γ := γ)
+  let ρ := hrBasedRepresentation H base
+  letI := wpCompletion_isCATZeroSpace g
+  have hpHol : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p := isLocalDiffeomorph_quotientMk
+  let quotientMap := curveOrbitQuotientDescend hq
+  obtain ⟨v, hv, hvPluri, hvEq, hvGrowth⟩ :=
+    exists_wp_equivariant_pluriharmonic_map_of_sufficientlyLarge S ρ
+      (hrBasedRepresentation_isSufficientlyLarge H base) hpHol hq e hend
+  let R := (mcgWPIsometryHom g).comp ρ
+  let r := growthDeckRepresentation hp e R
+  let ρbar := (mcgCompletionAction g).comp ρ
+  let rbar := growthDeckRepresentation hp e ρbar
+  have hr (δ : H) : r δ = R (α.symm δ) := rfl
+  have hrbar (δ : H) : rbar δ = ρbar (α.symm δ) := rfl
+  let w : MulActionHom (⇑r) X (TeichmullerSpace g) :=
+    { toFun := v
+      map_smul' := fun δ y ↦ by
+        change v (δ • y) = r δ (v y)
+        rw [hr]
+        calc
+          v (δ • y) = v ((α.symm δ) • y) := by
+            change v (δ • y) = v (α (α.symm δ) • y)
+            rw [α.apply_symm_apply]
+          _ = R (α.symm δ) (v y) := v.map_smul' (α.symm δ) y }
+  have hwEq : IsRhoEquivariant rbar (fun y ↦ Completion.coe' (w y)) := by
+    intro δ y
+    rw [hrbar]
+    change Completion.coe' (v (δ • y)) = ρbar (α.symm δ) (Completion.coe' (v y))
+    simpa only [Function.comp_apply, show ∀ y : X, (α.symm δ : G) • y = δ • y from
+      fun y ↦ congrArg (· • y) (α.apply_symm_apply δ)] using hvEq (α.symm δ) y
+  have hwGrowth : IsRhoEquivariant.HasLogarithmicEnergyGrowth hp e ρbar S
+      (hrSemisimpleMonodromy H base S) hwEq := by
+    intro f hf he L
+    have hπ : Function.Injective quotientMap := by
+      intro y z
+      refine Quotient.inductionOn₂ y z (fun y z hyz ↦ ?_)
+      exact Quotient.sound (MulAction.orbitRel_apply.mpr (hq.apply_eq_iff_mem_orbit.mp hyz))
+    have hπQ : IsQuotientMap quotientMap :=
+      IsQuotientMap.of_comp isQuotientMap_quotient_mk'.continuous quotientMap.continuous
+        hq.toIsQuotientMap
+    let iso : GrowthQuotient G X ≃ₜ M :=
+      (Equiv.ofBijective quotientMap ⟨hπ, hπQ.surjective⟩).toHomeomorphOfContinuousOpen
+        quotientMap.continuous
+        (IsOpenMap.of_comp isQuotientMap_quotient_mk'.continuous Quotient.mk_surjective
+          hq.isOpenQuotientMap.isOpenMap)
+    let f' := iso.symm.toContinuousMap.comp f
+    have hf' : ⇑quotientMap ∘ ⇑f' = ⇑f := funext fun z ↦ iso.apply_symm_apply (f z)
+    let L' : PuncturedDiskLift f' :=
+      { toContinuousMap := L.toContinuousMap
+        projects := by
+          funext z
+          apply hπ
+          exact (congrFun L.projects z).trans (congrFun hf' _).symm }
+    let hq' := curveOrbitQuotientCover hq
+    let δ := localMonodromy hp zero_lt_one f L.baseLift
+    let γ := localMonodromy hq' zero_lt_one f' L'.baseLift
+    have hγ : γ = α.symm δ := by
+      apply (localMonodromy_eq_iff_shift hq' zero_lt_one f' L'.baseLift
+        L'.toContinuousMap L'.projects rfl _).mpr
+      intro z
+      change L.toContinuousMap (localMonodromyShift z) = α (α.symm δ) • L.toContinuousMap z
+      rw [α.apply_symm_apply]
+      exact (localMonodromy_eq_iff_shift hp zero_lt_one f L.baseLift
+        L.toContinuousMap L.projects rfl δ).mp rfl z
+    apply (propositionHol_diskGrowth_congr ((hrbar δ).trans (congrArg ρbar hγ.symm))
+      (L.pullbackSection hp rbar hwEq) (L'.pullbackSection hq' ρbar hvEq) rfl).mpr
+    exact hvGrowth f' (hf' ▸ hf) (hf' ▸ he) L'
+  have hUnique := existsUnique_wp_equivariant_pluriharmonic_map hp S b e ρ
+    (hrBasedRepresentation_isSufficientlyLarge H base)
+  have hchoice : (hrChosenLift H S base : X → TeichmullerSpace g) = w := by
+    exact congrArg (fun u : MulActionHom (⇑r) X (TeichmullerSpace g) ↦ ⇑u)
+      (hUnique.unique hUnique.exists.choose_spec ⟨hvPluri, hwGrowth⟩)
+  rw [(hrPluriharmonicDescent H S base).lift_eq_chosen, hchoice]
+  exact hv
+
+end
+
+section
+open Bundle
+open scoped ContDiff TauCeti.ComplexManifold
+
+theorem propositionHol_orthonormalBasis {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (core : InnerProductSpace.Core ℂ E) {n : ℕ}
+    (hdim : Module.finrank ℂ E = n) :
+    ∃ basis : Module.Basis (Fin n) ℂ E,
+      ∀ i j, core.inner (basis i) (basis j) = if i = j then 1 else 0 := by
+  letI : Module ℂ E := inferInstance
+  let preCore : PreInnerProductSpace.Core ℂ E := inferInstance
+  letI := core.toNormedAddCommGroup
+  letI := InnerProductSpace.ofCore preCore
+  let basis := (stdOrthonormalBasis ℂ E).reindex (finCongr hdim)
+  exact ⟨basis.toBasis, basis.inner_eq_ite⟩
+
+theorem propositionHol_exists_kahler_coordinates {E M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ, E) ⊤ M] (form : SmoothTwoForm 𝓘(ℝ, E) M)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M))
+    (point : M) {n : ℕ} (hdim : Module.finrank ℂ E = n) :
+    ∃ coord : E ≃L[ℂ] (Fin n → ℂ), ∀ i j : Fin n,
+      let vec := fun idx : Fin n ↦ coord.symm (Pi.single idx 1)
+      form.eval₂ point (vec i) (vec j) = 0 ∧
+        form.eval₂ point (vec i) (Complex.I • vec j) = if i = j then 1 else 0 := by
+  let B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ := SmoothForm.bilinFormAt form point
+  have hB (left right : E) : B left right = form.eval₂ point left right :=
+    SmoothForm.bilinFormAt_apply form point left right
+  have hskew (left right : E) : B left right = -B right left := by
+    rw [hB, hB]
+    exact SmoothBundleForm.eval₂_swap form point left right
+  have hinv (left right : E) : B (Complex.I • left) (Complex.I • right) = B left right := by
+    rw [hB, hB]
+    exact hform.compatible.invariant point left right
+  have hpos (vec : E) (hvec : vec ≠ 0) : 0 < B vec (Complex.I • vec) := by
+    rw [hB]
+    exact hform.compatible.tames point vec hvec
+  have hcross (left right : E) : B (Complex.I • left) right = -B left (Complex.I • right) := by
+    have he := hinv left (Complex.I • right)
+    rw [smul_smul, Complex.I_mul_I, neg_one_smul, map_neg] at he
+    linarith
+  have hscale (scalar : ℂ) (left right : E) :
+      B (scalar • left) right =
+        scalar.re * B left right + scalar.im * B (Complex.I • left) right := by
+    rw [← Complex.re_smul_add_im_smul scalar left, map_add, map_smul, map_smul]
+    rfl
+  let innerForm (left right : E) : ℂ := ⟨B left (Complex.I • right), B left right⟩
+  let core : InnerProductSpace.Core ℂ E :=
+    { inner := innerForm
+      conj_inner_symm := fun left right ↦ by
+        change (starRingEnd ℂ) (innerForm right left) = innerForm left right
+        apply Complex.ext
+        · change B right (Complex.I • left) = B left (Complex.I • right)
+          rw [hskew right (Complex.I • left), hcross, neg_neg]
+        · change -B right left = B left right
+          exact (hskew left right).symm
+      re_inner_nonneg := fun vec ↦ by
+        change 0 ≤ B vec (Complex.I • vec)
+        by_cases he : vec = 0
+        · simp [he]
+        · exact (hpos vec he).le
+      add_left := fun left right arg ↦ by
+        apply Complex.ext <;> simp [innerForm, map_add, LinearMap.add_apply]
+      smul_left := fun left right scalar ↦ by
+        change innerForm (scalar • left) right = (starRingEnd ℂ) scalar * innerForm left right
+        apply Complex.ext
+        · change B (scalar • left) (Complex.I • right) =
+            scalar.re * B left (Complex.I • right) - (-scalar.im) * B left right
+          rw [hscale, hinv]
+          ring
+        · change B (scalar • left) right =
+            scalar.re * B left right + (-scalar.im) * B left (Complex.I • right)
+          rw [hscale, hcross]
+          ring
+      definite := fun vec he ↦ by
+        by_contra hne
+        exact (hpos vec hne).ne' (congrArg Complex.re he) }
+  obtain ⟨basis, hbasis⟩ := propositionHol_orthonormalBasis core hdim
+  let coord := basis.equivFun.toContinuousLinearEquiv
+  have hvec (idx : Fin n) : coord.symm (Pi.single idx 1) = basis idx := by
+    apply coord.injective
+    rw [coord.apply_symm_apply]
+    funext j
+    change (Pi.single idx 1 : Fin n → ℂ) j = basis.equivFun (basis idx) j
+    rw [Module.Basis.equivFun_self]
+    simp [Pi.single, Function.update_apply, eq_comm]
+  refine ⟨coord, fun i j ↦ ?_⟩
+  dsimp only
+  rw [hvec, hvec]
+  have hij := hbasis i j
+  change innerForm (basis i) (basis j) = _ at hij
+  rw [← hB, ← hB]
+  constructor
+  · simpa only [innerForm, apply_ite, Complex.one_im,
+      Complex.zero_im, ite_self] using congrArg Complex.im hij
+  · simpa only [innerForm, apply_ite, Complex.one_re,
+      Complex.zero_re] using congrArg Complex.re hij
+
+theorem propositionHol_mfderiv_smul {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N] [ChartedSpace F N]
+    {f : M → N} {point : M} (hf : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, F) f point)
+    (scalar : ℂ) (vec : E) :
+    let derivative : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point
+    derivative (scalar • vec) = scalar • derivative vec := by
+  let realDerivative : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point
+  let complexDerivative : E →L[ℂ] F := mfderiv 𝓘(ℂ, E) 𝓘(ℂ, F) f point
+  change realDerivative (scalar • vec) = scalar • realDerivative vec
+  have h : realDerivative = complexDerivative.restrictScalars ℝ := by
+    ext arg
+    exact DFunLike.congr_fun (hf.mfderiv_restrictScalars ℝ) arg
+  rw [h]
+  exact map_smul complexDerivative scalar vec
+
+theorem propositionHol_kahler_pullback {E M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℂ, E) ⊤ N]
+    {p : M → N} (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p)
+    (form : SmoothTwoForm 𝓘(ℝ, E) N)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E N)) :
+    SmoothTwoForm.IsKahler (I := 𝓘(ℝ, E)) (M := M)
+      (SmoothForm.mpullback p ((hp.restrictScalars ℝ).contMDiff.of_le le_top) form)
+      (SmoothAlmostComplexStructure.ofComplexManifold E M) := by
+  apply SmoothTwoForm.isKahler_ofComplexManifold_iff.mpr
+  refine ⟨hform.isClosed.mpullback _ _, ⟨?_, ?_⟩⟩
+  · intro point left right
+    let leftVec : E := left
+    let rightVec : E := right
+    let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p point
+    have hD (vec : E) : D (Complex.I • vec) = Complex.I • D vec :=
+      propositionHol_mfderiv_smul ((hp point).mdifferentiableAt (by simp)) _ _
+    rw [SmoothForm.eval₂_mpullback, SmoothForm.eval₂_mpullback]
+    change form.eval₂ (p point) (D (Complex.I • leftVec)) (D (Complex.I • rightVec)) =
+      form.eval₂ (p point) (D leftVec) (D rightVec)
+    rw [hD, hD]
+    exact hform.compatible.invariant (p point) (D leftVec) (D rightVec)
+  · intro point vec hvec
+    let modelVec : E := vec
+    let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p point
+    let equiv : E ≃L[ℝ] E := ((hp.restrictScalars ℝ) point).mfderivToContinuousLinearEquiv (by simp)
+    have hdvec : D modelVec ≠ 0 := fun he ↦
+      hvec (equiv.injective (he.trans equiv.map_zero.symm))
+    have hD : D (Complex.I • modelVec) = Complex.I • D modelVec :=
+      propositionHol_mfderiv_smul ((hp point).mdifferentiableAt (by simp)) _ _
+    rw [SmoothForm.eval₂_mpullback]
+    change 0 < form.eval₂ (p point) (D modelVec) (D (Complex.I • modelVec))
+    rw [hD]
+    exact hform.compatible.tames (p point) (D modelVec) hdvec
+
+theorem propositionHol_isOpen_nonzero_part {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f) (bar : Bool) :
+    IsOpen {point | siuDifferentialPart (E := E) (F := F) bar
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point) ≠ 0} := by
+  rw [isOpen_iff_mem_nhds]
+  intro point hpoint
+  let L (q : M) : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f q
+  let coord := inTangentCoordinates 𝓘(ℝ, E) 𝓘(ℝ, F) id f L point
+  let scalar := if bar then Complex.I else -Complex.I
+  obtain ⟨vec, hvec⟩ : ∃ vec, siuDifferentialPart bar (L point) vec ≠ 0 := by
+    by_contra! hall
+    exact hpoint (funext hall)
+  have hc : ContinuousAt coord point :=
+    ((hf point).mfderiv_const (m := 0) (by simp)).continuousAt
+  have hcont : ContinuousAt
+      (fun q ↦ coord q vec + scalar • coord q (Complex.I • vec)) point :=
+    (hc.clm_apply continuousAt_const).add (continuousAt_const.smul (hc.clm_apply continuousAt_const))
+  have hne : coord point vec + scalar • coord point (Complex.I • vec) ≠ 0 := by
+    rw [show coord point = L point from
+      TauCeti.Manifold.inTangentCoordinates_eq_self_of_eq id f L rfl rfl]
+    intro hzero
+    apply hvec
+    change (2⁻¹ : ℂ) • (L point vec + scalar • L point (Complex.I • vec)) = 0
+    rw [hzero, smul_zero]
+  have hSource := (chartAt E point).open_source.mem_nhds (mem_chart_source E point)
+  have hTarget := hf.continuous.continuousAt.preimage_mem_nhds
+    ((chartAt F (f point)).open_source.mem_nhds (mem_chart_source F (f point)))
+  filter_upwards [hcont.eventually_ne hne, hSource, hTarget] with q hq hsrc htgt
+  intro hzero
+  apply hq
+  have htgt' : f q ∈ (chartAt F (f point)).source := htgt
+  let A := tangentCoordChange 𝓘(ℝ, E) point q q
+  let B := tangentCoordChange 𝓘(ℝ, F) (f q) (f point) (f q)
+  have hCoord : coord q = B ∘L L q ∘L A := inTangentCoordinates_eq id f L hsrc htgt'
+  have hA : A (Complex.I • vec) = Complex.I • A vec :=
+    tangentCoordChange_smul ℝ (𝕜' := ℂ) ⟨hsrc, mem_chart_source E q⟩ _ _
+  have hB (arg : F) : B (scalar • arg) = scalar • B arg :=
+    tangentCoordChange_smul ℝ (𝕜' := ℂ) ⟨mem_chart_source F (f q), htgt'⟩ _ _
+  have hpart : L q (A vec) + scalar • L q (Complex.I • A vec) = 0 := by
+    have he := congrFun hzero (A vec)
+    change (2⁻¹ : ℂ) • (L q (A vec) + scalar • L q (Complex.I • A vec)) = 0 at he
+    exact (smul_eq_zero.mp he).resolve_left (by norm_num)
+  simp only [hCoord, ContinuousLinearMap.comp_apply, hA, ← hB, ← map_add, hpart, map_zero]
+
+theorem propositionHol_siu_conclusion {E F M N : Type*} {m : ℕ}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    [RiemannianBundle (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ, F) 1 F (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
+    (form : SmoothTwoForm 𝓘(ℝ, E) M)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M))
+    (targetForm : SmoothTwoForm 𝓘(ℝ, F) N)
+    (htarget : IsSiuKahlerMetric (RiemannianBundle.g (E := fun y : N ↦ TangentSpace 𝓘(ℝ, F) y))
+      targetForm)
+    (basis : F ≃L[ℂ] (Fin m → ℂ))
+    (hneg : ∀ y, IsSiuStronglyNegativeAt
+      (RiemannianBundle.g (E := fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)) basis y)
+    {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f)
+    (hpluri : IsKahlerPluriharmonicMap (E := E) (F := F) f)
+    (hrank : ∃ point, 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f point) :
+    MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) f ∨ Complex.IsAntiholomorphic E M F N f := by
+  obtain ⟨point, hpt⟩ := hrank
+  have hdimR := hpt.trans (mfderivRank_le_finrank_source (f := f) (x := point)
+    (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, F)))
+  have hdim := Module.finrank_mul_finrank ℝ ℂ E
+  rw [Complex.finrank_real_complex] at hdim
+  obtain ⟨dim, hdimE⟩ : ∃ dim, Module.finrank ℂ E = dim + 2 :=
+    ⟨Module.finrank ℂ E - 2, by omega⟩
+  let L (q : M) : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f q
+  let U := {q | 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f q}
+  have hU : IsOpen U := isOpen_setOf_le_mfderivRank hf (by simp) 3
+  have hpointwise (q : M) (hq : q ∈ U) :
+      siuDifferentialPart false (L q) = 0 ∨ siuDifferentialPart true (L q) = 0 := by
+    obtain ⟨coord, hcoord⟩ := propositionHol_exists_kahler_coordinates form hform q hdimE
+    exact siu_partial_or_partialBar_eq_zero_of_density_eq_zero form hform _ targetForm htarget
+      f hf coord basis q hcoord (hneg (f q))
+      (siu_curvatureDensity_eq_zero_of_pluriharmonic form hform targetForm htarget
+        f hf hpluri coord basis q) hq
+  have hmetric : KahlerFormInducesMetric targetForm := by
+    intro y left right
+    exact htarget.2 y left right
+  by_cases hnonzero : siuDifferentialPart false (L point) ≠ 0
+  · let V := U ∩ {q | siuDifferentialPart false (L q) ≠ 0}
+    have hV : IsOpen V := hU.inter (propositionHol_isOpen_nonzero_part hf false)
+    left
+    refine (pluriharmonic_partialBar_unique_continuation targetForm htarget.1 hmetric
+      hpluri hV ⟨point, hpt, hnonzero⟩ ?_).2
+    intro q hq vec
+    exact congrFun ((hpointwise q hq.1).resolve_left hq.2) vec
+  · have hother : siuDifferentialPart true (L point) ≠ 0 := by
+      push_neg at hnonzero
+      intro hfalse
+      have hL : L point = 0 := by
+        ext vec
+        have hpos := congrFun hnonzero vec
+        have hneg := congrFun hfalse vec
+        change (2⁻¹ : ℂ) • (L point vec + (-Complex.I) • L point (Complex.I • vec)) = 0 at hpos
+        change (2⁻¹ : ℂ) • (L point vec + Complex.I • L point (Complex.I • vec)) = 0 at hneg
+        have hadd := congrArg₂ (· + ·) hpos hneg
+        rw [← smul_add] at hadd
+        have hsum := (smul_eq_zero.mp (hadd.trans (add_zero _))).resolve_left (by norm_num)
+        rw [neg_smul] at hsum
+        have hdouble : L point vec + L point vec = 0 := by
+          convert hsum using 1 <;> abel
+        rwa [← two_smul ℂ, smul_eq_zero, or_iff_right (by norm_num : (2 : ℂ) ≠ 0)] at hdouble
+      have hzero : mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f point = 0 := by
+        simp [mfderivRank_def, show mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point = 0 from hL]
+      omega
+    let V := U ∩ {q | siuDifferentialPart true (L q) ≠ 0}
+    have hV : IsOpen V := hU.inter (propositionHol_isOpen_nonzero_part hf true)
+    right
+    refine (pluriharmonic_partial_unique_continuation targetForm htarget.1 hmetric
+      hpluri hV ⟨point, hpt, hother⟩ ?_).2
+    intro q hq vec
+    let modelVec : E := vec
+    have he := congrFun ((hpointwise q hq.1).resolve_right hq.2) modelVec
+    change (2⁻¹ : ℂ) • (L q modelVec + (-Complex.I) • L q (Complex.I • modelVec)) = 0 at he
+    change (2⁻¹ : ℂ) • (L q modelVec - Complex.I • L q (Complex.I • modelVec)) = 0
+    simpa only [neg_smul, sub_eq_add_neg] using he
+
+theorem propositionHol_descend_antiholomorphic {E F M M' N N' : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    [TopologicalSpace N] [ChartedSpace F N] [TopologicalSpace N'] [ChartedSpace F N']
+    {p : M → M'} {q : N → N'} {f : M → N} {u : M' → N'}
+    (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p) (hsurj : Function.Surjective p)
+    (hq : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q)
+    (hu : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, F) u) (hf : Complex.IsAntiholomorphic E M F N f)
+    (hcomm : u ∘ p = q ∘ f) : Complex.IsAntiholomorphic E M' F N' u := by
+  intro point
+  obtain ⟨lift, rfl⟩ := hsurj point
+  have hpC := (hp lift).mdifferentiableAt (by simp)
+  have hpR := hpC.restrictScalars ℝ
+  let Dp : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p lift
+  let Dq : F →L[ℝ] F := mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F) q (f lift)
+  let Df : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f lift
+  let Du : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) u (p lift)
+  have hD : Function.Surjective Dp :=
+    ((hp.restrictScalars ℝ).mfderivToContinuousLinearEquiv (by simp) lift).surjective
+  have hchain (arg : E) : Du (Dp arg) = Dq (Df arg) := by
+    let deriv (fn : M → N') : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) fn lift
+    calc
+      Du (Dp arg) = deriv (u ∘ p) arg :=
+        (DFunLike.congr_fun (mfderiv_comp lift (hu (p lift)) hpR) arg).symm
+      _ = deriv (q ∘ f) arg := congrArg (fun fn ↦ deriv fn arg) hcomm
+      _ = Dq (Df arg) :=
+        DFunLike.congr_fun (mfderiv_comp lift ((hq (f lift)).restrictScalars ℝ) (hf lift).1) arg
+  refine ⟨hu (p lift), fun vec ↦ ?_⟩
+  obtain ⟨arg, rfl⟩ := hD vec
+  change Du (Complex.I • Dp arg) = -(Complex.I • Du (Dp arg))
+  have hanti : Df (Complex.I • arg) = -(Complex.I • Df arg) := (hf lift).2 arg
+  have hDp : Dp (Complex.I • arg) = Complex.I • Dp arg := propositionHol_mfderiv_smul hpC _ _
+  have hDq (vec : F) : Dq (Complex.I • vec) = Complex.I • Dq vec :=
+    propositionHol_mfderiv_smul (hq (f lift)) _ _
+  rw [← hDp, hchain, hanti, map_neg, hDq, ← hchain]
+
+end
+
+open scoped ContDiff TauCeti.ComplexManifold
+
 /-- The standing pluriharmonic descent is a homotopy equivalence and is either
 holomorphic or conjugate holomorphic, with the same type for its lift. -/
 theorem hrPluriharmonicDescent_holomorphic_or_antiholomorphic {g : ℕ} [Fact (2 ≤ g)]
@@ -42275,7 +33632,59 @@ theorem hrPluriharmonicDescent_holomorphic_or_antiholomorphic {g : ℕ} [Fact (2
       (Complex.IsAntiholomorphic E (GrowthQuotient H X) (TeichmullerComplexModel g)
           (hrTeichQuotient H) (⇑u.map) ∧
         Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g) u.lift)) := by
-  sorry
+  dsimp only
+  refine ⟨hrPluriharmonicDescent_exists_homotopyEquiv H S x, ?_⟩
+  let u := hrPluriharmonicDescent H S x
+  let F := TeichmullerComplexModel g
+  let p := growthProjection H X
+  let q := hrTeichProjection H
+  have hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p := isLocalDiffeomorph_quotientMk
+  have hq : IsLocalDiffeomorph 𝓘(ℂ, F) 𝓘(ℂ, F) ⊤ q := hrTeichProjection_localBiholomorphism H
+  have hps : Function.Surjective p := Quotient.mk_surjective
+  have hcomm : ⇑u.map ∘ p = q ∘ u.lift := hrPluriharmonicDescent_commutes H S x
+  have hpR := hp.restrictScalars ℝ
+  have hqR := hq.restrictScalars ℝ
+  have hsmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ u.lift := propositionHol_smooth_lift H S x
+  have hmapSmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ (⇑u.map) := by
+    apply (hpR.contMDiff_comp_iff hps le_top).mp
+    rw [hcomm]
+    exact (hqR.contMDiff.of_le le_top).comp hsmooth
+  obtain ⟨point, hpt⟩ := hrPluriharmonicDescent_exists_high_real_rank H S x
+  obtain ⟨lift, rfl⟩ := hps point
+  have hrank_eq : mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) (⇑u.map) (p lift) =
+      mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) u.lift lift := by
+    rw [← mfderivRank_comp_of_surjective (hmapSmooth.mdifferentiable (by simp) (p lift))
+      ((hpR lift).mdifferentiableAt (by simp))
+      (hpR.mfderivToContinuousLinearEquiv (by simp) lift).surjective, hcomm]
+    exact mfderivRank_comp_of_injective ((hqR (u.lift lift)).mdifferentiableAt (by simp))
+      (hsmooth.mdifferentiable (by simp) lift)
+      (hqR.mfderivToContinuousLinearEquiv (by simp) (u.lift lift)).injective
+  have hrank : 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) u.lift lift := by
+    rw [← hrank_eq]
+    exact (show 3 ≤ 4 * g - 5 from by have := Fact.out (p := 2 ≤ g); omega).trans hpt
+  obtain ⟨_, _, _, _, _, _, _, form, _, _, hform⟩ := S.exists_kahler_form
+  let formLift : SmoothTwoForm 𝓘(ℝ, E) X := SmoothForm.mpullback p (hpR.contMDiff.of_le le_top) form
+  have hformLift : formLift.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X) :=
+    propositionHol_kahler_pullback hp form hform
+  letI := hrTeichComplex (g := g)
+  letI := hrTeichMetricOne (g := g)
+  obtain ⟨targetForm, htargetForm, htargetMetric⟩ := wp_isKahler g
+  have htarget : IsSiuKahlerMetric (Bundle.RiemannianBundle.g
+      (E := fun y : TeichmullerSpace g ↦ TangentSpace 𝓘(ℝ, F) y)) targetForm :=
+    ⟨htargetForm, htargetMetric⟩
+  have hqHol : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q := hq.contMDiff.mdifferentiable (by simp)
+  rcases propositionHol_siu_conclusion (f := u.lift) formLift hformLift targetForm htarget
+      (EuclideanSpace.equiv (Fin (3 * g - 3)) ℂ) (wp_siuStronglyNegative g) hsmooth
+      (hrPluriharmonicDescent_lift_pluriharmonic H S x) ⟨lift, hrank⟩ with hhol | hanti
+  · refine Or.inl ⟨?_, hhol⟩
+    have hcomp : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) (⇑u.map ∘ p) := by
+      rw [hcomm]
+      exact hqHol.comp hhol
+    intro point
+    obtain ⟨lift, rfl⟩ := hps point
+    exact ((hp lift).mdifferentiableAt_comp_iff (by simp)).mp (hcomp lift)
+  · exact Or.inr ⟨propositionHol_descend_antiholomorphic hp hps hqHol
+      (hmapSmooth.mdifferentiable (by simp)) hanti hcomm, hanti⟩
 end
 
 /-! NODE

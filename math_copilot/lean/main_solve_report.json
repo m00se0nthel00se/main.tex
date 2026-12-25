@@ -6,16 +6,16 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 39,
-  "goal_denominator": 81,
-  "percent_closed": 48.1,
-  "gradable": 81,
-  "percent_of_gradable": 48.1,
+  "closed": 38,
+  "goal_denominator": 83,
+  "percent_closed": 45.8,
+  "gradable": 83,
+  "percent_of_gradable": 45.8,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 2,
+  "author_blocked": 0,
   "author_blocked_nodes": [],
-  "unsettled": 2,
+  "unsettled": 0,
   "pipeline_blocked": 0,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
@@ -100,10 +100,10 @@
     },
     {
       "source_id": "definition_prose_09129439dc",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "af2ded7ae458ebaf"
+      "statement_sha": "28839b328c77cfbb"
     },
     {
       "source_id": "definition_prose_d66fe329bb",
@@ -114,7 +114,7 @@
     },
     {
       "source_id": "lemma_smooth_density",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "3df1bb4d01f21923"
@@ -177,14 +177,14 @@
     },
     {
       "source_id": "lemma_prose_442f69e0ad",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "5971ba48958fa9e3"
     },
     {
       "source_id": "theorem_modified_bochner",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "c305295e7ef58b7f"
@@ -198,17 +198,17 @@
     },
     {
       "source_id": "lemma_surface_stratum",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "1e3d94c040478ceb"
     },
     {
       "source_id": "theorem_smooth_points",
-      "status": "unsettled_context",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "f0a696d8bdf245cb"
+      "statement_sha": "b41e15307298fdbc"
     },
     {
       "source_id": "theorem_crossings",
@@ -513,7 +513,7 @@
     },
     {
       "source_id": "proposition_hol",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ffcc62f1cdfaf04b"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798151425.2851677,
+  "store_read_at": 1798159766.456276,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5637 declaration(s) replayed through the kernel in 86s",
+  "final_assembly_kernel": "5196 declaration(s) replayed through the kernel in 74s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 5280,
+    "declarations": 4839,
     "count": 353,
     "beyond_standard": [
       {
