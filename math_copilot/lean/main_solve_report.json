@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 39,
+  "closed": 41,
   "goal_denominator": 83,
-  "percent_closed": 47.0,
+  "percent_closed": 49.4,
   "gradable": 83,
-  "percent_of_gradable": 47.0,
+  "percent_of_gradable": 49.4,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -114,7 +114,7 @@
     },
     {
       "source_id": "lemma_smooth_density",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "3df1bb4d01f21923"
@@ -198,7 +198,7 @@
     },
     {
       "source_id": "lemma_surface_stratum",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "1e3d94c040478ceb"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798166288.3506382,
+  "store_read_at": 1798167995.614156,
   "final_assembly": "pass",
-  "final_assembly_kernel": "5228 declaration(s) replayed through the kernel in 68s",
+  "final_assembly_kernel": "5440 declaration(s) replayed through the kernel in 77s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 4871,
+    "declarations": 5083,
     "count": 353,
     "beyond_standard": [
       {
