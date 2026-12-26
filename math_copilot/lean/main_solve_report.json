@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 49,
+  "closed": 50,
   "goal_denominator": 83,
-  "percent_closed": 59.0,
+  "percent_closed": 60.2,
   "gradable": 83,
-  "percent_of_gradable": 59.0,
+  "percent_of_gradable": 60.2,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -275,7 +275,7 @@
     },
     {
       "source_id": "lemma_evaluation",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "dfca82d5eeefea42"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798276742.6004922,
+  "store_read_at": 1798305848.1543605,
   "final_assembly": "pass",
-  "final_assembly_kernel": "6595 declaration(s) replayed through the kernel in 91s",
+  "final_assembly_kernel": "6646 declaration(s) replayed through the kernel in 91s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6239,
+    "declarations": 6290,
     "count": 352,
     "beyond_standard": [
       {
@@ -640,9 +640,11 @@
         "name": "DiskSection.dirichlet_converse_smaller",
         "module": "ChallengeDeps",
         "used_by": [
-          "DiskSection.dirichlet_converse_smaller",
-          "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff_hasSublogarithmicGrowth",
-          "lgHasLogarithmicEnergyGrowth_of_sublogarithmic"
+          "curveGluedFiberValue",
+          "curveHarmonicEvaluation_isometry_closed_convex",
+          "curveGluedSection_equivariant",
+          "evInterpolation_mem",
+          "curveUltrafilterObjective"
         ]
       },
       {
@@ -729,7 +731,7 @@
           "diskDirichlet_exhaustionData",
           "PrototypeSectionData.sectionMap",
           "prototypeSection.eq_1",
-          "prototypeSection_agrees_models"
+          "curveGluedFiberValue"
         ]
       },
       {
