@@ -52589,5 +52589,17 @@ theorem hauptRigidity_iff_maximal {g : ℕ} (hg : 2 ≤ g)
         Complex.IsAntiholomorphic (TeichmullerComplexModel g) (TeichmullerSpace g) E X (⇑e.symm) ∧
         ∀ (a : MappingClassGroup g) (y : X), e (a • y) = a • e y)) ↔
       C.IsMaximal (MonoidHom.id (FundamentalGroup (GrowthQuotient H X) (growthProjection H X x))) := by
-  sorry
+  intro S C x
+  let : ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X := ⟨fun gamma ↦ (hHol gamma.val).contMDiff⟩
+  let : ContinuousConstSMul H X := ⟨fun gamma ↦ (hHol gamma.val).continuous⟩
+  let : IsCancelSMul H X := hrSourceRestrictedFree H
+  let : LocallyCompactSpace X := ChartedSpace.locallyCompactSpace E X
+  constructor
+  · intro he
+    refine quotient_isMaximal_of_equivariant_biholomorphism_or_antibiholomorphism
+      hg H (E := E) (U := X) S ?_ C (growthProjection H X x)
+    rcases he with ⟨equiv, hequiv⟩ | ⟨equiv, hForward, hBackward, hequiv⟩
+    · exact Or.inl ⟨equiv, fun gamma y ↦ hequiv gamma.val y⟩
+    · exact Or.inr ⟨equiv, hForward, hBackward, fun gamma y ↦ hequiv gamma.val y⟩
+  · exact hauptRigidity hg hHol H _hKahler _hDim S C x
 end

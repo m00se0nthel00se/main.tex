@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 45,
+  "closed": 46,
   "goal_denominator": 83,
-  "percent_closed": 54.2,
+  "percent_closed": 55.4,
   "gradable": 83,
-  "percent_of_gradable": 54.2,
+  "percent_of_gradable": 55.4,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -597,15 +597,15 @@
     },
     {
       "source_id": "introcorollary_characterization",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798256140.3956041,
+  "store_read_at": 1798261158.6764884,
   "final_assembly": "pass",
-  "final_assembly_kernel": "6286 declaration(s) replayed through the kernel in 90s",
+  "final_assembly_kernel": "6286 declaration(s) replayed through the kernel in 82s",
   "final_assembly_axioms": {
     "status": "axioms",
     "declarations": 5930,
