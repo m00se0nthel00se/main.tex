@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 51,
+  "closed": 45,
   "goal_denominator": 83,
-  "percent_closed": 61.4,
+  "percent_closed": 54.2,
   "gradable": 83,
-  "percent_of_gradable": 61.4,
+  "percent_of_gradable": 54.2,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -107,7 +107,7 @@
     },
     {
       "source_id": "definition_prose_d66fe329bb",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "4afa50570c60f27f"
@@ -142,7 +142,7 @@
     },
     {
       "source_id": "lemma_shell_annulus",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "8022bb0591b0d15a"
@@ -170,14 +170,14 @@
     },
     {
       "source_id": "lemma_uv_shell",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "bd4796a9a11f6227"
     },
     {
       "source_id": "lemma_prose_442f69e0ad",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "5971ba48958fa9e3"
@@ -198,7 +198,7 @@
     },
     {
       "source_id": "lemma_surface_stratum",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "1e3d94c040478ceb"
@@ -212,7 +212,7 @@
     },
     {
       "source_id": "theorem_crossings",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2f6f7e67b6133321"
@@ -226,7 +226,7 @@
     },
     {
       "source_id": "lemma_prose_9ae0464f73",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "a11cd19553e52a31"
@@ -275,7 +275,7 @@
     },
     {
       "source_id": "lemma_evaluation",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "dfca82d5eeefea42"
@@ -603,13 +603,13 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798308945.3160522,
+  "store_read_at": 1798314521.3451676,
   "final_assembly": "pass",
-  "final_assembly_kernel": "6648 declaration(s) replayed through the kernel in 94s",
+  "final_assembly_kernel": "5768 declaration(s) replayed through the kernel in 76s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6292,
-    "count": 352,
+    "declarations": 5413,
+    "count": 351,
     "beyond_standard": [
       {
         "name": "Curve.disjoint_symm",
@@ -623,10 +623,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
+          "protoAdm",
           "diskDirichlet_exhaustionData",
-          "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1",
-          "prototypeSection_agrees_models"
+          "buildPrototypeSection._proof_20",
+          "PrototypeSectionData.sectionMap"
         ]
       },
       {
@@ -640,11 +640,7 @@
         "name": "DiskSection.dirichlet_converse_smaller",
         "module": "ChallengeDeps",
         "used_by": [
-          "curveGluedFiberValue",
-          "curveHarmonicEvaluation_isometry_closed_convex",
-          "curveGluedSection_equivariant",
-          "evInterpolation_mem",
-          "curveUltrafilterObjective"
+          "DiskSection.dirichlet_converse_smaller"
         ]
       },
       {
@@ -652,10 +648,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
+          "protoAdm",
+          "buildPrototypeSection._proof_20",
           "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1",
-          "prototypeSection_agrees_models",
-          "PrototypeTubeDiskPatch.cylinderSection._proof_1"
+          "prototypeSection.eq_1"
         ]
       },
       {
@@ -663,10 +659,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
+          "protoAdm",
+          "buildPrototypeSection._proof_20",
           "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1",
-          "prototypeSection_agrees_models",
-          "PrototypeTubeDiskPatch.cylinderSection._proof_1"
+          "prototypeSection.eq_1"
         ]
       },
       {
@@ -674,10 +670,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
-          "LgConformalOn.push",
+          "protoAdm",
           "diskDirichlet_exhaustionData",
-          "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1"
+          "buildPrototypeSection._proof_20",
+          "PrototypeSectionData.sectionMap"
         ]
       },
       {
@@ -729,10 +725,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
+          "protoAdm",
           "diskDirichlet_exhaustionData",
-          "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1",
-          "curveGluedFiberValue"
+          "buildPrototypeSection._proof_20",
+          "PrototypeSectionData.sectionMap"
         ]
       },
       {
@@ -740,10 +736,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
-          "cw_deck",
+          "protoAdm",
           "diskDirichlet_exhaustionData",
-          "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1"
+          "buildPrototypeSection._proof_20",
+          "PrototypeSectionData.sectionMap"
         ]
       },
       {
@@ -775,11 +771,11 @@
         "name": "QPCompactification.NormalTubes.crossingChart_radialDisks",
         "module": "ChallengeDeps",
         "used_by": [
-          "QPCompactification.NormalTubes.crossingChart_radialDisks",
-          "shellAux_c_joined_away",
-          "shellAux_c_normal_small",
-          "shellAux_crossing_avoid",
-          "poincareTube_shell_annulus"
+          "protoNormal_data",
+          "buildPrototypeSection._proof_20",
+          "protoGeo_away",
+          "harmonicSection_surface_constant_or_smooth_stratum",
+          "protoAdm_exists"
         ]
       },
       {
