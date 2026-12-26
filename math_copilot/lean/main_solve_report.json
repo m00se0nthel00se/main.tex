@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 50,
+  "closed": 51,
   "goal_denominator": 83,
-  "percent_closed": 60.2,
+  "percent_closed": 61.4,
   "gradable": 83,
-  "percent_of_gradable": 60.2,
+  "percent_of_gradable": 61.4,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -555,7 +555,7 @@
     },
     {
       "source_id": "proposition_fsa",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "f395bedc2e9987e0"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798305848.1543605,
+  "store_read_at": 1798308945.3160522,
   "final_assembly": "pass",
-  "final_assembly_kernel": "6646 declaration(s) replayed through the kernel in 91s",
+  "final_assembly_kernel": "6648 declaration(s) replayed through the kernel in 94s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6290,
+    "declarations": 6292,
     "count": 352,
     "beyond_standard": [
       {
@@ -684,7 +684,8 @@
         "name": "IsAlgebraicMap.isProper_of_analytification",
         "module": "ChallengeDeps",
         "used_by": [
-          "IsAlgebraicMap.isProper_of_analytification"
+          "IsAlgebraicMap.isProper_of_analytification",
+          "hrPluriharmonicDescent_finite_surjective"
         ]
       },
       {
