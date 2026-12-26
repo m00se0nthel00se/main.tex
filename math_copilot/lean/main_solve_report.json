@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 47,
+  "closed": 48,
   "goal_denominator": 83,
-  "percent_closed": 56.6,
+  "percent_closed": 57.8,
   "gradable": 83,
-  "percent_of_gradable": 56.6,
+  "percent_of_gradable": 57.8,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -142,7 +142,7 @@
     },
     {
       "source_id": "lemma_shell_annulus",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "8022bb0591b0d15a"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798267186.4561813,
+  "store_read_at": 1798272378.698678,
   "final_assembly": "pass",
-  "final_assembly_kernel": "6290 declaration(s) replayed through the kernel in 88s",
+  "final_assembly_kernel": "6591 declaration(s) replayed through the kernel in 90s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 5934,
+    "declarations": 6235,
     "count": 352,
     "beyond_standard": [
       {
@@ -772,7 +772,11 @@
         "name": "QPCompactification.NormalTubes.crossingChart_radialDisks",
         "module": "ChallengeDeps",
         "used_by": [
-          "QPCompactification.NormalTubes.crossingChart_radialDisks"
+          "QPCompactification.NormalTubes.crossingChart_radialDisks",
+          "shellAux_c_joined_away",
+          "shellAux_c_normal_small",
+          "shellAux_crossing_avoid",
+          "poincareTube_shell_annulus"
         ]
       },
       {
