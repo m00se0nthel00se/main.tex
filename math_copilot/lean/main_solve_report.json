@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 44,
+  "closed": 45,
   "goal_denominator": 83,
-  "percent_closed": 53.0,
+  "percent_closed": 54.2,
   "gradable": 83,
-  "percent_of_gradable": 53.0,
+  "percent_of_gradable": 54.2,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -212,7 +212,7 @@
     },
     {
       "source_id": "theorem_crossings",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2f6f7e67b6133321"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798255352.333258,
+  "store_read_at": 1798256140.3956041,
   "final_assembly": "pass",
-  "final_assembly_kernel": "6093 declaration(s) replayed through the kernel in 87s",
+  "final_assembly_kernel": "6286 declaration(s) replayed through the kernel in 90s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 5737,
+    "declarations": 5930,
     "count": 352,
     "beyond_standard": [
       {
@@ -737,10 +737,10 @@
         "module": "ChallengeDeps",
         "used_by": [
           "PrototypeSectionData.collar_compact",
+          "cw_deck",
           "diskDirichlet_exhaustionData",
           "PrototypeSectionData.sectionMap",
-          "prototypeSection.eq_1",
-          "prototypeSection_agrees_models"
+          "prototypeSection.eq_1"
         ]
       },
       {
