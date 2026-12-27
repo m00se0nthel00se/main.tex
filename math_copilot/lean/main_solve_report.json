@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 55,
+  "closed": 48,
   "goal_denominator": 83,
-  "percent_closed": 66.3,
+  "percent_closed": 57.8,
   "gradable": 83,
-  "percent_of_gradable": 66.3,
+  "percent_of_gradable": 57.8,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -436,7 +436,7 @@
     },
     {
       "source_id": "introtheorem_pluriharmonic",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "118ab66dc82506d3"
@@ -450,7 +450,7 @@
     },
     {
       "source_id": "definition_prose_e6be7f1618",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "54a8d1896dc101ec"
@@ -478,7 +478,7 @@
     },
     {
       "source_id": "lemma_prose_3d8145da4a",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "2e87cf919115f0db"
@@ -492,7 +492,7 @@
     },
     {
       "source_id": "lemma_u_is_high_rank",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ff3544d20727541d"
@@ -513,7 +513,7 @@
     },
     {
       "source_id": "proposition_hol",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "ffcc62f1cdfaf04b"
@@ -527,14 +527,14 @@
     },
     {
       "source_id": "proposition_proper",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "11a05bf421f22051"
     },
     {
       "source_id": "lemma_fiber",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "3ce7412e8ead26ad"
@@ -548,14 +548,14 @@
     },
     {
       "source_id": "lemma_fullrank",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "54e955fe44f94316"
     },
     {
       "source_id": "proposition_fsa",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "f395bedc2e9987e0"
@@ -603,13 +603,13 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798375418.5433826,
+  "store_read_at": 1798380305.0175745,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7012 declaration(s) replayed through the kernel in 98s",
+  "final_assembly_kernel": "6959 declaration(s) replayed through the kernel in 95s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6657,
-    "count": 351,
+    "declarations": 6603,
+    "count": 352,
     "beyond_standard": [
       {
         "name": "Curve.disjoint_symm",
@@ -684,8 +684,7 @@
         "name": "IsAlgebraicMap.isProper_of_analytification",
         "module": "ChallengeDeps",
         "used_by": [
-          "IsAlgebraicMap.isProper_of_analytification",
-          "hrPluriharmonicDescent_finite_surjective"
+          "IsAlgebraicMap.isProper_of_analytification"
         ]
       },
       {
@@ -706,11 +705,11 @@
         "name": "IsClosedSubvariety.fundamentalGroup_fg",
         "module": "ChallengeDeps",
         "used_by": [
+          "HRPluriharmonicDescent.commutes",
+          "HRPluriharmonicDescent.map_pluriharmonic",
+          "hrPluriharmonicDescent_commutes",
           "hrPluriharmonicDescent_finite_fibers",
-          "hrPluriharmonicDescent_surjective",
-          "wpExist_exists_finset_closure_range",
-          "exists_wp_equivariant_pluriharmonic_map_of_sufficientlyLarge",
-          "hrPluriharmonicDescent_holomorphic_or_antiholomorphic"
+          "hrChosenLift"
         ]
       },
       {
@@ -760,22 +759,21 @@
         "name": "IsPseudoAnosov.ncard_fixedBy",
         "module": "ChallengeDeps",
         "used_by": [
-          "HRPluriharmonicDescent.commutes",
-          "hrDescentAux_lift_completion_equivariant",
-          "HRPluriharmonicDescent.map_pluriharmonic",
-          "hrPluriharmonicDescent_commutes",
-          "hrPluriharmonicDescent_finite_fibers"
+          "IsIndependentPseudoAnosovPair.exists_powers_mem_of_finiteIndex",
+          "IsPseudoAnosov.ncard_fixedBy",
+          "mcg_finiteIndex_isSufficientlyLarge",
+          "Subgroup.IsSufficientlyLarge.of_finiteIndex"
         ]
       },
       {
         "name": "IsPseudoAnosov.smul_multicurve_ne",
         "module": "ChallengeDeps",
         "used_by": [
+          "HRPluriharmonicDescent.commutes",
+          "HRPluriharmonicDescent.map_pluriharmonic",
+          "hrPluriharmonicDescent_commutes",
           "hrPluriharmonicDescent_finite_fibers",
-          "hrPluriharmonicDescent_surjective",
-          "exists_wp_equivariant_pluriharmonic_map_of_sufficientlyLarge",
-          "hrPluriharmonicDescent_holomorphic_or_antiholomorphic",
-          "IsPseudoAnosov.smul_multicurve_ne"
+          "hrChosenLift"
         ]
       },
       {
