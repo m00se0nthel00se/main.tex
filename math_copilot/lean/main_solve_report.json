@@ -397,7 +397,7 @@
       "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "a22d00f7e3afbccc"
+      "statement_sha": "dcb03b9663254048"
     },
     {
       "source_id": "proposition_unique_curve",
@@ -603,9 +603,9 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798332969.6059184,
+  "store_read_at": 1798339006.8747241,
   "final_assembly": "pass",
-  "final_assembly_kernel": "6839 declaration(s) replayed through the kernel in 93s",
+  "final_assembly_kernel": "6839 declaration(s) replayed through the kernel in 94s",
   "final_assembly_axioms": {
     "status": "axioms",
     "declarations": 6484,
