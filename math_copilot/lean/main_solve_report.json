@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 54,
+  "closed": 55,
   "goal_denominator": 83,
-  "percent_closed": 65.1,
+  "percent_closed": 66.3,
   "gradable": 83,
-  "percent_of_gradable": 65.1,
+  "percent_of_gradable": 66.3,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -422,7 +422,7 @@
     },
     {
       "source_id": "proposition_existence",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "d724b7efa953712f"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798357227.284371,
+  "store_read_at": 1798360811.0264323,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7000 declaration(s) replayed through the kernel in 91s",
+  "final_assembly_kernel": "7011 declaration(s) replayed through the kernel in 93s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6645,
+    "declarations": 6656,
     "count": 351,
     "beyond_standard": [
       {
@@ -706,8 +706,11 @@
         "name": "IsClosedSubvariety.fundamentalGroup_fg",
         "module": "ChallengeDeps",
         "used_by": [
-          "IsClosedSubvariety.proper_pullback_representation",
-          "IsClosedSubvariety.fundamentalGroup_fg"
+          "hrPluriharmonicDescent_finite_fibers",
+          "hrPluriharmonicDescent_surjective",
+          "wpExist_exists_finset_closure_range",
+          "exists_wp_equivariant_pluriharmonic_map_of_sufficientlyLarge",
+          "hrPluriharmonicDescent_holomorphic_or_antiholomorphic"
         ]
       },
       {
@@ -768,6 +771,10 @@
         "name": "IsPseudoAnosov.smul_multicurve_ne",
         "module": "ChallengeDeps",
         "used_by": [
+          "hrPluriharmonicDescent_finite_fibers",
+          "hrPluriharmonicDescent_surjective",
+          "exists_wp_equivariant_pluriharmonic_map_of_sufficientlyLarge",
+          "hrPluriharmonicDescent_holomorphic_or_antiholomorphic",
           "IsPseudoAnosov.smul_multicurve_ne"
         ]
       },
