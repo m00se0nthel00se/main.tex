@@ -214,6 +214,12 @@ import PaperLib.Geometry.Euclidean.Bieberbach.TorsionFree
 import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Trivialization
 import TauCeti.Geometry.Manifold.DifferentialForm.Quotient
 import PaperLib.Geometry.Complex.KobayashiIsometry
+import TauCeti.AlgebraicTopology.Homotopy.Whitehead
+import TauCeti.Topology.CWComplex.Classical.CWType
+import TauCeti.Topology.Homotopy.HomotopyGroup.Covering
+import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
+import TauCeti.Topology.Homotopy.HomotopyGroup.Map
+import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 import PaperLib.Geometry.Complex.Analytic.AnalyticSet
 import PaperLib.AlgebraicGeometry.WeilRestriction.ComplexToReal
 import PaperLib.Geometry.Complex.KobayashiRoyden
@@ -224,12 +230,19 @@ import PaperLib.NumberTheory.Automorphic.SiegelThreefold.PrincipallyPolarizedMod
 import PaperLib.AlgebraicGeometry.HodgeStructure.SiegelSpace.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
+import PaperLib.Topology.Homeomorph.CompactOpen
+import TauCeti.Geometry.Manifold.RegularValue.Rank
+import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Geometry.Manifold.SmoothSingular.DeRham
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.FundamentalClass
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.System
 import TauCeti.Algebra.Homology.Kronecker
+import PaperLib.Geometry.Complex.KobayashiHyperbolicity
+import TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance
 import PaperLib.AlgebraicGeometry.Morphisms.MiracleFlatness
+import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
+import TauCeti.RingTheory.AdicRing.Basic
 import PaperLib.AlgebraicGeometry.Stack.StableCurves
 import TauCeti.AlgebraicGeometry.Normalization.Finite
 import PaperLib.AlgebraicGeometry.K3Surface.FiniteProjective
@@ -243,6 +256,8 @@ import TauCeti.AlgebraicGeometry.Curves.PointedPrestable.Category
 import TauCeti.AlgebraicGeometry.Curves.Prestable
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import TauCeti.Analysis.Analytic.Submanifold.Basic
+import TauCeti.Geometry.Manifold.AnalyticSubmanifold.Basic
 import PaperLib.AlgebraicGeometry.ProjectiveEmbeddings.VeryAmple
 import PaperLib.AlgebraicGeometry.Cohomology.DifferentialsBaseChange
 import PaperLib.AlgebraicGeometry.Stack.SmoothAtlas
@@ -58684,6 +58699,336 @@ open scoped Manifold ContDiff
 
 attribute [local instance] IsometryEquiv.instMulAction
 
+-- Generic descent lemmas for local isometries, coverings and Kähler forms.
+
+section
+open TauCeti.Manifold
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
+  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
+  [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 2 N]
+  [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
+  [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
+  {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
+  {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners ℝ G H''}
+  {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K 2 P]
+  [RiemannianBundle (fun z : P ↦ TangentSpace K z)]
+  [IsContMDiffRiemannianBundle K 1 G (fun z : P ↦ TangentSpace K z)]
+
+/-- Postcomposition with a local isometry carries the tension field by its differential. -/
+theorem hrDescentAux_tensionField_postcomp [J.Boundaryless] [K.Boundaryless]
+    {f : N → P} (hf : IsLocalRiemannianIsometry J K f) {φ : M → N} {x : M}
+    (hφ : ContMDiffAt I J 2 φ x) :
+    tensionField I K (f ∘ φ) x = mfderiv J K f (φ x) (tensionField I J φ x) := by
+  have hf2 : ContMDiffAt J K 2 f (φ x) := hf.contMDiff.contMDiffAt.of_le (by simp)
+  symm
+  rw [eq_tensionField_iff (hf2.comp x hφ) (stdOrthonormalBasis ℝ (TangentSpace I x))]
+  intro u hu
+  have hu' : ContMDiffAt K 𝓘(ℝ) 2 u (f (φ x)) := hu
+  have huf : ContMDiffAt J 𝓘(ℝ) 2 (u ∘ f) (φ x) := hu'.comp (φ x) hf2
+  have h := laplaceBeltrami_comp_manifold hφ huf (stdOrthonormalBasis ℝ (TangentSpace I x))
+  rw [inner_mgradient] at h
+  rw [inner_mgradient]
+  rw [show u ∘ (f ∘ φ) = (u ∘ f) ∘ φ from rfl, h]
+  congr 1
+  · exact mvfderiv_comp_apply (φ x) (hu'.mdifferentiableAt (by simp)) (hf.mdifferentiableAt (φ x)) _
+  · refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [hf.hessian_comp hu', mfderiv_comp_apply x (hf.mdifferentiableAt (φ x))
+      (hφ.mdifferentiableAt (by simp))]
+    rfl
+
+/-- Precomposition with a local isometry preserves the tension field. -/
+theorem hrDescentAux_tensionField_precomp [K.Boundaryless]
+    {f : M → N} (hf : IsLocalRiemannianIsometry I J f) {φ : N → P} {x : M}
+    (hφ : ContMDiffAt J K 2 φ (f x)) :
+    tensionField I K (φ ∘ f) x = tensionField J K φ (f x) := by
+  have hf2 : ContMDiffAt I J 2 f x := hf.contMDiff.contMDiffAt.of_le (by simp)
+  obtain ⟨e, he⟩ := hf.exists_linearIsometryEquiv_eq_mfderiv x
+  let b := stdOrthonormalBasis ℝ (TangentSpace I x)
+  symm
+  rw [eq_tensionField_iff (hφ.comp x hf2) b]
+  intro u hu
+  have hu' : ContMDiffAt K 𝓘(ℝ) 2 u (φ (f x)) := hu
+  have huφ : ContMDiffAt J 𝓘(ℝ) 2 (u ∘ φ) (f x) := hu'.comp (f x) hφ
+  have h := laplaceBeltrami_comp_manifold hφ hu' (b.map e)
+  rw [show u ∘ (φ ∘ f) = (u ∘ φ) ∘ f from rfl, hf.laplaceBeltrami_comp huφ, h]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [OrthonormalBasis.map_apply, he, mfderiv_comp_apply x (hφ.mdifferentiableAt (by simp))
+      (hf.mdifferentiableAt x)]
+  rfl
+end
+
+section
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+/-- The inclusion of an open submanifold with the restricted metric is a local isometry. -/
+theorem hrDescentAux_subtype_val_isometry
+    [RiemannianBundle (fun x : M ↦ TangentSpace I x)] (U : TopologicalSpace.Opens M) :
+    IsLocalRiemannianIsometry I I (Subtype.val : U → M) where
+  contMDiff := contMDiff_subtype_val
+  isInvertible_mfderiv x :=
+    ⟨Manifold.tangentSpaceOpenEquiv (I := I) x, (Manifold.mfderiv_subtype_val x).symm⟩
+  inner_mfderiv x v w := by
+    rw [Manifold.inner_tangentSpace_open U x v w, Manifold.mfderiv_subtype_val,
+      ContinuousLinearEquiv.coe_coe]
+    rfl
+
+/-- Inclusion between open submanifolds is a local isometry for the restricted metrics. -/
+theorem hrDescentAux_inclusion_isometry
+    [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {V U : TopologicalSpace.Opens M} (h : V ≤ U) :
+    IsLocalRiemannianIsometry I I (TopologicalSpace.Opens.inclusion h : V → U) := by
+  have hV := hrDescentAux_subtype_val_isometry (I := I) V
+  have hU := hrDescentAux_subtype_val_isometry (I := I) U
+  have hi : ContMDiff I I ∞ (TopologicalSpace.Opens.inclusion h : V → U) := contMDiff_inclusion h
+  have hd (x : V) (v : TangentSpace I x) :
+      mfderiv I I (Subtype.val : V → M) x v =
+        mfderiv I I (Subtype.val : U → M) (TopologicalSpace.Opens.inclusion h x) (mfderiv I I (TopologicalSpace.Opens.inclusion h : V → U) x v) :=
+    mfderiv_comp_apply x (hU.mdifferentiableAt _) (hi.mdifferentiableAt (by simp)) v
+  refine ⟨hi, fun x ↦ ?_, fun x v w ↦ ?_⟩
+  · obtain ⟨A, hA⟩ := hV.isInvertible_mfderiv x
+    obtain ⟨B, hB⟩ := hU.isInvertible_mfderiv (TopologicalSpace.Opens.inclusion h x)
+    refine ⟨A.trans B.symm, ?_⟩
+    ext v
+    apply B.injective
+    have h1 := hd x v
+    rw [← hA, ← hB] at h1
+    simpa using h1
+  · rw [← hU.inner_mfderiv, ← hV.inner_mfderiv, hd x v, hd x w]
+end
+
+section
+open TauCeti.Manifold
+open scoped TauCeti TauCeti.ComplexManifold
+
+/-- Pluriharmonicity descends along a local biholomorphism of the source and a local isometry of
+the target. -/
+theorem hrDescentAux_pluriharmonic_descend {E F X M T Y : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold (modelWithCornersSelf ℂ E) ∞ X]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) ∞ M]
+    [TopologicalSpace T] [ChartedSpace F T] [IsManifold (modelWithCornersSelf ℂ F) ∞ T]
+    [RiemannianBundle (fun y : T => TangentSpace (modelWithCornersSelf ℝ F) y)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ F) 1 F
+      (fun y : T => TangentSpace (modelWithCornersSelf ℝ F) y)]
+    [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold (modelWithCornersSelf ℂ F) ∞ Y]
+    [RiemannianBundle (fun y : Y => TangentSpace (modelWithCornersSelf ℝ F) y)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ F) 1 F
+      (fun y : Y => TangentSpace (modelWithCornersSelf ℝ F) y)]
+    {p : X → M} (hp : IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) ∞ p)
+    (hps : Function.Surjective p)
+    {q : T → Y} (hq : IsLocalRiemannianIsometry (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q)
+    {u : X → T} (hu : IsKahlerPluriharmonicMap (E := E) (F := F) u)
+    {m : M → Y} (hm : ∀ x, m (p x) = q (u x)) :
+    IsKahlerPluriharmonicMap (E := E) (F := F) m := by
+  have hsm : ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) ∞ m := by
+    intro y
+    obtain ⟨x, rfl⟩ := hps y
+    have hx := (hp x).restrictScalars ℝ
+    have h1 : ContMDiffAt (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) ∞
+        (q ∘ u ∘ hx.localInverse) (p x) :=
+      hq.contMDiff.contMDiffAt.comp _ (hu.1.contMDiffAt.comp _ hx.contMDiffAt_localInverse)
+    refine h1.congr_of_eventuallyEq ?_
+    filter_upwards [hx.localInverse.open_source.mem_nhds hx.localInverse_mem_source] with y hy
+    rw [Function.comp_apply, Function.comp_apply, ← hm, hx.localInverse_right_inv hy]
+  refine ⟨hsm, fun U φ hφ ↦ ?_⟩
+  rw [isHarmonicMap_iff_forall_isHarmonicMapAt]
+  intro z
+  obtain ⟨x, hx⟩ := hps (φ z)
+  have hl := hp x
+  have hφR : ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) 2 φ := by
+    simpa using (hφ.contMDiff (n := 2)).restrictScalars ℝ
+  have hmφ : ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ F) 2 (m ∘ φ) :=
+    (hsm.of_le (by simp)).comp hφR
+  let V : TopologicalSpace.Opens ℂ :=
+    ⟨Subtype.val '' (φ ⁻¹' hl.localInverse.source),
+      U.isOpen.isOpenMap_subtype_val _ (hl.localInverse.open_source.preimage hφ.continuous)⟩
+  have hVU : V ≤ U := by
+    rintro _ ⟨w, -, rfl⟩
+    exact w.2
+  have hVs (w : V) : φ (TopologicalSpace.Opens.inclusion hVU w) ∈ hl.localInverse.source := by
+    obtain ⟨_, w', hw', rfl⟩ := w
+    exact hw'
+  have hzV : (z : ℂ) ∈ V := ⟨z, by
+    change φ z ∈ hl.localInverse.source
+    rw [← hx]
+    exact hl.localInverse_mem_source, rfl⟩
+  have hi := hrDescentAux_inclusion_isometry (I := modelWithCornersSelf ℝ ℂ) hVU
+  let ψ : V → X := fun w ↦ hl.localInverse (φ (TopologicalSpace.Opens.inclusion hVU w))
+  have hψ : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E) ψ := fun w ↦
+    (hl.localInverse.mdifferentiableAt (by simp) (hVs w)).comp w
+      ((hφ _).comp w ((contMDiff_inclusion (n := 1) hVU).mdifferentiable (by simp) w))
+  have hh := hu.2 V ψ hψ
+  have hcomp : (m ∘ φ) ∘ (TopologicalSpace.Opens.inclusion hVU) = q ∘ (u ∘ ψ) := by
+    funext w
+    change m (φ (TopologicalSpace.Opens.inclusion hVU w)) = q (u (ψ w))
+    rw [← hm, hl.localInverse_right_inv (hVs w)]
+  let zV : V := ⟨z, hzV⟩
+  have h1 := hrDescentAux_tensionField_precomp hi (x := zV) (hmφ.contMDiffAt)
+  have h2 := hrDescentAux_tensionField_postcomp hq (hh.1.contMDiffAt (x := zV))
+  have h3 : ∀ f₁ f₂ : V → Y, f₁ = f₂ →
+      tensionField (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ F) f₂ zV = 0 →
+      tensionField (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ F) f₁ zV = 0 := by
+    rintro _ _ rfl h
+    exact h
+  refine ⟨hmφ.contMDiffAt, h1.symm.trans (h3 _ _ hcomp (h2.trans ?_))⟩
+  rw [hh.2 zV, map_zero]
+end
+
+section
+open scoped unitInterval
+
+/-- An equivariant lift identifies the deck labels of a loop and of its image. -/
+theorem hrDescentAux_fundamentalGroupEquiv_map {G X T M Y : Type*} [Group G]
+    [TopologicalSpace X] [TopologicalSpace T] [TopologicalSpace M] [TopologicalSpace Y]
+    [MulAction G X] [MulAction G T] [SimplyConnectedSpace X] [SimplyConnectedSpace T]
+    {p : X → M} {q : T → Y} (hp : IsQuotientCoveringMap p G) (hq : IsQuotientCoveringMap q G)
+    {u : X → T} (hu : Continuous u) (hG : ∀ (a : G) (y : X), u (a • y) = a • u y)
+    (m : C(M, Y)) (hm : ∀ y, m (p y) = q (u y)) (x : X)
+    (c : FundamentalGroup M (p x)) (e : {t : T // q t = m (p x)}) (he : e.val = u x) :
+    hq.fundamentalGroupEquiv e (FundamentalGroup.map m (p x) c) =
+      hp.fundamentalGroupEquiv ⟨x, rfl⟩ c := by
+  change hq.fundamentalGroupToMulOpposite e (FundamentalGroup.map m (p x) c) =
+    hp.fundamentalGroupToMulOpposite ⟨x, rfl⟩ c
+  obtain ⟨γ, rfl⟩ : ∃ γ : Path (p x) (p x), c = .of (.mk γ) := by
+    obtain ⟨γ, hγ⟩ := Quotient.exists_rep c.asHom
+    exact ⟨γ, congrArg CategoryTheory.End.of hγ.symm⟩
+  let Γ : C(I, X) := hp.isCoveringMap.liftPath γ x (by simp)
+  have hΓ : p ∘ Γ = γ := hp.isCoveringMap.liftPath_lifts _ _ _
+  have hΓ0 : Γ 0 = x := hp.isCoveringMap.liftPath_zero _ _ _
+  obtain ⟨g, hg⟩ : ∃ g : G, Γ 1 = g • x := by
+    have h1 : p (Γ 1) = p x := (congrFun hΓ 1).trans (by simp)
+    obtain ⟨g, hg⟩ := hp.apply_eq_iff_mem_orbit.1 h1
+    exact ⟨g, hg.symm⟩
+  have h1 := hp.fundamentalGroupToMulOpposite_apply_mk_eq (e := ⟨x, rfl⟩) hΓ hΓ0 hg
+  have h2 := hq.fundamentalGroupToMulOpposite_apply_mk_eq (e := e) (γ := γ.map m.continuous)
+    (g := g) (Γ := ⟨u ∘ Γ, hu.comp Γ.continuous⟩)
+    (by
+      funext t
+      change q (u (Γ t)) = m (γ t)
+      rw [← hm]
+      exact congrArg m (congrFun hΓ t))
+    (by
+      change u (Γ 0) = e.val
+      rw [hΓ0, he])
+    (by
+      change u (Γ 1) = g • e.val
+      rw [hg, hG, he])
+  exact h2.trans h1.symm
+end
+
+section
+open scoped TauCeti.ComplexManifold
+
+/-- The real differential of a holomorphic map commutes with multiplication by `i`. -/
+theorem hrDescentAux_mfderiv_smul_I {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N] [ChartedSpace F N]
+    {f : M → N} {x : M}
+    (hf : MDifferentiableAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) f x)
+    (D : E →L[ℝ] F)
+    (hD : D = mfderiv (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) f x) (v : E) :
+    D (Complex.I • v) = Complex.I • D v := by
+  subst hD
+  have h := hf.mfderiv_restrictScalars ℝ
+  have h1 := DFunLike.congr_fun h (Complex.I • v)
+  have h2 := DFunLike.congr_fun h v
+  exact h1.trans (((mfderiv (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) f x).map_smul
+    Complex.I v).trans (congrArg (fun w : F => Complex.I • w) h2.symm))
+
+/-- The fundamental form of a metric is preserved by holomorphic isometries. -/
+theorem hrDescentAux_form_invariant {F T : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace T] [ChartedSpace F T]
+    [IsManifold (modelWithCornersSelf ℝ F) ∞ T]
+    (g : T → F → F → ℝ) (om : SmoothTwoForm (modelWithCornersSelf ℝ F) T)
+    (h : ∀ (x : T) (u v : F), g x u v = om.val x ![u, Complex.I • v])
+    {f : T → T} (hf : ContMDiff (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) ∞ f)
+    (hfC : MDifferentiable (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ F) f)
+    (hfg : ∀ (x : T) (u v : F),
+      g (f x) (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) f x u)
+        (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) f x v) = g x u v) :
+    SmoothForm.mpullback f hf om = om := by
+  apply SmoothBundleForm.ext_eval₂
+  intro x v w
+  rw [SmoothForm.eval₂_mpullback, SmoothBundleForm.eval₂_apply, SmoothBundleForm.eval₂_apply]
+  obtain ⟨w', rfl⟩ : ∃ w' : F, w = Complex.I • w' :=
+    ⟨-(Complex.I • (show F from w)), by
+      rw [smul_neg, smul_smul, Complex.I_mul_I, neg_smul, one_smul, neg_neg]⟩
+  have h1 := (h _ _ _).symm.trans ((hfg x v w').trans (h _ _ _))
+  have h2 := hrDescentAux_mfderiv_smul_I (hfC x) _ rfl w'
+  exact (congrArg (fun z : F => om.val (f x)
+    ![mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) f x v, z]) h2).trans h1
+
+/-- A Kähler form with its metric descends along a surjective local biholomorphism. -/
+theorem hrDescentAux_isKahler_descend {F T Y : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace T] [ChartedSpace F T] [IsManifold (modelWithCornersSelf ℂ F) ∞ T]
+    [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold (modelWithCornersSelf ℂ F) ∞ Y]
+    {q : T → Y} (hq : IsLocalDiffeomorph (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ F) ∞ q)
+    (hqs : Function.Surjective q)
+    (gT : T → F → F → ℝ) (gY : Y → F → F → ℝ)
+    (om : SmoothTwoForm (modelWithCornersSelf ℝ F) T) (eta : SmoothTwoForm (modelWithCornersSelf ℝ F) Y)
+    (hom : om.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold F T))
+    (hgT : ∀ (x : T) (u v : F), gT x u v = om.val x ![u, Complex.I • v])
+    (hqR : ContMDiff (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) ∞ q)
+    (heta : SmoothForm.mpullback q hqR eta = om)
+    (hgY : ∀ (x : T) (u v : F),
+      gY (q x) (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x u)
+        (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x v) = gT x u v) :
+    eta.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold F Y) ∧
+      ∀ (y : Y) (u v : F), gY y u v = eta.val y ![u, Complex.I • v] := by
+  have hqR' := hq.restrictScalars ℝ
+  have hinv (x : T) := hqR'.isInvertible_mfderiv (by simp) x
+  have hD (x : T) := hrDescentAux_mfderiv_smul_I (hq.mdifferentiable (by simp) x) _ rfl
+  have hev (x : T) (u v : F) : om.eval₂ x u v =
+      eta.eval₂ (q x) (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x u)
+        (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x v) := by
+    rw [← heta]
+    exact SmoothForm.eval₂_mpullback q hqR eta x u v
+  have hJ (x : T) (v : TangentSpace (modelWithCornersSelf ℝ F) x) :
+      SmoothAlmostComplexStructure.ofComplexManifold F Y (q x)
+        (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x v) =
+      mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x
+        (SmoothAlmostComplexStructure.ofComplexManifold F T x v) :=
+    (SmoothAlmostComplexStructure.ofComplexManifold_apply (E := F) (q x) _).trans
+      ((hD x v).symm.trans (congrArg
+        (mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x)
+        (SmoothAlmostComplexStructure.ofComplexManifold_apply (E := F) x v).symm))
+  rw [SmoothTwoForm.isKahler_ofComplexManifold_iff] at hom ⊢
+  refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+  · rw [← hqR'.isClosed_mpullback_iff hqs]
+    rw [← heta] at hom
+    exact hom.1
+  · intro y v w
+    obtain ⟨x, rfl⟩ := hqs y
+    obtain ⟨v, rfl⟩ := (hinv x).surjective v
+    obtain ⟨w, rfl⟩ := (hinv x).surjective w
+    rw [hJ, hJ]
+    exact (hev x _ _).symm.trans ((hom.2.invariant x v w).trans (hev x v w))
+  · intro y v hv
+    obtain ⟨x, rfl⟩ := hqs y
+    obtain ⟨v, rfl⟩ := (hinv x).surjective v
+    have hv' : v ≠ 0 := by
+      rintro rfl
+      exact hv (map_zero _)
+    rw [hJ]
+    exact (hom.2.tames x v hv').trans_eq (hev x v _)
+  · intro y v w
+    obtain ⟨x, rfl⟩ := hqs y
+    obtain ⟨v, rfl⟩ := (hinv x).surjective v
+    obtain ⟨w, rfl⟩ := (hinv x).surjective w
+    exact ((hgY x v w).trans (hgT x v w)).trans ((hev x v (Complex.I • (show F from w))).trans
+      (congrArg (fun z : F => eta.val (q x)
+        ![mfderiv (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ F) q x v, z]) (hD x w)))
+end
+
 variable {g : ℕ} [hg : Fact (2 ≤ g)]
 
 
@@ -58765,7 +59110,13 @@ noncomputable def hrWPForm : SmoothTwoForm (teichmullerRealModel g) (Teichmuller
 theorem hrWPForm_invariant (a : H) :
     SmoothForm.mpullback (fun x : TeichmullerSpace g => a • x)
       (contMDiff_const_smul a : ContMDiff (teichmullerRealModel g) (teichmullerRealModel g) ∞ _) hrWPForm =
-        hrWPForm := sorry
+        hrWPForm := by
+  have := teichmullerRealIsManifold g
+  exact hrDescentAux_form_invariant
+    (fun (x : TeichmullerSpace g) (u v : TeichmullerComplexModel g) =>
+      (weilPeterssonMetricData g).metric.inner x u v) hrWPForm
+    (wp_isKahler g).choose_spec.2 _ (mcg_smul_mdifferentiable hg.out a.val)
+    (fun x u v => wp_smul_preserves_metric a.val x u v)
 
 /-- The WP Kähler form on `M'`, obtained by smooth-form descent. -/
 noncomputable def hrTeichQuotientForm : SmoothTwoForm (teichmullerRealModel g) (hrTeichQuotient H) := by
@@ -58779,7 +59130,21 @@ theorem hrTeichQuotientForm_isKahler :
       (SmoothAlmostComplexStructure.ofComplexManifold (TeichmullerComplexModel g) (hrTeichQuotient H)) ∧
     ∀ (x : hrTeichQuotient H) (v w : TeichmullerComplexModel g),
       (hrTeichQuotientMetric H).inner x v w = ((↑(hrTeichQuotientForm H) : RoughForm (teichmullerRealModel g) (hrTeichQuotient H) ℝ 2) x)
-        ![v, Complex.I • w] := sorry
+        ![v, Complex.I • w] := by
+  have := teichmullerRealIsManifold g
+  have := IsManifold.restrictScalars ℝ (hrTeichQuotientComplex (H := H))
+  exact hrDescentAux_isKahler_descend (q := hrTeichProjection H)
+    TauCeti.isLocalDiffeomorph_quotientMk Quotient.mk_surjective
+    (fun (x : TeichmullerSpace g) (u v : TeichmullerComplexModel g) =>
+      (weilPeterssonMetricData g).metric.inner x u v)
+    (fun (x : hrTeichQuotient H) (u v : TeichmullerComplexModel g) =>
+      (hrTeichQuotientMetric H).inner x u v)
+    hrWPForm (hrTeichQuotientForm H)
+    (wp_isKahler g).choose_spec.1 (wp_isKahler g).choose_spec.2
+    TauCeti.isLocalDiffeomorph_quotientMk.contMDiff
+    SmoothForm.mpullback_quotientMk_descend
+    (fun x u v => (weilPeterssonMetricData g).metric.quotient_inner_mfderiv
+      (fun a => wp_smul_preserves_metric a.val) x u v)
 
 variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
@@ -58798,15 +59163,26 @@ noncomputable def hrBasedRepresentation (x : X) :
     (MulEquiv.inv' H).symm).toMonoidHom
 
 omit [IsMulTorsionFree H] in
+/-- Read through the deck action, the based representation is the inclusion of `Γ'`. -/
+theorem hrDescentAux_based_deck (x : X) (a : H) :
+    hrBasedRepresentation H x (((MulEquiv.inv' H).trans
+      ((hrSourceCovering H).fundamentalGroupEquiv ⟨x, rfl⟩).symm) a) = a.val := by
+  simp [hrBasedRepresentation]
+
+omit [IsMulTorsionFree H] in
 theorem hrBasedRepresentation_isSufficientlyLarge [Subgroup.FiniteIndex H] (x : X) :
-    (hrBasedRepresentation H x).IsSufficientlyLarge := sorry
+    (hrBasedRepresentation H x).IsSufficientlyLarge := by
+  obtain ⟨a, ha, b, hb, hab⟩ := mcg_finiteIndex_isSufficientlyLarge H
+  exact ⟨a, ⟨_, hrDescentAux_based_deck H x ⟨a, ha⟩⟩, b, ⟨_, hrDescentAux_based_deck H x ⟨b, hb⟩⟩, hab⟩
 
 noncomputable abbrev hrCompletionRepresentation (x : X) :=
   (mcgCompletionAction g).comp (hrBasedRepresentation H x)
 
 omit [IsMulTorsionFree H] in
 theorem hrSemisimpleMonodromy (x : X) (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) :
-    HasSemisimpleLocalMonodromies (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x) S := sorry
+    HasSemisimpleLocalMonodromies (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x) S := by
+  intro f hf he a
+  exact mcgCompletionAction_isSemisimple _
 
 /-- The lift selected by the existence and uniqueness theorem for the inclusion of Γ'. -/
 noncomputable def hrChosenLift [Subgroup.FiniteIndex H]
@@ -58837,11 +59213,96 @@ structure HRPluriharmonicDescent [Subgroup.FiniteIndex H]
       (hrTeichCovering H).fundamentalGroupEquiv e (FundamentalGroup.map map (growthProjection H X x) c) =
         (hrSourceCovering H).fundamentalGroupEquiv ⟨x, rfl⟩ c
 
+/-- The chosen lift is equivariant for the given action of `Γ'`. -/
+theorem hrDescentAux_lift_equivariant [Subgroup.FiniteIndex H]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) (a : H) (y : X) :
+    hrChosenLift H S x (a • y) = a • hrChosenLift H S x y := by
+  have h := (existsUnique_wp_equivariant_pluriharmonic_map (hrSourceCovering H) S
+    (growthProjection H X x) ⟨x, rfl⟩ (hrBasedRepresentation H x)
+    (hrBasedRepresentation_isSufficientlyLarge H x)).exists.choose.map_smul' a y
+  refine h.trans ?_
+  change mcgWPIsometryHom g (hrBasedRepresentation H x (((MulEquiv.inv' H).trans
+      ((hrSourceCovering H).fundamentalGroupEquiv ⟨x, rfl⟩).symm) a)) (hrChosenLift H S x y) = _
+  rw [hrDescentAux_based_deck]
+  rfl
+
+/-- The chosen lift is pluriharmonic. -/
+theorem hrDescentAux_lift_pluriharmonic [Subgroup.FiniteIndex H]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
+    IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) (hrChosenLift H S x) :=
+  (existsUnique_wp_equivariant_pluriharmonic_map (hrSourceCovering H) S
+    (growthProjection H X x) ⟨x, rfl⟩ (hrBasedRepresentation H x)
+    (hrBasedRepresentation_isSufficientlyLarge H x)).exists.choose_spec.1
+
+/-- The chosen lift is equivariant for the action on the completion. -/
+theorem hrDescentAux_lift_completion_equivariant [Subgroup.FiniteIndex H]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
+    IsRhoEquivariant
+      (growthDeckRepresentation (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x))
+      (fun y => Completion.coe' (hrChosenLift H S x y)) := by
+  intro a y
+  change Completion.coe' (hrChosenLift H S x (a • y)) =
+    mcgCompletionAction g (hrBasedRepresentation H x (((MulEquiv.inv' H).trans
+      ((hrSourceCovering H).fundamentalGroupEquiv ⟨x, rfl⟩).symm) a))
+      (Completion.coe' (hrChosenLift H S x y))
+  rw [hrDescentAux_based_deck, mcgCompletionAction_coe, hrDescentAux_lift_equivariant]
+  rfl
+
+/-- The chosen lift has logarithmic energy growth. -/
+theorem hrDescentAux_lift_growth [Subgroup.FiniteIndex H]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
+    IsRhoEquivariant.HasLogarithmicEnergyGrowth
+      (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x) S (hrSemisimpleMonodromy H x S)
+      (hrDescentAux_lift_completion_equivariant H S x) :=
+  (existsUnique_wp_equivariant_pluriharmonic_map (hrSourceCovering H) S
+    (growthProjection H X x) ⟨x, rfl⟩ (hrBasedRepresentation H x)
+    (hrBasedRepresentation_isSufficientlyLarge H x)).exists.choose_spec.2
+
+/-- The map induced by the chosen lift on orbit spaces. -/
+noncomputable def hrDescentAux_map [Subgroup.FiniteIndex H]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
+    C(GrowthQuotient H X, hrTeichQuotient H) where
+  toFun := Quotient.map (hrChosenLift H S x) (by
+    rintro _ y ⟨a, rfl⟩
+    exact ⟨a, (hrDescentAux_lift_equivariant H S x a y).symm⟩)
+  continuous_toFun :=
+    (hrDescentAux_lift_pluriharmonic H S x).1.continuous.quotient_map' _
+
+/-- The orbit projection is a local isometry for the descended metric. -/
+theorem hrDescentAux_projection_isometry :
+    IsLocalRiemannianIsometry (teichmullerRealModel g) (teichmullerRealModel g)
+      (hrTeichProjection H) where
+  contMDiff := by
+    have := teichmullerRealIsManifold g
+    exact TauCeti.isLocalDiffeomorph_quotientMk.contMDiff
+  isInvertible_mfderiv x := by
+    have := teichmullerRealIsManifold g
+    exact (TauCeti.isLocalDiffeomorph_quotientMk (n := ∞)).isInvertible_mfderiv (by simp) x
+  inner_mfderiv x v w := by
+    have := teichmullerRealIsManifold g
+    exact (weilPeterssonMetricData g).metric.quotient_inner_mfderiv
+      (fun a => wp_smul_preserves_metric a.val) x v w
+
 /-- Apply `existsUnique_wp_equivariant_pluriharmonic_map` to `hrBasedRepresentation` and
 then descend the resulting lift through the two orbit coverings. -/
 noncomputable def hrPluriharmonicDescent [Subgroup.FiniteIndex H]
     (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
-    HRPluriharmonicDescent H S x := sorry
+    HRPluriharmonicDescent H S x :=
+  { lift := hrChosenLift H S x
+    lift_eq_chosen := rfl
+    equivariant := hrDescentAux_lift_equivariant H S x
+    lift_pluriharmonic := hrDescentAux_lift_pluriharmonic H S x
+    completion_equivariant := hrDescentAux_lift_completion_equivariant H S x
+    logarithmic_growth := hrDescentAux_lift_growth H S x
+    map := hrDescentAux_map H S x
+    commutes := rfl
+    map_pluriharmonic := hrDescentAux_pluriharmonic_descend (p := growthProjection H X)
+      TauCeti.isLocalDiffeomorph_quotientMk Quotient.mk_surjective
+      (hrDescentAux_projection_isometry H) (hrDescentAux_lift_pluriharmonic H S x) (fun _ => rfl)
+    fundamentalGroup_identity := fun c e he =>
+      hrDescentAux_fundamentalGroupEquiv_map (hrSourceCovering H) (hrTeichCovering H)
+        (hrDescentAux_lift_pluriharmonic H S x).1.continuous (hrDescentAux_lift_equivariant H S x)
+        (hrDescentAux_map H S x) (fun _ => rfl) x c e he }
 
  theorem hrPluriharmonicDescent_equivariant [Subgroup.FiniteIndex H]
     (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) (a : H) (y : X) :
@@ -59437,6 +59898,15 @@ noncomputable section
 open Manifold TauCeti WeilPetersson Topology
 open scoped Manifold
 
+theorem hrStandingMap_cwType {M E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] : CWType M := by
+  obtain ⟨K, topology, cells, hausdorff, _, ⟨equiv⟩⟩ :=
+    exists_countable_cw_homotopyEquiv_of_complexManifold (E := E) (M := M)
+  letI := topology
+  exact ⟨⟨K, topology, hausdorff, Set.univ, cells,
+    ⟨equiv.trans (Homeomorph.Set.univ K).symm.toHomotopyEquiv⟩⟩⟩
+
 /-- The standing descended map is a homotopy equivalence when the source has
 contractible universal cover. Its induced fundamental-group map identifies the
 same deck group on both sides, and the target cover is Teichmüller space. -/
@@ -59451,7 +59921,61 @@ theorem hrPluriharmonicDescent_exists_homotopyEquiv
     (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X) :
     ∃ e : ContinuousMap.HomotopyEquiv (GrowthQuotient H X) (hrTeichQuotient H),
       e.toFun = (hrPluriharmonicDescent H S x).map := by
-  sorry
+  let sourceCover : IsQuotientCoveringMap (growthProjection H X) H := hrSourceCovering H
+  let targetCover : IsQuotientCoveringMap (hrTeichProjection H) H := hrTeichCovering H
+  let teichHomeomorph := (teichmuller_contractible g (Fact.out : 2 ≤ g)).some
+  letI : ContractibleSpace (TeichmullerSpace g) := teichHomeomorph.contractibleSpace
+  letI : PathConnectedSpace (GrowthQuotient H X) :=
+    sourceCover.surjective.pathConnectedSpace sourceCover.continuous
+  letI : PathConnectedSpace (hrTeichQuotient H) :=
+    targetCover.surjective.pathConnectedSpace targetCover.continuous
+  let descended := hrPluriharmonicDescent H S x
+  let liftPoint : {t : TeichmullerSpace g //
+      hrTeichProjection H t = descended.map (growthProjection H X x)} :=
+    ⟨descended.lift x, (congrFun descended.commutes x).symm⟩
+  have weak : descended.map.IsWeakHomotopyEquivalence := by
+    apply ContinuousMap.isWeakHomotopyEquivalence_of_forall_bijective_succ
+      (x := growthProjection H X x) rfl
+    intro degree
+    cases degree with
+    | zero =>
+      apply (HomotopyGroup.bijective_map_iff_bijective_mapOfEq descended.map rfl).2
+      let sourceDeck := sourceCover.fundamentalGroupEquiv ⟨x, rfl⟩
+      let targetDeck := targetCover.fundamentalGroupEquiv liftPoint
+      have commute : ⇑targetDeck ∘ FundamentalGroup.map descended.map (growthProjection H X x)
+          = ⇑sourceDeck :=
+        funext fun loop ↦ descended.fundamentalGroup_identity loop liftPoint rfl
+      have bijective := (targetDeck.bijective.of_comp_iff'
+        (FundamentalGroup.map descended.map (growthProjection H X x))).1
+        (commute ▸ sourceDeck.bijective)
+      simpa [FundamentalGroup.mapOfEq] using bijective
+    | succ degree =>
+      letI : Subsingleton (HomotopyGroup (Fin (degree + 2)) (GrowthQuotient H X)
+          (growthProjection H X x)) :=
+        (sourceCover.isCoveringMap.homotopyGroupPiMulEquiv x degree).symm.injective.subsingleton
+      letI : Subsingleton (HomotopyGroup (Fin (degree + 2)) (hrTeichQuotient H)
+          (descended.map (growthProjection H X x))) := by
+        rw [← liftPoint.property]
+        exact (targetCover.isCoveringMap.homotopyGroupPiMulEquiv liftPoint.val degree).symm.injective.subsingleton
+      exact Function.bijective_of_subsingleton' _
+  letI : SecondCountableTopology (GrowthQuotient H X) := by
+    obtain ⟨dim, embed, hembed, _⟩ := S.exists_kahler_form
+    letI : SecondCountableTopology (ComplexProjectiveSpace dim) := by
+      change SecondCountableTopology (Quotient (MulAction.orbitRel
+        (Metric.sphere (0 : ℂ) 1) (Metric.sphere (0 : EuclideanSpace ℂ (Fin (dim + 1))) 1)))
+      exact ContinuousConstSMul.secondCountableTopology
+    exact hembed.secondCountableTopology
+  letI : SecondCountableTopology (TeichmullerSpace g) := teichHomeomorph.secondCountableTopology
+  letI : SecondCountableTopology (hrTeichQuotient H) :=
+    targetCover.isOpenQuotientMap.secondCountableTopology
+  letI : ProperlyDiscontinuousSMul H (TeichmullerSpace g) := hrTeichProper (H := H)
+  letI : ContinuousConstSMul H (TeichmullerSpace g) := targetCover.toContinuousConstSMul
+  letI : IsCancelSMul H (TeichmullerSpace g) := targetCover.isCancelSMul
+  letI : LocallyCompactSpace (TeichmullerSpace g) := hrTeichLocallyCompact
+  letI := hrTeichQuotientComplex (H := H)
+  letI : CWType (GrowthQuotient H X) := hrStandingMap_cwType (E := E)
+  letI : CWType (hrTeichQuotient H) := hrStandingMap_cwType (E := TeichmullerComplexModel g)
+  exact ⟨weak.homotopyEquiv, weak.homotopyEquiv_toFun⟩
 end
 
 /-! NODE
@@ -60178,6 +60702,30 @@ open scoped Manifold
 
 attribute [local instance] hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact
 
+/-- A compact manifold is second countable, so complex projective space is. -/
+theorem hrHighRank_projectiveSpace_secondCountable (n : ℕ) :
+    SecondCountableTopology (ComplexProjectiveSpace n) :=
+  ChartedSpace.secondCountable_of_sigmaCompact (Fin n → ℂ) (ComplexProjectiveSpace n)
+
+/-- A smooth quasiprojective structure embeds the manifold in a projective space, so the
+manifold is second countable. -/
+theorem hrHighRank_quasiProjective_secondCountable {E M : Type} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M] (S : SmoothQuasiProjectiveStructure E M) :
+    SecondCountableTopology M := by
+  obtain ⟨n, ι, hι, -⟩ := S.exists_kahler_form
+  have := hrHighRank_projectiveSpace_secondCountable n
+  exact hι.secondCountableTopology
+
+/-- Teichmüller space is homeomorphic to a Euclidean space, so its quotient by `H` is second
+countable. -/
+theorem hrHighRank_teichQuotient_secondCountable {g : ℕ} [hg : Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) :
+    SecondCountableTopology (hrTeichQuotient H) := by
+  have : SecondCountableTopology (TeichmullerSpace g) :=
+    (teichmuller_contractible g hg.out).some.secondCountableTopology
+  exact ContinuousConstSMul.secondCountableTopology
+
 theorem hrPluriharmonicDescent_exists_high_real_rank {g : ℕ} [Fact (2 ≤ g)]
     (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
     {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
@@ -60189,7 +60737,31 @@ theorem hrPluriharmonicDescent_exists_high_real_rank {g : ℕ} [Fact (2 ≤ g)]
     ∃ x : GrowthQuotient H X, 4 * g - 5 ≤ Module.finrank ℝ
       (LinearMap.range (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, TeichmullerComplexModel g)
         (⇑(hrPluriharmonicDescent H S x₀).map) x).toLinearMap) := by
-  sorry
+  have hg : 2 ≤ g := Fact.out
+  have hd : 1 ≤ 4 * g - 5 := by omega
+  have : SimplyConnectedSpace (TeichmullerSpace g) := teichmullerSubgroupCovering_simplyConnected
+  -- Both quotients are paracompact Hausdorff real manifolds.
+  have : SecondCountableTopology (GrowthQuotient H X) :=
+    hrHighRank_quasiProjective_secondCountable S
+  have : SecondCountableTopology (hrTeichQuotient H) := hrHighRank_teichQuotient_secondCountable H
+  have : LocallyCompactSpace (GrowthQuotient H X) := ChartedSpace.locallyCompactSpace E _
+  have : LocallyCompactSpace (hrTeichQuotient H) :=
+    ChartedSpace.locallyCompactSpace (TeichmullerComplexModel g) _
+  have : IsManifold 𝓘(ℝ, E) ⊤ (GrowthQuotient H X) :=
+    IsManifold.restrictScalars ℝ (inferInstance : IsManifold 𝓘(ℂ, E) ⊤ (GrowthQuotient H X))
+  have : IsManifold 𝓘(ℝ, TeichmullerComplexModel g) ⊤ (hrTeichQuotient H) :=
+    IsManifold.restrictScalars ℝ (hrTeichQuotientComplex (H := H))
+  -- The descended map is a smooth homotopy equivalence.
+  obtain ⟨e, he⟩ := hrPluriharmonicDescent_exists_homotopyEquiv H S x₀
+  have hsmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, TeichmullerComplexModel g)
+      ((⊤ : ℕ∞) : WithTop ℕ∞) e.toFun := by
+    rw [he]
+    exact (hrPluriharmonicDescent H S x₀).map_pluriharmonic.1
+  -- Degree `4g-5` cohomology of the regular local system on the target is nonzero.
+  have key := exists_finrank_mfderiv_ge_of_local_cohomology_nonzero
+    (teichmullerSubgroupCovering H) (realRegularRep H) e hsmooth hd
+    (teichmullerRegularLocalCohomology_nonzero H)
+  rwa [he] at key
 end
 
 /-! NODE
@@ -61440,6 +62012,451 @@ open scoped Manifold
 
 attribute [local instance] hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact
 
+section
+open Bundle UniformSpace MulOpposite
+open scoped ContDiff
+
+attribute [local instance] IsometryEquiv.instMulAction hrTeichComplex hrTeichComplexAction
+  hrTeichMetricOne
+
+theorem propositionHol_diskGrowth_congr {Z : Type*} [MetricSpace Z] [CompleteSpace Z]
+    [IsCATZeroSpace Z] {A B : Z ≃ᵢ Z} (h : A = B) (s : DiskSection 1 A)
+    (t : DiskSection 1 B) (he : s.toFun = t.toFun) :
+    s.HasLogarithmicEnergyGrowth ↔ t.HasLogarithmicEnergyGrowth := by
+  subst B
+  have hst : s = t := by
+    cases s
+    cases t
+    cases he
+    rfl
+  rw [hst]
+
+theorem propositionHol_smooth_lift {g : ℕ} [Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (base : X) :
+    ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, TeichmullerComplexModel g) ∞
+      (hrPluriharmonicDescent H S base).lift := by
+  let M := GrowthQuotient H X
+  let p : X → M := growthProjection H X
+  let hp : IsQuotientCoveringMap p H := hrSourceCovering H
+  let b := p base
+  let e : p ⁻¹' {b} := ⟨base, rfl⟩
+  let G := FundamentalGroup M b
+  let α : G ≃* H := (hp.fundamentalGroupEquiv e).trans (MulEquiv.inv' H).symm
+  letI : MulAction G X := MulAction.compHom X α.toMonoidHom
+  have hq : IsQuotientCoveringMap p G := by
+    refine ⟨hp.toIsQuotientMap, ⟨fun γ ↦ hp.continuous_const_smul (α γ)⟩, ?_, ?_⟩
+    · intro y z
+      rw [hp.apply_eq_iff_mem_orbit]
+      constructor
+      · rintro ⟨δ, hδ⟩
+        exact ⟨α.symm δ, by change α (α.symm δ) • z = y; rw [α.apply_symm_apply]; exact hδ⟩
+      · rintro ⟨γ, hγ⟩
+        exact ⟨α γ, hγ⟩
+    · intro y
+      obtain ⟨U, hU, hdisj⟩ := hp.disjoint y
+      exact ⟨U, hU, fun γ hγ ↦ α.injective ((hdisj (α γ) hγ).trans α.map_one.symm)⟩
+  have hend (γ : G) : hq.fundamentalGroupEquiv e γ = op γ⁻¹ := by
+    apply hq.fundamentalGroupToMulOpposite_apply_eq_iff.mpr
+    change α γ⁻¹ • base = _
+    rw [show α γ⁻¹ = (hp.fundamentalGroupEquiv e γ).unop by simp [α]]
+    exact hp.unop_fundamentalGroupToMulOpposite_smul (e := e) (γ := γ)
+  let ρ := hrBasedRepresentation H base
+  letI := wpCompletion_isCATZeroSpace g
+  have hpHol : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p := isLocalDiffeomorph_quotientMk
+  let quotientMap := curveOrbitQuotientDescend hq
+  obtain ⟨v, hv, hvPluri, hvEq, hvGrowth⟩ :=
+    exists_wp_equivariant_pluriharmonic_map_of_sufficientlyLarge S ρ
+      (hrBasedRepresentation_isSufficientlyLarge H base) hpHol hq e hend
+  let R := (mcgWPIsometryHom g).comp ρ
+  let r := growthDeckRepresentation hp e R
+  let ρbar := (mcgCompletionAction g).comp ρ
+  let rbar := growthDeckRepresentation hp e ρbar
+  have hr (δ : H) : r δ = R (α.symm δ) := rfl
+  have hrbar (δ : H) : rbar δ = ρbar (α.symm δ) := rfl
+  let w : MulActionHom (⇑r) X (TeichmullerSpace g) :=
+    { toFun := v
+      map_smul' := fun δ y ↦ by
+        change v (δ • y) = r δ (v y)
+        rw [hr]
+        calc
+          v (δ • y) = v ((α.symm δ) • y) := by
+            change v (δ • y) = v (α (α.symm δ) • y)
+            rw [α.apply_symm_apply]
+          _ = R (α.symm δ) (v y) := v.map_smul' (α.symm δ) y }
+  have hwEq : IsRhoEquivariant rbar (fun y ↦ Completion.coe' (w y)) := by
+    intro δ y
+    rw [hrbar]
+    change Completion.coe' (v (δ • y)) = ρbar (α.symm δ) (Completion.coe' (v y))
+    simpa only [Function.comp_apply, show ∀ y : X, (α.symm δ : G) • y = δ • y from
+      fun y ↦ congrArg (· • y) (α.apply_symm_apply δ)] using hvEq (α.symm δ) y
+  have hwGrowth : IsRhoEquivariant.HasLogarithmicEnergyGrowth hp e ρbar S
+      (hrSemisimpleMonodromy H base S) hwEq := by
+    intro f hf he L
+    have hπ : Function.Injective quotientMap := by
+      intro y z
+      refine Quotient.inductionOn₂ y z (fun y z hyz ↦ ?_)
+      exact Quotient.sound (MulAction.orbitRel_apply.mpr (hq.apply_eq_iff_mem_orbit.mp hyz))
+    have hπQ : IsQuotientMap quotientMap :=
+      IsQuotientMap.of_comp isQuotientMap_quotient_mk'.continuous quotientMap.continuous
+        hq.toIsQuotientMap
+    let iso : GrowthQuotient G X ≃ₜ M :=
+      (Equiv.ofBijective quotientMap ⟨hπ, hπQ.surjective⟩).toHomeomorphOfContinuousOpen
+        quotientMap.continuous
+        (IsOpenMap.of_comp isQuotientMap_quotient_mk'.continuous Quotient.mk_surjective
+          hq.isOpenQuotientMap.isOpenMap)
+    let f' := iso.symm.toContinuousMap.comp f
+    have hf' : ⇑quotientMap ∘ ⇑f' = ⇑f := funext fun z ↦ iso.apply_symm_apply (f z)
+    let L' : PuncturedDiskLift f' :=
+      { toContinuousMap := L.toContinuousMap
+        projects := by
+          funext z
+          apply hπ
+          exact (congrFun L.projects z).trans (congrFun hf' _).symm }
+    let hq' := curveOrbitQuotientCover hq
+    let δ := localMonodromy hp zero_lt_one f L.baseLift
+    let γ := localMonodromy hq' zero_lt_one f' L'.baseLift
+    have hγ : γ = α.symm δ := by
+      apply (localMonodromy_eq_iff_shift hq' zero_lt_one f' L'.baseLift
+        L'.toContinuousMap L'.projects rfl _).mpr
+      intro z
+      change L.toContinuousMap (localMonodromyShift z) = α (α.symm δ) • L.toContinuousMap z
+      rw [α.apply_symm_apply]
+      exact (localMonodromy_eq_iff_shift hp zero_lt_one f L.baseLift
+        L.toContinuousMap L.projects rfl δ).mp rfl z
+    apply (propositionHol_diskGrowth_congr ((hrbar δ).trans (congrArg ρbar hγ.symm))
+      (L.pullbackSection hp rbar hwEq) (L'.pullbackSection hq' ρbar hvEq) rfl).mpr
+    exact hvGrowth f' (hf' ▸ hf) (hf' ▸ he) L'
+  have hUnique := existsUnique_wp_equivariant_pluriharmonic_map hp S b e ρ
+    (hrBasedRepresentation_isSufficientlyLarge H base)
+  have hchoice : (hrChosenLift H S base : X → TeichmullerSpace g) = w := by
+    exact congrArg (fun u : MulActionHom (⇑r) X (TeichmullerSpace g) ↦ ⇑u)
+      (hUnique.unique hUnique.exists.choose_spec ⟨hvPluri, hwGrowth⟩)
+  rw [(hrPluriharmonicDescent H S base).lift_eq_chosen, hchoice]
+  exact hv
+
+end
+
+section
+open Bundle
+open scoped ContDiff TauCeti.ComplexManifold
+
+theorem propositionHol_orthonormalBasis {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] (core : InnerProductSpace.Core ℂ E) {n : ℕ}
+    (hdim : Module.finrank ℂ E = n) :
+    ∃ basis : Module.Basis (Fin n) ℂ E,
+      ∀ i j, core.inner (basis i) (basis j) = if i = j then 1 else 0 := by
+  letI : Module ℂ E := inferInstance
+  let preCore : PreInnerProductSpace.Core ℂ E := inferInstance
+  letI := core.toNormedAddCommGroup
+  letI := InnerProductSpace.ofCore preCore
+  let basis := (stdOrthonormalBasis ℂ E).reindex (finCongr hdim)
+  exact ⟨basis.toBasis, basis.inner_eq_ite⟩
+
+theorem propositionHol_exists_kahler_coordinates {E M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ, E) ⊤ M] (form : SmoothTwoForm 𝓘(ℝ, E) M)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M))
+    (point : M) {n : ℕ} (hdim : Module.finrank ℂ E = n) :
+    ∃ coord : E ≃L[ℂ] (Fin n → ℂ), ∀ i j : Fin n,
+      let vec := fun idx : Fin n ↦ coord.symm (Pi.single idx 1)
+      form.eval₂ point (vec i) (vec j) = 0 ∧
+        form.eval₂ point (vec i) (Complex.I • vec j) = if i = j then 1 else 0 := by
+  let B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ := SmoothForm.bilinFormAt form point
+  have hB (left right : E) : B left right = form.eval₂ point left right :=
+    SmoothForm.bilinFormAt_apply form point left right
+  have hskew (left right : E) : B left right = -B right left := by
+    rw [hB, hB]
+    exact SmoothBundleForm.eval₂_swap form point left right
+  have hinv (left right : E) : B (Complex.I • left) (Complex.I • right) = B left right := by
+    rw [hB, hB]
+    exact hform.compatible.invariant point left right
+  have hpos (vec : E) (hvec : vec ≠ 0) : 0 < B vec (Complex.I • vec) := by
+    rw [hB]
+    exact hform.compatible.tames point vec hvec
+  have hcross (left right : E) : B (Complex.I • left) right = -B left (Complex.I • right) := by
+    have he := hinv left (Complex.I • right)
+    rw [smul_smul, Complex.I_mul_I, neg_one_smul, map_neg] at he
+    linarith
+  have hscale (scalar : ℂ) (left right : E) :
+      B (scalar • left) right =
+        scalar.re * B left right + scalar.im * B (Complex.I • left) right := by
+    rw [← Complex.re_smul_add_im_smul scalar left, map_add, map_smul, map_smul]
+    rfl
+  let innerForm (left right : E) : ℂ := ⟨B left (Complex.I • right), B left right⟩
+  let core : InnerProductSpace.Core ℂ E :=
+    { inner := innerForm
+      conj_inner_symm := fun left right ↦ by
+        change (starRingEnd ℂ) (innerForm right left) = innerForm left right
+        apply Complex.ext
+        · change B right (Complex.I • left) = B left (Complex.I • right)
+          rw [hskew right (Complex.I • left), hcross, neg_neg]
+        · change -B right left = B left right
+          exact (hskew left right).symm
+      re_inner_nonneg := fun vec ↦ by
+        change 0 ≤ B vec (Complex.I • vec)
+        by_cases he : vec = 0
+        · simp [he]
+        · exact (hpos vec he).le
+      add_left := fun left right arg ↦ by
+        apply Complex.ext <;> simp [innerForm, map_add, LinearMap.add_apply]
+      smul_left := fun left right scalar ↦ by
+        change innerForm (scalar • left) right = (starRingEnd ℂ) scalar * innerForm left right
+        apply Complex.ext
+        · change B (scalar • left) (Complex.I • right) =
+            scalar.re * B left (Complex.I • right) - (-scalar.im) * B left right
+          rw [hscale, hinv]
+          ring
+        · change B (scalar • left) right =
+            scalar.re * B left right + (-scalar.im) * B left (Complex.I • right)
+          rw [hscale, hcross]
+          ring
+      definite := fun vec he ↦ by
+        by_contra hne
+        exact (hpos vec hne).ne' (congrArg Complex.re he) }
+  obtain ⟨basis, hbasis⟩ := propositionHol_orthonormalBasis core hdim
+  let coord := basis.equivFun.toContinuousLinearEquiv
+  have hvec (idx : Fin n) : coord.symm (Pi.single idx 1) = basis idx := by
+    apply coord.injective
+    rw [coord.apply_symm_apply]
+    funext j
+    change (Pi.single idx 1 : Fin n → ℂ) j = basis.equivFun (basis idx) j
+    rw [Module.Basis.equivFun_self]
+    simp [Pi.single, Function.update_apply, eq_comm]
+  refine ⟨coord, fun i j ↦ ?_⟩
+  dsimp only
+  rw [hvec, hvec]
+  have hij := hbasis i j
+  change innerForm (basis i) (basis j) = _ at hij
+  rw [← hB, ← hB]
+  constructor
+  · simpa only [innerForm, apply_ite, Complex.one_im,
+      Complex.zero_im, ite_self] using congrArg Complex.im hij
+  · simpa only [innerForm, apply_ite, Complex.one_re,
+      Complex.zero_re] using congrArg Complex.re hij
+
+theorem propositionHol_mfderiv_smul {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N] [ChartedSpace F N]
+    {f : M → N} {point : M} (hf : MDifferentiableAt 𝓘(ℂ, E) 𝓘(ℂ, F) f point)
+    (scalar : ℂ) (vec : E) :
+    let derivative : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point
+    derivative (scalar • vec) = scalar • derivative vec := by
+  let realDerivative : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point
+  let complexDerivative : E →L[ℂ] F := mfderiv 𝓘(ℂ, E) 𝓘(ℂ, F) f point
+  change realDerivative (scalar • vec) = scalar • realDerivative vec
+  have h : realDerivative = complexDerivative.restrictScalars ℝ := by
+    ext arg
+    exact DFunLike.congr_fun (hf.mfderiv_restrictScalars ℝ) arg
+  rw [h]
+  exact map_smul complexDerivative scalar vec
+
+theorem propositionHol_kahler_pullback {E M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℂ, E) ⊤ N]
+    {p : M → N} (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p)
+    (form : SmoothTwoForm 𝓘(ℝ, E) N)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E N)) :
+    SmoothTwoForm.IsKahler (I := 𝓘(ℝ, E)) (M := M)
+      (SmoothForm.mpullback p ((hp.restrictScalars ℝ).contMDiff.of_le le_top) form)
+      (SmoothAlmostComplexStructure.ofComplexManifold E M) := by
+  apply SmoothTwoForm.isKahler_ofComplexManifold_iff.mpr
+  refine ⟨hform.isClosed.mpullback _ _, ⟨?_, ?_⟩⟩
+  · intro point left right
+    let leftVec : E := left
+    let rightVec : E := right
+    let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p point
+    have hD (vec : E) : D (Complex.I • vec) = Complex.I • D vec :=
+      propositionHol_mfderiv_smul ((hp point).mdifferentiableAt (by simp)) _ _
+    rw [SmoothForm.eval₂_mpullback, SmoothForm.eval₂_mpullback]
+    change form.eval₂ (p point) (D (Complex.I • leftVec)) (D (Complex.I • rightVec)) =
+      form.eval₂ (p point) (D leftVec) (D rightVec)
+    rw [hD, hD]
+    exact hform.compatible.invariant (p point) (D leftVec) (D rightVec)
+  · intro point vec hvec
+    let modelVec : E := vec
+    let D : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p point
+    let equiv : E ≃L[ℝ] E := ((hp.restrictScalars ℝ) point).mfderivToContinuousLinearEquiv (by simp)
+    have hdvec : D modelVec ≠ 0 := fun he ↦
+      hvec (equiv.injective (he.trans equiv.map_zero.symm))
+    have hD : D (Complex.I • modelVec) = Complex.I • D modelVec :=
+      propositionHol_mfderiv_smul ((hp point).mdifferentiableAt (by simp)) _ _
+    rw [SmoothForm.eval₂_mpullback]
+    change 0 < form.eval₂ (p point) (D modelVec) (D (Complex.I • modelVec))
+    rw [hD]
+    exact hform.compatible.tames (p point) (D modelVec) hdvec
+
+theorem propositionHol_isOpen_nonzero_part {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f) (bar : Bool) :
+    IsOpen {point | siuDifferentialPart (E := E) (F := F) bar
+      (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point) ≠ 0} := by
+  rw [isOpen_iff_mem_nhds]
+  intro point hpoint
+  let L (q : M) : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f q
+  let coord := inTangentCoordinates 𝓘(ℝ, E) 𝓘(ℝ, F) id f L point
+  let scalar := if bar then Complex.I else -Complex.I
+  obtain ⟨vec, hvec⟩ : ∃ vec, siuDifferentialPart bar (L point) vec ≠ 0 := by
+    by_contra! hall
+    exact hpoint (funext hall)
+  have hc : ContinuousAt coord point :=
+    ((hf point).mfderiv_const (m := 0) (by simp)).continuousAt
+  have hcont : ContinuousAt
+      (fun q ↦ coord q vec + scalar • coord q (Complex.I • vec)) point :=
+    (hc.clm_apply continuousAt_const).add (continuousAt_const.smul (hc.clm_apply continuousAt_const))
+  have hne : coord point vec + scalar • coord point (Complex.I • vec) ≠ 0 := by
+    rw [show coord point = L point from
+      TauCeti.Manifold.inTangentCoordinates_eq_self_of_eq id f L rfl rfl]
+    intro hzero
+    apply hvec
+    change (2⁻¹ : ℂ) • (L point vec + scalar • L point (Complex.I • vec)) = 0
+    rw [hzero, smul_zero]
+  have hSource := (chartAt E point).open_source.mem_nhds (mem_chart_source E point)
+  have hTarget := hf.continuous.continuousAt.preimage_mem_nhds
+    ((chartAt F (f point)).open_source.mem_nhds (mem_chart_source F (f point)))
+  filter_upwards [hcont.eventually_ne hne, hSource, hTarget] with q hq hsrc htgt
+  intro hzero
+  apply hq
+  have htgt' : f q ∈ (chartAt F (f point)).source := htgt
+  let A := tangentCoordChange 𝓘(ℝ, E) point q q
+  let B := tangentCoordChange 𝓘(ℝ, F) (f q) (f point) (f q)
+  have hCoord : coord q = B ∘L L q ∘L A := inTangentCoordinates_eq id f L hsrc htgt'
+  have hA : A (Complex.I • vec) = Complex.I • A vec :=
+    tangentCoordChange_smul ℝ (𝕜' := ℂ) ⟨hsrc, mem_chart_source E q⟩ _ _
+  have hB (arg : F) : B (scalar • arg) = scalar • B arg :=
+    tangentCoordChange_smul ℝ (𝕜' := ℂ) ⟨mem_chart_source F (f q), htgt'⟩ _ _
+  have hpart : L q (A vec) + scalar • L q (Complex.I • A vec) = 0 := by
+    have he := congrFun hzero (A vec)
+    change (2⁻¹ : ℂ) • (L q (A vec) + scalar • L q (Complex.I • A vec)) = 0 at he
+    exact (smul_eq_zero.mp he).resolve_left (by norm_num)
+  simp only [hCoord, ContinuousLinearMap.comp_apply, hA, ← hB, ← map_add, hpart, map_zero]
+
+theorem propositionHol_siu_conclusion {E F M N : Type*} {m : ℕ}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [ConnectedSpace M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    [RiemannianBundle (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ, F) 1 F (fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)]
+    (form : SmoothTwoForm 𝓘(ℝ, E) M)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M))
+    (targetForm : SmoothTwoForm 𝓘(ℝ, F) N)
+    (htarget : IsSiuKahlerMetric (RiemannianBundle.g (E := fun y : N ↦ TangentSpace 𝓘(ℝ, F) y))
+      targetForm)
+    (basis : F ≃L[ℂ] (Fin m → ℂ))
+    (hneg : ∀ y, IsSiuStronglyNegativeAt
+      (RiemannianBundle.g (E := fun y : N ↦ TangentSpace 𝓘(ℝ, F) y)) basis y)
+    {f : M → N} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ f)
+    (hpluri : IsKahlerPluriharmonicMap (E := E) (F := F) f)
+    (hrank : ∃ point, 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f point) :
+    MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) f ∨ Complex.IsAntiholomorphic E M F N f := by
+  obtain ⟨point, hpt⟩ := hrank
+  have hdimR := hpt.trans (mfderivRank_le_finrank_source (f := f) (x := point)
+    (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, F)))
+  have hdim := Module.finrank_mul_finrank ℝ ℂ E
+  rw [Complex.finrank_real_complex] at hdim
+  obtain ⟨dim, hdimE⟩ : ∃ dim, Module.finrank ℂ E = dim + 2 :=
+    ⟨Module.finrank ℂ E - 2, by omega⟩
+  let L (q : M) : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f q
+  let U := {q | 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f q}
+  have hU : IsOpen U := isOpen_setOf_le_mfderivRank hf (by simp) 3
+  have hpointwise (q : M) (hq : q ∈ U) :
+      siuDifferentialPart false (L q) = 0 ∨ siuDifferentialPart true (L q) = 0 := by
+    obtain ⟨coord, hcoord⟩ := propositionHol_exists_kahler_coordinates form hform q hdimE
+    exact siu_partial_or_partialBar_eq_zero_of_density_eq_zero form hform _ targetForm htarget
+      f hf coord basis q hcoord (hneg (f q))
+      (siu_curvatureDensity_eq_zero_of_pluriharmonic form hform targetForm htarget
+        f hf hpluri coord basis q) hq
+  have hmetric : KahlerFormInducesMetric targetForm := by
+    intro y left right
+    exact htarget.2 y left right
+  by_cases hnonzero : siuDifferentialPart false (L point) ≠ 0
+  · let V := U ∩ {q | siuDifferentialPart false (L q) ≠ 0}
+    have hV : IsOpen V := hU.inter (propositionHol_isOpen_nonzero_part hf false)
+    left
+    refine (pluriharmonic_partialBar_unique_continuation targetForm htarget.1 hmetric
+      hpluri hV ⟨point, hpt, hnonzero⟩ ?_).2
+    intro q hq vec
+    exact congrFun ((hpointwise q hq.1).resolve_left hq.2) vec
+  · have hother : siuDifferentialPart true (L point) ≠ 0 := by
+      push_neg at hnonzero
+      intro hfalse
+      have hL : L point = 0 := by
+        ext vec
+        have hpos := congrFun hnonzero vec
+        have hneg := congrFun hfalse vec
+        change (2⁻¹ : ℂ) • (L point vec + (-Complex.I) • L point (Complex.I • vec)) = 0 at hpos
+        change (2⁻¹ : ℂ) • (L point vec + Complex.I • L point (Complex.I • vec)) = 0 at hneg
+        have hadd := congrArg₂ (· + ·) hpos hneg
+        rw [← smul_add] at hadd
+        have hsum := (smul_eq_zero.mp (hadd.trans (add_zero _))).resolve_left (by norm_num)
+        rw [neg_smul] at hsum
+        have hdouble : L point vec + L point vec = 0 := by
+          convert hsum using 1 <;> abel
+        rwa [← two_smul ℂ, smul_eq_zero, or_iff_right (by norm_num : (2 : ℂ) ≠ 0)] at hdouble
+      have hzero : mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) f point = 0 := by
+        simp [mfderivRank_def, show mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f point = 0 from hL]
+      omega
+    let V := U ∩ {q | siuDifferentialPart true (L q) ≠ 0}
+    have hV : IsOpen V := hU.inter (propositionHol_isOpen_nonzero_part hf true)
+    right
+    refine (pluriharmonic_partial_unique_continuation targetForm htarget.1 hmetric
+      hpluri hV ⟨point, hpt, hother⟩ ?_).2
+    intro q hq vec
+    let modelVec : E := vec
+    have he := congrFun ((hpointwise q hq.1).resolve_right hq.2) modelVec
+    change (2⁻¹ : ℂ) • (L q modelVec + (-Complex.I) • L q (Complex.I • modelVec)) = 0 at he
+    change (2⁻¹ : ℂ) • (L q modelVec - Complex.I • L q (Complex.I • modelVec)) = 0
+    simpa only [neg_smul, sub_eq_add_neg] using he
+
+theorem propositionHol_descend_antiholomorphic {E F M M' N N' : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace M'] [ChartedSpace E M']
+    [TopologicalSpace N] [ChartedSpace F N] [TopologicalSpace N'] [ChartedSpace F N']
+    {p : M → M'} {q : N → N'} {f : M → N} {u : M' → N'}
+    (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p) (hsurj : Function.Surjective p)
+    (hq : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q)
+    (hu : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, F) u) (hf : Complex.IsAntiholomorphic E M F N f)
+    (hcomm : u ∘ p = q ∘ f) : Complex.IsAntiholomorphic E M' F N' u := by
+  intro point
+  obtain ⟨lift, rfl⟩ := hsurj point
+  have hpC := (hp lift).mdifferentiableAt (by simp)
+  have hpR := hpC.restrictScalars ℝ
+  let Dp : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) p lift
+  let Dq : F →L[ℝ] F := mfderiv 𝓘(ℝ, F) 𝓘(ℝ, F) q (f lift)
+  let Df : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) f lift
+  let Du : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) u (p lift)
+  have hD : Function.Surjective Dp :=
+    ((hp.restrictScalars ℝ).mfderivToContinuousLinearEquiv (by simp) lift).surjective
+  have hchain (arg : E) : Du (Dp arg) = Dq (Df arg) := by
+    let deriv (fn : M → N') : E →L[ℝ] F := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, F) fn lift
+    calc
+      Du (Dp arg) = deriv (u ∘ p) arg :=
+        (DFunLike.congr_fun (mfderiv_comp lift (hu (p lift)) hpR) arg).symm
+      _ = deriv (q ∘ f) arg := congrArg (fun fn ↦ deriv fn arg) hcomm
+      _ = Dq (Df arg) :=
+        DFunLike.congr_fun (mfderiv_comp lift ((hq (f lift)).restrictScalars ℝ) (hf lift).1) arg
+  refine ⟨hu (p lift), fun vec ↦ ?_⟩
+  obtain ⟨arg, rfl⟩ := hD vec
+  change Du (Complex.I • Dp arg) = -(Complex.I • Du (Dp arg))
+  have hanti : Df (Complex.I • arg) = -(Complex.I • Df arg) := (hf lift).2 arg
+  have hDp : Dp (Complex.I • arg) = Complex.I • Dp arg := propositionHol_mfderiv_smul hpC _ _
+  have hDq (vec : F) : Dq (Complex.I • vec) = Complex.I • Dq vec :=
+    propositionHol_mfderiv_smul (hq (f lift)) _ _
+  rw [← hDp, hchain, hanti, map_neg, hDq, ← hchain]
+
+end
+
+open scoped ContDiff TauCeti.ComplexManifold
+
 /-- The standing pluriharmonic descent is a homotopy equivalence and is either
 holomorphic or conjugate holomorphic, with the same type for its lift. -/
 theorem hrPluriharmonicDescent_holomorphic_or_antiholomorphic {g : ℕ} [Fact (2 ≤ g)]
@@ -61458,7 +62475,59 @@ theorem hrPluriharmonicDescent_holomorphic_or_antiholomorphic {g : ℕ} [Fact (2
       (Complex.IsAntiholomorphic E (GrowthQuotient H X) (TeichmullerComplexModel g)
           (hrTeichQuotient H) (⇑u.map) ∧
         Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g) u.lift)) := by
-  sorry
+  dsimp only
+  refine ⟨hrPluriharmonicDescent_exists_homotopyEquiv H S x, ?_⟩
+  let u := hrPluriharmonicDescent H S x
+  let F := TeichmullerComplexModel g
+  let p := growthProjection H X
+  let q := hrTeichProjection H
+  have hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p := isLocalDiffeomorph_quotientMk
+  have hq : IsLocalDiffeomorph 𝓘(ℂ, F) 𝓘(ℂ, F) ⊤ q := hrTeichProjection_localBiholomorphism H
+  have hps : Function.Surjective p := Quotient.mk_surjective
+  have hcomm : ⇑u.map ∘ p = q ∘ u.lift := hrPluriharmonicDescent_commutes H S x
+  have hpR := hp.restrictScalars ℝ
+  have hqR := hq.restrictScalars ℝ
+  have hsmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ u.lift := propositionHol_smooth_lift H S x
+  have hmapSmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ (⇑u.map) := by
+    apply (hpR.contMDiff_comp_iff hps le_top).mp
+    rw [hcomm]
+    exact (hqR.contMDiff.of_le le_top).comp hsmooth
+  obtain ⟨point, hpt⟩ := hrPluriharmonicDescent_exists_high_real_rank H S x
+  obtain ⟨lift, rfl⟩ := hps point
+  have hrank_eq : mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) (⇑u.map) (p lift) =
+      mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) u.lift lift := by
+    rw [← mfderivRank_comp_of_surjective (hmapSmooth.mdifferentiable (by simp) (p lift))
+      ((hpR lift).mdifferentiableAt (by simp))
+      (hpR.mfderivToContinuousLinearEquiv (by simp) lift).surjective, hcomm]
+    exact mfderivRank_comp_of_injective ((hqR (u.lift lift)).mdifferentiableAt (by simp))
+      (hsmooth.mdifferentiable (by simp) lift)
+      (hqR.mfderivToContinuousLinearEquiv (by simp) (u.lift lift)).injective
+  have hrank : 3 ≤ mfderivRank 𝓘(ℝ, E) 𝓘(ℝ, F) u.lift lift := by
+    rw [← hrank_eq]
+    exact (show 3 ≤ 4 * g - 5 from by have := Fact.out (p := 2 ≤ g); omega).trans hpt
+  obtain ⟨_, _, _, _, _, _, _, form, _, _, hform⟩ := S.exists_kahler_form
+  let formLift : SmoothTwoForm 𝓘(ℝ, E) X := SmoothForm.mpullback p (hpR.contMDiff.of_le le_top) form
+  have hformLift : formLift.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E X) :=
+    propositionHol_kahler_pullback hp form hform
+  letI := hrTeichComplex (g := g)
+  letI := hrTeichMetricOne (g := g)
+  obtain ⟨targetForm, htargetForm, htargetMetric⟩ := wp_isKahler g
+  have htarget : IsSiuKahlerMetric (Bundle.RiemannianBundle.g
+      (E := fun y : TeichmullerSpace g ↦ TangentSpace 𝓘(ℝ, F) y)) targetForm :=
+    ⟨htargetForm, htargetMetric⟩
+  have hqHol : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q := hq.contMDiff.mdifferentiable (by simp)
+  rcases propositionHol_siu_conclusion (f := u.lift) formLift hformLift targetForm htarget
+      (EuclideanSpace.equiv (Fin (3 * g - 3)) ℂ) (wp_siuStronglyNegative g) hsmooth
+      (hrPluriharmonicDescent_lift_pluriharmonic H S x) ⟨lift, hrank⟩ with hhol | hanti
+  · refine Or.inl ⟨?_, hhol⟩
+    have hcomp : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) (⇑u.map ∘ p) := by
+      rw [hcomm]
+      exact hqHol.comp hhol
+    intro point
+    obtain ⟨lift, rfl⟩ := hps point
+    exact ((hp lift).mdifferentiableAt_comp_iff (by simp)).mp (hcomp lift)
+  · exact Or.inr ⟨propositionHol_descend_antiholomorphic hp hps hqHol
+      (hmapSmooth.mdifferentiable (by simp)) hanti hcomm, hanti⟩
 end
 
 /-! NODE
@@ -61826,6 +62895,118 @@ noncomputable section
 open Manifold TauCeti WeilPetersson Topology
 open scoped Manifold
 
+section
+variable {E' Yt Y : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E']
+  [TopologicalSpace Yt] [ChartedSpace E' Yt] [TopologicalSpace Y] [ChartedSpace E' Y]
+
+/-- Holomorphic discs lift through a covering that is a local biholomorphism. -/
+theorem properDescent_disc_lift {q : Yt → Y} (hq : IsCoveringMap q)
+    (hqHol : IsLocalDiffeomorph 𝓘(ℂ, E') 𝓘(ℂ, E') ⊤ q)
+    {Φ : ℂ → Y} (hΦ : Φ ∈ Complex.holomorphicDiscs E' Y) {a : ℂ}
+    (ha : a ∈ Metric.ball (0 : ℂ) 1) {y₀ : Yt} (hy₀ : q y₀ = Φ a) :
+    ∃ Ψ ∈ Complex.holomorphicDiscs E' Yt, Ψ a = y₀ ∧
+      ∀ z ∈ Metric.ball (0 : ℂ) 1, q (Ψ z) = Φ z := by
+  classical
+  have : ContractibleSpace (Metric.ball (0 : ℂ) 1) :=
+    (convex_ball (0 : ℂ) 1).contractibleSpace ⟨0, Metric.mem_ball_self one_pos⟩
+  have : LocallyPathConnectedSpace (Metric.ball (0 : ℂ) 1) :=
+    Metric.isOpen_ball.locallyPathConnectedSpace
+  have hc : ContinuousOn Φ (Metric.ball (0 : ℂ) 1) :=
+    Complex.continuousOn_of_mem_holomorphicDiscs hΦ
+  obtain ⟨F, ⟨hF0, hF⟩, -⟩ := hq.existsUnique_continuousMap_lifts
+    (⟨fun z : Metric.ball (0 : ℂ) 1 => Φ z, hc.domRestrict⟩ : C(Metric.ball (0 : ℂ) 1, Y))
+    ⟨a, ha⟩ y₀ hy₀
+  let Ψ : ℂ → Yt := fun z => if hz : z ∈ Metric.ball (0 : ℂ) 1 then F ⟨z, hz⟩ else y₀
+  have hΨ : ∀ (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1), Ψ z = F ⟨z, hz⟩ :=
+    fun z hz => dite_eq_left hz
+  have hqΨ : ∀ z ∈ Metric.ball (0 : ℂ) 1, q (Ψ z) = Φ z := by
+    intro z hz
+    rw [hΨ z hz]
+    exact congrFun hF ⟨z, hz⟩
+  have hΨc : ContinuousOn Ψ (Metric.ball (0 : ℂ) 1) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have hres : (Metric.ball (0 : ℂ) 1).domRestrict Ψ = F := by
+      ext z
+      exact hΨ z z.2
+    rw [hres]
+    exact F.continuous
+  refine ⟨Ψ, ?_, by rw [hΨ a ha, hF0], hqΨ⟩
+  intro z hz
+  refine MDifferentiableAt.mdifferentiableWithinAt ?_
+  have hzn : Metric.ball (0 : ℂ) 1 ∈ 𝓝 z := Metric.isOpen_ball.mem_nhds hz
+  obtain ⟨e, he, heq⟩ := hqHol (Ψ z)
+  have hsrc : ∀ᶠ w in 𝓝 z, Ψ w ∈ e.source :=
+    (hΨc.continuousAt hzn).preimage_mem_nhds (e.open_source.mem_nhds he)
+  have htgt : Φ z ∈ e.target := by
+    rw [← hqΨ z hz, heq he]
+    exact e.map_source he
+  have hsymm : MDifferentiableAt 𝓘(ℂ, E') 𝓘(ℂ, E') e.symm (Φ z) :=
+    ((e.contMDiffOn_invFun.mdifferentiableOn (by simp)) (Φ z) htgt).mdifferentiableAt
+      (e.open_target.mem_nhds htgt)
+  have hcomp : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, E') (e.symm ∘ Φ) z :=
+    hsymm.comp z (hΦ.mdifferentiableAt hzn)
+  refine hcomp.congr_of_eventuallyEq ?_
+  filter_upwards [hsrc, hzn] with w hw hwb
+  have h1 : Φ w = e (Ψ w) := by rw [← hqΨ w hwb, heq hw]
+  show Ψ w = e.symm (Φ w)
+  rw [h1]
+  exact (e.left_inv hw).symm
+
+/-- Finite chains of holomorphic discs lift through the covering without changing length. -/
+theorem properDescent_chain_lift {q : Yt → Y} (hq : IsCoveringMap q)
+    (hqHol : IsLocalDiffeomorph 𝓘(ℂ, E') 𝓘(ℂ, E') ⊤ q) (n : ℕ) :
+    ∀ (p : Fin (n + 1) → Y) (φ : Fin n → ℂ → Y) (a b : Fin n → ℂ),
+      (∀ j : Fin n, φ j ∈ Complex.holomorphicDiscs E' Y ∧ a j ∈ Metric.ball (0 : ℂ) 1 ∧
+        b j ∈ Metric.ball (0 : ℂ) 1 ∧ φ j (a j) = p j.castSucc ∧ φ j (b j) = p j.succ) →
+      ∀ x : Yt, q x = p 0 → ∃ y : Yt, q y = p (Fin.last n) ∧
+        Complex.kobayashiManifoldDist E' Yt x y ≤
+          ∑ j : Fin n, ENNReal.ofReal (TauCeti.hyperbolicDist (a j) (b j)) := by
+  induction n with
+  | zero =>
+    intro p φ a b _ x hx
+    exact ⟨x, hx, by simp⟩
+  | succ n ih =>
+    intro p φ a b hchain x hx
+    obtain ⟨hφ, ha, hb, hpa, hpb⟩ := hchain 0
+    obtain ⟨Ψ, hΨ, hΨa, hqΨ⟩ := properDescent_disc_lift hq hqHol hφ ha
+      (y₀ := x) (by rw [hx, hpa]; rfl)
+    obtain ⟨y, hy, hle⟩ := ih (fun j => p j.succ) (fun j => φ j.succ) (fun j => a j.succ)
+      (fun j => b j.succ) (fun j => hchain j.succ) (Ψ (b 0)) (by rw [hqΨ _ hb, hpb])
+    refine ⟨y, hy, ?_⟩
+    rw [Fin.sum_univ_succ]
+    refine (Complex.kobayashiManifoldDist_triangle x (Ψ (b 0)) y).trans (add_le_add ?_ hle)
+    have := Complex.kobayashiDist_le_hyperbolicDist hΨ ha hb
+    rwa [hΨa] at this
+
+/-- The Kobayashi distance downstairs is approximated by distances to the fibre upstairs. -/
+theorem properDescent_exists_fiber_dist_lt {q : Yt → Y} (hq : IsCoveringMap q)
+    (hqHol : IsLocalDiffeomorph 𝓘(ℂ, E') 𝓘(ℂ, E') ⊤ q) (x : Yt) (y' : Y) {r : ENNReal}
+    (h : Complex.kobayashiManifoldDist E' Y (q x) y' < r) :
+    ∃ y : Yt, q y = y' ∧ Complex.kobayashiManifoldDist E' Yt x y < r := by
+  rw [Complex.kobayashiManifoldDist_def, Complex.kobayashiDist_def, sInf_lt_iff] at h
+  obtain ⟨_, ⟨n, p, φ, a, b, hp0, hpn, hchain, rfl⟩, hlt⟩ := h
+  obtain ⟨y, hy, hle⟩ := properDescent_chain_lift hq hqHol n p φ a b hchain x hp0.symm
+  exact ⟨y, hy.trans hpn, hle.trans_lt hlt⟩
+
+/-- Kobayashi hyperbolicity descends along a holomorphic covering onto a space with closed
+points: the Kobayashi distance upstairs induces the topology and fibres are closed. -/
+theorem properDescent_hyperbolic_of_covering [FiniteDimensional ℂ E'] [IsManifold 𝓘(ℂ, E') ⊤ Yt]
+    [T1Space Y] {q : Yt → Y} (hq : IsCoveringMap q) (hqs : Function.Surjective q)
+    (hqHol : IsLocalDiffeomorph 𝓘(ℂ, E') 𝓘(ℂ, E') ⊤ q)
+    (hYt : Complex.IsKobayashiHyperbolic E' Yt) : Complex.IsKobayashiHyperbolic E' Y := by
+  intro x' y' h
+  obtain ⟨x, rfl⟩ := hqs x'
+  have hcl : IsClosed (q ⁻¹' {y'}) := isClosed_singleton.preimage hq.continuous
+  have hx : x ∈ closure (q ⁻¹' {y'}) := by
+    rw [mem_closure_iff_nhds_basis (kobayashiManifoldDist_nhds_hasBasis E' Yt hYt x)]
+    intro r hr
+    obtain ⟨y, hy, hd⟩ := properDescent_exists_fiber_dist_lt hq hqHol x y' (h.trans_lt hr)
+    exact ⟨y, hy, hd⟩
+  rw [hcl.closure_eq] at hx
+  exact hx
+
+end
+
 /-- The standing holomorphic homotopy equivalence is proper. Properness uses the
 same topology in the antiholomorphic case, after conjugating the source.
 The configuration-space `liftDeckHom` API does not apply to this target;
@@ -61839,7 +63020,33 @@ theorem hrPluriharmonicDescent_isProperMap {g : ℕ} [Fact (2 ≤ g)]
     [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
     (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
     (C : QPCompactification S) (hMax : C.IsMaximal (hrBasedRepresentation H x)) :
-    IsProperMap (⇑(hrPluriharmonicDescent H S x).map) := by sorry
+    IsProperMap (⇑(hrPluriharmonicDescent H S x).map) := by
+  have hg : 2 ≤ g := Fact.out
+  have : IsManifold 𝓘(ℂ, TeichmullerComplexModel g) ⊤ (TeichmullerSpace g) := hrTeichComplex
+  have : SimplyConnectedSpace (TeichmullerSpace g) := hrTeichSimplyConnected
+  have : ProperlyDiscontinuousSMul H (TeichmullerSpace g) := hrTeichProper H
+  have : ContinuousConstSMul H (TeichmullerSpace g) := hrTeichContinuous H
+  have : IsCancelSMul H (TeichmullerSpace g) := hrTeichFree H
+  have : LocallyCompactSpace (TeichmullerSpace g) := hrTeichLocallyCompact
+  have : ContMDiffConstSMul 𝓘(ℂ, TeichmullerComplexModel g) ⊤ H (TeichmullerSpace g) :=
+    hrTeichComplexAction H
+  have : IsManifold 𝓘(ℂ, TeichmullerComplexModel g) ⊤ (hrTeichQuotient H) :=
+    hrTeichQuotientComplex H
+  -- Royden: Teichmüller space is Kobayashi hyperbolic; this descends to `M' = T / Γ'`.
+  have hT : Complex.IsKobayashiHyperbolic (TeichmullerComplexModel g) (TeichmullerSpace g) :=
+    teichmuller_isKobayashiHyperbolic g hg (teichmullerComplexStructure g hg)
+  have hY : Complex.IsKobayashiHyperbolic (TeichmullerComplexModel g) (hrTeichQuotient H) :=
+    properDescent_hyperbolic_of_covering (hrTeichCovering H).isCoveringMap
+      Quotient.mk_surjective (hrTeichProjection_localBiholomorphism H) hT
+  refine isProperMap_of_maximal_equivariant_lift (hrSourceCovering H) (hrTeichCovering H)
+    TauCeti.isLocalDiffeomorph_quotientMk (hrTeichProjection_localBiholomorphism H) C
+    (MonoidHom.id H) x ?_ hY (hrPluriharmonicDescent H S x).lift _ ?_ ?_ ?_
+  · -- `hrBasedRepresentation` is the deck identification followed by the inclusion `Γ' ≤ Γ`.
+    intro a δ h1
+    exact hMax a δ (congrArg H.subtype h1)
+  · exact (hrPluriharmonicDescent_holomorphic_or_antiholomorphic H S x).2.imp And.right And.right
+  · exact fun a y => hrPluriharmonicDescent_equivariant H S x a y
+  · exact (hrPluriharmonicDescent_commutes H S x).symm
 end
 
 /-! NODE
@@ -62053,6 +63260,211 @@ noncomputable section
 open Manifold TauCeti WeilPetersson Topology
 open scoped Manifold
 
+section FiberHomology
+
+open CategoryTheory
+
+/-- A map with constant value kills positive-degree real singular homology: it factors
+through a one-point space. -/
+theorem fiberConst_realSingularHomology_map_eq_zero {V N : Type} [TopologicalSpace V]
+    [TopologicalSpace N] (f : TopCat.of V ⟶ TopCat.of N) (y : N) (hf : ∀ v : V, f v = y)
+    {n : ℕ} (hn : n ≠ 0) (c : (realSingularHomology n).obj (TopCat.of V)) :
+    (realSingularHomology n).map f c = 0 := by
+  let p : TopCat.of V ⟶ TopCat.of PUnit.{1} :=
+    TopCat.ofHom (ContinuousMap.const V PUnit.unit)
+  let s : TopCat.of PUnit.{1} ⟶ TopCat.of N := TopCat.ofHom (ContinuousMap.const PUnit y)
+  have hfac : f = p ≫ s := by
+    ext v
+    exact hf v
+  have hzero : Limits.IsZero ((realSingularHomology n).obj (TopCat.of PUnit.{1})) :=
+    AlgebraicTopology.isZero_singularHomologyFunctor_of_totallyDisconnectedSpace _ n _ _ hn
+  have hp : (realSingularHomology n).map p = 0 := hzero.eq_of_tgt _ _
+  rw [hfac, Functor.map_comp, hp, Limits.zero_comp]
+  rfl
+
+/-- Homotopy equivalences are injective on real singular homology. -/
+theorem fiberHomotopyEquiv_realSingularHomology_injective {M N : Type} [TopologicalSpace M]
+    [TopologicalSpace N] (e : ContinuousMap.HomotopyEquiv M N) (n : ℕ) :
+    Function.Injective ((realSingularHomology n).map (TopCat.ofHom e.toFun)) := by
+  have h : IsIso ((realSingularHomology n).map (TopCat.ofHom e.toFun)) := by
+    have hiso := (e.singularHomologyIso (ModuleCat.of ℝ ℝ) n).isIso_hom
+    rwa [e.singularHomologyIso_hom] at hiso
+  exact (ConcreteCategory.bijective_of_isIso
+    ((realSingularHomology n).map (TopCat.ofHom e.toFun))).1
+
+end FiberHomology
+
+section FiberComponents
+
+open PaperLib.Geometry.Complex.Analytic
+
+/-- A compact irreducible analytic set is one of its own irreducible components. -/
+theorem fiberIrreducible_mem_own_components {E M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold 𝓘(ℂ, E) ⊤ M] {n : ℕ} (e : E ≃L[ℂ] (Fin n → ℂ)) {C : Set M}
+    (hC : IsMComplexAnalyticSet E C) (hne : C.Nonempty) (hc : IsCompact C)
+    (hirr : ∀ A B : Set M, IsMComplexAnalyticSet E A → IsMComplexAnalyticSet E B →
+      C = A ∪ B → C = A ∨ C = B) :
+    C ∈ (analyticDimensionData e hC).comp := by
+  have hsUnion := sUnion_analyticComponents e hC
+  have hfin : (analyticDimensionData e hC).comp.Finite := by
+    have h := (analyticComponents_locallyFinite e hC).finite_nonempty_inter_compact hc
+    rw [← Set.finite_coe_iff]
+    refine Set.finite_univ_iff.mp (h.subset fun D _ => ?_)
+    obtain ⟨z, hz⟩ := (analyticComponent_analytic_nonempty e hC D.property).2
+    refine ⟨z, hz, ?_⟩
+    rw [← hsUnion]
+    exact ⟨D.val, D.property, hz⟩
+  have key : ∀ T : Set (Set M), T.Finite → T ⊆ (analyticDimensionData e hC).comp →
+      C = ⋃₀ T → C ∈ T := by
+    intro T hT
+    induction T, hT using Set.Finite.induction_on with
+    | empty =>
+      intro _ h
+      rw [Set.sUnion_empty] at h
+      exact absurd h hne.ne_empty
+    | @insert D T _ hT ih =>
+      intro hsub h
+      rw [Set.sUnion_insert] at h
+      have hD := (analyticComponent_analytic_nonempty e hC (hsub (Set.mem_insert D T))).1
+      have hU : IsMComplexAnalyticSet E (⋃₀ T) := by
+        rw [Set.sUnion_eq_biUnion]
+        exact IsMComplexAnalyticSet.biUnion hT fun B hB =>
+          (analyticComponent_analytic_nonempty e hC (hsub (Set.mem_insert_of_mem D hB))).1
+      rcases hirr D (⋃₀ T) hD hU h with h' | h'
+      · exact h' ▸ Set.mem_insert C T
+      · exact Set.mem_insert_of_mem D (ih (fun B hB => hsub (Set.mem_insert_of_mem D hB)) h')
+  exact key _ hfin subset_rfl hsUnion.symm
+
+/-- A proper holomorphic homotopy equivalence from a quasiprojective manifold has finite
+fibers: a positive-dimensional component of a fiber would have a nonzero fundamental class
+killed by the map. -/
+theorem fiberFinite_of_proper_holomorphic_homotopyEquiv {E F M N : Type}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+    [ConnectedSpace M]
+    [TopologicalSpace N] [T2Space N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    (S : SmoothQuasiProjectiveStructure E M) {f : M → N}
+    (hf : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) f) (hp : IsProperMap f)
+    (e : ContinuousMap.HomotopyEquiv M N) (he : ⇑e.toFun = f) (y : N) :
+    (f ⁻¹' ({y} : Set N)).Finite := by
+  let e₀ : E ≃L[ℂ] (Fin (Module.finrank ℂ E) → ℂ) :=
+    ContinuousLinearEquiv.ofFinrankEq (by simp)
+  have hdim : (analyticDimensionData e₀ (proper_holomorphic_fiber_isAnalytic hf y)).dim = 0 := by
+    by_contra hpos
+    obtain ⟨⟨C, hC⟩, hCpos⟩ := (proper_holomorphic_fiber_dim_pos_iff hp hf y e₀).mp
+      (Nat.pos_of_ne_zero hpos)
+    obtain ⟨hCsub, hCne, hCc, hCan, hCirr⟩ :=
+      (proper_holomorphic_fiber_components hp hf y e₀).2 C hC
+    have hown := fiberIrreducible_mem_own_components e₀ hCan hCne hCc hCirr
+    obtain ⟨-, -, -, -, -, -, -, form, -, -, hform⟩ := S.exists_kahler_form
+    obtain ⟨c, -, -, hcne⟩ := analytic_subvariety_fundamental_class form hform e₀ C hCan hCc
+      hown _ rfl hCpos
+    refine hcne (fiberHomotopyEquiv_realSingularHomology_injective e _ ?_)
+    rw [map_zero, ← CategoryTheory.ConcreteCategory.comp_apply,
+      ← CategoryTheory.Functor.map_comp]
+    refine fiberConst_realSingularHomology_map_eq_zero _ y (fun v => ?_) (by omega) c
+    change e.toFun v.val = y
+    rw [he]
+    exact hCsub v.property
+  rcases (f ⁻¹' ({y} : Set N)).eq_empty_or_nonempty with h | h
+  · rw [h]
+    exact Set.finite_empty
+  · have hdisc := proper_holomorphic_fiber_discrete_finite_of_dim_zero hp hf y h e₀ hdim
+    exact (hp.isCompact_preimage isCompact_singleton).finite ⟨hdisc⟩
+
+end FiberComponents
+
+section FiberLift
+
+/-- Finite fibers for a proper homotopy equivalence of a quotient whose lift is holomorphic. The
+only complex structure on the source is the one descended from `X`, so this applies verbatim to
+the conjugate structure. -/
+theorem fiberFinite_of_holomorphic_lift {G E F X Y N : Type} [Group G]
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction G X] [ProperlyDiscontinuousSMul G X] [ContinuousConstSMul G X]
+    [IsCancelSMul G X] [T2Space X] [LocallyCompactSpace X] [ConnectedSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ G X]
+    [TopologicalSpace Y] [ChartedSpace F Y]
+    [TopologicalSpace N] [T2Space N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient G X))
+    {q : Y → N} (hq : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, F) q)
+    {L : X → Y} (hL : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) L)
+    {u : GrowthQuotient G X → N} (hcomm : u ∘ growthProjection G X = q ∘ L)
+    (hp : IsProperMap u) (e : ContinuousMap.HomotopyEquiv (GrowthQuotient G X) N)
+    (he : ⇑e.toFun = u) (y : N) :
+    (u ⁻¹' ({y} : Set N)).Finite := by
+  have hu : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) u := by
+    intro m
+    obtain ⟨s, hs, hsec⟩ := maxproper_local_section (E := E)
+      (isLocalDiffeomorph_quotientMk (G := G) (M := X) (I := 𝓘(ℂ, E)) (n := ⊤))
+      Quotient.mk_surjective m
+    refine ((hq (L (s m))).comp m ((hL (s m)).comp m hs)).congr_of_eventuallyEq ?_
+    filter_upwards [hsec] with m' hm'
+    exact (congrArg u hm').symm.trans (congrFun hcomm (s m'))
+  exact fiberFinite_of_proper_holomorphic_homotopyEquiv S hu hp e he y
+
+end FiberLift
+
+section FiberAntiholomorphic
+
+attribute [local instance] hrTeichComplex hrTeichCompletionCAT hrTeichProper hrTeichContinuous
+  hrTeichFree hrTeichLocallyCompact hrTeichComplexAction hrTeichQuotientComplex
+
+/-- The antiholomorphic case, by passing to the conjugate complex structure on the source. -/
+theorem fiberFinite_of_antiholomorphic_lift {g : ℕ} [Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
+    (C : QPCompactification S)
+    (hanti : Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g)
+      (hrPluriharmonicDescent H S x).lift)
+    (hp : IsProperMap (⇑(hrPluriharmonicDescent H S x).map))
+    (e : ContinuousMap.HomotopyEquiv (GrowthQuotient H X) (hrTeichQuotient H))
+    (he : e.toFun = (hrPluriharmonicDescent H S x).map) (y : hrTeichQuotient H) :
+    Set.Finite ((⇑(hrPluriharmonicDescent H S x).map) ⁻¹' ({y} : Set (hrTeichQuotient H))) := by
+  obtain ⟨-, Sbar, -⟩ := conjugate_source_maximality_and_growth S C x
+    (hrCompletionRepresentation H x) (hrSemisimpleMonodromy H x S)
+  have hL := (mdifferentiable_conjugate_source_iff (E := E) (F := TeichmullerComplexModel g)
+    (hrPluriharmonicDescent H S x).lift).mpr hanti
+  have hq : MDifferentiable 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, TeichmullerComplexModel g)
+      (hrTeichProjection H) :=
+    (hrTeichProjection_localBiholomorphism H).contMDiff.mdifferentiable (by simp)
+  exact @fiberFinite_of_holomorphic_lift H E (TeichmullerComplexModel g) X (TeichmullerSpace g)
+    (hrTeichQuotient H) _ _ _ _ _ _ _ _ (conjugateComplexStructure E X).chartedSpace
+    (conjugateComplexStructure E X).isManifold _ _ _ _ _ _ _
+    (conjugate_deck_action (G := H) (E := E) (X := X)) _ _ _ _ _ _ Sbar _ hq _ hL _
+    (hrPluriharmonicDescent_commutes H S x) hp e (congrArg DFunLike.coe he) y
+
+end FiberAntiholomorphic
+
+attribute [local instance] hrTeichComplex hrTeichProper hrTeichContinuous hrTeichFree
+  hrTeichLocallyCompact hrTeichQuotientComplex in
+/-- The standing pluriharmonic descent has finite fibers, given properness and a homotopy
+equivalence. -/
+theorem fiberFinite_hrPluriharmonicDescent {g : ℕ} [Fact (2 ≤ g)]
+    (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
+    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
+    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
+    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
+    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
+    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
+    (C : QPCompactification S)
+    (hp : IsProperMap (⇑(hrPluriharmonicDescent H S x).map)) (y : hrTeichQuotient H) :
+    Set.Finite ((⇑(hrPluriharmonicDescent H S x).map) ⁻¹' ({y} : Set (hrTeichQuotient H))) := by
+  obtain ⟨⟨e, he⟩, ⟨hhol, -⟩ | ⟨-, hanti⟩⟩ :=
+    hrPluriharmonicDescent_holomorphic_or_antiholomorphic H S x
+  · exact fiberFinite_of_proper_holomorphic_homotopyEquiv S hhol hp e (congrArg DFunLike.coe he) y
+  · exact fiberFinite_of_antiholomorphic_lift H S x C hanti hp e he y
+
 /-- The standing pluriharmonic descent has finite fibers. -/
 theorem hrPluriharmonicDescent_finite_fibers {g : ℕ} [Fact (2 ≤ g)]
     (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [Subgroup.FiniteIndex H]
@@ -62065,7 +63477,8 @@ theorem hrPluriharmonicDescent_finite_fibers {g : ℕ} [Fact (2 ≤ g)]
     (C : QPCompactification S) (hMax : C.IsMaximal (hrBasedRepresentation H x))
     (y : hrTeichQuotient H) :
     Set.Finite ((⇑(hrPluriharmonicDescent H S x).map) ⁻¹' ({y} : Set (hrTeichQuotient H))) := by
-  sorry
+  exact fiberFinite_hrPluriharmonicDescent H S x C
+    (hrPluriharmonicDescent_isProperMap H S x C hMax) y
 end
 
 /-! NODE
@@ -62397,6 +63810,86 @@ noncomputable section
 open WeilPetersson TauCeti Manifold Topology
 open scoped Manifold ContDiff
 
+open AlgebraicGeometry CategoryTheory in
+/-- A morphism of complex schemes locally of finite type is locally quasi-finite as soon as
+every complex point has finitely many complex points above it. -/
+theorem borelAux_locallyQuasiFinite {X Y : Scheme.{0}}
+    [X.Over (Spec (.of ℂ))] [Y.Over (Spec (.of ℂ))]
+    [LocallyOfFiniteType (X ↘ Spec (.of ℂ))] [LocallyOfFiniteType (Y ↘ Spec (.of ℂ))]
+    (f : X ⟶ Y) [hover : Scheme.Hom.IsOver f (Spec (.of ℂ))]
+    (hf : ∀ y : QPComplexPoint Y, {x : QPComplexPoint X | x.map f = y}.Finite) :
+    LocallyQuasiFinite f := by
+  have hcomp : f ≫ (Y ↘ Spec (.of ℂ)) = X ↘ Spec (.of ℂ) :=
+    (Scheme.Hom.isOver_iff (Spec (.of ℂ))).mp hover
+  have hft : LocallyOfFiniteType f := by
+    have : LocallyOfFiniteType (f ≫ (Y ↘ Spec (.of ℂ))) := by rw [hcomp]; infer_instance
+    exact locallyOfFiniteType_of_comp f (Y ↘ Spec (.of ℂ))
+  have hJ : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace (X ↘ Spec (.of ℂ))
+  -- complex points are the closed points
+  let eX := pointEquivClosedPoint (X ↘ Spec (.of ℂ))
+  let eY := pointEquivClosedPoint (Y ↘ Spec (.of ℂ))
+  have hmap : ∀ q : QPComplexPoint X, (eY (q.map f)).val = f (eX q).val := fun q ↦
+    Scheme.Hom.comp_apply q.val f _
+  rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
+  by_contra hne
+  -- the complement of the quasi-finite locus contains a closed point
+  have hZ : ((f.quasiFiniteLocus : Set X)ᶜ).Nonempty := by
+    rw [Set.nonempty_compl]
+    intro h
+    exact hne (TopologicalSpace.Opens.ext (by simpa using h))
+  obtain ⟨x, hxZ, hx⟩ := nonempty_inter_closedPoints hZ
+    f.quasiFiniteLocus.isOpen.isClosed_compl.isLocallyClosed
+  apply hxZ
+  change f.QuasiFiniteAt x
+  rw [Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber]
+  -- the fibre through a closed point has only finitely many closed points
+  let p : QPComplexPoint X := eX.symm ⟨x, hx⟩
+  have hp : (eX p).val = x := congrArg Subtype.val (eX.apply_symm_apply ⟨x, hx⟩)
+  have hfx : IsClosed {f x} := by
+    have h := (eY (p.map f)).property
+    rwa [hmap, hp] at h
+  have hclosedι : Topology.IsClosedEmbedding (f.fiberι (f x)) :=
+    ⟨(f.fiberι (f x)).isEmbedding, by
+      rw [Scheme.Hom.range_fiberι]
+      exact hfx.preimage f.continuous⟩
+  have hfin : (closedPoints (f.fiber (f x))).Finite := by
+    refine (((hf (p.map f)).image fun q ↦ (eX q).val).preimage
+      hclosedι.injective.injOn).subset fun c hc ↦ ?_
+    have hcX : f.fiberι (f x) c ∈ closedPoints X := by
+      rw [← hclosedι.preimage_closedPoints] at hc
+      exact hc
+    have hq : (eX (eX.symm ⟨_, hcX⟩)).val = f.fiberι (f x) c :=
+      congrArg Subtype.val (eX.apply_symm_apply ⟨_, hcX⟩)
+    refine ⟨eX.symm ⟨_, hcX⟩, eY.injective (Subtype.ext ?_), hq⟩
+    rw [hmap, hmap, hq, hp]
+    have : f.fiberι (f x) c ∈ f ⁻¹' {f x} := by
+      rw [← Scheme.Hom.range_fiberι]
+      exact ⟨c, rfl⟩
+    exact this
+  have hdisc : DiscreteTopology (f.fiber (f x)) := JacobsonSpace.discreteTopology hfin
+  exact isOpen_discrete _
+
+/-- An algebraic map whose scheme lift has finite complex fibres is quasi-finite. -/
+theorem borelAux_isQuasiFiniteMap {X Y : Type} {A : ComplexAlgebraicModel X}
+    {B : ComplexAlgebraicModel Y} {f : X → Y} (ha : IsAlgebraicMap A B f)
+    (hf : ∀ y : Y, (ha.schemeLift.complexFiber y).Finite) : IsQuasiFiniteMap A B f := by
+  refine ⟨ha, borelAux_locallyQuasiFinite ha.schemeLift.hom fun y ↦ ?_⟩
+  obtain ⟨z, rfl⟩ := B.iota.surjective y
+  exact hf z
+
+/-- Finite maps are quasi-finite. -/
+theorem borelAux_isQuasiFiniteMap_of_isFiniteMap {X Y : Type} {A : ComplexAlgebraicModel X}
+    {B : ComplexAlgebraicModel Y} {f : X → Y} (h : IsFiniteMap A B f) :
+    IsQuasiFiniteMap A B f := by
+  obtain ⟨ha, hfin⟩ := h
+  exact ⟨ha, inferInstance⟩
+
+/-- The projection between intermediate moduli covers is surjective. -/
+theorem borelAux_orbitProjection_surjective {g : ℕ} (K H : Subgroup (MappingClassGroup g))
+    (hKH : K ≤ H) : Function.Surjective (teichmullerSubgroupOrbitProjection K H hKH) := by
+  rintro ⟨x⟩
+  exact ⟨Quotient.mk _ x, rfl⟩
+
 /-- The Fricke quotient topology on the moduli cover. -/
 abbrev moduliCoverTopology {g : ℕ} (H : Subgroup (MappingClassGroup g)) :
     TopologicalSpace (teichmullerSubgroupQuotient H) :=
@@ -62423,6 +63916,29 @@ noncomputable abbrev moduliCoverModelNormedSpace (g : ℕ) :
     (fun _ => (instCommCStarAlgebraComplex.toNormedCommRing).toSeminormedCommRing.toNonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.toSeminormedAddCommGroup)
     (fun _ => instCommCStarAlgebraComplex.toNonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra.toNormedSpace)
 
+/-- The level-three moduli cover is Borel hyperbolic, through its quasi-finite Torelli map
+to the Siegel modular variety with level-three structure. -/
+theorem borelAux_levelThree {g : ℕ} [hg : Fact (2 ≤ g)]
+    [hi : (level3Subgroup g).FiniteIndex] [ht : IsMulTorsionFree (level3Subgroup g)] :
+    @IsBorelHyperbolic (TeichmullerComplexModel g) (teichmullerSubgroupQuotient (level3Subgroup g))
+      (moduliCoverModelNormedAddCommGroup g) (moduliCoverModelNormedSpace g) _
+      (moduliCoverTopology (level3Subgroup g))
+      (@teichmullerSubgroupChartedSpace g hg (level3Subgroup g) ht)
+      (@teichmullerSubgroupIsManifold g hg (level3Subgroup g) ht)
+      (@teichmullerSubgroupConnectedSpace g hg (level3Subgroup g))
+      (@moduliQuasiProjectiveStructure g hg (level3Subgroup g) hi ht) := by
+  let := @teichmullerSubgroupChartedSpace g hg
+  have := @teichmullerSubgroupIsManifold g hg
+  have := @teichmullerSubgroupConnectedSpace g hg
+  have hqf : IsQuasiFiniteMap
+      (.ofQuasiProjective (moduliQuasiProjectiveStructure (level3Subgroup g)))
+      (.ofQuasiProjective (siegelLevelThreeQuasiProjective g))
+      (levelThreeTorelli g hg.out).val :=
+    borelAux_isQuasiFiniteMap (levelThreeTorelli g hg.out).property.1
+      fun y ↦ (levelThreeTorelli_fiber_ncard_le_two g hg.out y).1
+  exact @IsBorelHyperbolic.of_quasiFiniteMap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hqf
+    (@siegelLevelThree_isBorelHyperbolic g)
+
 /-- The moduli cover is Borel hyperbolic: holomorphic maps from smooth quasiprojective
 varieties to this cover are algebraic. -/
 theorem moduliCover_isBorelHyperbolic {g : ℕ} [hg : Fact (2 ≤ g)]
@@ -62431,7 +63947,33 @@ theorem moduliCover_isBorelHyperbolic {g : ℕ} [hg : Fact (2 ≤ g)]
       (moduliCoverModelNormedAddCommGroup g) (moduliCoverModelNormedSpace g) _
       (moduliCoverTopology H) (@teichmullerSubgroupChartedSpace g hg H ht)
       (@teichmullerSubgroupIsManifold g hg H ht) (@teichmullerSubgroupConnectedSpace g hg H)
-      (@moduliQuasiProjectiveStructure g hg H hi ht) := by sorry
+      (@moduliQuasiProjectiveStructure g hg H hi ht) := by
+  let := @teichmullerSubgroupChartedSpace g hg
+  have := @teichmullerSubgroupIsManifold g hg
+  have := @teichmullerSubgroupConnectedSpace g hg
+  have h3i := (levelThreeTorelliSubgroupProperties g).1
+  have h3t := (levelThreeTorelliSubgroupProperties g).2
+  -- the common cover `Γ'' = Γ' ∩ Γ(3)`
+  have hKt : IsMulTorsionFree (H ⊓ level3Subgroup g : Subgroup (MappingClassGroup g)) :=
+    Function.Injective.isMulTorsionFree
+      (Subgroup.inclusion (inf_le_left : H ⊓ level3Subgroup g ≤ H))
+      (Subgroup.inclusion_injective _)
+  have spec := (exists_compatible_moduliQuasiProjectiveStructures g hg.out).choose_spec
+  have h3 := spec (level3Subgroup g) (H ⊓ level3Subgroup g) inf_le_right
+  have hH := spec H (H ⊓ level3Subgroup g) inf_le_left
+  have hqf : IsQuasiFiniteMap
+      (.ofQuasiProjective (moduliQuasiProjectiveStructure (H ⊓ level3Subgroup g)))
+      (.ofQuasiProjective (moduliQuasiProjectiveStructure (level3Subgroup g)))
+      (teichmullerSubgroupOrbitProjection (H ⊓ level3Subgroup g) (level3Subgroup g)
+        inf_le_right) :=
+    borelAux_isQuasiFiniteMap_of_isFiniteMap h3.2.1
+  have hK : IsBorelHyperbolic (moduliQuasiProjectiveStructure (H ⊓ level3Subgroup g)) :=
+    @IsBorelHyperbolic.of_quasiFiniteMap _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hqf
+      (@borelAux_levelThree g hg h3i h3t)
+  exact @IsBorelHyperbolic.of_surjective_finite_etale _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    (moduliQuasiProjectiveStructure (H ⊓ level3Subgroup g)) (moduliQuasiProjectiveStructure H)
+    (teichmullerSubgroupOrbitProjection (H ⊓ level3Subgroup g) H inf_le_left)
+    (borelAux_orbitProjection_surjective _ _ inf_le_left) hH.2.1 hH.2.2 @hK
 
 /-- In the holomorphic case, including after reduction by conjugation, the standing map
 is algebraic for the given source structure and the compatible target structure. -/
@@ -62455,7 +63997,9 @@ theorem hrPluriharmonicDescent_isAlgebraicMap {g : ℕ} [hg : Fact (2 ≤ g)]
         (moduliCoverModelNormedAddCommGroup g) (moduliCoverModelNormedSpace g) _
         (moduliCoverTopology H) (@teichmullerSubgroupChartedSpace g hg H ht)
         (@teichmullerSubgroupIsManifold g hg H ht) (@teichmullerSubgroupConnectedSpace g hg H)
-        (@moduliQuasiProjectiveStructure g hg H hi ht)) u := by sorry
+        (@moduliQuasiProjectiveStructure g hg H hi ht)) u := by
+  intro u hu
+  exact moduliCover_isBorelHyperbolic H S u hu
 end
 
 /-! NODE
@@ -62468,7 +64012,86 @@ end
 -/
 noncomputable section
 open Manifold TauCeti WeilPetersson Topology
+
 open scoped Manifold
+
+open PaperLib.Geometry.Complex.Analytic in
+theorem surjFullRegular_interior_aux {F N : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [FiniteDimensional ℂ F] [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N]
+    {n : ℕ} (e : F ≃L[ℂ] (Fin n → ℂ)) {s : Set N}
+    (h : (complexAnalyticRegLocus e n s Set.univ).Nonempty) : (interior s).Nonempty := by
+  obtain ⟨y, hys, W, -, hy, -, hsub⟩ := h
+  refine ⟨y, mem_interior_iff_mem_nhds.mpr ?_⟩
+  let c := extChartAt 𝓘(ℂ, F) y
+  have hyc : y ∈ c.source := mem_extChartAt_source y
+  have ha : IsAnalyticSubmanifold n ((e ∘ c) '' (s ∩ W ∩ c.source)) := hsub.2 y ⟨hys,hy⟩
+  have hm : (e ∘ c) y ∈ (e ∘ c) '' (s ∩ W ∩ c.source) := ⟨y, ⟨⟨hys,hy⟩,hyc⟩, rfl⟩
+  obtain ⟨d, hd, ⟨-, -, h₃⟩⟩ := ha.3 _ hm
+  have hc : ContinuousAt (e ∘ c) y := e.continuous.continuousAt.comp (continuousAt_extChartAt y)
+  filter_upwards [hc (d.open_source.mem_nhds hd), extChartAt_source_mem_nhds (I := 𝓘(ℂ, F)) y] with z hz hzc
+  have hz' : (e ∘ c) z ∈ (e ∘ c) '' (s ∩ W ∩ c.source) := by
+    exact (h₃ hz).mp fun i hi => False.elim ((Nat.not_le_of_lt i.isLt) hi)
+  obtain ⟨w, ⟨⟨hw, -⟩, hwc⟩, he⟩ := hz'
+  exact c.injOn hwc hzc (e.injective he) ▸ hw
+
+open PaperLib.Geometry.Complex.Analytic in
+theorem surjAnalytic_interior_closed {F N : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    [TopologicalSpace N] [ChartedSpace F N] {s : Set N}
+    (h : IsMComplexAnalyticSet F s) : IsClosed (interior s) := by
+  apply isClosed_of_closure_subset
+  intro y hy
+  let c := extChartAt 𝓘(ℂ, F) y
+  obtain ⟨W, hw, m, f, hf, heq⟩ := h y
+  obtain ⟨r, hr, hrW⟩ := Metric.mem_nhds_iff.mp hw
+  let B := Metric.ball (c y) r
+  have hB : IsOpen B := Metric.isOpen_ball
+  have hcy : c y ∈ B := Metric.mem_ball_self hr
+  have hsource : c.source ∈ 𝓝 y := extChartAt_source_mem_nhds y
+  have hpre : c ⁻¹' B ∈ 𝓝 y := continuousAt_extChartAt y (hB.mem_nhds hcy)
+  obtain ⟨z, ⟨hz, hzb⟩, hzi⟩ := mem_closure_iff_nhds.mp hy _ (Filter.inter_mem hsource hpre)
+  have hzin : c.symm ⁻¹' s ∈ 𝓝 (c z) := by
+    have hc : ContinuousAt c.symm (c z) := continuousAt_extChartAt_symm' hz
+    apply hc.preimage_mem_nhds
+    rw [c.left_inv hz]
+    exact mem_interior_iff_mem_nhds.mp hzi
+  have hzero (i : Fin m) : Set.EqOn (f i) (fun _ => 0) B := by
+    apply ((hf i).mono hrW).eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const
+      (convex_ball _ _).isPreconnected (show c z ∈ B from hzb)
+    filter_upwards [hzin, hB.mem_nhds (show c z ∈ B from hzb)] with v hv hvb
+    have hv' : v ∈ (extChartAt 𝓘(ℂ, F) y).symm ⁻¹' s ∩ W := ⟨hv, hrW hvb⟩
+    rw [heq] at hv'
+    exact hv'.1 i
+  apply mem_interior_iff_mem_nhds.mpr
+  filter_upwards [hsource, hpre] with w hw₁ hw₂
+  have hw' : c w ∈ (extChartAt 𝓘(ℂ, F) y).symm ⁻¹' s ∩ W := by
+    rw [heq]
+    exact ⟨fun i => hzero i hw₂, hrW hw₂⟩
+  have hsw : c.symm (c w) ∈ s := hw'.1
+  rwa [c.left_inv hw₁] at hsw
+
+open PaperLib.Geometry.Complex.Analytic in
+theorem surjProperFiniteHol {E F M N : Type}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M] [Nonempty M]
+    [TopologicalSpace N] [T2Space N] [ChartedSpace F N] [IsManifold 𝓘(ℂ, F) ⊤ N] [PreconnectedSpace N]
+    {f : M → N} (hf : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) f) (hp : IsProperMap f)
+    (hfin : ∀ y, (f ⁻¹' {y}).Finite) (hd : Module.finrank ℂ F ≤ Module.finrank ℂ E) :
+    Function.Surjective f := by
+  let e := (Module.finBasis ℂ E).equivFun.toContinuousLinearEquiv
+  let e' := (Module.finBasis ℂ F).equivFun.toContinuousLinearEquiv
+  have hs := proper_holomorphic_range_isAnalytic hf hp
+  have he : (analyticDimensionData e' hs).dim = Module.finrank ℂ F := by
+    apply le_antisymm (analyticDimension_le_finrank _ _)
+    rw [proper_holomorphic_range_dimension_of_finite_fibers hf hp hfin e e', analyticDimension_univ]
+    exact hd
+  have hreg : (complexAnalyticRegLocus e' (analyticDimensionData e' hs).dim (Set.range f) Set.univ).Nonempty :=
+    ((analyticDimensionData e' hs).dim_spec (Set.range_nonempty _)).1
+  rw [he] at hreg
+  have hcl : IsClopen (interior (Set.range f)) := ⟨surjAnalytic_interior_closed hs, isOpen_interior⟩
+  have heq := hcl.eq_univ (surjFullRegular_interior_aux e' hreg)
+  intro y
+  exact interior_subset (s := Set.range f) (by rw [heq]; exact Set.mem_univ y)
 
 /-- Under the standing hypotheses, including the complex dimension bound (iii), the descended map is surjective. -/
 theorem hrPluriharmonicDescent_surjective {g : ℕ} [Fact (2 ≤ g)]
@@ -62481,7 +64104,38 @@ theorem hrPluriharmonicDescent_surjective {g : ℕ} [Fact (2 ≤ g)]
     (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
     (C : QPCompactification S) (hMax : C.IsMaximal (hrBasedRepresentation H x))
     (hDim : 3 * g - 3 ≤ Module.finrank ℂ E) :
-    Function.Surjective (⇑(hrPluriharmonicDescent H S x).map) := by sorry
+    Function.Surjective (⇑(hrPluriharmonicDescent H S x).map) := by
+  letI := hrTeichProper H
+  letI := hrTeichContinuous H
+  letI := hrTeichFree H
+  letI := hrTeichLocallyCompact (g := g)
+  letI := hrTeichQuotientComplex H
+  letI : ConnectedSpace (hrTeichQuotient H) := teichmullerSubgroupConnectedSpace H
+  have hp := hrPluriharmonicDescent_isProperMap H S x C hMax
+  have hfin := hrPluriharmonicDescent_finite_fibers H S x C hMax
+  have hd : Module.finrank ℂ (TeichmullerComplexModel g) ≤ Module.finrank ℂ E := by
+    simpa [TeichmullerComplexModel] using hDim
+  rcases (hrPluriharmonicDescent_holomorphic_or_antiholomorphic H S x).2 with
+    ⟨hf, -⟩ | ⟨ha, -⟩
+  · exact surjProperFiniteHol hf hp hfin hd
+  · have hf := mdifferentiable_into_conjugateComplexStructure ha
+    let c := conjugateComplexStructure (TeichmullerComplexModel g) (hrTeichQuotient H)
+    have hm := c.isManifold
+    letI := c.chartedSpace
+    letI := hm
+    exact surjProperFiniteHol hf hp hfin hd
+
+
+#print IsMAnalyticSubmanifold
+#print PaperLib.Geometry.Complex.Analytic.MComplexAnalyticAt
+#check hrTeichQuotientComplex
+#check teichmullerSubgroupConnectedSpace
+#print PaperLib.Geometry.Complex.Analytic.complexAnalyticRegLocus
+#print PaperLib.Geometry.Complex.Analytic.IsMComplexAnalyticSet
+#check AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+#check Module.Basis.equivFun
+#check Module.finBasis
+#check LinearEquiv.toContinuousLinearEquiv
 end
 
 /-! NODE
@@ -62829,6 +64483,8 @@ open scoped Manifold
 
 attribute [local instance] hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact
 
+open PaperLib.AlgebraicGeometry.ComplexAnalyticSpace
+
 /-- In the holomorphic presentation of the standing HR data (after conjugating
  the source when necessary), the descent is induced by a finite surjective
  morphism of the given algebraic models. The proper–locally-quasi-finite
@@ -62855,7 +64511,93 @@ theorem hrPluriharmonicDescent_finite_surjective {g : ℕ} [hg : Fact (2 ≤ g)]
         (.ofQuasiProjective (moduliQuasiProjectiveStructure H))
         (⇑(hrPluriharmonicDescent H S x).map),
       IsFinite ha.schemeLift.hom ∧ Surjective ha.schemeLift.hom := by
-  sorry
+  have iotaEmbedding {F M : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+      [FiniteDimensional ℂ F] [TopologicalSpace M] [ChartedSpace F M]
+      [IsManifold 𝓘(ℂ, F) ⊤ M] [ConnectedSpace M] {T : SmoothQuasiProjectiveStructure F M}
+      (D : QPCompactification T) :
+      IsEmbedding (fun z : M ↦ (show T.X_alg.Analytification ℂ from T.iota z)) := by
+    let P := D.diskProjectiveTarget
+    letI : LocallyOfFiniteType (D.Xbar_alg ↘ Spec (.of ℂ)) :=
+      inferInstanceAs (LocallyOfFiniteType D.denseCompactification.obj.p)
+    letI : LocallyOfFiniteType (P.V ↘ Spec (.of ℂ)) :=
+      inferInstanceAs (LocallyOfFiniteType (D.Xbar_alg ↘ Spec (.of ℂ)))
+    obtain ⟨e, he⟩ := disk_analytification_projective_points P
+    let e' : (analytifyScheme D.Xbar_alg : Type) ≃ₜ D.analyticSpace := e
+    have he' (z : analytifyScheme D.Xbar_alg) :
+        (D.kappa.symm (e' z)).point = (analytifySchemeι D.Xbar_alg).base z := he z
+    let k := (isAnalyticSpaceAnalytification_analytifyScheme D.Xbar_alg).topHomeomorph
+    let h := k.val.symm.trans e'
+    have hh (q : D.Xbar_alg.Analytification ℂ) : h q = D.kappa q := by
+      have hpoint : (D.kappa.symm (h q)).point = q.toScheme :=
+        (he' (k.val.symm q)).trans ((k.property (k.val.symm q)).trans
+          (congrArg Scheme.Analytification.toScheme (k.val.apply_symm_apply q)))
+      have hq : (show D.Xbar_alg.Analytification ℂ from D.kappa.symm (h q)) = q :=
+        Scheme.Analytification.toScheme_injective hpoint
+      calc
+        h q = D.kappa (D.kappa.symm (h q)) := (D.kappa.apply_symm_apply _).symm
+        _ = D.kappa q := congrArg D.kappa hq
+    let i : M → T.X_alg.Analytification ℂ := fun z ↦ T.iota z
+    let j := D.j.analytificationMap (K := ℂ)
+    have hcomp : (h ∘ j) ∘ i =
+        fun x ↦ D.kappa (qpCompactificationInteriorPoint D.denseCompactification (T.iota x)) :=
+      funext fun x ↦ hh (j (i x))
+    have hEmb : IsEmbedding ((h ∘ j) ∘ i) := by
+      rw [hcomp]
+      exact D.interior_embedding
+    have hj : IsEmbedding j := (D.j.isOpenEmbedding_analytificationMap (K := ℂ)).isEmbedding
+    exact (IsEmbedding.of_comp_iff (h.isEmbedding.comp hj)).mp hEmb
+  letI := @teichmullerSubgroupChartedSpace g hg
+  letI := @teichmullerSubgroupIsManifold g hg
+  letI := @teichmullerSubgroupConnectedSpace g hg
+  let Q := moduliQuasiProjectiveStructure H
+  let f : GrowthQuotient H X → teichmullerSubgroupQuotient H :=
+    (hrPluriharmonicDescent H S x).map
+  have ha : IsAlgebraicMap (.ofQuasiProjective S) (.ofQuasiProjective Q) f :=
+    hrPluriharmonicDescent_isAlgebraicMap H S x hu
+  have hp : IsProperMap f := hrPluriharmonicDescent_isProperMap H S x C hMax
+  obtain ⟨CQ, -, -⟩ := Q.exists_smooth_snc_compactification
+  let eS : GrowthQuotient H X ≃ₜ S.X_alg.Analytification ℂ :=
+    Equiv.toHomeomorphOfIsInducing S.iota (iotaEmbedding C).isInducing
+  let eQ : teichmullerSubgroupQuotient H ≃ₜ Q.X_alg.Analytification ℂ :=
+    Equiv.toHomeomorphOfIsInducing Q.iota (iotaEmbedding CQ).isInducing
+  have hmap : ha.schemeLift.hom.analytificationMap (K := ℂ) = eQ ∘ f ∘ eS.symm := by
+    funext z
+    obtain ⟨w, rfl⟩ := eS.surjective z
+    simp only [Function.comp_apply, Homeomorph.symm_apply_apply]
+    exact ha.schemeLift.onPoints w
+  have hpan : IsProperMap (ha.schemeLift.hom.analytificationMap (K := ℂ)) := by
+    rw [hmap]
+    exact eQ.isProperMap.comp (hp.comp eS.symm.isProperMap)
+  letI : IsQuasiProjective ((ComplexAlgebraicModel.ofQuasiProjective S).scheme ↘ Spec (.of ℂ)) :=
+    S.quasiProjective
+  letI : IsQuasiProjective ((ComplexAlgebraicModel.ofQuasiProjective Q).scheme ↘ Spec (.of ℂ)) :=
+    Q.quasiProjective
+  letI : IsProper ha.schemeLift.hom := ha.isProper_of_analytification hpan
+  refine ⟨ha, isFinite_of_analytificationMap _ hpan ?_, ?_⟩
+  · intro y
+    obtain ⟨z, rfl⟩ := eQ.surjective y
+    have hfin : (f ⁻¹' {z}).Finite := hrPluriharmonicDescent_finite_fibers H S x C hMax z
+    rw [hmap]
+    refine (hfin.preimage eS.symm.injective.injOn).subset ?_
+    intro w hw
+    exact eQ.injective hw
+  · have hf : Function.Surjective f := hrPluriharmonicDescent_surjective H S x C hMax hDim
+    have hsurj : Function.Surjective (ha.schemeLift.hom.analytificationMap (K := ℂ)) := by
+      rw [hmap]
+      exact eQ.surjective.comp (hf.comp eS.symm.surjective)
+    have hrange : IsClosed (Set.range ha.schemeLift.hom) :=
+      ha.schemeLift.hom.isClosedMap.isClosed_range
+    let B := ComplexAlgebraicModel.ofQuasiProjective Q
+    have hclosed : closedPoints B.scheme ⊆ Set.range ha.schemeLift.hom := by
+      rw [← Scheme.Analytification.range_toScheme (K := ℂ) (X := B.scheme)]
+      rintro _ ⟨q, rfl⟩
+      obtain ⟨p, hpq⟩ := hsurj q
+      exact ⟨p.toScheme, (Scheme.Analytification.toScheme_analytificationMap
+        ha.schemeLift.hom p).symm.trans (congrArg Scheme.Analytification.toScheme hpq)⟩
+    letI : JacobsonSpace B.scheme := LocallyOfFiniteType.jacobsonSpace (B.scheme ↘ Spec (.of ℂ))
+    have hall := closure_minimal hclosed hrange
+    rw [closure_closedPoints] at hall
+    exact ⟨fun y ↦ hall (Set.mem_univ y)⟩
 end
 
 /-! NODE
@@ -63059,8 +64801,22 @@ theorem hrPluriharmonicDescent_isAlgebraicIso
     ∃ ha : IsAlgebraicMap (.ofQuasiProjective S)
         (.ofQuasiProjective (moduliQuasiProjectiveStructure H))
         (⇑(hrPluriharmonicDescent H S x).map),
-      IsIso ha.schemeLift.hom := by sorry
+      IsIso ha.schemeLift.hom := by
+  letI := @teichmullerSubgroupChartedSpace g hg
+  letI := @teichmullerSubgroupIsManifold g hg
+  letI := @teichmullerSubgroupConnectedSpace g hg
+  obtain ⟨ha, hf, _⟩ := hrPluriharmonicDescent_finite_surjective H S x C hMax hDim hu
+  obtain ⟨equiv, _⟩ := hrPluriharmonicDescent_exists_homotopyEquiv H S x
+  letI := S.finiteCWType
+  letI := (moduliQuasiProjectiveStructure H).finiteCWType
+  exact ⟨ha, finite_moduli_cover_map_isIso_of_eulerChar_eq hg.out H S
+    (moduliQuasiProjectiveStructure H) _ ⟨ha, hf⟩
+    (hrPluriharmonicDescent_surjective H S x C hMax hDim) equiv.eulerChar_eq⟩
 
+open scoped ContDiff
+open TopologicalSpace
+
+set_option maxHeartbeats 800000
 /-- The standing descent in the holomorphic presentation is a biholomorphism. -/
 theorem hrPluriharmonicDescent_exists_biholomorphism
     (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
@@ -63071,7 +64827,87 @@ theorem hrPluriharmonicDescent_exists_biholomorphism
     ∃ e : Diffeomorph (modelWithCornersSelf ℂ E)
         (modelWithCornersSelf ℂ (TeichmullerComplexModel g))
         (GrowthQuotient H X) (hrTeichQuotient H) ⊤,
-      (⇑e) = (⇑(hrPluriharmonicDescent H S x).map) := by sorry
+      (⇑e) = (⇑(hrPluriharmonicDescent H S x).map) := by
+  have standing_eval_pullback {A B : Scheme.{0}} [A.Over (Spec (.of ℂ))]
+      [B.Over (Spec (.of ℂ))] (φ : A ⟶ B) (p : QPComplexPoint A) (q : QPComplexPoint B)
+      (heq : p.val ≫ φ = q.val) (U : B.Opens) (hp : p.point ∈ φ ⁻¹ᵁ U)
+      (hq : q.point ∈ U) (sectionVal : Γ(B, U)) :
+      q.eval U hq sectionVal = p.eval _ hp (φ.app U sectionVal) := by
+    obtain ⟨q, hq'⟩ := q
+    change p.val ≫ φ = q at heq
+    subst q
+    unfold QPComplexPoint.eval QPComplexPoint.point
+    dsimp only
+    erw [Scheme.residueFieldMap_comp p.val φ (IsLocalRing.closedPoint ℂ)]
+    exact congrArg (fun value => (p.val.residueFieldMap (IsLocalRing.closedPoint ℂ) ≫
+      (Scheme.Spec.residueFieldIsoOfField (IsLocalRing.closedPoint ℂ)).hom) value)
+      (Scheme.evaluation_naturality_apply φ p.point hp sectionVal)
+  
+  have standing_smooth_of_regular {F G M N : Type}
+      [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+      [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
+      [TopologicalSpace M] [ChartedSpace F M] [IsManifold 𝓘(ℂ, F) ⊤ M] [ConnectedSpace M]
+      [TopologicalSpace N] [ChartedSpace G N] [IsManifold 𝓘(ℂ, G) ⊤ N] [ConnectedSpace N]
+      (source : SmoothQuasiProjectiveStructure F M) (target : SmoothQuasiProjectiveStructure G N)
+      (f : M → N) (hc : Continuous f) (φ : source.X_alg ⟶ target.X_alg)
+      (heq : ∀ z, (source.iota z).val ≫ φ = (target.iota (f z)).val) :
+      ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, G) ⊤ f := by
+    suffices hs : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, G) ∞ f from
+      (hs.mdifferentiable (by simp)).contMDiff
+    intro z
+    obtain ⟨U, _, V, hz, hV, sections, W, chart, hchart⟩ := target.local_coordinates (f z)
+    let D : Opens M := ⟨f ⁻¹' V, V.isOpen.preimage hc⟩
+    let restricted : D → V := fun y => ⟨f y.val, y.property⟩
+    let region : Opens M := ⟨{y | (source.iota y).point ∈ φ ⁻¹ᵁ U}, source.isOpen_preimage _⟩
+    have hsub : D ≤ region := by
+      intro y hy
+      change ((source.iota y).val ≫ φ) (IsLocalRing.closedPoint ℂ) ∈ U
+      rw [heq]
+      exact hV (restricted ⟨y, hy⟩)
+    have hcoord : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, Fin (Module.finrank ℂ G) → ℂ) ∞
+        (chart ∘ restricted) := by
+      apply (ContMDiff.subtypeVal_comp_iff W _).mp
+      apply contMDiff_pi_module_iff.mpr
+      intro j
+      have hfun : (fun y : D => (chart (restricted y)).val j) =
+          (fun y : region => (source.iota y.val).eval _ y.property (φ.app U (sections j))) ∘
+            Opens.inclusion hsub := by
+        funext y
+        rw [hchart]
+        exact standing_eval_pullback φ _ _ (heq y.val) U (hsub y.property) _ _
+      simp only [Function.comp_apply]
+      rw [hfun]
+      exact (source.holomorphic_eval _ (φ.app U (sections j))).contMDiff.comp
+        (contMDiff_inclusion hsub)
+    have hr : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, G) ∞ restricted := by
+      simpa only [Function.comp_def, Diffeomorph.symm_apply_apply] using
+        (chart.symm.contMDiff.of_le (show (∞ : ℕ∞ω) ≤ ⊤ from le_top)).comp hcoord
+    exact (contMDiffAt_subtype_iff (f := f) (x := (⟨z, hz⟩ : D))).mp
+      ((contMDiff_subtype_val.comp hr) _)
+  
+  letI := @teichmullerSubgroupChartedSpace g hg
+  letI := @teichmullerSubgroupIsManifold g hg
+  letI := @teichmullerSubgroupConnectedSpace g hg
+  obtain ⟨ha, hiso⟩ := hrPluriharmonicDescent_isAlgebraicIso H S x C hMax hDim hu
+  let target := moduliQuasiProjectiveStructure H
+  let f := (hrPluriharmonicDescent H S x).map
+  let φ : S.X_alg ⟶ target.X_alg := ha.schemeLift.hom
+  haveI : IsIso φ := hiso
+  have heq (z) : (S.iota z).val ≫ φ = (target.iota (f z)).val :=
+    congrArg Subtype.val (ha.schemeLift_spec z)
+  have hinj : Function.Injective f := by
+    intro a b hab
+    apply S.iota.injective
+    apply Subtype.ext
+    rw [← cancel_mono φ, heq, heq, hab]
+  let equiv := Equiv.ofBijective f ⟨hinj, hrPluriharmonicDescent_surjective H S x C hMax hDim⟩
+  have hc : Continuous equiv.symm := (equiv.toHomeomorphOfContinuousClosed f.continuous
+    (hrPluriharmonicDescent_isProperMap H S x C hMax).isClosedMap).symm.continuous
+  refine ⟨{ toEquiv := equiv, contMDiff_toFun := hu.contMDiff,
+            contMDiff_invFun := standing_smooth_of_regular target S equiv.symm hc (inv φ) ?_ }, rfl⟩
+  intro y
+  rw [← cancel_mono φ, Category.assoc, IsIso.inv_hom_id, Category.comp_id, heq]
+  exact congrArg (fun t => (target.iota t).val) (equiv.apply_symm_apply y).symm
 end
 
 /-! NODE
