@@ -14581,7 +14581,7 @@ axiom hasLocallyFiniteKSEnergy_iff_sphere
     {Z : Type*} [MetricSpace Z] [CompleteSpace Z]
     {U : Set M} (_hU : IsOpen U) (f : M → Z) :
     HasLocallyFiniteKSEnergy I U f ↔
-      ∀ V : Set M, IsKSLipschitzDomain I V → IsCompact (closure V) → closure V ⊆ U →
+      ∀ V : Set M, IsOpen V → IsCompact (closure V) → closure V ⊆ U →
         AEStronglyMeasurable f ((riemannianVolume I M).restrict V) ∧
         (∀ q : Z, (∫⁻ x in V, edist (f x) q ^ 2 ∂(riemannianVolume I M)) < ⊤) ∧
         ksSphereTestEnergy I V f < ⊤
@@ -14596,8 +14596,7 @@ axiom ksSphereTestEnergy_eq_ksEnergy
     [IsRiemannianManifold I M]
     {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
     {U V : Set M} {f : M → Z} (hf : HasLocallyFiniteKSEnergy I U f)
-    (_hV : IsKSLipschitzDomain I V) (_hVc : IsCompact (closure V))
-    (_hVU : closure V ⊆ U) :
+    (_hV : IsOpen V) (_hVc : IsCompact (closure V)) (_hVU : closure V ⊆ U) :
     ksSphereTestEnergy I V f =
       ksEuclideanUnitBallVolume (Module.finrank ℝ E) * ksEnergy I hf V
 end
