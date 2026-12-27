@@ -137,7 +137,11 @@ import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.Desingularization
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.SurfaceBlowupTower
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.LowDimResolution
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.Boundary
+import PaperLib.AlgebraicGeometry.RegularLocus.Basic
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.Excellence
+import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.NodeResolution
+import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.NormalCrossing
+import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 import PaperLib.AlgebraicGeometry.EffectiveCartierDivisor.LineBundle
 import PaperLib.AlgebraicGeometry.LineBundle.VeryAmple.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Basic
@@ -2756,6 +2760,94 @@ theorem_as_axiom QPCompactification.NormalTubes.crossingChart_radialDisks (T : C
 end
 
 /-! NODE
+  \title: Energy of a Sobolev map on a polydisk is the integral of slice energies
+  \source_id: fact_ks_slice_energy
+  \inputs: ["ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "HasLocallyFiniteKSEnergy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "HasFiniteKSEnergy", "HasZeroKSTrace", "ksPositivePart", "ksTrace_dist", "hasZeroKSTrace_dist", "ksCotangentNormSq", "IsRiemannianW12Differential", "IsRiemannianW120", "hasFiniteKSEnergy_real_iff", "ksEnergyDensity_real", "IsRiemannianW12Trace", "ksTrace_real_agrees_classical"]
+  \type: theorem
+  \natural: Let U = D_1 × … × D_n ⊆ ℂ^n with the Euclidean metric, Z an NPC space and f ∈ W^{1,2}(U, Z). For each i and almost every w in the complementary polydisk, the slice f_w = f(·, w) on D_i has finite energy and |∇f_w|² = |f_*(∂_{x_i})|²(·,w) + |f_*(∂_{y_i})|²(·,w) a.e.; consequently E^f[U] = Σ_i ∫ E^{f_w}[D_i] dw (Fubini–Tonelli). (Not part of this assumption, the dependents' derivation: finite energy of almost every disk slice and the slice formula, from the line-slicing results below, the trace formula and Fubini–Tonelli. Assumed, as KS1 states them: §1.9, for f ∈ W^{1,2}(U, Z) and a coordinate direction e, the restriction of f to almost every line segment in direction e is absolutely continuous with squared speed |f_*(e)|^2 a.e. along it; and Theorem 2.3.2 (2.3vi), |∇f|^2 = Σ_k |f_*(e_k)|^2 for a Euclidean orthonormal frame.) [context: Render with these Lean carriers (fixed by the plan): inlib_fubini_tonelli ↦ MeasureTheory.lintegral_prod, MeasureTheory.integral_prod]
+  \NL_proof: 
+-/
+noncomputable section
+open Bundle Manifold MeasureTheory TauCeti Filter Set
+open scoped ENNReal Manifold BigOperators Topology
+
+local instance ksSliceContinuousMetric {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
+    IsContinuousRiemannianBundle E (fun x : E => TangentSpace (𝓘(ℝ, E)) x) :=
+  IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ, E)) (n := 1)
+
+/-- The polydisk in the Euclidean (square-sum norm) model of complex coordinate space. -/
+def ksPolydisk {n : ℕ} (r : Fin n → ℝ) : Set (EuclideanSpace ℂ (Fin n)) :=
+  {x | ∀ j, x j ∈ Metric.ball (0 : ℂ) (r j)}
+
+def ksComplementaryPolydisk {n : ℕ} (r : Fin n → ℝ) (i : Fin n) :
+    Set (EuclideanSpace ℂ {j : Fin n // j ≠ i}) :=
+  {w | ∀ j : {j : Fin n // j ≠ i}, w j ∈ Metric.ball (0 : ℂ) (r j)}
+
+/-- Insert the disk coordinate into the complementary coordinates. -/
+def ksInsertDiskCoordinate {n : ℕ} (i : Fin n)
+    (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) (z : ℂ) : EuclideanSpace ℂ (Fin n) :=
+  WithLp.toLp 2 (fun j => if h : j = i then z else w ⟨j, h⟩)
+
+def ksDiskSlice {n : ℕ} {Z : Type*} (f : EuclideanSpace ℂ (Fin n) → Z)
+    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℂ → Z :=
+  fun z => f (ksInsertDiskCoordinate i w z)
+
+/-- Sum of the squared KS speeds in the real and imaginary directions of coordinate `i`. -/
+noncomputable def ksCoordinatePairDensity {n : ℕ} {Z : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
+    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
+    (i : Fin n) (x : EuclideanSpace ℂ (Fin n)) : ℝ :=
+  let p := (ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x
+  ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then (1 : ℂ) else 0)) +
+    ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then Complex.I else 0))
+
+/-- Totalize the energy of a slice by zero off the set of finite-energy parameters. -/
+noncomputable def ksDiskSliceEnergy {n : ℕ} {Z : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    (r : Fin n → ℝ) (f : EuclideanSpace ℂ (Fin n) → Z)
+    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℝ≥0∞ := by
+  classical
+  exact if h : HasFiniteKSEnergy (𝓘(ℝ, ℂ)) (Metric.ball 0 (r i)) (ksDiskSlice f i w)
+    then ksEnergy (𝓘(ℝ, ℂ)) h.localEnergy (Metric.ball 0 (r i)) else 0
+
+theorem_as_axiom ks_polydisk_coordinateLines {n : ℕ} {Z F : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [MeasureSpace F] [BorelSpace F] [Measure.IsAddHaarMeasure (volume : Measure F)]
+    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
+    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
+    (i : Fin n) (imaginary : Bool) (A : (F × ℝ) ≃L[ℝ] EuclideanSpace ℂ (Fin n))
+    (hA : A (0, 1) = WithLp.toLp 2 (fun j : Fin n =>
+      if j = i then (if imaginary then Complex.I else (1 : ℂ)) else 0)) :
+    ∃ f' : EuclideanSpace ℂ (Fin n) → Z,
+      f' =ᵐ[(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r)] f ∧
+      (ContinuousOn f (ksPolydisk r) → f' = f) ∧
+      ∀ᵐ w ∂(volume : Measure F),
+        let J := {t : ℝ | A (w, t) ∈ ksPolydisk r}
+        let c : ℝ → Z := fun t => f' (A (w, t))
+        (∀ u v : ℝ, u ≤ v → Icc u v ⊆ J → ∃ m : ℝ → ℝ,
+          IntegrableOn m (Icc u v) ∧ ∀ s ∈ Icc u v, ∀ t ∈ Icc u v,
+            s ≤ t → dist (c s) (c t) ≤ ∫ q in Icc s t, m q) ∧
+        (∀ᵐ t ∂(volume : Measure ℝ).restrict J,
+          ∃ speed : ℝ, Tendsto (fun h : ℝ => dist (c (t + h)) (c t) / |h|) (𝓝[≠] 0) (𝓝 speed) ∧
+            speed ^ 2 = ksDirectionalEnergy
+              ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form (A (w, t)))
+              (A (0, 1)))
+
+axiom ks_polydisk_energyDensity_trace {n : ℕ} {Z : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
+    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
+    {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (EuclideanSpace ℂ (Fin n))) :
+    ∀ᵐ x ∂(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r),
+      ksEnergyDensity (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy x =
+        ∑ k : ι, ksDirectionalEnergy
+          ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x) (b k)
+end
+
+/-! NODE
   \title: Sub-logarithmic growth and logarithmic energy growth on a punctured disk
   \source_id: definition_disk_growth
   \inputs: ["diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy"]
@@ -3298,324 +3390,6 @@ noncomputable def QPCompactification.poincareKahler {N : C.NormalTubes B}
 end
 
 /-! NODE
-  \title: Normal tubes, cores and shells
-  \source_id: definition_prose_965a96a31d
-  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks"]
-  \type: definition
-  \natural: Let $\mathcal D_r$ be the union in $M$ of the open normal tubes of radius $r$, and put \[ M_r=M\setminus\mathcal D_r,\qquad\mathcal D_{r_1,r_2}=\mathcal D_{r_2}\setminus\overline{\mathcal D}_{r_1},\qquad 0<r_1<r_2\leq R=\tfrac14 . \] [context: Coordinates p = x+iy along Σ_j and η = e^{-t+iθ} normal to it.]
-  \NL_proof: 
--/
-noncomputable section
-open PaperLib.AlgebraicGeometry.ComplexAnalyticSpace
-open scoped Manifold
-
-/-- The fixed cutoff radius `R`. -/
-noncomputable def normalTubeCutoffRadius : ℝ := 1 / 4
-
-variable {M A ι : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
-  {D : ι → Set A} {charts : ∀ j, ChartedSpace ℂ (D j)}
-
-/-- The union of the radius-`r` normal tubes, pulled back to the open manifold. -/
-def normalTubeOpenUnion (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
-    (incl : M → A) (r : ℝ) : Set M :=
-  incl ⁻¹' (⋃ j, @UnitaryNormalTube.openRegionAtRadius A _ _ (D j) (charts j) (T j) r)
-
-/-- The part of the open manifold outside the radius-`r` tubes. -/
-def normalTubeTruncation (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
-    (incl : M → A) (r : ℝ) : Set M := (normalTubeOpenUnion T incl r)ᶜ
-
-/-- The annular region, with closure taken in the open manifold. -/
-def normalTubeAnnulus [TopologicalSpace M]
-    (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
-    (incl : M → A) (r₁ r₂ : ℝ) (_h₁ : 0 < r₁) (_h₁₂ : r₁ < r₂)
-    (_h₂ : r₂ ≤ normalTubeCutoffRadius) : Set M :=
-  normalTubeOpenUnion T incl r₂ \ closure (normalTubeOpenUnion T incl r₁)
-
-theorem normalTubeOpenUnion_mono (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
-    (incl : M → A) {r₁ r₂ : ℝ} (h : r₁ ≤ r₂) :
-    normalTubeOpenUnion T incl r₁ ⊆ normalTubeOpenUnion T incl r₂ := by
-  simp only [normalTubeOpenUnion, Set.preimage_iUnion,
-    UnitaryNormalTube.openRegionAtRadius, Set.mem_iUnion, Set.mem_preimage,
-    Set.mem_ofPred_eq, Set.subset_def]
-  rintro x ⟨j, b, hy, hr⟩
-  exact ⟨j, b, hy, lt_of_lt_of_le hr h⟩
-
-theorem normalTubeAnnulus_disjoint_truncation [TopologicalSpace M]
-    (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j)) (incl : M → A) {r₁ r₂ : ℝ}
-    (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius) :
-    Disjoint (normalTubeAnnulus T incl r₁ r₂ h₁ h₁₂ h₂) (normalTubeTruncation T incl r₂) := by
-  rw [Set.disjoint_left]
-  intro x hx hy
-  exact hy hx.1
-
-theorem normalTubeTruncation_union_openUnion
-    (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j)) (incl : M → A) (r : ℝ) :
-    normalTubeTruncation T incl r ∪ normalTubeOpenUnion T incl r = Set.univ := by
-  simp [normalTubeTruncation]
-
-variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace X] [ChartedSpace E X] [IsManifold (modelWithCornersSelf ℂ E) ⊤ X]
-  [ConnectedSpace X] {S : SmoothQuasiProjectiveStructure E X}
-  {C : QPCompactification S} {B : C.SNCBoundary}
-
-/-- The union `D_r` of the open normal tubes in the given open manifold. -/
-noncomputable def QPCompactification.NormalTubes.openTubeUnion (T : C.NormalTubes B)
-    (r : ℝ) : Set X :=
-  letI := T.ambientCharts
-  normalTubeOpenUnion (charts := T.componentCharts) T.tube C.inclusion r
-
-/-- The complement `M_r` in the given open manifold. -/
-noncomputable def QPCompactification.NormalTubes.truncatedManifold (T : C.NormalTubes B)
-    (r : ℝ) : Set X :=
-  letI := T.ambientCharts
-  normalTubeTruncation (charts := T.componentCharts) T.tube C.inclusion r
-
-/-- The annulus `D_{r₁,r₂}` in the given open manifold. -/
-noncomputable def QPCompactification.NormalTubes.tubeAnnulus (T : C.NormalTubes B)
-    (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius) : Set X :=
-  letI := T.ambientCharts
-  normalTubeAnnulus (charts := T.componentCharts) T.tube C.inclusion r₁ r₂ h₁ h₁₂ h₂
-end
-
-/-! NODE
-  \title: Energy of a Sobolev map on a polydisk is the integral of slice energies
-  \source_id: fact_ks_slice_energy
-  \inputs: ["ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "HasLocallyFiniteKSEnergy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "HasFiniteKSEnergy", "HasZeroKSTrace", "ksPositivePart", "ksTrace_dist", "hasZeroKSTrace_dist", "ksCotangentNormSq", "IsRiemannianW12Differential", "IsRiemannianW120", "hasFiniteKSEnergy_real_iff", "ksEnergyDensity_real", "IsRiemannianW12Trace", "ksTrace_real_agrees_classical"]
-  \type: theorem
-  \natural: Let U = D_1 × … × D_n ⊆ ℂ^n with the Euclidean metric, Z an NPC space and f ∈ W^{1,2}(U, Z). For each i and almost every w in the complementary polydisk, the slice f_w = f(·, w) on D_i has finite energy and |∇f_w|² = |f_*(∂_{x_i})|²(·,w) + |f_*(∂_{y_i})|²(·,w) a.e.; consequently E^f[U] = Σ_i ∫ E^{f_w}[D_i] dw (Fubini–Tonelli). (Not part of this assumption, the dependents' derivation: finite energy of almost every disk slice and the slice formula, from the line-slicing results below, the trace formula and Fubini–Tonelli. Assumed, as KS1 states them: §1.9, for f ∈ W^{1,2}(U, Z) and a coordinate direction e, the restriction of f to almost every line segment in direction e is absolutely continuous with squared speed |f_*(e)|^2 a.e. along it; and Theorem 2.3.2 (2.3vi), |∇f|^2 = Σ_k |f_*(e_k)|^2 for a Euclidean orthonormal frame.) [context: Render with these Lean carriers (fixed by the plan): inlib_fubini_tonelli ↦ MeasureTheory.lintegral_prod, MeasureTheory.integral_prod]
-  \NL_proof: 
--/
-noncomputable section
-open Bundle Manifold MeasureTheory TauCeti Filter Set
-open scoped ENNReal Manifold BigOperators Topology
-
-local instance ksSliceContinuousMetric {E : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
-    IsContinuousRiemannianBundle E (fun x : E => TangentSpace (𝓘(ℝ, E)) x) :=
-  IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ, E)) (n := 1)
-
-/-- The polydisk in the Euclidean (square-sum norm) model of complex coordinate space. -/
-def ksPolydisk {n : ℕ} (r : Fin n → ℝ) : Set (EuclideanSpace ℂ (Fin n)) :=
-  {x | ∀ j, x j ∈ Metric.ball (0 : ℂ) (r j)}
-
-def ksComplementaryPolydisk {n : ℕ} (r : Fin n → ℝ) (i : Fin n) :
-    Set (EuclideanSpace ℂ {j : Fin n // j ≠ i}) :=
-  {w | ∀ j : {j : Fin n // j ≠ i}, w j ∈ Metric.ball (0 : ℂ) (r j)}
-
-/-- Insert the disk coordinate into the complementary coordinates. -/
-def ksInsertDiskCoordinate {n : ℕ} (i : Fin n)
-    (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) (z : ℂ) : EuclideanSpace ℂ (Fin n) :=
-  WithLp.toLp 2 (fun j => if h : j = i then z else w ⟨j, h⟩)
-
-def ksDiskSlice {n : ℕ} {Z : Type*} (f : EuclideanSpace ℂ (Fin n) → Z)
-    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℂ → Z :=
-  fun z => f (ksInsertDiskCoordinate i w z)
-
-/-- Sum of the squared KS speeds in the real and imaginary directions of coordinate `i`. -/
-noncomputable def ksCoordinatePairDensity {n : ℕ} {Z : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
-    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
-    (i : Fin n) (x : EuclideanSpace ℂ (Fin n)) : ℝ :=
-  let p := (ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x
-  ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then (1 : ℂ) else 0)) +
-    ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then Complex.I else 0))
-
-/-- Totalize the energy of a slice by zero off the set of finite-energy parameters. -/
-noncomputable def ksDiskSliceEnergy {n : ℕ} {Z : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    (r : Fin n → ℝ) (f : EuclideanSpace ℂ (Fin n) → Z)
-    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℝ≥0∞ := by
-  classical
-  exact if h : HasFiniteKSEnergy (𝓘(ℝ, ℂ)) (Metric.ball 0 (r i)) (ksDiskSlice f i w)
-    then ksEnergy (𝓘(ℝ, ℂ)) h.localEnergy (Metric.ball 0 (r i)) else 0
-
-theorem_as_axiom ks_polydisk_coordinateLines {n : ℕ} {Z F : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [MeasureSpace F] [BorelSpace F] [Measure.IsAddHaarMeasure (volume : Measure F)]
-    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
-    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
-    (i : Fin n) (imaginary : Bool) (A : (F × ℝ) ≃L[ℝ] EuclideanSpace ℂ (Fin n))
-    (hA : A (0, 1) = WithLp.toLp 2 (fun j : Fin n =>
-      if j = i then (if imaginary then Complex.I else (1 : ℂ)) else 0)) :
-    ∃ f' : EuclideanSpace ℂ (Fin n) → Z,
-      f' =ᵐ[(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r)] f ∧
-      (ContinuousOn f (ksPolydisk r) → f' = f) ∧
-      ∀ᵐ w ∂(volume : Measure F),
-        let J := {t : ℝ | A (w, t) ∈ ksPolydisk r}
-        let c : ℝ → Z := fun t => f' (A (w, t))
-        (∀ u v : ℝ, u ≤ v → Icc u v ⊆ J → ∃ m : ℝ → ℝ,
-          IntegrableOn m (Icc u v) ∧ ∀ s ∈ Icc u v, ∀ t ∈ Icc u v,
-            s ≤ t → dist (c s) (c t) ≤ ∫ q in Icc s t, m q) ∧
-        (∀ᵐ t ∂(volume : Measure ℝ).restrict J,
-          ∃ speed : ℝ, Tendsto (fun h : ℝ => dist (c (t + h)) (c t) / |h|) (𝓝[≠] 0) (𝓝 speed) ∧
-            speed ^ 2 = ksDirectionalEnergy
-              ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form (A (w, t)))
-              (A (0, 1)))
-
-axiom ks_polydisk_energyDensity_trace {n : ℕ} {Z : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
-    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
-    {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (EuclideanSpace ℂ (Fin n))) :
-    ∀ᵐ x ∂(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r),
-      ksEnergyDensity (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy x =
-        ∑ k : ι, ksDirectionalEnergy
-          ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x) (b k)
-end
-
-/-! NODE
-  \title: Equivariant Dirichlet solutions on the finite annuli D_{r,1}
-  \source_id: fact_annulus_dirichlet_equivariant
-  \inputs: ["diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasFiniteKSEnergy", "HasZeroKSTrace", "ksPositivePart", "ksTrace_dist", "hasZeroKSTrace_dist", "ksCotangentNormSq", "IsRiemannianW12Differential", "IsRiemannianW120", "hasFiniteKSEnergy_real_iff", "ksEnergyDensity_real", "IsRiemannianW12Trace", "ksTrace_real_agrees_classical", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy"]
-  \type: theorem
-  \natural: Equivariant Dirichlet problem on a finite annulus. Let Z be a complete NPC space, I ∈ Isom(Z), 0 < r < 1, and let k be a locally Lipschitz section over the closed annulus D̄_{r,1} = {r ≤ |z| ≤ 1} with holonomy I, in the model of def_disk_section_model: a locally Lipschitz map k~ on the closed strip S̄_r = [0, log(1/r)] × ℝ (t = log(1/|z|), θ = arg z; the lift of D̄_{r,1}) with k~(t, θ + 2π) = I(k~(t, θ)). Then there is u~ : S̄_r → Z with u~(t, θ + 2π) = I(u~(t, θ)) such that (a) u~ is continuous on S̄_r and u~ = k~ on the two boundary lines t = 0 and t = log(1/r); (b) u~ is harmonic (def_harmonic_npc, Euclidean metric in (t, θ)) on the open strip S_r = (0, log(1/r)) × ℝ, i.e. the associated section u_r over D_{r,1} is harmonic (definition_prose_685e20bc70); (c) u_r has finite energy on D_{r,1} (KS energy of u~ on (0, log(1/r)) × (0, 2π), def_disk_section_model) and minimizes it: E^{u_r}[D_{r,1}] ≤ E^{w}[D_{r,1}] for every w~ : S̄_r → Z with the same holonomy rule, of finite energy on D_{r,1}, continuous up to the two boundary lines and equal to k~ there. [context: The harmonic sections u_r of lemma_exhaustion, which the paper imports from [KS, proof of Theorem 2.7.2]; k is the prototype section v of lemma_disk_prototype in that use. Render with these Lean carriers (fixed by the plan): voc_equivariant_map ↦ MulActionHom (⇑ρ) X Z for ρ : G →* (Z ≃ᵢ Z), with Z ≃ᵢ Z acting on Z by IsometryEquiv.instMulAction (g • z = g z, IsometryEquiv.smul_def); unbundled: ∀ γ x, f (γ • x) = ρ γ (f x); voc_isometry_group ↦ X ≃ᵢ X (IsometryEquiv, a group under composition); homomorphisms ρ : G →* (X ≃ᵢ X); voc_npc_space ↦ A metric space X with [MetricSpace X] [CompleteSpace X] [TauCeti.IsCATZeroSpace X]]
-  \NL_proof: 
--/
-noncomputable section
-open Set Manifold
-open scoped Manifold
-
-/-- The closed logarithmic lift of the annulus with inner radius `r` and outer
-radius `1`, in the Euclidean coordinates of `diskHalfCylinder`. -/
-def diskClosedAnnulusStrip (r : ℝ) : Set ℂ :=
-  {p | 0 ≤ p.re ∧ p.re ≤ diskLogRadius r}
-
-axiom exists_equivariant_annulus_dirichlet {Z : Type*} [MetricSpace Z]
-    [CompleteSpace Z] [TauCeti.IsCATZeroSpace Z] (I : Z ≃ᵢ Z)
-    {r : ℝ} (hr : 0 < r) (hr1 : r < 1)
-    (k : ℂ → Z) (hk : LocallyLipschitzOn (diskClosedAnnulusStrip r) k)
-    (hkI : ∀ p ∈ diskClosedAnnulusStrip r, k (p + ⟨0, 2 * Real.pi⟩) = I (k p)) :
-    ∃ (u : ℂ → Z) (hu : HasFiniteKSEnergy 𝓘(ℝ, ℂ) (diskAnnulusRect r 1) u),
-      (∀ p ∈ diskClosedAnnulusStrip r, u (p + ⟨0, 2 * Real.pi⟩) = I (u p)) ∧
-      ContinuousOn u (diskClosedAnnulusStrip r) ∧
-      (∀ θ : ℝ, u ⟨0, θ⟩ = k ⟨0, θ⟩ ∧
-        u ⟨diskLogRadius r, θ⟩ = k ⟨diskLogRadius r, θ⟩) ∧
-      IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskAnnulusLift r 1) u ∧
-      ∀ (w : ℂ → Z) (hw : HasFiniteKSEnergy 𝓘(ℝ, ℂ) (diskAnnulusRect r 1) w),
-        (∀ p ∈ diskClosedAnnulusStrip r, w (p + ⟨0, 2 * Real.pi⟩) = I (w p)) →
-        ContinuousOn w (diskClosedAnnulusStrip r) →
-        (∀ θ : ℝ, w ⟨0, θ⟩ = k ⟨0, θ⟩ ∧
-          w ⟨diskLogRadius r, θ⟩ = k ⟨diskLogRadius r, θ⟩) →
-        ksEnergy 𝓘(ℝ, ℂ) hu.localEnergy (diskAnnulusRect r 1) ≤
-          ksEnergy 𝓘(ℝ, ℂ) hw.localEnergy (diskAnnulusRect r 1)
-end
-
-/-! NODE
-  \title: Radial energy estimate for harmonic sections on a punctured disk
-  \source_id: fact_dm_radial_estimate
-  \inputs: ["IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "HasLocallyFiniteKSEnergy"]
-  \type: theorem
-  \natural: Let Z be an NPC space, ρ : 2πℤ → Isom(Z) with semisimple generator I, E_ρ = Δ_I^2/(2π) (Δ_I the translation length of I), and u a harmonic section over the closed punctured disk with logarithmic energy growth, E^u[D_{r,1}] ≤ E_ρ log(1/r) + C_0 for 0 < r ≤ 1. Then, with |∂u/∂r|^2 the directional energy density (an a.e.-defined function, def_ks_pullback), there is C depending on C_0 with |∂u/∂r|^2 ≤ C/(r^2(−log r)) almost everywhere on D*_{1/4}, and (−log r) r^2 |∂u/∂r|^2 → 0 essentially uniformly as r → 0: for every ε > 0 there is r_0 > 0 with (−log|z|) |z|^2 |∂u/∂r|^2(z) ≤ ε for almost every z ∈ D*_{r_0}.
-  \NL_proof: 
--/
-noncomputable section
-open Manifold MeasureTheory TauCeti
-open scoped Manifold ENNReal
-
-/-- The radial unit vector on the base lifts to the real vector `-1 / |z|`
-at the chosen log-polar coordinate of `z`. -/
-noncomputable def diskRadialDirectionalEnergy {Z : Type*} [MetricSpace Z]
-    [CompleteSpace Z] [IsCATZeroSpace Z] {F : ℂ → Z}
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F) (z : ℂ) : ℝ :=
-  ksDirectionalEnergy
-    ((ksPullbackTensor 𝓘(ℝ, ℂ) hf).form ⟨-Real.log ‖z‖, Complex.arg z⟩)
-    ((-1 / ‖z‖ : ℝ) : ℂ)
-
-/-- An ambient representative of the section extending to the outer circle.
-Continuity, including at the outer circle, is supplied by harmonicity of the representative. -/
-def DiskSection.IsClosedLift {Z : Type*} [MetricSpace Z] {I : Z ≃ᵢ Z}
-    (u : DiskSection 1 I) (F : ℂ → Z) : Prop :=
-  (∀ p : diskHalfCylinder 1, F p.1 = u.toFun p) ∧
-  ∀ p : ℂ, diskLogRadius 1 ≤ p.re → F (p + ⟨0, 2 * Real.pi⟩) = I (F p)
-
-/-- The one-sided energy bound on annuli with outer radius one. -/
-def diskHasOuterLogarithmicEnergyBound {Z : Type*} [MetricSpace Z]
-    [CompleteSpace Z] [IsCATZeroSpace Z] {F : ℂ → Z}
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F)
-    (I : Z ≃ᵢ Z) (C₀ : ℝ) : Prop :=
-  ∀ r : ℝ, 0 < r → r ≤ 1 →
-    ksEnergy 𝓘(ℝ, ℂ) hf (diskAnnulusRect r 1) ≤
-      ENNReal.ofReal (circleEnergy I * Real.log (1 / r) + C₀)
-
-theorem_as_axiom DiskSection.radial_energy_estimate (C₀ : ℝ) :
-    ∃ C : ℝ, ∀ {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-      (ρ : PuncturedDiscFundamentalGroup →* (Z ≃ᵢ Z)),
-      let I := puncturedDiscMonodromy ρ
-      ∀ (_hI : Metric.IsSemisimple I) (u : DiskSection 1 I) (F : ℂ → Z)
-        (_hF : u.IsClosedLift F) (hu : IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F),
-        let hf := hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ)
-        diskHasOuterLogarithmicEnergyBound hf I C₀ →
-        ∀ᵐ z ∂volume.restrict (Metric.ball (0 : ℂ) (1 / 4) \ {0}),
-          diskRadialDirectionalEnergy hf z ≤ C / (‖z‖ ^ 2 * (-Real.log ‖z‖))
-
-axiom DiskSection.radial_energy_vanishes {Z : Type*} [MetricSpace Z]
-    [CompleteSpace Z] [IsCATZeroSpace Z] (ρ : PuncturedDiscFundamentalGroup →* (Z ≃ᵢ Z))
-    (hI : Metric.IsSemisimple (puncturedDiscMonodromy ρ))
-    (u : DiskSection 1 (puncturedDiscMonodromy ρ)) (F : ℂ → Z)
-    (hF : u.IsClosedLift F) (hu : IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F) (C₀ : ℝ)
-    (hE : diskHasOuterLogarithmicEnergyBound (hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ))
-      (puncturedDiscMonodromy ρ) C₀) :
-    ∀ ε : ℝ, 0 < ε → ∃ r₀ : ℝ, 0 < r₀ ∧
-      ∀ᵐ z ∂volume.restrict (Metric.ball (0 : ℂ) r₀ \ {0}),
-        (-Real.log ‖z‖) * ‖z‖ ^ 2 *
-          diskRadialDirectionalEnergy (hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ)) z ≤ ε
-end
-
-/-! NODE
-  \title: Limit of Dirichlet solutions on exhausting annuli
-  \source_id: lemma_exhaustion
-  \inputs: ["DiskSection.IsLocallyLipschitzExtension", "exists_diskSection_prototype", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "ks_dirichlet", "ks_dirichlet_poincare", "ks_dirichlet_interior_regular", "ks_dirichlet_boundary_continuous", "ksHarmonic_lipschitzOnWith_halfBall", "IsKSHarmonicOn.locallyLipschitzOn", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "hasLocallyFiniteKSEnergy_of_liminf", "ksEnergy_le_liminf", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy", "cylinderFourierCoeff", "cylinderDirichletMode", "IsCylinderDirichletSolution", "cylinderDirichletSolution_fourier", "cylinderDirichletMode_uniform_absolute", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq"]
-  \type: lemma
-  \natural: Let $k$ be a locally Lipschitz section on $\overline\D{}^*$, let $v$ be the section of Lemma~\ref{lem:disk-prototype}, and for $0<r<\frac12$ let $u_r$ be the harmonic section on $\D_{r,1}$ with the boundary values of $v$ \cite[proof of Theorem~2.7.2]{korevaar-schoen1}. As $r\to0$, the sections $u_r$ converge uniformly on every set $\{\rho\leq|z|\leq1\}$, $\rho>0$, to a harmonic section $u$ on $\D^*$ with $u=k$ on $\partial\D$, and there is $C$ independent of $\rho$ with \begin{equation} E^u[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C,\qquad 0<\rho<1 . \end{equation} [context: Z is an arbitrary complete NPC space (no local compactness assumed). Render with these Lean carriers (fixed by the plan): inlib_subharmonic_comparison ↦ TauCeti.SubharmonicOn.le_of_le_frontier]
-  \NL_proof: Use the cylindrical coordinates $t=-\log|z|$, $\theta=\arg z$, put $T=\log(1/r)$, and identify $\D_{r,1}$ with $(0,T)\times\Sp^1$; the energy is conformally invariant. Each $u_r$ is locally Lipschitz in the interior and continuous up to the boundary \cite{serbinowski}. \emph{Energy bounds.} Since $u_r$ minimizes energy, \eqref{eq:prototype-disk} gives $E^{u_r}[\D_{r,1}]\leq E^v[\D_{r,1}]\leq\mathsf E_\rho T+C$. On each circle $\{t\}\times\Sp^1$ the angular energy is at least $\mathsf E_\rho$, so \begin{equation} \int_0^T\!\!\int_0^{2\pi}\Bigl|\frac{\partial u_r}{\partial t}\Bigr|^2d\theta\,dt\leq C . \end{equation} Similarly, subtracting the lower bound $E^{u_r}[\D_{r,\rho}]\geq\mathsf E_\rho\log(\rho/r)$ and using \eqref{eq:prototype-disk} on $\D_{r,\rho}$ gives $E^{u_r}[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C$, with $C$ independent of $r$ and $\rho$. By the interior Lipschitz estimate, the $u_r$ have uniform Lipschitz bounds on compact subsets of $\D^*$. \emph{Distance to the prototype.} For almost every $\theta$, the map $t\mapsto u_r(t,\theta)$ is absolutely continuous with speed $|\partial u_r/\partial t|$ \cite[\S1.9]{korevaar-schoen1}, and similarly for $v$. Since $u_r=v$ at $t=0$, comparing in a flat trivialization along each radius gives \[ d\bigl(u_r(t,\theta),v(t,\theta)\bigr)\leq\int_0^t\Bigl(\Bigl|\frac{\partial u_r}{\partial t}\Bigr|+\Bigl|\frac{\partial v}{\partial t}\Bigr|\Bigr)(\tau,\theta)\,d\tau . \] The section $v$ is radially constant for $t\geq\log2$ and Lipschitz, so Minkowski's inequality, the Cauchy--Schwarz inequality and \eqref{eq:radial-uniform} give \begin{equation} \bigl\|d(u_r,v)(t,\cdot)\bigr\|_{L^2(\Sp^1)}\leq C(1+\sqrt t),\qquad 0\leq t\leq T, \end{equation} with $C$ independent of $r$. \emph{The Cauchy estimate.} Let $0<r'<r<\frac12$ and $T=\log(1/r)$. The function $\varphi=d(u_r,u_{r'})$ is continuous on $[0,T]\times\Sp^1$ and subharmonic in the interior (Section~\ref{sec:npc-prelim}). It vanishes at $t=0$, and at $t=T$ it equals $\psi(\theta)=d\bigl(v(T,\theta),u_{r'}(T,\theta)\bigr)$, since $u_r=v$ there. By \eqref{eq:L2-prototype} for $u_{r'}$, $\|\psi\|_{L^2}\leq C(1+\sqrt T)$. Let $h$ be the harmonic function on $(0,T)\times\Sp^1$ with these boundary values. By the maximum principle, $\varphi\leq h$. Expanding $\psi=\sum_n\psi_ne^{in\theta}$, \[ h(t,\theta)=\psi_0\frac tT+\sum_{n\neq0}\psi_n\frac{\sinh(|n|t)}{\sinh(|n|T)}e^{in\theta}. \] For $T-t\geq1$ we have $\sinh(|n|t)/\sinh(|n|T)\leq2e^{-|n|(T-t)}$, so the Cauchy--Schwarz inequality gives \[ \varphi(t,\theta)\leq h(t,\theta)\leq C\|\psi\|_{L^2}\Bigl(\frac tT+e^{-(T-t)}\Bigr)\leq C(1+\sqrt T)\Bigl(\frac tT+e^{-(T-t)}\Bigr). \] For fixed $t_1$, the right-hand side tends to zero as $T\to\infty$, uniformly for $0\leq t\leq t_1$ and $r'<r$. Hence the $u_r$ converge uniformly on $\{e^{-t_1}\leq|z|\leq1\}$ for every $t_1$, to a continuous section $u$ with $u=v=k$ on $\partial\D$. \emph{Harmonicity and energy.} Let $U\Subset\D^*$ be a small disk, and let $\widetilde u$ be the harmonic section on $U$ with the boundary values of $u$, which are Lipschitz. Since $d(\widetilde u,u_r)$ is subharmonic on $U$, the maximum principle gives $\sup_Ud(\widetilde u,u_r)\leq\sup_{\partial U}d(u,u_r)\to0$. Hence $u=\widetilde u$ on $U$, and $u$ is harmonic. The lower semicontinuity of energy \cite[Theorem~1.6.1]{korevaar-schoen1} and the uniform bound $E^{u_r}[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C$ give \eqref{eq:disk-outer}.
--/
-noncomputable section
-open Set Filter Manifold TauCeti
-open scoped Topology Manifold ENNReal
-
-/-- Harmonic exhaustion with the prototype's boundary values. Uniform convergence
-is measured in a closed fundamental rectangle of the logarithmic lift. In the
-comparison argument the maximum principle is `TauCeti.SubharmonicOn.le_of_le_frontier`;
-it is a proof ingredient rather than a hypothesis on the sections. -/
-theorem diskSection_harmonic_exhaustion {Z : Type*} [MetricSpace Z] [CompleteSpace Z]
-    [IsCATZeroSpace Z] {I : Z ≃ᵢ Z} (hI : Metric.IsSemisimple I)
-    (k v : DiskSection 1 I) (K V : ℂ → Z)
-    (hk : k.IsLocallyLipschitzExtension K) (hv : v.IsLocallyLipschitzExtension V)
-    (hvE : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) v.ambient)
-    (hvk : EqOn V K {p : ℂ | p.re = diskLogRadius 1})
-    (hvRadial : ∀ p q : diskHalfCylinder 1, Real.log 2 ≤ p.val.re → Real.log 2 ≤ q.val.re →
-      p.val.im = q.val.im → v.toFun p = v.toFun q)
-    (hvCircle : ∃ (P : Z) (γ : ℝ → Z), P ∈ Metric.minSet I ∧
-      IsGeodesicSegment γ P (I P) ∧
-      ∀ p : diskHalfCylinder 1, Real.log 2 ≤ p.val.re →
-        p.val.im ∈ Icc 0 (2 * Real.pi) → v.toFun p = circleReparametrize γ p.val.im)
-    (hvBound : ∃ C₀ : ℝ, ∀ r R : ℝ, 0 < r → r < R → R ≤ 1 →
-      let E := ksEnergy 𝓘(ℝ, ℂ) hvE (diskAnnulusRect r R)
-      ENNReal.ofReal (circleEnergy I * Real.log (R / r)) ≤ E ∧
-        E ≤ ENNReal.ofReal (circleEnergy I * Real.log (R / r) + C₀))
-    (ur : ℝ → ℂ → Z)
-    (hur : ∀ r ∈ Ioo (0 : ℝ) (1 / 2),
-      IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskAnnulusLift r 1) (ur r) ∧
-      (∀ p : ℂ, p.re ∈ Icc (diskLogRadius 1) (diskLogRadius r) →
-        ur r (p + ⟨0, 2 * Real.pi⟩) = I (ur r p)) ∧
-      EqOn (ur r) V (frontier (diskAnnulusLift r 1))) :
-    ∃ (u : DiskSection 1 I) (U : ℂ → Z)
-      (hu : IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskHalfCylinder 1) U),
-      EqOn U u.ambient (diskHalfCylinder 1) ∧
-      EqOn U K {p : ℂ | p.re = diskLogRadius 1} ∧
-      (∀ ρ : ℝ, 0 < ρ → TendstoUniformlyOn ur U (nhdsWithin 0 (Ioo (0 : ℝ) (1 / 2)))
-        {p : ℂ | p.re ∈ Icc (diskLogRadius 1) (diskLogRadius ρ) ∧
-          p.im ∈ Icc 0 (2 * Real.pi)}) ∧
-      ∃ C : NNReal, ∀ ρ ∈ Ioo (0 : ℝ) 1,
-        ksEnergy 𝓘(ℝ, ℂ) (hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ)) (diskAnnulusRect ρ 1) ≤
-          v.energy hvE ρ 1 (diskAnnulusRect_subset_halfCylinder ρ 1)
-            (diskAnnulusRect_subset_halfCylinder ρ 1) + (C : ENNReal) := by
-  sorry
-end
-
-/-! NODE
   \title: Along the divisor the normal-tube coordinates are complex linear
   \source_id: fact_normal_tube_complex_structure
   \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes"]
@@ -3739,6 +3513,384 @@ theorem_as_axiom UnitaryNormalTube.closedProductChart_derivatives_bounded [IsMan
       Bornology.IsBounded (iteratedFDeriv ℝ n F '' U) ∧
       Bornology.IsBounded (iteratedFDeriv ℝ n G '' (F '' U)) ∧
       Bornology.IsBounded (iteratedFDeriv ℝ n J '' U)
+end
+
+/-! NODE
+  \title: Normal tubes, cores and shells
+  \source_id: definition_prose_965a96a31d
+  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks"]
+  \type: definition
+  \natural: Let $\mathcal D_r$ be the union in $M$ of the open normal tubes of radius $r$, and put \[ M_r=M\setminus\mathcal D_r,\qquad\mathcal D_{r_1,r_2}=\mathcal D_{r_2}\setminus\overline{\mathcal D}_{r_1},\qquad 0<r_1<r_2\leq R=\tfrac14 . \] [context: Coordinates p = x+iy along Σ_j and η = e^{-t+iθ} normal to it.]
+  \NL_proof: 
+-/
+noncomputable section
+open PaperLib.AlgebraicGeometry.ComplexAnalyticSpace
+open scoped Manifold
+
+/-- The fixed cutoff radius `R`. -/
+noncomputable def normalTubeCutoffRadius : ℝ := 1 / 4
+
+variable {M A ι : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
+  {D : ι → Set A} {charts : ∀ j, ChartedSpace ℂ (D j)}
+
+/-- The union of the radius-`r` normal tubes, pulled back to the open manifold. -/
+def normalTubeOpenUnion (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
+    (incl : M → A) (r : ℝ) : Set M :=
+  incl ⁻¹' (⋃ j, @UnitaryNormalTube.openRegionAtRadius A _ _ (D j) (charts j) (T j) r)
+
+/-- The part of the open manifold outside the radius-`r` tubes. -/
+def normalTubeTruncation (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
+    (incl : M → A) (r : ℝ) : Set M := (normalTubeOpenUnion T incl r)ᶜ
+
+/-- The annular region, with closure taken in the open manifold. -/
+def normalTubeAnnulus [TopologicalSpace M]
+    (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
+    (incl : M → A) (r₁ r₂ : ℝ) (_h₁ : 0 < r₁) (_h₁₂ : r₁ < r₂)
+    (_h₂ : r₂ ≤ normalTubeCutoffRadius) : Set M :=
+  normalTubeOpenUnion T incl r₂ \ closure (normalTubeOpenUnion T incl r₁)
+
+theorem normalTubeOpenUnion_mono (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j))
+    (incl : M → A) {r₁ r₂ : ℝ} (h : r₁ ≤ r₂) :
+    normalTubeOpenUnion T incl r₁ ⊆ normalTubeOpenUnion T incl r₂ := by
+  simp only [normalTubeOpenUnion, Set.preimage_iUnion,
+    UnitaryNormalTube.openRegionAtRadius, Set.mem_iUnion, Set.mem_preimage,
+    Set.mem_ofPred_eq, Set.subset_def]
+  rintro x ⟨j, b, hy, hr⟩
+  exact ⟨j, b, hy, lt_of_lt_of_le hr h⟩
+
+theorem normalTubeAnnulus_disjoint_truncation [TopologicalSpace M]
+    (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j)) (incl : M → A) {r₁ r₂ : ℝ}
+    (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius) :
+    Disjoint (normalTubeAnnulus T incl r₁ r₂ h₁ h₁₂ h₂) (normalTubeTruncation T incl r₂) := by
+  rw [Set.disjoint_left]
+  intro x hx hy
+  exact hy hx.1
+
+theorem normalTubeTruncation_union_openUnion
+    (T : ∀ j, @UnitaryNormalTube A _ _ (D j) (charts j)) (incl : M → A) (r : ℝ) :
+    normalTubeTruncation T incl r ∪ normalTubeOpenUnion T incl r = Set.univ := by
+  simp [normalTubeTruncation]
+
+variable {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace X] [ChartedSpace E X] [IsManifold (modelWithCornersSelf ℂ E) ⊤ X]
+  [ConnectedSpace X] {S : SmoothQuasiProjectiveStructure E X}
+  {C : QPCompactification S} {B : C.SNCBoundary}
+
+/-- The union `D_r` of the open normal tubes in the given open manifold. -/
+noncomputable def QPCompactification.NormalTubes.openTubeUnion (T : C.NormalTubes B)
+    (r : ℝ) : Set X :=
+  letI := T.ambientCharts
+  normalTubeOpenUnion (charts := T.componentCharts) T.tube C.inclusion r
+
+/-- The complement `M_r` in the given open manifold. -/
+noncomputable def QPCompactification.NormalTubes.truncatedManifold (T : C.NormalTubes B)
+    (r : ℝ) : Set X :=
+  letI := T.ambientCharts
+  normalTubeTruncation (charts := T.componentCharts) T.tube C.inclusion r
+
+/-- The annulus `D_{r₁,r₂}` in the given open manifold. -/
+noncomputable def QPCompactification.NormalTubes.tubeAnnulus (T : C.NormalTubes B)
+    (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius) : Set X :=
+  letI := T.ambientCharts
+  normalTubeAnnulus (charts := T.componentCharts) T.tube C.inclusion r₁ r₂ h₁ h₁₂ h₂
+end
+
+/-! NODE
+  \title: Equivariant Dirichlet solutions on the finite annuli D_{r,1}
+  \source_id: fact_annulus_dirichlet_equivariant
+  \inputs: ["diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasFiniteKSEnergy", "HasZeroKSTrace", "ksPositivePart", "ksTrace_dist", "hasZeroKSTrace_dist", "ksCotangentNormSq", "IsRiemannianW12Differential", "IsRiemannianW120", "hasFiniteKSEnergy_real_iff", "ksEnergyDensity_real", "IsRiemannianW12Trace", "ksTrace_real_agrees_classical", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy"]
+  \type: theorem
+  \natural: Equivariant Dirichlet problem on a finite annulus. Let Z be a complete NPC space, I ∈ Isom(Z), 0 < r < 1, and let k be a locally Lipschitz section over the closed annulus D̄_{r,1} = {r ≤ |z| ≤ 1} with holonomy I, in the model of def_disk_section_model: a locally Lipschitz map k~ on the closed strip S̄_r = [0, log(1/r)] × ℝ (t = log(1/|z|), θ = arg z; the lift of D̄_{r,1}) with k~(t, θ + 2π) = I(k~(t, θ)). Then there is u~ : S̄_r → Z with u~(t, θ + 2π) = I(u~(t, θ)) such that (a) u~ is continuous on S̄_r and u~ = k~ on the two boundary lines t = 0 and t = log(1/r); (b) u~ is harmonic (def_harmonic_npc, Euclidean metric in (t, θ)) on the open strip S_r = (0, log(1/r)) × ℝ, i.e. the associated section u_r over D_{r,1} is harmonic (definition_prose_685e20bc70); (c) u_r has finite energy on D_{r,1} (KS energy of u~ on (0, log(1/r)) × (0, 2π), def_disk_section_model) and minimizes it: E^{u_r}[D_{r,1}] ≤ E^{w}[D_{r,1}] for every w~ : S̄_r → Z with the same holonomy rule, of finite energy on D_{r,1}, continuous up to the two boundary lines and equal to k~ there. [context: The harmonic sections u_r of lemma_exhaustion, which the paper imports from [KS, proof of Theorem 2.7.2]; k is the prototype section v of lemma_disk_prototype in that use. Render with these Lean carriers (fixed by the plan): voc_equivariant_map ↦ MulActionHom (⇑ρ) X Z for ρ : G →* (Z ≃ᵢ Z), with Z ≃ᵢ Z acting on Z by IsometryEquiv.instMulAction (g • z = g z, IsometryEquiv.smul_def); unbundled: ∀ γ x, f (γ • x) = ρ γ (f x); voc_isometry_group ↦ X ≃ᵢ X (IsometryEquiv, a group under composition); homomorphisms ρ : G →* (X ≃ᵢ X); voc_npc_space ↦ A metric space X with [MetricSpace X] [CompleteSpace X] [TauCeti.IsCATZeroSpace X]]
+  \NL_proof: 
+-/
+noncomputable section
+open Set Manifold
+open scoped Manifold
+
+/-- The closed logarithmic lift of the annulus with inner radius `r` and outer
+radius `1`, in the Euclidean coordinates of `diskHalfCylinder`. -/
+def diskClosedAnnulusStrip (r : ℝ) : Set ℂ :=
+  {p | 0 ≤ p.re ∧ p.re ≤ diskLogRadius r}
+
+axiom exists_equivariant_annulus_dirichlet {Z : Type*} [MetricSpace Z]
+    [CompleteSpace Z] [TauCeti.IsCATZeroSpace Z] (I : Z ≃ᵢ Z)
+    {r : ℝ} (hr : 0 < r) (hr1 : r < 1)
+    (k : ℂ → Z) (hk : LocallyLipschitzOn (diskClosedAnnulusStrip r) k)
+    (hkI : ∀ p ∈ diskClosedAnnulusStrip r, k (p + ⟨0, 2 * Real.pi⟩) = I (k p)) :
+    ∃ (u : ℂ → Z) (hu : HasFiniteKSEnergy 𝓘(ℝ, ℂ) (diskAnnulusRect r 1) u),
+      (∀ p ∈ diskClosedAnnulusStrip r, u (p + ⟨0, 2 * Real.pi⟩) = I (u p)) ∧
+      ContinuousOn u (diskClosedAnnulusStrip r) ∧
+      (∀ θ : ℝ, u ⟨0, θ⟩ = k ⟨0, θ⟩ ∧
+        u ⟨diskLogRadius r, θ⟩ = k ⟨diskLogRadius r, θ⟩) ∧
+      IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskAnnulusLift r 1) u ∧
+      ∀ (w : ℂ → Z) (hw : HasFiniteKSEnergy 𝓘(ℝ, ℂ) (diskAnnulusRect r 1) w),
+        (∀ p ∈ diskClosedAnnulusStrip r, w (p + ⟨0, 2 * Real.pi⟩) = I (w p)) →
+        ContinuousOn w (diskClosedAnnulusStrip r) →
+        (∀ θ : ℝ, w ⟨0, θ⟩ = k ⟨0, θ⟩ ∧
+          w ⟨diskLogRadius r, θ⟩ = k ⟨diskLogRadius r, θ⟩) →
+        ksEnergy 𝓘(ℝ, ℂ) hu.localEnergy (diskAnnulusRect r 1) ≤
+          ksEnergy 𝓘(ℝ, ℂ) hw.localEnergy (diskAnnulusRect r 1)
+end
+
+/-! NODE
+  \title: Radial energy estimate for harmonic sections on a punctured disk
+  \source_id: fact_dm_radial_estimate
+  \inputs: ["IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "HasLocallyFiniteKSEnergy"]
+  \type: theorem
+  \natural: Let Z be an NPC space, ρ : 2πℤ → Isom(Z) with semisimple generator I, E_ρ = Δ_I^2/(2π) (Δ_I the translation length of I), and u a harmonic section over the closed punctured disk with logarithmic energy growth, E^u[D_{r,1}] ≤ E_ρ log(1/r) + C_0 for 0 < r ≤ 1. Then, with |∂u/∂r|^2 the directional energy density (an a.e.-defined function, def_ks_pullback), there is C depending on C_0 with |∂u/∂r|^2 ≤ C/(r^2(−log r)) almost everywhere on D*_{1/4}, and (−log r) r^2 |∂u/∂r|^2 → 0 essentially uniformly as r → 0: for every ε > 0 there is r_0 > 0 with (−log|z|) |z|^2 |∂u/∂r|^2(z) ≤ ε for almost every z ∈ D*_{r_0}.
+  \NL_proof: 
+-/
+noncomputable section
+open Manifold MeasureTheory TauCeti
+open scoped Manifold ENNReal
+
+/-- The radial unit vector on the base lifts to the real vector `-1 / |z|`
+at the chosen log-polar coordinate of `z`. -/
+noncomputable def diskRadialDirectionalEnergy {Z : Type*} [MetricSpace Z]
+    [CompleteSpace Z] [IsCATZeroSpace Z] {F : ℂ → Z}
+    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F) (z : ℂ) : ℝ :=
+  ksDirectionalEnergy
+    ((ksPullbackTensor 𝓘(ℝ, ℂ) hf).form ⟨-Real.log ‖z‖, Complex.arg z⟩)
+    ((-1 / ‖z‖ : ℝ) : ℂ)
+
+/-- An ambient representative of the section extending to the outer circle.
+Continuity, including at the outer circle, is supplied by harmonicity of the representative. -/
+def DiskSection.IsClosedLift {Z : Type*} [MetricSpace Z] {I : Z ≃ᵢ Z}
+    (u : DiskSection 1 I) (F : ℂ → Z) : Prop :=
+  (∀ p : diskHalfCylinder 1, F p.1 = u.toFun p) ∧
+  ∀ p : ℂ, diskLogRadius 1 ≤ p.re → F (p + ⟨0, 2 * Real.pi⟩) = I (F p)
+
+/-- The one-sided energy bound on annuli with outer radius one. -/
+def diskHasOuterLogarithmicEnergyBound {Z : Type*} [MetricSpace Z]
+    [CompleteSpace Z] [IsCATZeroSpace Z] {F : ℂ → Z}
+    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F)
+    (I : Z ≃ᵢ Z) (C₀ : ℝ) : Prop :=
+  ∀ r : ℝ, 0 < r → r ≤ 1 →
+    ksEnergy 𝓘(ℝ, ℂ) hf (diskAnnulusRect r 1) ≤
+      ENNReal.ofReal (circleEnergy I * Real.log (1 / r) + C₀)
+
+theorem_as_axiom DiskSection.radial_energy_estimate (C₀ : ℝ) :
+    ∃ C : ℝ, ∀ {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+      (ρ : PuncturedDiscFundamentalGroup →* (Z ≃ᵢ Z)),
+      let I := puncturedDiscMonodromy ρ
+      ∀ (_hI : Metric.IsSemisimple I) (u : DiskSection 1 I) (F : ℂ → Z)
+        (_hF : u.IsClosedLift F) (hu : IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F),
+        let hf := hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ)
+        diskHasOuterLogarithmicEnergyBound hf I C₀ →
+        ∀ᵐ z ∂volume.restrict (Metric.ball (0 : ℂ) (1 / 4) \ {0}),
+          diskRadialDirectionalEnergy hf z ≤ C / (‖z‖ ^ 2 * (-Real.log ‖z‖))
+
+axiom DiskSection.radial_energy_vanishes {Z : Type*} [MetricSpace Z]
+    [CompleteSpace Z] [IsCATZeroSpace Z] (ρ : PuncturedDiscFundamentalGroup →* (Z ≃ᵢ Z))
+    (hI : Metric.IsSemisimple (puncturedDiscMonodromy ρ))
+    (u : DiskSection 1 (puncturedDiscMonodromy ρ)) (F : ℂ → Z)
+    (hF : u.IsClosedLift F) (hu : IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskHalfCylinder 1) F) (C₀ : ℝ)
+    (hE : diskHasOuterLogarithmicEnergyBound (hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ))
+      (puncturedDiscMonodromy ρ) C₀) :
+    ∀ ε : ℝ, 0 < ε → ∃ r₀ : ℝ, 0 < r₀ ∧
+      ∀ᵐ z ∂volume.restrict (Metric.ball (0 : ℂ) r₀ \ {0}),
+        (-Real.log ‖z‖) * ‖z‖ ^ 2 *
+          diskRadialDirectionalEnergy (hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ)) z ≤ ε
+end
+
+/-! NODE
+  \title: Normal and tangential energy densities, circle defect F
+  \source_id: definition_prose_72f392f8cd
+  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "HasLocallyFiniteKSEnergy", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension"]
+  \type: definition
+  \natural: Over a coordinate disk $\Omega\subset\Sigma_j^\circ$, the unitary frame identifies the punctured normal disk bundle with $\Omega\times\D^*$. For a section $f$ over this patch set \[ e_\perp(f)=\Bigl|\frac{\partial f}{\partial t}\Bigr|^2+\Bigl|\frac{\partial f}{\partial\theta}\Bigr|^2,\qquad e_\parallel(f)=\Bigl|\frac{\partial f}{\partial x}\Bigr|^2+\Bigl|\frac{\partial f}{\partial y}\Bigr|^2,\qquad F(f;p,t)=\int_0^{2\pi}e_\perp(f)\,d\theta-\mathsf E_j , \] with derivatives taken in flat trivializations, and $dA=dx\,dy$. [context: E_j is the circle energy of the peripheral isometry around Σ_j. Nonnegativity of e_⊥ and e_∥ almost everywhere is the theorem fact_ks_pullback_props (a.e. nonnegativity of π_f), not a property of the definition.]
+  \NL_proof: 
+-/
+noncomputable section
+open Bundle Manifold MeasureTheory TauCeti
+open scoped Manifold ENNReal
+
+/-- Euclidean coordinates `(x,y,t,θ)` on the logarithmic covering of a normal tube patch. -/
+abbrev NormalTubeCylinder := EuclideanSpace ℝ (Fin 4)
+
+/-- Pack the base coordinate and the two cylinder coordinates. -/
+noncomputable def normalTubeCylinderPoint (p : ℂ) (t θ : ℝ) : NormalTubeCylinder :=
+  WithLp.toLp 2 ![p.re, p.im, t, θ]
+
+/-- The normal coordinate downstairs is `exp(-t + iθ)`. The chart coordinate
+of the base disk is `x + iy`. -/
+noncomputable def normalTubeCylinderProjection (q : NormalTubeCylinder) : ℂ × ℂ :=
+  (⟨q 0, q 1⟩, Complex.exp (-(q 2 : ℂ) + (q 3 : ℂ) * Complex.I))
+
+/-- The cylinder parametrization in the ambient manifold. Here `c` is the base
+coordinate chart, used on a disk in its target whose inverse lies in `T.base a`. -/
+noncomputable def UnitaryNormalTube.cylinderParametrization
+    {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
+    {D : Set A} [ChartedSpace ℂ D] (T : UnitaryNormalTube D) (a : D)
+    (c : OpenPartialHomeomorph D ℂ) (q : NormalTubeCylinder) : A :=
+  let pz := normalTubeCylinderProjection q
+  T.productChart a (c.symm pz.1, pz.2)
+
+/-- The lift of the coordinate disk times the punctured unit disk. -/
+def normalTubeCylinderDomain (Ω : Set ℂ) : Set NormalTubeCylinder :=
+  {q | (⟨q 0, q 1⟩ : ℂ) ∈ Ω ∧ 0 < q 2}
+
+/-- A section written in a flat trivialization on the logarithmic covering.
+The angle increases by `2π` under the positive meridian. -/
+structure NormalTubeCylinderSection (Ω : Set ℂ) (Z : Type*) [MetricSpace Z] where
+  lift : NormalTubeCylinder → Z
+  monodromy : Z ≃ᵢ Z
+  twist : ∀ p ∈ Ω, ∀ t > 0, ∀ θ : ℝ,
+    lift (normalTubeCylinderPoint p t (θ + 2 * Real.pi)) =
+      monodromy (lift (normalTubeCylinderPoint p t θ))
+
+instance instNormalTubeCylinderContinuousRiemannianBundle :
+    IsContinuousRiemannianBundle NormalTubeCylinder
+      (fun q : NormalTubeCylinder => TangentSpace (modelWithCornersSelf ℝ NormalTubeCylinder) q) :=
+  Bundle.instIsContinuousRiemannianBundle
+    (riemannianMetricVectorSpace NormalTubeCylinder).toContinuousRiemannianMetric
+
+variable {Ω : Set ℂ} {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+  {f : NormalTubeCylinderSection Ω Z}
+
+/-- The squared directional derivative in the indicated cylinder coordinate.
+This is the real KS diagonal; its a.e. nonnegativity is supplied by
+`ksPullbackTensor_ae_symmetric_nonnegative`. -/
+noncomputable def normalTubeDirectionalEnergy
+    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
+      (normalTubeCylinderDomain Ω) f.lift)
+    (i : Fin 4) (q : NormalTubeCylinder) : ℝ :=
+  ksDirectionalEnergy ((ksPullbackTensor (modelWithCornersSelf ℝ NormalTubeCylinder) hf).form q)
+    (EuclideanSpace.single i 1)
+
+/-- The sum of the squared logarithmic radial and angular derivatives. -/
+noncomputable def normalTubePerpEnergy
+    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
+      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
+  normalTubeDirectionalEnergy hf 2 q + normalTubeDirectionalEnergy hf 3 q
+
+/-- The sum of the squared real base-coordinate derivatives. -/
+noncomputable def normalTubeParallelEnergy
+    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
+      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
+  normalTubeDirectionalEnergy hf 0 q + normalTubeDirectionalEnergy hf 1 q
+
+/-- The area measure `dx dy` in the base coordinate. -/
+noncomputable def normalTubeBaseArea : Measure ℂ := volume
+
+/-- Restriction of the lift to the logarithmic cover of the normal disk at `p`. -/
+noncomputable def NormalTubeCylinderSection.diskSlice
+    (f : NormalTubeCylinderSection Ω Z) (p : Ω) : DiskSection 1 f.monodromy where
+  toFun w := f.lift (normalTubeCylinderPoint p.1 w.1.re w.1.im)
+  equivariant w := by
+    have hw : 0 < w.1.re := by
+      simpa [diskHalfCylinder, diskLogRadius] using w.2
+    simpa [diskAngularShift] using f.twist p.1 p.2 w.1.re hw w.1.im
+
+/-- The radial and angular KS density of a single restricted disk, computed
+from its own two-variable pullback tensor, not the ambient tensor. -/
+noncomputable def normalTubeSlicePerpEnergy {g : Z ≃ᵢ Z} {s : DiskSection 1 g}
+    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient)
+    (w : ℂ) : ℝ :=
+  let form := (ksPullbackTensor 𝓘(ℝ, ℂ) hs).form w
+  ksDirectionalEnergy form (1 : ℂ) + ksDirectionalEnergy form Complex.I
+
+/-- The excess is a functional of the restricted disk section, including its
+peripheral holonomy. The angular integral uses the nonnegative representative
+of the slice density. Its values for Sobolev slices are used up to a.e. equality
+in logarithmic time. Non-Sobolev slices are assigned `+∞` at every time. -/
+noncomputable def normalTubeDiskEnergyExcess {g : Z ≃ᵢ Z} (s : DiskSection 1 g)
+    (t : ℝ) : EReal := by
+  classical
+  exact if hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient then
+    ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
+      ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
+        (circleEnergy g : EReal)
+    else ⊤
+
+/-- The angular normal energy minus the circle energy, evaluated on the
+restriction to the normal disk at `p`. -/
+noncomputable def normalTubeEnergyExcess
+    (f : NormalTubeCylinderSection Ω Z) (p : Ω) (t : ℝ) : EReal :=
+  normalTubeDiskEnergyExcess (f.diskSlice p) t
+
+theorem normalTubeEnergyExcess_eq (p : Ω) (t : ℝ)
+    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient) :
+    normalTubeEnergyExcess f p t =
+      ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
+        ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
+          (circleEnergy f.monodromy : EReal) := by
+  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
+
+theorem normalTubeEnergyExcess_congr {f' : NormalTubeCylinderSection Ω Z} (p : Ω)
+    (hg : f.monodromy = f'.monodromy)
+    (hs : (f.diskSlice p).toFun = (f'.diskSlice p).toFun) :
+    normalTubeEnergyExcess f p = normalTubeEnergyExcess f' p := by
+  have pack {g g' : Z ≃ᵢ Z} (s : DiskSection 1 g) (s' : DiskSection 1 g')
+      (h : g = g') (he : s.toFun = s'.toFun) :
+      (⟨g, s⟩ : Σ k : Z ≃ᵢ Z, DiskSection 1 k) = ⟨g', s'⟩ := by
+    cases h
+    cases s with
+    | mk a ha =>
+      cases s' with
+      | mk b hb =>
+        change a = b at he
+        cases he
+        rfl
+  exact congrArg (fun s : Σ k : Z ≃ᵢ Z, DiskSection 1 k => normalTubeDiskEnergyExcess s.2)
+    (pack (f.diskSlice p) (f'.diskSlice p) hg hs)
+
+theorem normalTubeEnergyExcess_eq_top (p : Ω)
+    (hs : ¬HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient)
+    (t : ℝ) : normalTubeEnergyExcess f p t = ⊤ := by
+  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
+end
+
+/-! NODE
+  \title: Limit of Dirichlet solutions on exhausting annuli
+  \source_id: lemma_exhaustion
+  \inputs: ["DiskSection.IsLocallyLipschitzExtension", "exists_diskSection_prototype", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "ks_dirichlet", "ks_dirichlet_poincare", "ks_dirichlet_interior_regular", "ks_dirichlet_boundary_continuous", "ksHarmonic_lipschitzOnWith_halfBall", "IsKSHarmonicOn.locallyLipschitzOn", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "hasLocallyFiniteKSEnergy_of_liminf", "ksEnergy_le_liminf", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy", "cylinderFourierCoeff", "cylinderDirichletMode", "IsCylinderDirichletSolution", "cylinderDirichletSolution_fourier", "cylinderDirichletMode_uniform_absolute", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq"]
+  \type: lemma
+  \natural: Let $k$ be a locally Lipschitz section on $\overline\D{}^*$, let $v$ be the section of Lemma~\ref{lem:disk-prototype}, and for $0<r<\frac12$ let $u_r$ be the harmonic section on $\D_{r,1}$ with the boundary values of $v$ \cite[proof of Theorem~2.7.2]{korevaar-schoen1}. As $r\to0$, the sections $u_r$ converge uniformly on every set $\{\rho\leq|z|\leq1\}$, $\rho>0$, to a harmonic section $u$ on $\D^*$ with $u=k$ on $\partial\D$, and there is $C$ independent of $\rho$ with \begin{equation} E^u[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C,\qquad 0<\rho<1 . \end{equation} [context: Z is an arbitrary complete NPC space (no local compactness assumed). Render with these Lean carriers (fixed by the plan): inlib_subharmonic_comparison ↦ TauCeti.SubharmonicOn.le_of_le_frontier]
+  \NL_proof: Use the cylindrical coordinates $t=-\log|z|$, $\theta=\arg z$, put $T=\log(1/r)$, and identify $\D_{r,1}$ with $(0,T)\times\Sp^1$; the energy is conformally invariant. Each $u_r$ is locally Lipschitz in the interior and continuous up to the boundary \cite{serbinowski}. \emph{Energy bounds.} Since $u_r$ minimizes energy, \eqref{eq:prototype-disk} gives $E^{u_r}[\D_{r,1}]\leq E^v[\D_{r,1}]\leq\mathsf E_\rho T+C$. On each circle $\{t\}\times\Sp^1$ the angular energy is at least $\mathsf E_\rho$, so \begin{equation} \int_0^T\!\!\int_0^{2\pi}\Bigl|\frac{\partial u_r}{\partial t}\Bigr|^2d\theta\,dt\leq C . \end{equation} Similarly, subtracting the lower bound $E^{u_r}[\D_{r,\rho}]\geq\mathsf E_\rho\log(\rho/r)$ and using \eqref{eq:prototype-disk} on $\D_{r,\rho}$ gives $E^{u_r}[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C$, with $C$ independent of $r$ and $\rho$. By the interior Lipschitz estimate, the $u_r$ have uniform Lipschitz bounds on compact subsets of $\D^*$. \emph{Distance to the prototype.} For almost every $\theta$, the map $t\mapsto u_r(t,\theta)$ is absolutely continuous with speed $|\partial u_r/\partial t|$ \cite[\S1.9]{korevaar-schoen1}, and similarly for $v$. Since $u_r=v$ at $t=0$, comparing in a flat trivialization along each radius gives \[ d\bigl(u_r(t,\theta),v(t,\theta)\bigr)\leq\int_0^t\Bigl(\Bigl|\frac{\partial u_r}{\partial t}\Bigr|+\Bigl|\frac{\partial v}{\partial t}\Bigr|\Bigr)(\tau,\theta)\,d\tau . \] The section $v$ is radially constant for $t\geq\log2$ and Lipschitz, so Minkowski's inequality, the Cauchy--Schwarz inequality and \eqref{eq:radial-uniform} give \begin{equation} \bigl\|d(u_r,v)(t,\cdot)\bigr\|_{L^2(\Sp^1)}\leq C(1+\sqrt t),\qquad 0\leq t\leq T, \end{equation} with $C$ independent of $r$. \emph{The Cauchy estimate.} Let $0<r'<r<\frac12$ and $T=\log(1/r)$. The function $\varphi=d(u_r,u_{r'})$ is continuous on $[0,T]\times\Sp^1$ and subharmonic in the interior (Section~\ref{sec:npc-prelim}). It vanishes at $t=0$, and at $t=T$ it equals $\psi(\theta)=d\bigl(v(T,\theta),u_{r'}(T,\theta)\bigr)$, since $u_r=v$ there. By \eqref{eq:L2-prototype} for $u_{r'}$, $\|\psi\|_{L^2}\leq C(1+\sqrt T)$. Let $h$ be the harmonic function on $(0,T)\times\Sp^1$ with these boundary values. By the maximum principle, $\varphi\leq h$. Expanding $\psi=\sum_n\psi_ne^{in\theta}$, \[ h(t,\theta)=\psi_0\frac tT+\sum_{n\neq0}\psi_n\frac{\sinh(|n|t)}{\sinh(|n|T)}e^{in\theta}. \] For $T-t\geq1$ we have $\sinh(|n|t)/\sinh(|n|T)\leq2e^{-|n|(T-t)}$, so the Cauchy--Schwarz inequality gives \[ \varphi(t,\theta)\leq h(t,\theta)\leq C\|\psi\|_{L^2}\Bigl(\frac tT+e^{-(T-t)}\Bigr)\leq C(1+\sqrt T)\Bigl(\frac tT+e^{-(T-t)}\Bigr). \] For fixed $t_1$, the right-hand side tends to zero as $T\to\infty$, uniformly for $0\leq t\leq t_1$ and $r'<r$. Hence the $u_r$ converge uniformly on $\{e^{-t_1}\leq|z|\leq1\}$ for every $t_1$, to a continuous section $u$ with $u=v=k$ on $\partial\D$. \emph{Harmonicity and energy.} Let $U\Subset\D^*$ be a small disk, and let $\widetilde u$ be the harmonic section on $U$ with the boundary values of $u$, which are Lipschitz. Since $d(\widetilde u,u_r)$ is subharmonic on $U$, the maximum principle gives $\sup_Ud(\widetilde u,u_r)\leq\sup_{\partial U}d(u,u_r)\to0$. Hence $u=\widetilde u$ on $U$, and $u$ is harmonic. The lower semicontinuity of energy \cite[Theorem~1.6.1]{korevaar-schoen1} and the uniform bound $E^{u_r}[\D_{\rho,1}]\leq E^v[\D_{\rho,1}]+C$ give \eqref{eq:disk-outer}.
+-/
+noncomputable section
+open Set Filter Manifold TauCeti
+open scoped Topology Manifold ENNReal
+
+/-- Harmonic exhaustion with the prototype's boundary values. Uniform convergence
+is measured in a closed fundamental rectangle of the logarithmic lift. In the
+comparison argument the maximum principle is `TauCeti.SubharmonicOn.le_of_le_frontier`;
+it is a proof ingredient rather than a hypothesis on the sections. -/
+theorem diskSection_harmonic_exhaustion {Z : Type*} [MetricSpace Z] [CompleteSpace Z]
+    [IsCATZeroSpace Z] {I : Z ≃ᵢ Z} (hI : Metric.IsSemisimple I)
+    (k v : DiskSection 1 I) (K V : ℂ → Z)
+    (hk : k.IsLocallyLipschitzExtension K) (hv : v.IsLocallyLipschitzExtension V)
+    (hvE : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) v.ambient)
+    (hvk : EqOn V K {p : ℂ | p.re = diskLogRadius 1})
+    (hvRadial : ∀ p q : diskHalfCylinder 1, Real.log 2 ≤ p.val.re → Real.log 2 ≤ q.val.re →
+      p.val.im = q.val.im → v.toFun p = v.toFun q)
+    (hvCircle : ∃ (P : Z) (γ : ℝ → Z), P ∈ Metric.minSet I ∧
+      IsGeodesicSegment γ P (I P) ∧
+      ∀ p : diskHalfCylinder 1, Real.log 2 ≤ p.val.re →
+        p.val.im ∈ Icc 0 (2 * Real.pi) → v.toFun p = circleReparametrize γ p.val.im)
+    (hvBound : ∃ C₀ : ℝ, ∀ r R : ℝ, 0 < r → r < R → R ≤ 1 →
+      let E := ksEnergy 𝓘(ℝ, ℂ) hvE (diskAnnulusRect r R)
+      ENNReal.ofReal (circleEnergy I * Real.log (R / r)) ≤ E ∧
+        E ≤ ENNReal.ofReal (circleEnergy I * Real.log (R / r) + C₀))
+    (ur : ℝ → ℂ → Z)
+    (hur : ∀ r ∈ Ioo (0 : ℝ) (1 / 2),
+      IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskAnnulusLift r 1) (ur r) ∧
+      (∀ p : ℂ, p.re ∈ Icc (diskLogRadius 1) (diskLogRadius r) →
+        ur r (p + ⟨0, 2 * Real.pi⟩) = I (ur r p)) ∧
+      EqOn (ur r) V (frontier (diskAnnulusLift r 1))) :
+    ∃ (u : DiskSection 1 I) (U : ℂ → Z)
+      (hu : IsKSHarmonicOn 𝓘(ℝ, ℂ) (diskHalfCylinder 1) U),
+      EqOn U u.ambient (diskHalfCylinder 1) ∧
+      EqOn U K {p : ℂ | p.re = diskLogRadius 1} ∧
+      (∀ ρ : ℝ, 0 < ρ → TendstoUniformlyOn ur U (nhdsWithin 0 (Ioo (0 : ℝ) (1 / 2)))
+        {p : ℂ | p.re ∈ Icc (diskLogRadius 1) (diskLogRadius ρ) ∧
+          p.im ∈ Icc 0 (2 * Real.pi)}) ∧
+      ∃ C : NNReal, ∀ ρ ∈ Ioo (0 : ℝ) 1,
+        ksEnergy 𝓘(ℝ, ℂ) (hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ)) (diskAnnulusRect ρ 1) ≤
+          v.energy hvE ρ 1 (diskAnnulusRect_subset_halfCylinder ρ 1)
+            (diskAnnulusRect_subset_halfCylinder ρ 1) + (C : ENNReal) := by
+  sorry
 end
 
 /-! NODE
@@ -3919,154 +4071,6 @@ theorem exists_equivariant_flat_torus_map {Z : Type*} [MetricSpace Z]
 end
 
 /-! NODE
-  \title: Normal and tangential energy densities, circle defect F
-  \source_id: definition_prose_72f392f8cd
-  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "HasLocallyFiniteKSEnergy", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension"]
-  \type: definition
-  \natural: Over a coordinate disk $\Omega\subset\Sigma_j^\circ$, the unitary frame identifies the punctured normal disk bundle with $\Omega\times\D^*$. For a section $f$ over this patch set \[ e_\perp(f)=\Bigl|\frac{\partial f}{\partial t}\Bigr|^2+\Bigl|\frac{\partial f}{\partial\theta}\Bigr|^2,\qquad e_\parallel(f)=\Bigl|\frac{\partial f}{\partial x}\Bigr|^2+\Bigl|\frac{\partial f}{\partial y}\Bigr|^2,\qquad F(f;p,t)=\int_0^{2\pi}e_\perp(f)\,d\theta-\mathsf E_j , \] with derivatives taken in flat trivializations, and $dA=dx\,dy$. [context: E_j is the circle energy of the peripheral isometry around Σ_j. Nonnegativity of e_⊥ and e_∥ almost everywhere is the theorem fact_ks_pullback_props (a.e. nonnegativity of π_f), not a property of the definition.]
-  \NL_proof: 
--/
-noncomputable section
-open Bundle Manifold MeasureTheory TauCeti
-open scoped Manifold ENNReal
-
-/-- Euclidean coordinates `(x,y,t,θ)` on the logarithmic covering of a normal tube patch. -/
-abbrev NormalTubeCylinder := EuclideanSpace ℝ (Fin 4)
-
-/-- Pack the base coordinate and the two cylinder coordinates. -/
-noncomputable def normalTubeCylinderPoint (p : ℂ) (t θ : ℝ) : NormalTubeCylinder :=
-  WithLp.toLp 2 ![p.re, p.im, t, θ]
-
-/-- The normal coordinate downstairs is `exp(-t + iθ)`. The chart coordinate
-of the base disk is `x + iy`. -/
-noncomputable def normalTubeCylinderProjection (q : NormalTubeCylinder) : ℂ × ℂ :=
-  (⟨q 0, q 1⟩, Complex.exp (-(q 2 : ℂ) + (q 3 : ℂ) * Complex.I))
-
-/-- The cylinder parametrization in the ambient manifold. Here `c` is the base
-coordinate chart, used on a disk in its target whose inverse lies in `T.base a`. -/
-noncomputable def UnitaryNormalTube.cylinderParametrization
-    {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
-    {D : Set A} [ChartedSpace ℂ D] (T : UnitaryNormalTube D) (a : D)
-    (c : OpenPartialHomeomorph D ℂ) (q : NormalTubeCylinder) : A :=
-  let pz := normalTubeCylinderProjection q
-  T.productChart a (c.symm pz.1, pz.2)
-
-/-- The lift of the coordinate disk times the punctured unit disk. -/
-def normalTubeCylinderDomain (Ω : Set ℂ) : Set NormalTubeCylinder :=
-  {q | (⟨q 0, q 1⟩ : ℂ) ∈ Ω ∧ 0 < q 2}
-
-/-- A section written in a flat trivialization on the logarithmic covering.
-The angle increases by `2π` under the positive meridian. -/
-structure NormalTubeCylinderSection (Ω : Set ℂ) (Z : Type*) [MetricSpace Z] where
-  lift : NormalTubeCylinder → Z
-  monodromy : Z ≃ᵢ Z
-  twist : ∀ p ∈ Ω, ∀ t > 0, ∀ θ : ℝ,
-    lift (normalTubeCylinderPoint p t (θ + 2 * Real.pi)) =
-      monodromy (lift (normalTubeCylinderPoint p t θ))
-
-instance instNormalTubeCylinderContinuousRiemannianBundle :
-    IsContinuousRiemannianBundle NormalTubeCylinder
-      (fun q : NormalTubeCylinder => TangentSpace (modelWithCornersSelf ℝ NormalTubeCylinder) q) :=
-  Bundle.instIsContinuousRiemannianBundle
-    (riemannianMetricVectorSpace NormalTubeCylinder).toContinuousRiemannianMetric
-
-variable {Ω : Set ℂ} {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {f : NormalTubeCylinderSection Ω Z}
-
-/-- The squared directional derivative in the indicated cylinder coordinate.
-This is the real KS diagonal; its a.e. nonnegativity is supplied by
-`ksPullbackTensor_ae_symmetric_nonnegative`. -/
-noncomputable def normalTubeDirectionalEnergy
-    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
-      (normalTubeCylinderDomain Ω) f.lift)
-    (i : Fin 4) (q : NormalTubeCylinder) : ℝ :=
-  ksDirectionalEnergy ((ksPullbackTensor (modelWithCornersSelf ℝ NormalTubeCylinder) hf).form q)
-    (EuclideanSpace.single i 1)
-
-/-- The sum of the squared logarithmic radial and angular derivatives. -/
-noncomputable def normalTubePerpEnergy
-    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
-      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
-  normalTubeDirectionalEnergy hf 2 q + normalTubeDirectionalEnergy hf 3 q
-
-/-- The sum of the squared real base-coordinate derivatives. -/
-noncomputable def normalTubeParallelEnergy
-    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
-      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
-  normalTubeDirectionalEnergy hf 0 q + normalTubeDirectionalEnergy hf 1 q
-
-/-- The area measure `dx dy` in the base coordinate. -/
-noncomputable def normalTubeBaseArea : Measure ℂ := volume
-
-/-- Restriction of the lift to the logarithmic cover of the normal disk at `p`. -/
-noncomputable def NormalTubeCylinderSection.diskSlice
-    (f : NormalTubeCylinderSection Ω Z) (p : Ω) : DiskSection 1 f.monodromy where
-  toFun w := f.lift (normalTubeCylinderPoint p.1 w.1.re w.1.im)
-  equivariant w := by
-    have hw : 0 < w.1.re := by
-      simpa [diskHalfCylinder, diskLogRadius] using w.2
-    simpa [diskAngularShift] using f.twist p.1 p.2 w.1.re hw w.1.im
-
-/-- The radial and angular KS density of a single restricted disk, computed
-from its own two-variable pullback tensor, not the ambient tensor. -/
-noncomputable def normalTubeSlicePerpEnergy {g : Z ≃ᵢ Z} {s : DiskSection 1 g}
-    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient)
-    (w : ℂ) : ℝ :=
-  let form := (ksPullbackTensor 𝓘(ℝ, ℂ) hs).form w
-  ksDirectionalEnergy form (1 : ℂ) + ksDirectionalEnergy form Complex.I
-
-/-- The excess is a functional of the restricted disk section, including its
-peripheral holonomy. The angular integral uses the nonnegative representative
-of the slice density. Its values for Sobolev slices are used up to a.e. equality
-in logarithmic time. Non-Sobolev slices are assigned `+∞` at every time. -/
-noncomputable def normalTubeDiskEnergyExcess {g : Z ≃ᵢ Z} (s : DiskSection 1 g)
-    (t : ℝ) : EReal := by
-  classical
-  exact if hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient then
-    ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
-      ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
-        (circleEnergy g : EReal)
-    else ⊤
-
-/-- The angular normal energy minus the circle energy, evaluated on the
-restriction to the normal disk at `p`. -/
-noncomputable def normalTubeEnergyExcess
-    (f : NormalTubeCylinderSection Ω Z) (p : Ω) (t : ℝ) : EReal :=
-  normalTubeDiskEnergyExcess (f.diskSlice p) t
-
-theorem normalTubeEnergyExcess_eq (p : Ω) (t : ℝ)
-    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient) :
-    normalTubeEnergyExcess f p t =
-      ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
-        ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
-          (circleEnergy f.monodromy : EReal) := by
-  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
-
-theorem normalTubeEnergyExcess_congr {f' : NormalTubeCylinderSection Ω Z} (p : Ω)
-    (hg : f.monodromy = f'.monodromy)
-    (hs : (f.diskSlice p).toFun = (f'.diskSlice p).toFun) :
-    normalTubeEnergyExcess f p = normalTubeEnergyExcess f' p := by
-  have pack {g g' : Z ≃ᵢ Z} (s : DiskSection 1 g) (s' : DiskSection 1 g')
-      (h : g = g') (he : s.toFun = s'.toFun) :
-      (⟨g, s⟩ : Σ k : Z ≃ᵢ Z, DiskSection 1 k) = ⟨g', s'⟩ := by
-    cases h
-    cases s with
-    | mk a ha =>
-      cases s' with
-      | mk b hb =>
-        change a = b at he
-        cases he
-        rfl
-  exact congrArg (fun s : Σ k : Z ≃ᵢ Z, DiskSection 1 k => normalTubeDiskEnergyExcess s.2)
-    (pack (f.diskSlice p) (f'.diskSlice p) hg hs)
-
-theorem normalTubeEnergyExcess_eq_top (p : Ω)
-    (hs : ¬HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient)
-    (t : ℝ) : normalTubeEnergyExcess f p t = ⊤ := by
-  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
-end
-
-/-! NODE
   \title: Crossing coordinates and model integral
   \source_id: definition_prose_96d5db74ae
   \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary"]
@@ -4188,6 +4192,216 @@ def crossingShell (R r₁ r₂ : ℝ) : Set (ℂ × ℂ) :=
 
 theorem crossingModelMeasure_mono_additive (R r₁ r₂ : ℝ) :
     crossingShell R r₁ r₂ = crossingTruncatedBidisk R r₁ \ crossingTruncatedBidisk R r₂ := rfl
+end
+
+/-! NODE
+  \title: Coordinates and functions near a smooth point of Σ
+  \source_id: definition_prose_09129439dc
+  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top"]
+  \type: definition
+  \natural: Fix $\Sigma_j$ and $\Omega$ as above, and use the product coordinates of \cite[Definition~3.1]{DMsurface}, with $z^1=x+iy$ along $\Sigma_j$ and $z^2=re^{i\theta}$ complex linear on each normal disk. Put $t=\log(1/r)$ and use the frame and measure \[ X_1=\partial_x,\ X_2=\partial_y,\ X_3=r\partial_r,\ X_4=\partial_\theta,\qquad dV_0=dA\,dt\,d\theta . \] Write $g_{\Sigma_j}=\lambda|dz^1|^2$ on $\Omega$. Let $e$ be the holomorphic frame of $\mathcal O(\Sigma_j)$ of \cite[(3.15)--(3.16)]{DMsurface}, and write $\sigma_j=\zeta e$ and $b=|e|_{h_j}^{-2}$. By \cite[(3.17)--(3.19)]{DMsurface}, $\zeta=z^2(1+\varepsilon)/a_0(z^1)$ with $a_0$ smooth and nonvanishing, $\varepsilon=O(r)$, and $d\log\zeta-d\log z^2$ has bounded coefficients. Put \[ \kappa=\bigl(\log b|_{\Sigma_j}\bigr)_{z^1\bar z^1},\qquad A=c_0+\log|a_0|^2+\log b|_{\Sigma_j},\qquad\ell=2t+A . \] Then $\frac i2\partial\bar\partial\log b|_{\Sigma_j}=\kappa\,dA$, $T_j=\ell+O(r)$, and $t\leq\ell\leq3t$ for large $t$. [context: Product coordinates of Daskalopoulos–Mese §3 (Definition 3.1, (3.15)-(3.19)).]
+  \NL_proof: 
+-/
+noncomputable section
+open AlgebraicGeometry TopologicalSpace MeasureTheory TauCeti Manifold
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+  [ConnectedSpace M] {S : SmoothQuasiProjectiveStructure E M}
+  {C : QPCompactification S} {B : C.SNCBoundary} {N : C.NormalTubes B}
+  {P : C.PoincareKahlerInput N}
+
+/-- Scalars from the height constant, normal derivative normalization, and squared
+frame length in product coordinates. -/
+structure PoincareTubeScalars where
+  c₀ : ℝ
+  a₀ : ℂ → ℂ
+  weight : ℂ × ℂ → ℝ
+
+/-- The reciprocal of the squared length of the local frame. -/
+noncomputable def PoincareTubeScalars.b (D : PoincareTubeScalars) (p : ℂ × ℂ) : ℝ :=
+  (D.weight p)⁻¹
+
+noncomputable def PoincareTubeScalars.logBaseB (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
+  Real.log (D.b (u, 0))
+
+/-- The mixed coordinate derivative in complex dimension one. -/
+noncomputable def PoincareTubeScalars.kappa (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
+  (leviForm D.logBaseB u 1 1).re
+
+noncomputable def PoincareTubeScalars.A (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
+  D.c₀ + Real.log (Complex.normSq (D.a₀ u)) + D.logBaseB u
+
+noncomputable def PoincareTubeScalars.ell (D : PoincareTubeScalars) (u : ℂ) (t : ℝ) : ℝ :=
+  2 * t + D.A u
+
+theorem PoincareTubeScalars.ell_eq (D : PoincareTubeScalars)
+    (u : ℂ) (t : ℝ) : D.ell u t = 2 * t + D.A u := rfl
+
+theorem PoincareTubeScalars.kappa_eq (D : PoincareTubeScalars)
+    (u : ℂ) : D.kappa u = (leviForm (fun z => Real.log (D.b (z, 0))) u 1 1).re := rfl
+
+/-- A relatively compact product patch and a local holomorphic frame of the
+actual divisor line used in the height. The closure of the base avoids the crossing
+points, but it need not avoid the sources of the crossing bidisk charts. -/
+structure PoincareTubeCoordinates (K : C.PoincareKahler P) (j : Fin B.numComponents)
+    (Ω : Set ℂ) where
+  isOpen_base : IsOpen Ω
+  compact_base : IsCompact (closure Ω)
+  center : B.component j
+  chart : OpenPartialHomeomorph (B.component j) ℂ
+  holo : letI := N.componentCharts j
+    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source
+  holo_inv : letI := N.componentCharts j
+    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target
+  base_target : closure Ω ⊆ chart.target
+  base_tube : letI := N.ambientCharts; letI := N.componentCharts j
+    chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j))
+  base_smooth : ∀ u ∈ Ω, chart.symm u ∈ B.smoothComponent j
+  closure_base_smooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j))
+  frameIndex : letI := N.ambientCharts
+    (P.sectionNorm j).line.Index
+  patchRadius : ℝ
+  patchRadius_pos : 0 < patchRadius
+  patchRadius_lt_one : patchRadius < 1
+  frame_covers : letI := N.ambientCharts; letI := N.componentCharts j
+    (fun p : ℂ × ℂ => (N.tube j).productChart center (chart.symm p.1, p.2)) ''
+      (closure Ω ×ˢ Metric.closedBall (0 : ℂ) patchRadius) ⊆
+      (P.sectionNorm j).line.domain frameIndex
+  lambda : ℂ → ℝ
+  metric_eq : letI := N.componentCharts j; letI := N.componentComplex j
+    ∀ (u : ℂ) (_hu : u ∈ Ω) (x : B.smoothComponent j), x.1 = chart.symm u →
+      0 < lambda u ∧ ∀ v w : ℂ,
+        let d (v : ℂ) : ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun z : ℂ => chart.symm z) u v
+        (K.curvePair j).metric.inner x (d v) (d w) = lambda u * (star v * w).re
+
+variable {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
+
+/-- On a prescribed base patch contained at radius zero in a single frame domain,
+shrink only the normal radius to obtain product coordinates for the Poincaré data. -/
+theorem PoincareTubeCoordinates.exists_of_base (K : C.PoincareKahler P)
+    (j : Fin B.numComponents) (Ω : Set ℂ) (center : B.component j)
+    (chart : OpenPartialHomeomorph (B.component j) ℂ)
+    (_hopen : IsOpen Ω) (_hcompact : IsCompact (closure Ω))
+    (_hholo : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
+    (_hinv : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
+    (_htarget : closure Ω ⊆ chart.target)
+    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
+      chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j)))
+    (_hsmooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j)))
+    (i : letI := N.ambientCharts; (P.sectionNorm j).line.Index)
+    (_hframe : letI := N.ambientCharts
+      (fun u : ℂ => (chart.symm u : C.analyticSpace)) '' closure Ω ⊆
+        (P.sectionNorm j).line.domain i) :
+    ∃ D : PoincareTubeCoordinates K j Ω,
+      D.center = center ∧ D.chart = chart ∧ D.frameIndex = i := sorry
+
+/-- Local availability in the given base chart and tube trivialization. The disks
+can be taken arbitrarily small, so patches not contained in one frame domain can
+be refined without excising any crossing chart sources. -/
+theorem PoincareTubeCoordinates.exists_on_small_disks (K : C.PoincareKahler P)
+    (j : Fin B.numComponents) (center : B.component j)
+    (chart : OpenPartialHomeomorph (B.component j) ℂ)
+    (_hholo : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
+    (_hinv : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
+    (u : ℂ) (_hu : u ∈ chart.target)
+    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
+      chart.symm u ∈ (N.tube j).base center)
+    (_hsmooth : chart.symm u ∈ B.smoothComponent j) (η : ℝ) (_hη : 0 < η) :
+    ∃ s : ℝ, 0 < s ∧ s < η ∧
+      ∃ D : PoincareTubeCoordinates K j (Metric.ball u s),
+        D.center = center ∧ D.chart = chart := sorry
+
+/-- The product map in the two complex coordinates. -/
+noncomputable def PoincareTubeCoordinates.point (D : PoincareTubeCoordinates K j Ω)
+    (p : ℂ × ℂ) : C.analyticSpace :=
+  letI := N.ambientCharts
+  letI := N.componentCharts j
+  (N.tube j).productChart D.center (D.chart.symm p.1, p.2)
+
+/-- The coefficient of the defining section in the chosen frame, pulled back
+by the product chart. -/
+noncomputable def PoincareTubeCoordinates.zetaInCoordinates (D : PoincareTubeCoordinates K j Ω)
+    (p : ℂ × ℂ) : ℂ :=
+  letI := N.ambientCharts
+  (P.sectionNorm j).equation D.frameIndex (D.point p)
+
+/-- The reciprocal of the first normal Taylor coefficient. -/
+noncomputable def PoincareTubeCoordinates.a₀ (D : PoincareTubeCoordinates K j Ω)
+    (u : ℂ) : ℂ :=
+  (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates (u, 0) (0, 1))⁻¹
+
+/-- Relative remainder off the divisor, extended by zero on the zero section. -/
+noncomputable def PoincareTubeCoordinates.ε (D : PoincareTubeCoordinates K j Ω)
+    (p : ℂ × ℂ) : ℂ :=
+  if p.2 = 0 then 0 else D.a₀ p.1 * D.zetaInCoordinates p / p.2 - 1
+
+/-- The scalar data of the actual product patch, in its chosen frame. -/
+noncomputable def PoincareTubeCoordinates.scalars (D : PoincareTubeCoordinates K j Ω) :
+    PoincareTubeScalars :=
+  letI := N.ambientCharts
+  { c₀ := P.c₀
+    a₀ := D.a₀
+    weight := (P.sectionNorm j).weight D.frameIndex ∘ D.point }
+
+noncomputable abbrev PoincareTubeCoordinates.b (D : PoincareTubeCoordinates K j Ω) := D.scalars.b
+noncomputable abbrev PoincareTubeCoordinates.logBaseB (D : PoincareTubeCoordinates K j Ω) :=
+  D.scalars.logBaseB
+noncomputable abbrev PoincareTubeCoordinates.kappa (D : PoincareTubeCoordinates K j Ω) :=
+  D.scalars.kappa
+noncomputable abbrev PoincareTubeCoordinates.A (D : PoincareTubeCoordinates K j Ω) := D.scalars.A
+noncomputable abbrev PoincareTubeCoordinates.ell (D : PoincareTubeCoordinates K j Ω) := D.scalars.ell
+
+/-- First-order expansion of the reduced equation, using its complex-linear
+normal differential at the zero section. -/
+theorem PoincareTubeCoordinates.expansion (D : PoincareTubeCoordinates K j Ω) :
+    (∃ W : Set ℂ, IsOpen W ∧ closure Ω ⊆ W ∧ ContDiffOn ℝ ∞ D.a₀ W) ∧
+    (∀ u ∈ closure Ω, D.a₀ u ≠ 0) ∧
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) D.patchRadius,
+      D.zetaInCoordinates p = p.2 * (1 + D.ε p) / D.a₀ p.1 ∧
+      ‖D.ε p‖ ≤ L * ‖p.2‖ := sorry
+
+/-- The difference of logarithmic differentials has bounded coefficients
+in the real product frame near the divisor. -/
+theorem PoincareTubeCoordinates.logDeriv_bounded (D : PoincareTubeCoordinates K j Ω) :
+    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
+      ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) R, p.2 ≠ 0 →
+        let f := D.zetaInCoordinates
+        ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
+          ∀ v : ℂ × ℂ, (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) f p v) / f p - v.2 / p.2 =
+            a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := sorry
+
+/-- In punctured product coordinates the logarithmic coordinate is `log (1/r)`. -/
+noncomputable def poincareTubeLogRadius (z : ℂ) : ℝ := Real.log (1 / ‖z‖)
+
+/-- The ordered frame on the logarithmic covering: `r ∂r = -∂t`. -/
+noncomputable def poincareTubeFrame (i : Fin 4) : NormalTubeCylinder :=
+  EuclideanSpace.single i (if i = 2 then -1 else 1)
+
+/-- The coordinate product measure `dA dt dθ` lifted to the cylinder patch. -/
+noncomputable def poincareTubeReferenceMeasure (Ω : Set ℂ) : Measure NormalTubeCylinder :=
+  volume.restrict (normalTubeCylinderDomain Ω)
+
+/-- `(i/2) ∂∂̄ log b` on the zero section is `κ dx ∧ dy`. -/
+theorem PoincareTubeCoordinates.levi_logBaseB (D : PoincareTubeCoordinates K j Ω)
+    (u : ℂ) (_hu : u ∈ Ω) (v w : ℂ) :
+    poincareLeviTwoFormValue D.logBaseB u v w = D.kappa u * (v.re * w.im - v.im * w.re) := sorry
+
+/-- The height expansion, uniformly over the base patch, at sufficiently small positive radius. -/
+theorem PoincareTubeCoordinates.height_expansion (D : PoincareTubeCoordinates K j Ω) :
+    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
+      ∀ (x : M) (u : ℂ) (z : ℂ), u ∈ Ω → 0 < ‖z‖ → ‖z‖ < R →
+        D.point (u, z) = C.inclusion x →
+        |P.T j x - D.ell u (poincareTubeLogRadius z)| ≤ L * ‖z‖ := sorry
+
+/-- On the relatively compact base the shifted height is uniformly comparable to `t`. -/
+theorem PoincareTubeCoordinates.ell_bounds (D : PoincareTubeCoordinates K j Ω) :
+    ∃ t₀ : ℝ, ∀ u ∈ Ω, ∀ t ≥ t₀, t ≤ D.ell u t ∧ D.ell u t ≤ 3 * t := sorry
 end
 
 /-! NODE
@@ -4414,213 +4628,94 @@ def PuncturedSurfaceSection.HasLogarithmicEnergyGrowth : Prop :=
 end
 
 /-! NODE
-  \title: Coordinates and functions near a smooth point of Σ
-  \source_id: definition_prose_09129439dc
-  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top"]
-  \type: definition
-  \natural: Fix $\Sigma_j$ and $\Omega$ as above, and use the product coordinates of \cite[Definition~3.1]{DMsurface}, with $z^1=x+iy$ along $\Sigma_j$ and $z^2=re^{i\theta}$ complex linear on each normal disk. Put $t=\log(1/r)$ and use the frame and measure \[ X_1=\partial_x,\ X_2=\partial_y,\ X_3=r\partial_r,\ X_4=\partial_\theta,\qquad dV_0=dA\,dt\,d\theta . \] Write $g_{\Sigma_j}=\lambda|dz^1|^2$ on $\Omega$. Let $e$ be the holomorphic frame of $\mathcal O(\Sigma_j)$ of \cite[(3.15)--(3.16)]{DMsurface}, and write $\sigma_j=\zeta e$ and $b=|e|_{h_j}^{-2}$. By \cite[(3.17)--(3.19)]{DMsurface}, $\zeta=z^2(1+\varepsilon)/a_0(z^1)$ with $a_0$ smooth and nonvanishing, $\varepsilon=O(r)$, and $d\log\zeta-d\log z^2$ has bounded coefficients. Put \[ \kappa=\bigl(\log b|_{\Sigma_j}\bigr)_{z^1\bar z^1},\qquad A=c_0+\log|a_0|^2+\log b|_{\Sigma_j},\qquad\ell=2t+A . \] Then $\frac i2\partial\bar\partial\log b|_{\Sigma_j}=\kappa\,dA$, $T_j=\ell+O(r)$, and $t\leq\ell\leq3t$ for large $t$. [context: Product coordinates of Daskalopoulos–Mese §3 (Definition 3.1, (3.15)-(3.19)).]
-  \NL_proof: 
+  \title: Energy density near a smooth point of the divisor
+  \source_id: lemma_smooth_density
+  \inputs: ["PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary"]
+  \type: lemma
+  \natural: There are $r_0\in(0,R]$ and $c,C>0$ such that on $\Omega\times\{0<r<r_0\}$, for every section $f$ with locally finite energy, almost everywhere \[ \Bigl(\lambda-\frac\kappa\ell-\frac C{\ell^2}\Bigr)e_\perp(f)+\frac c{\ell^2}e_\parallel(f)\leq\frac{|\nabla f|^2\,d\mathrm{vol}_g}{dV_0}\leq\Bigl(\lambda-\frac\kappa\ell+\frac C{\ell^2}\Bigr)e_\perp(f)+\frac C{\ell^2}e_\parallel(f), \] and $\lambda-\kappa/\ell-C/\ell^2\geq\lambda/2$. [context: Appendix shell setting: product coordinates z^1 = x+iy along Σ_j and z^2 = re^{iθ}, t = log(1/r), frame X_1..X_4, dV_0 = dA dt dθ, g_{Σ_j} = λ|dz^1|^2, κ, A, ℓ as in definition_prose_09129439dc. Render with these Lean carriers (fixed by the plan): voc_riemannian_volume ↦ TauCeti.riemannianVolume I M]
+  \NL_proof: Off $\Sigma_j$, $\log|\sigma_j|^{-2}_{h_j}=-\log|\zeta|^2+\log b$ and $\partial\bar\partial\log|\zeta|^2=0$, so the $j$th summand of $\omega$ is \[ \frac i2\,\frac{\varpi\wedge\bar\varpi}{T_j^2}-\frac i2\,\frac{\partial\bar\partial\log b}{T_j},\qquad\varpi=\frac{d\zeta}\zeta-\partial\log b . \] The rest of $\omega$ is smooth and restricts to the K\"ahler form of $g_{\Sigma_j}$ on $\Sigma_j$. Write $g$ in the frame $X_1,\dots,X_4$ with tangential block $S_0$, mixed block $B$ and normal block $N$. Since $\varpi(X_3)=1+O(r)$, $\varpi(X_4)=i+O(r)$ and $\varpi(X_1),\varpi(X_2)$ are bounded, while a smooth tensor has normal entries $O(r^2)$, mixed entries $O(r)$ and tangential entries equal to their values on $\Sigma_j$ up to $O(r)$, we get \[ S_0=\Bigl(\lambda-\frac\kappa\ell\Bigr)I+O(\ell^{-2}),\qquad B=O(\ell^{-2}),\qquad N=\ell^{-2}\bigl(I+O(r\ell^2)\bigr). \] The Schur complement $S=S_0-BN^{-1}B^{\mathsf T}$ satisfies $S=(\lambda-\kappa/\ell)I+O(\ell^{-2})$, and $d\mathrm{vol}_g=(\det N)^{1/2}(\det S)^{1/2}dV_0$ with $(\det S)^{1/2}=\lambda-\kappa/\ell+O(\ell^{-2})$. Let $Y_k=X_k-\sum_m(BN^{-1})_{km}X_{m+2}$, $k=1,2$, be the $g$-orthogonal projections of $X_1,X_2$ onto the complement of $\mathrm{span}\{X_3,X_4\}$; the coefficients are bounded. Then \[ |\nabla f|^2=\operatorname{tr}(N^{-1}\Pi_N)+\operatorname{tr}(S^{-1}\Pi_Y), \] where $\Pi_N=(\pi_f(X_a,X_b))_{a,b=3,4}$, with trace $e_\perp(f)$, and $\Pi_Y=(\pi_f(Y_k,Y_l))_{k,l=1,2}$. Since $(\det N)^{1/2}N^{-1}=I+O(r\ell^2)$ and $r\ell^2=O(\ell^{-2})$, the normal term contributes $(\lambda-\kappa/\ell+O(\ell^{-2}))e_\perp(f)$. The tangential term is comparable to $\ell^{-2}(|f_*Y_1|^2+|f_*Y_2|^2)$, and the seminorm property gives $\frac12|f_*X_k|^2-Ce_\perp(f)\leq|f_*Y_k|^2\leq2|f_*X_k|^2+Ce_\perp(f)$. Adding the two terms proves the lemma, after shrinking $r_0$.
 -/
 noncomputable section
-open AlgebraicGeometry TopologicalSpace MeasureTheory TauCeti Manifold
-open scoped Manifold ContDiff TauCeti.ComplexManifold
+open Bundle Manifold MeasureTheory TauCeti
+open scoped Manifold ContDiff TauCeti.ComplexManifold BigOperators
 
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
   [ConnectedSpace M] {S : SmoothQuasiProjectiveStructure E M}
   {C : QPCompactification S} {B : C.SNCBoundary} {N : C.NormalTubes B}
-  {P : C.PoincareKahlerInput N}
+  {P : C.PoincareKahlerInput N} {K : C.PoincareKahler P}
+  {j : Fin B.numComponents} {Ω : Set ℂ}
 
-/-- Scalars from the height constant, normal derivative normalization, and squared
-frame length in product coordinates. -/
-structure PoincareTubeScalars where
-  c₀ : ℝ
-  a₀ : ℂ → ℂ
-  weight : ℂ × ℂ → ℝ
+/-- The shell on the logarithmic covering. -/
+def poincareTubeShell (Ω : Set ℂ) (r : ℝ) : Set NormalTubeCylinder :=
+  normalTubeCylinderDomain Ω ∩ {q | 0 < ‖(normalTubeCylinderProjection q).2‖ ∧
+    ‖(normalTubeCylinderProjection q).2‖ < r}
 
-/-- The reciprocal of the squared length of the local frame. -/
-noncomputable def PoincareTubeScalars.b (D : PoincareTubeScalars) (p : ℂ × ℂ) : ℝ :=
-  (D.weight p)⁻¹
+/-- A shell chart obtained by taking a single period of the logarithmic angle. -/
+def poincareTubeShellChart (Ω : Set ℂ) (r θ₀ : ℝ) : Set NormalTubeCylinder :=
+  poincareTubeShell Ω r ∩ {q | θ₀ < q 3 ∧ q 3 < θ₀ + 2 * Real.pi}
 
-noncomputable def PoincareTubeScalars.logBaseB (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
-  Real.log (D.b (u, 0))
+/-- The product coordinates in the open manifold, used only on sufficiently small punctured shells. -/
+noncomputable def PoincareTubeCoordinates.openPoint (D : PoincareTubeCoordinates K j Ω)
+    (q : NormalTubeCylinder) : M := by
+  classical
+  exact Function.invFun C.inclusion (D.point (normalTubeCylinderProjection q))
 
-/-- The mixed coordinate derivative in complex dimension one. -/
-noncomputable def PoincareTubeScalars.kappa (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
-  (leviForm D.logBaseB u 1 1).re
+/-- Matrix of the open Kähler metric in the logarithmic frame. -/
+noncomputable def PoincareTubeCoordinates.shellMetric (D : PoincareTubeCoordinates K j Ω)
+    (q : NormalTubeCylinder) : Matrix (Fin 4) (Fin 4) ℝ :=
+  fun i k =>
+    let d := mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q
+    K.openData.pair.metric.inner (D.openPoint q)
+      (d (poincareTubeFrame i)) (d (poincareTubeFrame k))
 
-noncomputable def PoincareTubeScalars.A (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
-  D.c₀ + Real.log (Complex.normSq (D.a₀ u)) + D.logBaseB u
+variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
 
-noncomputable def PoincareTubeScalars.ell (D : PoincareTubeScalars) (u : ℂ) (t : ℝ) : ℝ :=
-  2 * t + D.A u
+/-- The ambient Riemannian volume pulled back to an injective angular chart
+and extended by zero outside that chart. -/
+noncomputable def PoincareTubeCoordinates.shellVolume (D : PoincareTubeCoordinates K j Ω)
+    (r θ₀ : ℝ) : Measure NormalTubeCylinder :=
+  letI : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E) x) :=
+    ⟨K.openData.pair.metric.toContinuousRiemannianMetric.toRiemannianMetric⟩
+  letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace 𝓘(ℝ, E) x) :=
+    Bundle.instIsContinuousRiemannianBundle K.openData.pair.metric.toContinuousRiemannianMetric
+  let U := poincareTubeShellChart Ω r θ₀
+  Measure.map (Subtype.val : U → NormalTubeCylinder)
+    (Measure.comap (fun q : U => D.openPoint q) (TauCeti.riemannianVolume 𝓘(ℝ, E) M))
 
-theorem PoincareTubeScalars.ell_eq (D : PoincareTubeScalars)
-    (u : ℂ) (t : ℝ) : D.ell u t = 2 * t + D.A u := rfl
+/-- The KS gradient density for the open Kähler metric, multiplied by its
+volume Jacobian relative to the product coordinate measure. -/
+noncomputable def PoincareTubeCoordinates.shellEnergyDensity
+    (D : PoincareTubeCoordinates K j Ω) (r θ₀ : ℝ)
+    {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    {f : NormalTubeCylinderSection Ω Z}
+    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
+    (q : NormalTubeCylinder) : ℝ :=
+  let G := D.shellMetric q
+  let tensor := (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hf).form q
+  ((D.shellVolume r θ₀).rnDeriv (poincareTubeReferenceMeasure Ω) q).toReal *
+    ∑ i : Fin 4, ∑ k : Fin 4, G⁻¹ i k * tensor (poincareTubeFrame i) (poincareTubeFrame k)
 
-theorem PoincareTubeScalars.kappa_eq (D : PoincareTubeScalars)
-    (u : ℂ) : D.kappa u = (leviForm (fun z => Real.log (D.b (z, 0))) u 1 1).re := rfl
-
-/-- A relatively compact product patch and a local holomorphic frame of the
-actual divisor line used in the height. The closure of the base avoids the crossing
-points, but it need not avoid the sources of the crossing bidisk charts. -/
-structure PoincareTubeCoordinates (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    (Ω : Set ℂ) where
-  isOpen_base : IsOpen Ω
-  compact_base : IsCompact (closure Ω)
-  center : B.component j
-  chart : OpenPartialHomeomorph (B.component j) ℂ
-  holo : letI := N.componentCharts j
-    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source
-  holo_inv : letI := N.componentCharts j
-    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target
-  base_target : closure Ω ⊆ chart.target
-  base_tube : letI := N.ambientCharts; letI := N.componentCharts j
-    chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j))
-  base_smooth : ∀ u ∈ Ω, chart.symm u ∈ B.smoothComponent j
-  closure_base_smooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j))
-  frameIndex : letI := N.ambientCharts
-    (P.sectionNorm j).line.Index
-  patchRadius : ℝ
-  patchRadius_pos : 0 < patchRadius
-  patchRadius_lt_one : patchRadius < 1
-  frame_covers : letI := N.ambientCharts; letI := N.componentCharts j
-    (fun p : ℂ × ℂ => (N.tube j).productChart center (chart.symm p.1, p.2)) ''
-      (closure Ω ×ˢ Metric.closedBall (0 : ℂ) patchRadius) ⊆
-      (P.sectionNorm j).line.domain frameIndex
-  lambda : ℂ → ℝ
-  metric_eq : letI := N.componentCharts j; letI := N.componentComplex j
-    ∀ (u : ℂ) (_hu : u ∈ Ω) (x : B.smoothComponent j), x.1 = chart.symm u →
-      0 < lambda u ∧ ∀ v w : ℂ,
-        let d (v : ℂ) : ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun z : ℂ => chart.symm z) u v
-        (K.curvePair j).metric.inner x (d v) (d w) = lambda u * (star v * w).re
-
-variable {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
-
-/-- On a prescribed base patch contained at radius zero in a single frame domain,
-shrink only the normal radius to obtain product coordinates for the Poincaré data. -/
-theorem PoincareTubeCoordinates.exists_of_base (K : C.PoincareKahler P)
-    (j : Fin B.numComponents) (Ω : Set ℂ) (center : B.component j)
-    (chart : OpenPartialHomeomorph (B.component j) ℂ)
-    (_hopen : IsOpen Ω) (_hcompact : IsCompact (closure Ω))
-    (_hholo : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
-    (_hinv : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
-    (_htarget : closure Ω ⊆ chart.target)
-    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
-      chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j)))
-    (_hsmooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j)))
-    (i : letI := N.ambientCharts; (P.sectionNorm j).line.Index)
-    (_hframe : letI := N.ambientCharts
-      (fun u : ℂ => (chart.symm u : C.analyticSpace)) '' closure Ω ⊆
-        (P.sectionNorm j).line.domain i) :
-    ∃ D : PoincareTubeCoordinates K j Ω,
-      D.center = center ∧ D.chart = chart ∧ D.frameIndex = i := sorry
-
-/-- Local availability in the given base chart and tube trivialization. The disks
-can be taken arbitrarily small, so patches not contained in one frame domain can
-be refined without excising any crossing chart sources. -/
-theorem PoincareTubeCoordinates.exists_on_small_disks (K : C.PoincareKahler P)
-    (j : Fin B.numComponents) (center : B.component j)
-    (chart : OpenPartialHomeomorph (B.component j) ℂ)
-    (_hholo : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
-    (_hinv : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
-    (u : ℂ) (_hu : u ∈ chart.target)
-    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
-      chart.symm u ∈ (N.tube j).base center)
-    (_hsmooth : chart.symm u ∈ B.smoothComponent j) (η : ℝ) (_hη : 0 < η) :
-    ∃ s : ℝ, 0 < s ∧ s < η ∧
-      ∃ D : PoincareTubeCoordinates K j (Metric.ball u s),
-        D.center = center ∧ D.chart = chart := sorry
-
-/-- The product map in the two complex coordinates. -/
-noncomputable def PoincareTubeCoordinates.point (D : PoincareTubeCoordinates K j Ω)
-    (p : ℂ × ℂ) : C.analyticSpace :=
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  (N.tube j).productChart D.center (D.chart.symm p.1, p.2)
-
-/-- The coefficient of the defining section in the chosen frame, pulled back
-by the product chart. -/
-noncomputable def PoincareTubeCoordinates.zetaInCoordinates (D : PoincareTubeCoordinates K j Ω)
-    (p : ℂ × ℂ) : ℂ :=
-  letI := N.ambientCharts
-  (P.sectionNorm j).equation D.frameIndex (D.point p)
-
-/-- The reciprocal of the first normal Taylor coefficient. -/
-noncomputable def PoincareTubeCoordinates.a₀ (D : PoincareTubeCoordinates K j Ω)
-    (u : ℂ) : ℂ :=
-  (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates (u, 0) (0, 1))⁻¹
-
-/-- Relative remainder off the divisor, extended by zero on the zero section. -/
-noncomputable def PoincareTubeCoordinates.ε (D : PoincareTubeCoordinates K j Ω)
-    (p : ℂ × ℂ) : ℂ :=
-  if p.2 = 0 then 0 else D.a₀ p.1 * D.zetaInCoordinates p / p.2 - 1
-
-/-- The scalar data of the actual product patch, in its chosen frame. -/
-noncomputable def PoincareTubeCoordinates.scalars (D : PoincareTubeCoordinates K j Ω) :
-    PoincareTubeScalars :=
-  letI := N.ambientCharts
-  { c₀ := P.c₀
-    a₀ := D.a₀
-    weight := (P.sectionNorm j).weight D.frameIndex ∘ D.point }
-
-noncomputable abbrev PoincareTubeCoordinates.b (D : PoincareTubeCoordinates K j Ω) := D.scalars.b
-noncomputable abbrev PoincareTubeCoordinates.logBaseB (D : PoincareTubeCoordinates K j Ω) :=
-  D.scalars.logBaseB
-noncomputable abbrev PoincareTubeCoordinates.kappa (D : PoincareTubeCoordinates K j Ω) :=
-  D.scalars.kappa
-noncomputable abbrev PoincareTubeCoordinates.A (D : PoincareTubeCoordinates K j Ω) := D.scalars.A
-noncomputable abbrev PoincareTubeCoordinates.ell (D : PoincareTubeCoordinates K j Ω) := D.scalars.ell
-
-/-- First-order expansion of the reduced equation, using its complex-linear
-normal differential at the zero section. -/
-theorem PoincareTubeCoordinates.expansion (D : PoincareTubeCoordinates K j Ω) :
-    (∃ W : Set ℂ, IsOpen W ∧ closure Ω ⊆ W ∧ ContDiffOn ℝ ∞ D.a₀ W) ∧
-    (∀ u ∈ closure Ω, D.a₀ u ≠ 0) ∧
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) D.patchRadius,
-      D.zetaInCoordinates p = p.2 * (1 + D.ε p) / D.a₀ p.1 ∧
-      ‖D.ε p‖ ≤ L * ‖p.2‖ := sorry
-
-/-- The difference of logarithmic differentials has bounded coefficients
-in the real product frame near the divisor. -/
-theorem PoincareTubeCoordinates.logDeriv_bounded (D : PoincareTubeCoordinates K j Ω) :
-    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
-      ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) R, p.2 ≠ 0 →
-        let f := D.zetaInCoordinates
-        ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
-          ∀ v : ℂ × ℂ, (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) f p v) / f p - v.2 / p.2 =
-            a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := sorry
-
-/-- In punctured product coordinates the logarithmic coordinate is `log (1/r)`. -/
-noncomputable def poincareTubeLogRadius (z : ℂ) : ℝ := Real.log (1 / ‖z‖)
-
-/-- The ordered frame on the logarithmic covering: `r ∂r = -∂t`. -/
-noncomputable def poincareTubeFrame (i : Fin 4) : NormalTubeCylinder :=
-  EuclideanSpace.single i (if i = 2 then -1 else 1)
-
-/-- The coordinate product measure `dA dt dθ` lifted to the cylinder patch. -/
-noncomputable def poincareTubeReferenceMeasure (Ω : Set ℂ) : Measure NormalTubeCylinder :=
-  volume.restrict (normalTubeCylinderDomain Ω)
-
-/-- `(i/2) ∂∂̄ log b` on the zero section is `κ dx ∧ dy`. -/
-theorem PoincareTubeCoordinates.levi_logBaseB (D : PoincareTubeCoordinates K j Ω)
-    (u : ℂ) (_hu : u ∈ Ω) (v w : ℂ) :
-    poincareLeviTwoFormValue D.logBaseB u v w = D.kappa u * (v.re * w.im - v.im * w.re) := sorry
-
-/-- The height expansion, uniformly over the base patch, at sufficiently small positive radius. -/
-theorem PoincareTubeCoordinates.height_expansion (D : PoincareTubeCoordinates K j Ω) :
-    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
-      ∀ (x : M) (u : ℂ) (z : ℂ), u ∈ Ω → 0 < ‖z‖ → ‖z‖ < R →
-        D.point (u, z) = C.inclusion x →
-        |P.T j x - D.ell u (poincareTubeLogRadius z)| ≤ L * ‖z‖ := sorry
-
-/-- On the relatively compact base the shifted height is uniformly comparable to `t`. -/
-theorem PoincareTubeCoordinates.ell_bounds (D : PoincareTubeCoordinates K j Ω) :
-    ∃ t₀ : ℝ, ∀ u ∈ Ω, ∀ t ≥ t₀, t ≤ D.ell u t ∧ D.ell u t ≤ 3 * t := sorry
+/-- Two-sided bounds for the Kähler energy density relative to the product
+measure on the punctured shell. The angular charts cover the shell. -/
+theorem PoincareTubeCoordinates.smooth_density
+    (D : PoincareTubeCoordinates K j Ω) {R : ℝ} (hR : 0 < R) (hRmax : R ≤ 1 / 2) :
+    ∃ r₀ c C₀ : ℝ, 0 < r₀ ∧ r₀ ≤ R ∧ 0 < c ∧ 0 < C₀ ∧
+      (∀ q ∈ poincareTubeShell Ω r₀,
+        let u := (normalTubeCylinderProjection q).1
+        D.lambda u - D.kappa u / D.ell u (q 2) - C₀ / (D.ell u (q 2)) ^ 2 ≥ D.lambda u / 2) ∧
+      ∀ {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+        {f : NormalTubeCylinderSection Ω Z}
+        (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
+        (θ₀ : ℝ),
+        ∀ᵐ q ∂(poincareTubeReferenceMeasure Ω).restrict (poincareTubeShellChart Ω r₀ θ₀),
+          let u := (normalTubeCylinderProjection q).1
+          let ell := D.ell u (q 2)
+          let e := D.shellEnergyDensity r₀ θ₀ hf q
+          (D.lambda u - D.kappa u / ell - C₀ / ell ^ 2) * normalTubePerpEnergy hf q +
+              (c / ell ^ 2) * normalTubeParallelEnergy hf q ≤ e ∧
+            e ≤ (D.lambda u - D.kappa u / ell + C₀ / ell ^ 2) * normalTubePerpEnergy hf q +
+              (C₀ / ell ^ 2) * normalTubeParallelEnergy hf q := by sorry
 end
 
 /-! NODE
@@ -4913,97 +5008,6 @@ theorem PuncturedSurfaceSection.renormalizedEnergy_eq_top (f : PuncturedSurfaceS
   unfold PuncturedSurfaceSection.coreEnergyExcess
   rw [h]
   exact EReal.top_sub_coe _
-end
-
-/-! NODE
-  \title: Energy density near a smooth point of the divisor
-  \source_id: lemma_smooth_density
-  \inputs: ["PoincareTubeScalars", "PoincareTubeScalars.b", "PoincareTubeScalars.logBaseB", "PoincareTubeScalars.kappa", "PoincareTubeScalars.A", "PoincareTubeScalars.ell", "PoincareTubeScalars.ell_eq", "PoincareTubeScalars.kappa_eq", "PoincareTubeCoordinates", "PoincareTubeCoordinates.exists_of_base", "PoincareTubeCoordinates.exists_on_small_disks", "PoincareTubeCoordinates.point", "PoincareTubeCoordinates.zetaInCoordinates", "PoincareTubeCoordinates.a\u2080", "PoincareTubeCoordinates.\u03b5", "PoincareTubeCoordinates.scalars", "PoincareTubeCoordinates.b", "PoincareTubeCoordinates.logBaseB", "PoincareTubeCoordinates.kappa", "PoincareTubeCoordinates.A", "PoincareTubeCoordinates.ell", "PoincareTubeCoordinates.expansion", "PoincareTubeCoordinates.logDeriv_bounded", "poincareTubeLogRadius", "poincareTubeFrame", "poincareTubeReferenceMeasure", "PoincareTubeCoordinates.levi_logBaseB", "PoincareTubeCoordinates.height_expansion", "PoincareTubeCoordinates.ell_bounds", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "HasLocallyFiniteKSEnergy", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary"]
-  \type: lemma
-  \natural: There are $r_0\in(0,R]$ and $c,C>0$ such that on $\Omega\times\{0<r<r_0\}$, for every section $f$ with locally finite energy, almost everywhere \[ \Bigl(\lambda-\frac\kappa\ell-\frac C{\ell^2}\Bigr)e_\perp(f)+\frac c{\ell^2}e_\parallel(f)\leq\frac{|\nabla f|^2\,d\mathrm{vol}_g}{dV_0}\leq\Bigl(\lambda-\frac\kappa\ell+\frac C{\ell^2}\Bigr)e_\perp(f)+\frac C{\ell^2}e_\parallel(f), \] and $\lambda-\kappa/\ell-C/\ell^2\geq\lambda/2$. [context: Appendix shell setting: product coordinates z^1 = x+iy along Σ_j and z^2 = re^{iθ}, t = log(1/r), frame X_1..X_4, dV_0 = dA dt dθ, g_{Σ_j} = λ|dz^1|^2, κ, A, ℓ as in definition_prose_09129439dc. Render with these Lean carriers (fixed by the plan): voc_riemannian_volume ↦ TauCeti.riemannianVolume I M]
-  \NL_proof: Off $\Sigma_j$, $\log|\sigma_j|^{-2}_{h_j}=-\log|\zeta|^2+\log b$ and $\partial\bar\partial\log|\zeta|^2=0$, so the $j$th summand of $\omega$ is \[ \frac i2\,\frac{\varpi\wedge\bar\varpi}{T_j^2}-\frac i2\,\frac{\partial\bar\partial\log b}{T_j},\qquad\varpi=\frac{d\zeta}\zeta-\partial\log b . \] The rest of $\omega$ is smooth and restricts to the K\"ahler form of $g_{\Sigma_j}$ on $\Sigma_j$. Write $g$ in the frame $X_1,\dots,X_4$ with tangential block $S_0$, mixed block $B$ and normal block $N$. Since $\varpi(X_3)=1+O(r)$, $\varpi(X_4)=i+O(r)$ and $\varpi(X_1),\varpi(X_2)$ are bounded, while a smooth tensor has normal entries $O(r^2)$, mixed entries $O(r)$ and tangential entries equal to their values on $\Sigma_j$ up to $O(r)$, we get \[ S_0=\Bigl(\lambda-\frac\kappa\ell\Bigr)I+O(\ell^{-2}),\qquad B=O(\ell^{-2}),\qquad N=\ell^{-2}\bigl(I+O(r\ell^2)\bigr). \] The Schur complement $S=S_0-BN^{-1}B^{\mathsf T}$ satisfies $S=(\lambda-\kappa/\ell)I+O(\ell^{-2})$, and $d\mathrm{vol}_g=(\det N)^{1/2}(\det S)^{1/2}dV_0$ with $(\det S)^{1/2}=\lambda-\kappa/\ell+O(\ell^{-2})$. Let $Y_k=X_k-\sum_m(BN^{-1})_{km}X_{m+2}$, $k=1,2$, be the $g$-orthogonal projections of $X_1,X_2$ onto the complement of $\mathrm{span}\{X_3,X_4\}$; the coefficients are bounded. Then \[ |\nabla f|^2=\operatorname{tr}(N^{-1}\Pi_N)+\operatorname{tr}(S^{-1}\Pi_Y), \] where $\Pi_N=(\pi_f(X_a,X_b))_{a,b=3,4}$, with trace $e_\perp(f)$, and $\Pi_Y=(\pi_f(Y_k,Y_l))_{k,l=1,2}$. Since $(\det N)^{1/2}N^{-1}=I+O(r\ell^2)$ and $r\ell^2=O(\ell^{-2})$, the normal term contributes $(\lambda-\kappa/\ell+O(\ell^{-2}))e_\perp(f)$. The tangential term is comparable to $\ell^{-2}(|f_*Y_1|^2+|f_*Y_2|^2)$, and the seminorm property gives $\frac12|f_*X_k|^2-Ce_\perp(f)\leq|f_*Y_k|^2\leq2|f_*X_k|^2+Ce_\perp(f)$. Adding the two terms proves the lemma, after shrinking $r_0$.
--/
-noncomputable section
-open Bundle Manifold MeasureTheory TauCeti
-open scoped Manifold ContDiff TauCeti.ComplexManifold BigOperators
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
-  [ConnectedSpace M] {S : SmoothQuasiProjectiveStructure E M}
-  {C : QPCompactification S} {B : C.SNCBoundary} {N : C.NormalTubes B}
-  {P : C.PoincareKahlerInput N} {K : C.PoincareKahler P}
-  {j : Fin B.numComponents} {Ω : Set ℂ}
-
-/-- The shell on the logarithmic covering. -/
-def poincareTubeShell (Ω : Set ℂ) (r : ℝ) : Set NormalTubeCylinder :=
-  normalTubeCylinderDomain Ω ∩ {q | 0 < ‖(normalTubeCylinderProjection q).2‖ ∧
-    ‖(normalTubeCylinderProjection q).2‖ < r}
-
-/-- A shell chart obtained by taking a single period of the logarithmic angle. -/
-def poincareTubeShellChart (Ω : Set ℂ) (r θ₀ : ℝ) : Set NormalTubeCylinder :=
-  poincareTubeShell Ω r ∩ {q | θ₀ < q 3 ∧ q 3 < θ₀ + 2 * Real.pi}
-
-/-- The product coordinates in the open manifold, used only on sufficiently small punctured shells. -/
-noncomputable def PoincareTubeCoordinates.openPoint (D : PoincareTubeCoordinates K j Ω)
-    (q : NormalTubeCylinder) : M := by
-  classical
-  exact Function.invFun C.inclusion (D.point (normalTubeCylinderProjection q))
-
-/-- Matrix of the open Kähler metric in the logarithmic frame. -/
-noncomputable def PoincareTubeCoordinates.shellMetric (D : PoincareTubeCoordinates K j Ω)
-    (q : NormalTubeCylinder) : Matrix (Fin 4) (Fin 4) ℝ :=
-  fun i k =>
-    let d := mfderiv 𝓘(ℝ, NormalTubeCylinder) 𝓘(ℝ, E) D.openPoint q
-    K.openData.pair.metric.inner (D.openPoint q)
-      (d (poincareTubeFrame i)) (d (poincareTubeFrame k))
-
-variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
-
-/-- The ambient Riemannian volume pulled back to an injective angular chart
-and extended by zero outside that chart. -/
-noncomputable def PoincareTubeCoordinates.shellVolume (D : PoincareTubeCoordinates K j Ω)
-    (r θ₀ : ℝ) : Measure NormalTubeCylinder :=
-  letI : RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, E) x) :=
-    ⟨K.openData.pair.metric.toContinuousRiemannianMetric.toRiemannianMetric⟩
-  letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace 𝓘(ℝ, E) x) :=
-    Bundle.instIsContinuousRiemannianBundle K.openData.pair.metric.toContinuousRiemannianMetric
-  let U := poincareTubeShellChart Ω r θ₀
-  Measure.map (Subtype.val : U → NormalTubeCylinder)
-    (Measure.comap (fun q : U => D.openPoint q) (TauCeti.riemannianVolume 𝓘(ℝ, E) M))
-
-/-- The KS gradient density for the open Kähler metric, multiplied by its
-volume Jacobian relative to the product coordinate measure. -/
-noncomputable def PoincareTubeCoordinates.shellEnergyDensity
-    (D : PoincareTubeCoordinates K j Ω) (r θ₀ : ℝ)
-    {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {f : NormalTubeCylinderSection Ω Z}
-    (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-    (q : NormalTubeCylinder) : ℝ :=
-  let G := D.shellMetric q
-  let tensor := (ksPullbackTensor 𝓘(ℝ, NormalTubeCylinder) hf).form q
-  ((D.shellVolume r θ₀).rnDeriv (poincareTubeReferenceMeasure Ω) q).toReal *
-    ∑ i : Fin 4, ∑ k : Fin 4, G⁻¹ i k * tensor (poincareTubeFrame i) (poincareTubeFrame k)
-
-/-- Two-sided bounds for the Kähler energy density relative to the product
-measure on the punctured shell. The angular charts cover the shell. -/
-theorem PoincareTubeCoordinates.smooth_density
-    (D : PoincareTubeCoordinates K j Ω) {R : ℝ} (hR : 0 < R) (hRmax : R ≤ 1 / 2) :
-    ∃ r₀ c C₀ : ℝ, 0 < r₀ ∧ r₀ ≤ R ∧ 0 < c ∧ 0 < C₀ ∧
-      (∀ q ∈ poincareTubeShell Ω r₀,
-        let u := (normalTubeCylinderProjection q).1
-        D.lambda u - D.kappa u / D.ell u (q 2) - C₀ / (D.ell u (q 2)) ^ 2 ≥ D.lambda u / 2) ∧
-      ∀ {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-        {f : NormalTubeCylinderSection Ω Z}
-        (hf : HasLocallyFiniteKSEnergy 𝓘(ℝ, NormalTubeCylinder) (normalTubeCylinderDomain Ω) f.lift)
-        (θ₀ : ℝ),
-        ∀ᵐ q ∂(poincareTubeReferenceMeasure Ω).restrict (poincareTubeShellChart Ω r₀ θ₀),
-          let u := (normalTubeCylinderProjection q).1
-          let ell := D.ell u (q 2)
-          let e := D.shellEnergyDensity r₀ θ₀ hf q
-          (D.lambda u - D.kappa u / ell - C₀ / ell ^ 2) * normalTubePerpEnergy hf q +
-              (c / ell ^ 2) * normalTubeParallelEnergy hf q ≤ e ∧
-            e ≤ (D.lambda u - D.kappa u / ell + C₀ / ell ^ 2) * normalTubePerpEnergy hf q +
-              (C₀ / ell ^ 2) * normalTubeParallelEnergy hf q := by sorry
 end
 
 /-! NODE
@@ -11181,7 +11185,7 @@ end
 /-! NODE
   \title: Embedded resolution for surfaces
   \source_id: fact_resolution_surfaces
-  \inputs: ["ClosedSubvariety", "ClosedSubvariety.Z", "ClosedSubvariety.\u03b9", "ClosedSubvariety.overComplex", "ClosedSubvariety.reduced", "ClosedSubvariety.\u03b9Over", "ClosedSubvariety.closed", "ClosedSubvariety.complexPoints", "ClosedSubvariety.ofClosedSupport", "IsClosedSubvariety", "isClosedSubvariety_iff", "ClosedSubvariety.whole", "isClosedSubvariety_univ", "ClosedSubvariety.IsSmooth", "ClosedSubvariety.IsIrreducible", "ClosedSubvariety.IsNormal", "ClosedSubvariety.HasDimension", "ClosedSubvariety.manifoldPoints", "ClosedSubvariety.IsProjectiveIn", "ClosedSubvariety.IsProjective", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPProjectiveSubmanifoldChart", "qpSmoothProjective_local_polynomial_rank", "qpProjective_local_slice_chart", "qpSmoothProjective_submanifold", "qpSmoothProjective_holomorphic_iff"]
+  \inputs: ["ClosedSubvariety", "ClosedSubvariety.Z", "ClosedSubvariety.\u03b9", "ClosedSubvariety.overComplex", "ClosedSubvariety.reduced", "ClosedSubvariety.\u03b9Over", "ClosedSubvariety.closed", "ClosedSubvariety.complexPoints", "ClosedSubvariety.ofClosedSupport", "IsClosedSubvariety", "isClosedSubvariety_iff", "ClosedSubvariety.whole", "isClosedSubvariety_univ", "ClosedSubvariety.IsSmooth", "ClosedSubvariety.IsIrreducible", "ClosedSubvariety.IsNormal", "ClosedSubvariety.HasDimension", "ClosedSubvariety.manifoldPoints", "ClosedSubvariety.IsProjectiveIn", "ClosedSubvariety.IsProjective", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPProjectiveSubmanifoldChart", "qpSmoothProjective_local_polynomial_rank", "qpProjective_local_slice_chart", "qpSmoothProjective_submanifold", "qpSmoothProjective_holomorphic_iff", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open"]
   \type: theorem
   \natural: (Not part of this assumption: a simultaneous projective log resolution of the curves, which is the library's AlgebraicGeometry.exists_simultaneous_logResolution_fin_of_charZero (in_library inlib_simultaneous_log_resolution) applied over ℂ to the reduced projective surface S̄ and the ideal sheaves of B, C_1, …, C_m (each with dense complement). It gives a blow-up tower μ : Ŝ → S̄ that is a log resolution with Ŝ regular, such that the reduced divisor D̂ ⊂ Ŝ, the union of the total inverse image of B ∪ C_1 ∪ … ∪ C_m and the exceptional locus of μ (the radical of the product of the pulled-back ideals times the exceptional ideal; its support contains the whole exceptional locus, including exceptional curves over singular points of S̄ lying on no curve, so D̂ is in general larger than the inverse image of the curves), is a normal-crossings ideal sheaf, and the pulled-back ideal of B is effective Cartier with normal-crossings radical (normal crossings in the scheme sense, IdealSheafData.IsNormalCrossings). Smoothness of each irreducible component of a normal-crossings divisor is AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.smooth_irreducibleComponent, in_library inlib_nc_component_smooth.) Assumed: let B ⊂ S̄ be a curve and C_1, …, C_m ⊂ S̄ irreducible curves, none of which is a component of B and each of which meets the regular locus of S̄. For μ as above and U ⊆ S̄ the dense open set over which μ is an isomorphism (C_i ∩ U is dense in C_i), each strict transform Ĉ_i (the closure in Ŝ of μ⁻¹(C_i ∩ U)), with its reduced structure, is an irreducible component of D̂ (equivalently, of the reduced total inverse image of B ∪ C_1 ∪ … ∪ C_m, which it is contained in), and Ĉ_i meets the reduced inverse image of B transversely, only at smooth points of the latter. Also assumed (algebraic-to-analytic bridge): on the smooth projective complex surface Ŝ, with its complex points carrying the submanifold structure of the projective zero locus, a reduced divisor whose ideal is normal crossings in the scheme sense (in particular the reduced inverse image B̂ of B, and D̂) is a simple normal crossing divisor in the analytic sense of def_snc_boundary: its components are smooth complex curves and near each point it is {z^1⋯z^k = 0} in holomorphic coordinates, obtained from regular parameters of the local ring by the holomorphic inverse function theorem. [context: Over ℂ. Render with these Lean carriers (fixed by the plan): inlib_nc_component_smooth ↦ AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.smooth_irreducibleComponent; inlib_simultaneous_log_resolution ↦ AlgebraicGeometry.exists_simultaneous_logResolution_fin_of_charZero]
   \NL_proof: 
@@ -11236,9 +11240,15 @@ def surfaceResolutionIdeals {S : Scheme.{0}} [S.Over (Spec (.of ℂ))]
     Fin (m + 1) → S.IdealSheafData :=
   Fin.cons (α := fun _ ↦ S.IdealSheafData) B.ι.ker (fun i ↦ (C i).ι.ker)
 
+/-- Pure surface dimension over `ℂ`: the local ring at every complex point has
+Krull dimension two. The global Krull dimension alone would allow components of
+smaller dimension, at which surface coordinates do not exist. -/
+def IsPureComplexSurface (T : Scheme.{0}) [T.Over (Spec (.of ℂ))] : Prop :=
+  ∀ p : QPComplexPoint T, ringKrullDim (T.presheaf.stalk p.point) = 2
+
 theorem_as_axiom exists_projective_surface_resolution_snc (S : Scheme.{0})
     [S.Over (Spec (.of ℂ))] [IsReduced S] [IsProjective (S ↘ Spec (.of ℂ))]
-    (hd : topologicalKrullDim S = 2) (B : ClosedSubvariety S) (hB : B.HasDimension 1)
+    (hd : IsPureComplexSurface S) (B : ClosedSubvariety S) (hB : B.HasDimension 1)
     {m : ℕ} (C : Fin m → ClosedSubvariety S)
     (hC : ∀ i, (C i).IsIrreducible ∧ (C i).HasDimension 1 ∧
       (¬ ∃ Z ∈ irreducibleComponents B.Z, (C i).schemePoints = B.ι.base '' Z) ∧
@@ -11270,7 +11280,7 @@ theorem_as_axiom exists_projective_surface_resolution_snc (S : Scheme.{0})
 
 theorem_as_axiom surface_normalCrossings_analyticSNC (T : Scheme.{0})
     [T.Over (Spec (.of ℂ))] [IsProjective (T ↘ Spec (.of ℂ))]
-    (hSmooth : Smooth (T ↘ Spec (.of ℂ))) (hd : topologicalKrullDim T = 2)
+    (hSmooth : Smooth (T ↘ Spec (.of ℂ))) (hd : IsPureComplexSurface T)
     (D : T.IdealSheafData) (hReduced : D.radical = D) (hD : D.IsNormalCrossings ℂ) :
     let Y := analytifyScheme T
     let e := (isAnalyticSpaceAnalytification_analytifyScheme T).topHomeomorph.val
@@ -11677,7 +11687,7 @@ end
 /-! NODE
   \title: Compatible harmonic sections on finitely many curves
   \source_id: lemma_finite_compat
-  \inputs: ["exists_normal_projective_surface_through_curves", "SurfaceDiskEnergyExcess", "IsSurfaceTransverseDisk", "HasSurfacePluriharmonicStratum", "exists_pluriharmonicSection_surface", "curveRestrictedRepresentation", "CurveHarmonicModel", "CurveHarmonicSections", "curveHarmonicSections_eq", "curveHarmonicEvaluation", "curveHarmonicSectionMetric", "curveHarmonicSectionMetric_dist", "curveHarmonicSections_nonempty_bounded_complete_catZero", "curveHarmonicEvaluation_isometry_closed_convex", "subvarietyInclusion", "subvarietyRepresentation", "pullbackCoverRepresentationAction", "pullbackCoverFrameMap", "IsClosedSubvariety.pullback_universalCover", "IsClosedSubvariety.proper_pullback_representation", "subvarietyLift_equivariant_comp", "associatedBundle_subvariety_sections", "SurfaceSNCChart", "ClosedSubvariety.schemePoints", "surfaceCurveTransform", "surfaceCurveTransformReduced", "surfaceResolutionIdeals", "exists_projective_surface_resolution_snc", "surface_normalCrossings_analyticSNC", "connectedSpace_analytification_of_proper", "proper_birational_connected_fibers", "proper_birational_connected_analytic_fibers", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "curveDiskCoordinate", "curveDiskBaseLift", "PuncturedSurfaceRepresentation.peripheralLoop", "PuncturedSurfaceCover", "PuncturedSurfaceSection", "PuncturedSurfaceSection.restrictDisk", "PuncturedSurfaceSection.HasSublogarithmicGrowth", "PuncturedSurfaceSection.HasLogarithmicEnergyGrowth", "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff", "PuncturedSurfaceSection.hasSublogarithmicGrowth_iff", "transverseUnitDisk", "transverseDiskLogProjection", "transverseDiskPullbackSection", "transverse_disk_energy_excess", "projectiveCurveNormalizationMap", "projective_curve_normalization", "projective_curve_normalization_riemann_surface", "isIso_of_proper_birational_smooth_curves", "curveGermDisk", "curveGermDiskSpace", "curveGermDiskCenter", "curveGermStalkPullback", "CurveGermHasFiniteNormalizationQuotient", "holomorphic_disk_image_normalization", "algebraicCurveInclusion", "piOneSurjectiveCurvesOfModel", "piOneSurjectiveCurves", "piOneSurjectiveCurves_isClosed", "piOneSurjectiveCurves_surjective", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "PuncturedRiemannSurface", "PuncturedRiemannSurface.regularSet", "PuncturedRiemannSurface.carrier", "PuncturedRiemannSurface.disk", "PuncturedRiemannSurface.puncturedDisk", "PuncturedRiemannSurface.core", "PuncturedRiemannSurface.core_exhaustion", "PuncturedRiemannSurface.isCompact_core", "PuncturedRiemannSurface.discInclusion", "PuncturedRiemannSurface.localRepresentation", "PuncturedSurfaceRepresentation", "PuncturedSurfaceRepresentation.peripheral", "PuncturedSurfaceRepresentation.energy", "PuncturedSurfaceRepresentation.energy_eq", "PuncturedSurfaceRepresentation.deckRepresentation", "PuncturedSurfaceRepresentation.Section", "PuncturedSurfaceCover.Fiber", "PuncturedSurfaceCover.fiberEquiv", "PuncturedSurfaceCover.harmonicSections", "PuncturedSurfaceCover.harmonicSections_harmonic_equivariant", "PuncturedSurfaceCover.harmonicSections_logarithmicGrowth", "wpCompletion_isCATZeroSpace"]
+  \inputs: ["exists_normal_projective_surface_through_curves", "SurfaceDiskEnergyExcess", "IsSurfaceTransverseDisk", "HasSurfacePluriharmonicStratum", "exists_pluriharmonicSection_surface", "curveRestrictedRepresentation", "CurveHarmonicModel", "CurveHarmonicSections", "curveHarmonicSections_eq", "curveHarmonicEvaluation", "curveHarmonicSectionMetric", "curveHarmonicSectionMetric_dist", "curveHarmonicSections_nonempty_bounded_complete_catZero", "curveHarmonicEvaluation_isometry_closed_convex", "subvarietyInclusion", "subvarietyRepresentation", "pullbackCoverRepresentationAction", "pullbackCoverFrameMap", "IsClosedSubvariety.pullback_universalCover", "IsClosedSubvariety.proper_pullback_representation", "subvarietyLift_equivariant_comp", "associatedBundle_subvariety_sections", "SurfaceSNCChart", "ClosedSubvariety.schemePoints", "surfaceCurveTransform", "surfaceCurveTransformReduced", "surfaceResolutionIdeals", "IsPureComplexSurface", "exists_projective_surface_resolution_snc", "surface_normalCrossings_analyticSNC", "connectedSpace_analytification_of_proper", "proper_birational_connected_fibers", "proper_birational_connected_analytic_fibers", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "curveDiskCoordinate", "curveDiskBaseLift", "PuncturedSurfaceRepresentation.peripheralLoop", "PuncturedSurfaceCover", "PuncturedSurfaceSection", "PuncturedSurfaceSection.restrictDisk", "PuncturedSurfaceSection.HasSublogarithmicGrowth", "PuncturedSurfaceSection.HasLogarithmicEnergyGrowth", "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff", "PuncturedSurfaceSection.hasSublogarithmicGrowth_iff", "transverseUnitDisk", "transverseDiskLogProjection", "transverseDiskPullbackSection", "transverse_disk_energy_excess", "projectiveCurveNormalizationMap", "projective_curve_normalization", "projective_curve_normalization_riemann_surface", "isIso_of_proper_birational_smooth_curves", "curveGermDisk", "curveGermDiskSpace", "curveGermDiskCenter", "curveGermStalkPullback", "CurveGermHasFiniteNormalizationQuotient", "holomorphic_disk_image_normalization", "algebraicCurveInclusion", "piOneSurjectiveCurvesOfModel", "piOneSurjectiveCurves", "piOneSurjectiveCurves_isClosed", "piOneSurjectiveCurves_surjective", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "PuncturedRiemannSurface", "PuncturedRiemannSurface.regularSet", "PuncturedRiemannSurface.carrier", "PuncturedRiemannSurface.disk", "PuncturedRiemannSurface.puncturedDisk", "PuncturedRiemannSurface.core", "PuncturedRiemannSurface.core_exhaustion", "PuncturedRiemannSurface.isCompact_core", "PuncturedRiemannSurface.discInclusion", "PuncturedRiemannSurface.localRepresentation", "PuncturedSurfaceRepresentation", "PuncturedSurfaceRepresentation.peripheral", "PuncturedSurfaceRepresentation.energy", "PuncturedSurfaceRepresentation.energy_eq", "PuncturedSurfaceRepresentation.deckRepresentation", "PuncturedSurfaceRepresentation.Section", "PuncturedSurfaceCover.Fiber", "PuncturedSurfaceCover.fiberEquiv", "PuncturedSurfaceCover.harmonicSections", "PuncturedSurfaceCover.harmonicSections_harmonic_equivariant", "PuncturedSurfaceCover.harmonicSections_logarithmicGrowth", "wpCompletion_isCATZeroSpace"]
   \type: lemma
   \natural: For any $C_1,\dots,C_m\in\mathscr C$ there are $h_i\in\mathcal H_{C_i}$ with $h_i(x)=h_j(x)$ in $\mathbb E_x$ for every $x\in C_i\cap C_j$. [context: Section higher setting: ρ : π_1(M) → Γ proper on T̄, E = M~ ×_ρ T̄, C and H_C as defined in Section higher. Render with these Lean carriers (fixed by the plan): inlib_pullback_cover_bundle ↦ MulActionHom.orbitRelQuotientPullbackHomeomorph, MulActionHom.orbitRelQuotientPullbackHomeomorph_apply, MulActionHom.orbitRelQuotientPullback_val, TauCeti.AssociatedBundle.pullbackHomeomorph, TauCeti.AssociatedBundle.pullbackHomeomorph_apply, TauCeti.AssociatedBundle.pullbackEquiv_mk, TauCeti.AssociatedBundle.sectionEquiv, Quotient.instConnectedSpace]
   \NL_proof: Take $\overline S$ as in Lemma~\ref{lem:surface-through-curves} and a projective resolution $\mu:\widehat S\to\overline S$, with further point blowups so that the reduced inverse image of $\overline S\setminus M$ is a simple normal crossing divisor and the strict transforms $\widehat C_i$ are smooth and meet it transversely at smooth points. Put $S^\circ=\mu^{-1}(\overline S\cap M)$ and let $q:S^\circ\to M$ be induced by $\mu$. The restriction of $\mu$ to $\widehat C_i\cap S^\circ$ is a proper birational morphism of smooth curves onto $C_i$, hence an isomorphism; its inverse gives $j_i:C_i\to S^\circ$ with $q\circ j_i=\iota_i$. Since $(\iota_i)_*$ is surjective, so is $q_*$, and $\rho\circ q_*$ is proper. Let $v$ be the section of $q^*\mathbb E\to S^\circ$ given by Theorem~\ref{thm:surface}, and put $h_i=j_i^*v$, a section of $(q\circ j_i)^*\mathbb E=\mathbb E|_{C_i}$. It is harmonic because $v$ is harmonic on holomorphic disks, and it has logarithmic energy growth by the transverse disk estimate of Theorem~\ref{thm:surface}. Thus $h_i\in\mathcal H_{C_i}$. Fix $x\in C_i\cap C_j$. The fiber $F=\mu^{-1}(x)$ is compact and connected, by the connectedness of fibers of a proper birational morphism onto a normal variety. Since $q$ is constant on $F$, $q^*\mathbb E|_F=F\times \mathbb E_x$, and $v(y)=(y,b(y))$ for a map $b:F\to \mathbb E_x$. For each irreducible curve $A\subset F$ with normalization $\nu:A^\nu\to A$, the map $b\circ\nu$ is harmonic on the compact Riemann surface $A^\nu$, so for any $a\in A^\nu$ the function $d_{\mathbb E_x}(b\circ\nu,b(\nu(a)))^2$ is subharmonic and hence constant, equal to zero. By connectedness $b$ is constant on $F$, and $h_i(x)=b(j_i(x))=b(j_j(x))=h_j(x)$.

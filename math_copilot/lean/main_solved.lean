@@ -45,12 +45,8 @@ import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 import TauCeti.Geometry.Manifold.TwoForm.Basic
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
 import TauCeti.Geometry.Symplectic.Manifold.TwoForm
-import PaperLib.Geometry.Metric.Hadamard
-import TauCeti.AlgebraicTopology.FundamentalGroup.Product
-import TauCeti.Geometry.Manifold.Instances.Projectivization
-import TauCeti.Topology.Algebra.Projectivization
-import TauCeti.Topology.MetricSpace.Length
 import TauCeti.Geometry.Manifold.ExtChartAt
+import TauCeti.Geometry.Manifold.Instances.Projectivization
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.Polish
@@ -58,6 +54,10 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import TauCeti.Topology.Algebra.Projectivization
+import PaperLib.Geometry.Metric.Hadamard
+import TauCeti.AlgebraicTopology.FundamentalGroup.Product
+import TauCeti.Topology.MetricSpace.Length
 import PaperLib.Geometry.Hyperbolic.WeilPetersson.Defs
 import PaperLib.Dynamics.Teichmuller.QuasiconformalModuli
 import PaperLib.Analysis.Complex.Schwarzian.Basic
@@ -156,7 +156,11 @@ import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.Desingularization
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.SurfaceBlowupTower
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.LowDimResolution
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.Boundary
+import PaperLib.AlgebraicGeometry.RegularLocus.Basic
 import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.Excellence
+import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.NodeResolution
+import PaperLib.AlgebraicGeometry.ResolutionOfSingularities.NormalCrossing
+import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Basic
 import PaperLib.AlgebraicGeometry.EffectiveCartierDivisor.LineBundle
 import PaperLib.AlgebraicGeometry.LineBundle.VeryAmple.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Basic
@@ -3583,6 +3587,94 @@ theorem_as_axiom QPCompactification.NormalTubes.crossingChart_radialDisks (T : C
 end
 
 /-! NODE
+  \title: Energy of a Sobolev map on a polydisk is the integral of slice energies
+  \source_id: fact_ks_slice_energy
+  \inputs: ["ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "HasLocallyFiniteKSEnergy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "HasFiniteKSEnergy", "HasZeroKSTrace", "ksPositivePart", "ksTrace_dist", "hasZeroKSTrace_dist", "ksCotangentNormSq", "IsRiemannianW12Differential", "IsRiemannianW120", "hasFiniteKSEnergy_real_iff", "ksEnergyDensity_real", "IsRiemannianW12Trace", "ksTrace_real_agrees_classical"]
+  \type: theorem
+  \natural: Let U = D_1 × … × D_n ⊆ ℂ^n with the Euclidean metric, Z an NPC space and f ∈ W^{1,2}(U, Z). For each i and almost every w in the complementary polydisk, the slice f_w = f(·, w) on D_i has finite energy and |∇f_w|² = |f_*(∂_{x_i})|²(·,w) + |f_*(∂_{y_i})|²(·,w) a.e.; consequently E^f[U] = Σ_i ∫ E^{f_w}[D_i] dw (Fubini–Tonelli). (Not part of this assumption, the dependents' derivation: finite energy of almost every disk slice and the slice formula, from the line-slicing results below, the trace formula and Fubini–Tonelli. Assumed, as KS1 states them: §1.9, for f ∈ W^{1,2}(U, Z) and a coordinate direction e, the restriction of f to almost every line segment in direction e is absolutely continuous with squared speed |f_*(e)|^2 a.e. along it; and Theorem 2.3.2 (2.3vi), |∇f|^2 = Σ_k |f_*(e_k)|^2 for a Euclidean orthonormal frame.) [context: Render with these Lean carriers (fixed by the plan): inlib_fubini_tonelli ↦ MeasureTheory.lintegral_prod, MeasureTheory.integral_prod]
+  \NL_proof: 
+-/
+noncomputable section
+open Bundle Manifold MeasureTheory TauCeti Filter Set
+open scoped ENNReal Manifold BigOperators Topology
+
+local instance ksSliceContinuousMetric {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
+    IsContinuousRiemannianBundle E (fun x : E => TangentSpace (𝓘(ℝ, E)) x) :=
+  IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ, E)) (n := 1)
+
+/-- The polydisk in the Euclidean (square-sum norm) model of complex coordinate space. -/
+def ksPolydisk {n : ℕ} (r : Fin n → ℝ) : Set (EuclideanSpace ℂ (Fin n)) :=
+  {x | ∀ j, x j ∈ Metric.ball (0 : ℂ) (r j)}
+
+def ksComplementaryPolydisk {n : ℕ} (r : Fin n → ℝ) (i : Fin n) :
+    Set (EuclideanSpace ℂ {j : Fin n // j ≠ i}) :=
+  {w | ∀ j : {j : Fin n // j ≠ i}, w j ∈ Metric.ball (0 : ℂ) (r j)}
+
+/-- Insert the disk coordinate into the complementary coordinates. -/
+def ksInsertDiskCoordinate {n : ℕ} (i : Fin n)
+    (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) (z : ℂ) : EuclideanSpace ℂ (Fin n) :=
+  WithLp.toLp 2 (fun j => if h : j = i then z else w ⟨j, h⟩)
+
+def ksDiskSlice {n : ℕ} {Z : Type*} (f : EuclideanSpace ℂ (Fin n) → Z)
+    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℂ → Z :=
+  fun z => f (ksInsertDiskCoordinate i w z)
+
+/-- Sum of the squared KS speeds in the real and imaginary directions of coordinate `i`. -/
+noncomputable def ksCoordinatePairDensity {n : ℕ} {Z : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
+    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
+    (i : Fin n) (x : EuclideanSpace ℂ (Fin n)) : ℝ :=
+  let p := (ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x
+  ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then (1 : ℂ) else 0)) +
+    ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then Complex.I else 0))
+
+/-- Totalize the energy of a slice by zero off the set of finite-energy parameters. -/
+noncomputable def ksDiskSliceEnergy {n : ℕ} {Z : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    (r : Fin n → ℝ) (f : EuclideanSpace ℂ (Fin n) → Z)
+    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℝ≥0∞ := by
+  classical
+  exact if h : HasFiniteKSEnergy (𝓘(ℝ, ℂ)) (Metric.ball 0 (r i)) (ksDiskSlice f i w)
+    then ksEnergy (𝓘(ℝ, ℂ)) h.localEnergy (Metric.ball 0 (r i)) else 0
+
+theorem_as_axiom ks_polydisk_coordinateLines {n : ℕ} {Z F : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [MeasureSpace F] [BorelSpace F] [Measure.IsAddHaarMeasure (volume : Measure F)]
+    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
+    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
+    (i : Fin n) (imaginary : Bool) (A : (F × ℝ) ≃L[ℝ] EuclideanSpace ℂ (Fin n))
+    (hA : A (0, 1) = WithLp.toLp 2 (fun j : Fin n =>
+      if j = i then (if imaginary then Complex.I else (1 : ℂ)) else 0)) :
+    ∃ f' : EuclideanSpace ℂ (Fin n) → Z,
+      f' =ᵐ[(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r)] f ∧
+      (ContinuousOn f (ksPolydisk r) → f' = f) ∧
+      ∀ᵐ w ∂(volume : Measure F),
+        let J := {t : ℝ | A (w, t) ∈ ksPolydisk r}
+        let c : ℝ → Z := fun t => f' (A (w, t))
+        (∀ u v : ℝ, u ≤ v → Icc u v ⊆ J → ∃ m : ℝ → ℝ,
+          IntegrableOn m (Icc u v) ∧ ∀ s ∈ Icc u v, ∀ t ∈ Icc u v,
+            s ≤ t → dist (c s) (c t) ≤ ∫ q in Icc s t, m q) ∧
+        (∀ᵐ t ∂(volume : Measure ℝ).restrict J,
+          ∃ speed : ℝ, Tendsto (fun h : ℝ => dist (c (t + h)) (c t) / |h|) (𝓝[≠] 0) (𝓝 speed) ∧
+            speed ^ 2 = ksDirectionalEnergy
+              ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form (A (w, t)))
+              (A (0, 1)))
+
+theorem_as_axiom ks_polydisk_energyDensity_trace {n : ℕ} {Z : Type*}
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
+    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
+    {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (EuclideanSpace ℂ (Fin n))) :
+    ∀ᵐ x ∂(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r),
+      ksEnergyDensity (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy x =
+        ∑ k : ι, ksDirectionalEnergy
+          ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x) (b k)
+end
+
+/-! NODE
   \title: Sub-logarithmic growth and logarithmic energy growth on a punctured disk
   \source_id: definition_disk_growth
   \inputs: ["diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy"]
@@ -5564,6 +5656,132 @@ noncomputable def QPCompactification.poincareKahler {N : C.NormalTubes B}
 end
 
 /-! NODE
+  \title: Along the divisor the normal-tube coordinates are complex linear
+  \source_id: fact_normal_tube_complex_structure
+  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes"]
+  \type: theorem
+  \natural: For the normal-tube data of def_normal_tubes, let Ω ⊆ Σ_j be a patch containing no crossings with a unitary trivialization Ω × D̄ of the closed radius-one normal disk bundle and standard product coordinates (z^1, z^2) (z^1 a holomorphic coordinate on Ω, z^2 the fiber coordinate). The normal-tube map Ω × D̄ → M̄ (the restriction of the exponential map of the Hermitian metric to the normal disk bundle) is a smooth diffeomorphism onto its image, which is a neighborhood of Ω in M̄, and it maps Ω × {0} identically onto Ω. The complex structure J_M̄ pulled back to Ω × D̄ agrees with the product complex structure J_prod on the tangent spaces at the points (z^1, 0) of the zero section; in particular the differential of the normal-tube map along Σ_j is complex linear and invertible, and in the normal direction it is a complex-linear isomorphism onto the normal space of Σ_j. (Off the zero section (z^1, z^2) are not in general J_M̄-holomorphic.) (Not part of this assumption, for the tube map rendered as TauCeti's normal exponential of the component embedding (def_normal_tubes, with fiberwise rescaling): that it fixes the zero section, TauCeti.SmoothEmbedding.normalExp_zeroSection; that its real differential there is invertible, TauCeti.SmoothEmbedding.isInvertible_mfderiv_normalExp_zeroSection; and that its real differential in the normal direction at the zero section is the inclusion of the normal space, TauCeti.SmoothEmbedding.mfderiv_normalExp_fiber_zero_apply; in_library inlib_normal_exp_zero_section. Also not part of this assumption: with the tube radius chosen below the radius function of TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset (in_library inlib_normal_exp_closed_disk; the tube radii of def_normal_tubes are a small choice) and rescaled to one, the tube map on the closed radius-one disk bundle is the restriction of a partial diffeomorphism whose open source contains that closed disk bundle, so it and its inverse are smooth up to the closed disk and it maps onto a neighborhood of Ω. Assumed are complex linearity in the chosen trivialization and the uniform derivative bounds in product coordinates.) Uniformity: the normal-tube map is the restriction of the exponential map of the Hermitian metric to the normal bundle, smooth on the whole closed radius-one disk bundle; hence for a patch Ω whose closure lies in a larger patch Ω' carrying a unitary trivialization and a holomorphic coordinate z^1, all partial derivatives of the tube map, of its inverse and of J_M̄ in the product coordinates (z^1, z^2) are bounded on Ω × D̄. [context: Used to compare the product coordinates with a holomorphic chart (w, ζ) in which Σ_j = {ζ = 0}. Render with these Lean carriers (fixed by the plan): inlib_normal_exp_closed_disk ↦ TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset; inlib_normal_exp_zero_section ↦ TauCeti.SmoothEmbedding.normalExp_zeroSection, TauCeti.SmoothEmbedding.isInvertible_mfderiv_normalExp_zeroSection, TauCeti.SmoothEmbedding.mfderiv_normalExp_fiber_zero_apply]
+  \NL_proof: 
+-/
+noncomputable section
+open scoped Manifold ContDiff
+open TauCeti Bundle TopologicalSpace Set
+
+variable {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
+  {D : Set A} [ChartedSpace ℂ D]
+
+/-- A realization of the given unitary product chart by the normal exponential of the
+component inclusion. The radius is measured in the rescaled orthogonal frame. The
+upstream product-chart data does not itself name a Riemannian metric or an exponential.
+`closedDiskCoordinates` records the small choice of radius in the output of
+`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset`.
+That theorem is in the library source but does not resolve in the imported environment,
+so the relevant output data are spelled out using its `PartialDiffeomorph` carrier.
+Closed-disk smoothness and the neighborhood property are not separate assumptions. -/
+structure UnitaryNormalTube.ExponentialRealization
+    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
+    [T2Space A] [SecondCountableTopology A]
+    [RiemannianBundle (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ × ℂ) ∞ (ℂ × ℂ)
+      (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
+    (T : UnitaryNormalTube D) (x : D) where
+  embedding : SmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ D A
+  embedding_eq : ∀ b : D, embedding b = (b : A)
+  hn : (∞ : ℕ∞ω) ≠ 0
+  hermitian : ∀ (y : A) (v w : TangentSpace 𝓘(ℝ, ℂ × ℂ) y),
+    inner ℝ (show TangentSpace 𝓘(ℝ, ℂ × ℂ) y from Complex.I • (show ℂ × ℂ from v))
+      (show TangentSpace 𝓘(ℝ, ℂ × ℂ) y from Complex.I • (show ℂ × ℂ from w)) = inner ℝ v w
+  scale : T.base x → ℝ
+  scale_pos : ∀ b, 0 < scale b
+  embedding_closed : IsClosed (range embedding)
+  normalRank : Module.finrank ℝ ℂ = Module.finrank ℝ (ℂ × ℂ) - Module.finrank ℝ ℂ
+  closedDiskCoordinates :
+    letI := embedding.normalSpaceFiberBundle hn normalRank
+    let ν : D → Type := fun b => embedding.NormalSpace b hn
+    letI : RiemannianBundle ν := ⟨embedding.normalRiemannianMetric hn⟩
+    ∃ (Φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
+          (TotalSpace ℂ ν) A ∞)
+      (r : C^∞⟮𝓘(ℝ, ℂ), D; 𝓘(ℝ), ℝ⟯),
+      ⇑Φ = embedding.normalExp hn ∧ (∀ b, 0 < r b) ∧
+      {p : TotalSpace ℂ ν | ‖p.2‖ ≤ r p.proj} ⊆ Φ.source ∧
+      Φ.source ⊆ embedding.normalExpDomain hn ∧
+      ∀ b : T.base x, scale b ≤ r b.1
+  normalFrame : ∀ b : T.base x, LinearIsometryEquiv (RingHom.id ℝ) ℂ ((embedding.tangentRange b.1 hn)ᗮ : Submodule ℝ _)
+  normalFrame_complex : ∀ (b : T.base x) (w : ℂ),
+    (show ℂ × ℂ from (normalFrame b (Complex.I * w) : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1))) =
+      Complex.I • (show ℂ × ℂ from (normalFrame b w : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1)))
+  exp_eq : ∀ (b : T.base x) (w : ℂ), w ∈ Metric.closedBall (0 : ℂ) 1 →
+    let p : TotalSpace ℂ (fun d => embedding.NormalSpace d hn) :=
+      ⟨b.1, embedding.normalClass b.1 hn
+        (↑(scale b • normalFrame b w) : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1))⟩
+    T.extendedChart x (b.1, w) = embedding.normalExp (P := ℂ) hn p
+
+theorem_as_axiom UnitaryNormalTube.closedProductChart_complexLinearAtZero [IsManifold 𝓘(ℂ, ℂ) ⊤ D] [IsManifold 𝓘(ℂ, ℂ × ℂ) ⊤ A]
+    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
+    [T2Space A] [SecondCountableTopology A]
+    [RiemannianBundle (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ × ℂ) ∞ (ℂ × ℂ)
+      (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
+    (T : UnitaryNormalTube D) (x : D) (R : T.ExponentialRealization x)
+    (hD : MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) (Subtype.val : D → A))
+    (b : T.base x) :
+    let L := mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
+      (T.extendedChart x) (b.1, (0 : ℂ))
+    L.IsInvertible ∧
+    (∀ v : ℂ × ℂ, (show ℂ × ℂ from L (Complex.I • v)) =
+      Complex.I • (show ℂ × ℂ from L v)) ∧
+    (∃ N : LinearMap (RingHom.id ℂ) ℂ (ℂ × ℂ), Function.Injective N ∧
+      (∀ w : ℂ, N w = (show ℂ × ℂ from L (0, w))) ∧
+      Set.range N = (fun v : TangentSpace 𝓘(ℝ, ℂ × ℂ) (R.embedding b.1) =>
+        (show ℂ × ℂ from v)) '' ((R.embedding.tangentRange b.1 R.hn)ᗮ : Set _))
+
+/-- The extended tube map written in a base and an ambient coordinate chart. -/
+noncomputable def UnitaryNormalTube.productCoordinates (T : UnitaryNormalTube D) (x : D)
+    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
+    (z : ℂ × ℂ) : ℂ × ℂ := a (T.extendedChart x (c.symm z.1, z.2))
+
+/-- Its inverse in the same coordinate charts. -/
+noncomputable def UnitaryNormalTube.productCoordinatesInv (T : UnitaryNormalTube D) (x : D)
+    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
+    (w : ℂ × ℂ) : ℂ × ℂ :=
+  let z := (T.extendedChart x).symm (a.symm w)
+  (c z.1, z.2)
+
+/-- The ambient complex structure written in the real product coordinates:
+conjugate multiplication by `i` in the ambient holomorphic chart by the coordinate
+Jacobians. This expression is used where the two coordinate maps are inverses. -/
+noncomputable def UnitaryNormalTube.productComplexStructure (T : UnitaryNormalTube D) (x : D)
+    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
+    (z : ℂ × ℂ) : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) :=
+  let I := 𝓘(ℝ, ℂ × ℂ)
+  let F := T.productCoordinates x c a
+  let G := T.productCoordinatesInv x c a
+  (mfderiv I I G (F z)).comp
+    ((Complex.I • ContinuousLinearMap.id ℝ (ℂ × ℂ)).comp (mfderiv I I F z))
+
+theorem_as_axiom UnitaryNormalTube.closedProductChart_derivatives_bounded [IsManifold 𝓘(ℂ, ℂ) ⊤ D] [IsManifold 𝓘(ℂ, ℂ × ℂ) ⊤ A]
+    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
+    (T : UnitaryNormalTube D) (x : D) (Ω : Opens D)
+    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
+    (hc : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c c.source)
+    (hc' : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target)
+    (ha : MDifferentiableOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) a a.source)
+    (ha' : MDifferentiableOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) a.symm a.target)
+    (hΩ : closure (Ω : Set D) ⊆ (T.base x : Set D) ∩ c.source)
+    (hcompact : IsCompact (closure (Ω : Set D)))
+    (W : Set A) (hW : IsCompact W) (hWa : W ⊆ a.source) :
+    let U := ((fun p : D × ℂ => (c p.1, p.2)) ''
+      (((Ω : Set D) ×ˢ Metric.closedBall (0 : ℂ) 1) ∩ (T.extendedChart x) ⁻¹' W))
+    let F := T.productCoordinates x c a
+    let G := T.productCoordinatesInv x c a
+    let J := T.productComplexStructure x c a
+    ∀ n : ℕ,
+      Bornology.IsBounded (iteratedFDeriv ℝ n F '' U) ∧
+      Bornology.IsBounded (iteratedFDeriv ℝ n G '' (F '' U)) ∧
+      Bornology.IsBounded (iteratedFDeriv ℝ n J '' U)
+end
+
+/-! NODE
   \title: Normal tubes, cores and shells
   \source_id: definition_prose_965a96a31d
   \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks"]
@@ -5641,94 +5859,6 @@ noncomputable def QPCompactification.NormalTubes.tubeAnnulus (T : C.NormalTubes 
     (r₁ r₂ : ℝ) (h₁ : 0 < r₁) (h₁₂ : r₁ < r₂) (h₂ : r₂ ≤ normalTubeCutoffRadius) : Set X :=
   letI := T.ambientCharts
   normalTubeAnnulus (charts := T.componentCharts) T.tube C.inclusion r₁ r₂ h₁ h₁₂ h₂
-end
-
-/-! NODE
-  \title: Energy of a Sobolev map on a polydisk is the integral of slice energies
-  \source_id: fact_ks_slice_energy
-  \inputs: ["ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "HasLocallyFiniteKSEnergy", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "HasFiniteKSEnergy", "HasZeroKSTrace", "ksPositivePart", "ksTrace_dist", "hasZeroKSTrace_dist", "ksCotangentNormSq", "IsRiemannianW12Differential", "IsRiemannianW120", "hasFiniteKSEnergy_real_iff", "ksEnergyDensity_real", "IsRiemannianW12Trace", "ksTrace_real_agrees_classical"]
-  \type: theorem
-  \natural: Let U = D_1 × … × D_n ⊆ ℂ^n with the Euclidean metric, Z an NPC space and f ∈ W^{1,2}(U, Z). For each i and almost every w in the complementary polydisk, the slice f_w = f(·, w) on D_i has finite energy and |∇f_w|² = |f_*(∂_{x_i})|²(·,w) + |f_*(∂_{y_i})|²(·,w) a.e.; consequently E^f[U] = Σ_i ∫ E^{f_w}[D_i] dw (Fubini–Tonelli). (Not part of this assumption, the dependents' derivation: finite energy of almost every disk slice and the slice formula, from the line-slicing results below, the trace formula and Fubini–Tonelli. Assumed, as KS1 states them: §1.9, for f ∈ W^{1,2}(U, Z) and a coordinate direction e, the restriction of f to almost every line segment in direction e is absolutely continuous with squared speed |f_*(e)|^2 a.e. along it; and Theorem 2.3.2 (2.3vi), |∇f|^2 = Σ_k |f_*(e_k)|^2 for a Euclidean orthonormal frame.) [context: Render with these Lean carriers (fixed by the plan): inlib_fubini_tonelli ↦ MeasureTheory.lintegral_prod, MeasureTheory.integral_prod]
-  \NL_proof: 
--/
-noncomputable section
-open Bundle Manifold MeasureTheory TauCeti Filter Set
-open scoped ENNReal Manifold BigOperators Topology
-
-local instance ksSliceContinuousMetric {E : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
-    IsContinuousRiemannianBundle E (fun x : E => TangentSpace (𝓘(ℝ, E)) x) :=
-  IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ, E)) (n := 1)
-
-/-- The polydisk in the Euclidean (square-sum norm) model of complex coordinate space. -/
-def ksPolydisk {n : ℕ} (r : Fin n → ℝ) : Set (EuclideanSpace ℂ (Fin n)) :=
-  {x | ∀ j, x j ∈ Metric.ball (0 : ℂ) (r j)}
-
-def ksComplementaryPolydisk {n : ℕ} (r : Fin n → ℝ) (i : Fin n) :
-    Set (EuclideanSpace ℂ {j : Fin n // j ≠ i}) :=
-  {w | ∀ j : {j : Fin n // j ≠ i}, w j ∈ Metric.ball (0 : ℂ) (r j)}
-
-/-- Insert the disk coordinate into the complementary coordinates. -/
-def ksInsertDiskCoordinate {n : ℕ} (i : Fin n)
-    (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) (z : ℂ) : EuclideanSpace ℂ (Fin n) :=
-  WithLp.toLp 2 (fun j => if h : j = i then z else w ⟨j, h⟩)
-
-def ksDiskSlice {n : ℕ} {Z : Type*} (f : EuclideanSpace ℂ (Fin n) → Z)
-    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℂ → Z :=
-  fun z => f (ksInsertDiskCoordinate i w z)
-
-/-- Sum of the squared KS speeds in the real and imaginary directions of coordinate `i`. -/
-noncomputable def ksCoordinatePairDensity {n : ℕ} {Z : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
-    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
-    (i : Fin n) (x : EuclideanSpace ℂ (Fin n)) : ℝ :=
-  let p := (ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x
-  ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then (1 : ℂ) else 0)) +
-    ksDirectionalEnergy p (WithLp.toLp 2 (fun j : Fin n => if j = i then Complex.I else 0))
-
-/-- Totalize the energy of a slice by zero off the set of finite-energy parameters. -/
-noncomputable def ksDiskSliceEnergy {n : ℕ} {Z : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    (r : Fin n → ℝ) (f : EuclideanSpace ℂ (Fin n) → Z)
-    (i : Fin n) (w : EuclideanSpace ℂ {j : Fin n // j ≠ i}) : ℝ≥0∞ := by
-  classical
-  exact if h : HasFiniteKSEnergy (𝓘(ℝ, ℂ)) (Metric.ball 0 (r i)) (ksDiskSlice f i w)
-    then ksEnergy (𝓘(ℝ, ℂ)) h.localEnergy (Metric.ball 0 (r i)) else 0
-
-theorem_as_axiom ks_polydisk_coordinateLines {n : ℕ} {Z F : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    [MeasureSpace F] [BorelSpace F] [Measure.IsAddHaarMeasure (volume : Measure F)]
-    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
-    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
-    (i : Fin n) (imaginary : Bool) (A : (F × ℝ) ≃L[ℝ] EuclideanSpace ℂ (Fin n))
-    (hA : A (0, 1) = WithLp.toLp 2 (fun j : Fin n =>
-      if j = i then (if imaginary then Complex.I else (1 : ℂ)) else 0)) :
-    ∃ f' : EuclideanSpace ℂ (Fin n) → Z,
-      f' =ᵐ[(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r)] f ∧
-      (ContinuousOn f (ksPolydisk r) → f' = f) ∧
-      ∀ᵐ w ∂(volume : Measure F),
-        let J := {t : ℝ | A (w, t) ∈ ksPolydisk r}
-        let c : ℝ → Z := fun t => f' (A (w, t))
-        (∀ u v : ℝ, u ≤ v → Icc u v ⊆ J → ∃ m : ℝ → ℝ,
-          IntegrableOn m (Icc u v) ∧ ∀ s ∈ Icc u v, ∀ t ∈ Icc u v,
-            s ≤ t → dist (c s) (c t) ≤ ∫ q in Icc s t, m q) ∧
-        (∀ᵐ t ∂(volume : Measure ℝ).restrict J,
-          ∃ speed : ℝ, Tendsto (fun h : ℝ => dist (c (t + h)) (c t) / |h|) (𝓝[≠] 0) (𝓝 speed) ∧
-            speed ^ 2 = ksDirectionalEnergy
-              ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form (A (w, t)))
-              (A (0, 1)))
-
-theorem_as_axiom ks_polydisk_energyDensity_trace {n : ℕ} {Z : Type*}
-    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {r : Fin n → ℝ} {f : EuclideanSpace ℂ (Fin n) → Z}
-    (hf : HasFiniteKSEnergy (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) (ksPolydisk r) f)
-    {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (EuclideanSpace ℂ (Fin n))) :
-    ∀ᵐ x ∂(riemannianVolume (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) _).restrict (ksPolydisk r),
-      ksEnergyDensity (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy x =
-        ∑ k : ι, ksDirectionalEnergy
-          ((ksPullbackTensor (𝓘(ℝ, EuclideanSpace ℂ (Fin n))) hf.localEnergy).form x) (b k)
 end
 
 /-! NODE
@@ -5827,6 +5957,154 @@ theorem_as_axiom DiskSection.radial_energy_vanishes {Z : Type*} [MetricSpace Z]
       ∀ᵐ z ∂volume.restrict (Metric.ball (0 : ℂ) r₀ \ {0}),
         (-Real.log ‖z‖) * ‖z‖ ^ 2 *
           diskRadialDirectionalEnergy (hu.hasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ)) z ≤ ε
+end
+
+/-! NODE
+  \title: Normal and tangential energy densities, circle defect F
+  \source_id: definition_prose_72f392f8cd
+  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "HasLocallyFiniteKSEnergy", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension"]
+  \type: definition
+  \natural: Over a coordinate disk $\Omega\subset\Sigma_j^\circ$, the unitary frame identifies the punctured normal disk bundle with $\Omega\times\D^*$. For a section $f$ over this patch set \[ e_\perp(f)=\Bigl|\frac{\partial f}{\partial t}\Bigr|^2+\Bigl|\frac{\partial f}{\partial\theta}\Bigr|^2,\qquad e_\parallel(f)=\Bigl|\frac{\partial f}{\partial x}\Bigr|^2+\Bigl|\frac{\partial f}{\partial y}\Bigr|^2,\qquad F(f;p,t)=\int_0^{2\pi}e_\perp(f)\,d\theta-\mathsf E_j , \] with derivatives taken in flat trivializations, and $dA=dx\,dy$. [context: E_j is the circle energy of the peripheral isometry around Σ_j. Nonnegativity of e_⊥ and e_∥ almost everywhere is the theorem fact_ks_pullback_props (a.e. nonnegativity of π_f), not a property of the definition.]
+  \NL_proof: 
+-/
+noncomputable section
+open Bundle Manifold MeasureTheory TauCeti
+open scoped Manifold ENNReal
+
+/-- Euclidean coordinates `(x,y,t,θ)` on the logarithmic covering of a normal tube patch. -/
+abbrev NormalTubeCylinder := EuclideanSpace ℝ (Fin 4)
+
+/-- Pack the base coordinate and the two cylinder coordinates. -/
+noncomputable def normalTubeCylinderPoint (p : ℂ) (t θ : ℝ) : NormalTubeCylinder :=
+  WithLp.toLp 2 ![p.re, p.im, t, θ]
+
+/-- The normal coordinate downstairs is `exp(-t + iθ)`. The chart coordinate
+of the base disk is `x + iy`. -/
+noncomputable def normalTubeCylinderProjection (q : NormalTubeCylinder) : ℂ × ℂ :=
+  (⟨q 0, q 1⟩, Complex.exp (-(q 2 : ℂ) + (q 3 : ℂ) * Complex.I))
+
+/-- The cylinder parametrization in the ambient manifold. Here `c` is the base
+coordinate chart, used on a disk in its target whose inverse lies in `T.base a`. -/
+noncomputable def UnitaryNormalTube.cylinderParametrization
+    {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
+    {D : Set A} [ChartedSpace ℂ D] (T : UnitaryNormalTube D) (a : D)
+    (c : OpenPartialHomeomorph D ℂ) (q : NormalTubeCylinder) : A :=
+  let pz := normalTubeCylinderProjection q
+  T.productChart a (c.symm pz.1, pz.2)
+
+/-- The lift of the coordinate disk times the punctured unit disk. -/
+def normalTubeCylinderDomain (Ω : Set ℂ) : Set NormalTubeCylinder :=
+  {q | (⟨q 0, q 1⟩ : ℂ) ∈ Ω ∧ 0 < q 2}
+
+/-- A section written in a flat trivialization on the logarithmic covering.
+The angle increases by `2π` under the positive meridian. -/
+structure NormalTubeCylinderSection (Ω : Set ℂ) (Z : Type*) [MetricSpace Z] where
+  lift : NormalTubeCylinder → Z
+  monodromy : Z ≃ᵢ Z
+  twist : ∀ p ∈ Ω, ∀ t > 0, ∀ θ : ℝ,
+    lift (normalTubeCylinderPoint p t (θ + 2 * Real.pi)) =
+      monodromy (lift (normalTubeCylinderPoint p t θ))
+
+instance instNormalTubeCylinderContinuousRiemannianBundle :
+    IsContinuousRiemannianBundle NormalTubeCylinder
+      (fun q : NormalTubeCylinder => TangentSpace (modelWithCornersSelf ℝ NormalTubeCylinder) q) :=
+  Bundle.instIsContinuousRiemannianBundle
+    (riemannianMetricVectorSpace NormalTubeCylinder).toContinuousRiemannianMetric
+
+variable {Ω : Set ℂ} {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+  {f : NormalTubeCylinderSection Ω Z}
+
+/-- The squared directional derivative in the indicated cylinder coordinate.
+This is the real KS diagonal; its a.e. nonnegativity is supplied by
+`ksPullbackTensor_ae_symmetric_nonnegative`. -/
+noncomputable def normalTubeDirectionalEnergy
+    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
+      (normalTubeCylinderDomain Ω) f.lift)
+    (i : Fin 4) (q : NormalTubeCylinder) : ℝ :=
+  ksDirectionalEnergy ((ksPullbackTensor (modelWithCornersSelf ℝ NormalTubeCylinder) hf).form q)
+    (EuclideanSpace.single i 1)
+
+/-- The sum of the squared logarithmic radial and angular derivatives. -/
+noncomputable def normalTubePerpEnergy
+    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
+      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
+  normalTubeDirectionalEnergy hf 2 q + normalTubeDirectionalEnergy hf 3 q
+
+/-- The sum of the squared real base-coordinate derivatives. -/
+noncomputable def normalTubeParallelEnergy
+    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
+      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
+  normalTubeDirectionalEnergy hf 0 q + normalTubeDirectionalEnergy hf 1 q
+
+/-- The area measure `dx dy` in the base coordinate. -/
+noncomputable def normalTubeBaseArea : Measure ℂ := volume
+
+/-- Restriction of the lift to the logarithmic cover of the normal disk at `p`. -/
+noncomputable def NormalTubeCylinderSection.diskSlice
+    (f : NormalTubeCylinderSection Ω Z) (p : Ω) : DiskSection 1 f.monodromy where
+  toFun w := f.lift (normalTubeCylinderPoint p.1 w.1.re w.1.im)
+  equivariant w := by
+    have hw : 0 < w.1.re := by
+      simpa [diskHalfCylinder, diskLogRadius] using w.2
+    simpa [diskAngularShift] using f.twist p.1 p.2 w.1.re hw w.1.im
+
+/-- The radial and angular KS density of a single restricted disk, computed
+from its own two-variable pullback tensor, not the ambient tensor. -/
+noncomputable def normalTubeSlicePerpEnergy {g : Z ≃ᵢ Z} {s : DiskSection 1 g}
+    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient)
+    (w : ℂ) : ℝ :=
+  let form := (ksPullbackTensor 𝓘(ℝ, ℂ) hs).form w
+  ksDirectionalEnergy form (1 : ℂ) + ksDirectionalEnergy form Complex.I
+
+/-- The excess is a functional of the restricted disk section, including its
+peripheral holonomy. The angular integral uses the nonnegative representative
+of the slice density. Its values for Sobolev slices are used up to a.e. equality
+in logarithmic time. Non-Sobolev slices are assigned `+∞` at every time. -/
+noncomputable def normalTubeDiskEnergyExcess {g : Z ≃ᵢ Z} (s : DiskSection 1 g)
+    (t : ℝ) : EReal := by
+  classical
+  exact if hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient then
+    ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
+      ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
+        (circleEnergy g : EReal)
+    else ⊤
+
+/-- The angular normal energy minus the circle energy, evaluated on the
+restriction to the normal disk at `p`. -/
+noncomputable def normalTubeEnergyExcess
+    (f : NormalTubeCylinderSection Ω Z) (p : Ω) (t : ℝ) : EReal :=
+  normalTubeDiskEnergyExcess (f.diskSlice p) t
+
+theorem normalTubeEnergyExcess_eq (p : Ω) (t : ℝ)
+    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient) :
+    normalTubeEnergyExcess f p t =
+      ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
+        ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
+          (circleEnergy f.monodromy : EReal) := by
+  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
+
+theorem normalTubeEnergyExcess_congr {f' : NormalTubeCylinderSection Ω Z} (p : Ω)
+    (hg : f.monodromy = f'.monodromy)
+    (hs : (f.diskSlice p).toFun = (f'.diskSlice p).toFun) :
+    normalTubeEnergyExcess f p = normalTubeEnergyExcess f' p := by
+  have pack {g g' : Z ≃ᵢ Z} (s : DiskSection 1 g) (s' : DiskSection 1 g')
+      (h : g = g') (he : s.toFun = s'.toFun) :
+      (⟨g, s⟩ : Σ k : Z ≃ᵢ Z, DiskSection 1 k) = ⟨g', s'⟩ := by
+    cases h
+    cases s with
+    | mk a ha =>
+      cases s' with
+      | mk b hb =>
+        change a = b at he
+        cases he
+        rfl
+  exact congrArg (fun s : Σ k : Z ≃ᵢ Z, DiskSection 1 k => normalTubeDiskEnergyExcess s.2)
+    (pack (f.diskSlice p) (f'.diskSlice p) hg hs)
+
+theorem normalTubeEnergyExcess_eq_top (p : Ω)
+    (hs : ¬HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient)
+    (t : ℝ) : normalTubeEnergyExcess f p t = ⊤ := by
+  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
 end
 
 /-! NODE
@@ -9349,132 +9627,6 @@ theorem diskSection_harmonic_exhaustion {Z : Type*} [MetricSpace Z] [CompleteSpa
 end
 
 /-! NODE
-  \title: Along the divisor the normal-tube coordinates are complex linear
-  \source_id: fact_normal_tube_complex_structure
-  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes"]
-  \type: theorem
-  \natural: For the normal-tube data of def_normal_tubes, let Ω ⊆ Σ_j be a patch containing no crossings with a unitary trivialization Ω × D̄ of the closed radius-one normal disk bundle and standard product coordinates (z^1, z^2) (z^1 a holomorphic coordinate on Ω, z^2 the fiber coordinate). The normal-tube map Ω × D̄ → M̄ (the restriction of the exponential map of the Hermitian metric to the normal disk bundle) is a smooth diffeomorphism onto its image, which is a neighborhood of Ω in M̄, and it maps Ω × {0} identically onto Ω. The complex structure J_M̄ pulled back to Ω × D̄ agrees with the product complex structure J_prod on the tangent spaces at the points (z^1, 0) of the zero section; in particular the differential of the normal-tube map along Σ_j is complex linear and invertible, and in the normal direction it is a complex-linear isomorphism onto the normal space of Σ_j. (Off the zero section (z^1, z^2) are not in general J_M̄-holomorphic.) (Not part of this assumption, for the tube map rendered as TauCeti's normal exponential of the component embedding (def_normal_tubes, with fiberwise rescaling): that it fixes the zero section, TauCeti.SmoothEmbedding.normalExp_zeroSection; that its real differential there is invertible, TauCeti.SmoothEmbedding.isInvertible_mfderiv_normalExp_zeroSection; and that its real differential in the normal direction at the zero section is the inclusion of the normal space, TauCeti.SmoothEmbedding.mfderiv_normalExp_fiber_zero_apply; in_library inlib_normal_exp_zero_section. Also not part of this assumption: with the tube radius chosen below the radius function of TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset (in_library inlib_normal_exp_closed_disk; the tube radii of def_normal_tubes are a small choice) and rescaled to one, the tube map on the closed radius-one disk bundle is the restriction of a partial diffeomorphism whose open source contains that closed disk bundle, so it and its inverse are smooth up to the closed disk and it maps onto a neighborhood of Ω. Assumed are complex linearity in the chosen trivialization and the uniform derivative bounds in product coordinates.) Uniformity: the normal-tube map is the restriction of the exponential map of the Hermitian metric to the normal bundle, smooth on the whole closed radius-one disk bundle; hence for a patch Ω whose closure lies in a larger patch Ω' carrying a unitary trivialization and a holomorphic coordinate z^1, all partial derivatives of the tube map, of its inverse and of J_M̄ in the product coordinates (z^1, z^2) are bounded on Ω × D̄. [context: Used to compare the product coordinates with a holomorphic chart (w, ζ) in which Σ_j = {ζ = 0}. Render with these Lean carriers (fixed by the plan): inlib_normal_exp_closed_disk ↦ TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset; inlib_normal_exp_zero_section ↦ TauCeti.SmoothEmbedding.normalExp_zeroSection, TauCeti.SmoothEmbedding.isInvertible_mfderiv_normalExp_zeroSection, TauCeti.SmoothEmbedding.mfderiv_normalExp_fiber_zero_apply]
-  \NL_proof: 
--/
-noncomputable section
-open scoped Manifold ContDiff
-open TauCeti Bundle TopologicalSpace Set
-
-variable {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
-  {D : Set A} [ChartedSpace ℂ D]
-
-/-- A realization of the given unitary product chart by the normal exponential of the
-component inclusion. The radius is measured in the rescaled orthogonal frame. The
-upstream product-chart data does not itself name a Riemannian metric or an exponential.
-`closedDiskCoordinates` records the small choice of radius in the output of
-`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_normalExp_norm_le_subset`.
-That theorem is in the library source but does not resolve in the imported environment,
-so the relevant output data are spelled out using its `PartialDiffeomorph` carrier.
-Closed-disk smoothness and the neighborhood property are not separate assumptions. -/
-structure UnitaryNormalTube.ExponentialRealization
-    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
-    [T2Space A] [SecondCountableTopology A]
-    [RiemannianBundle (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
-    [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ × ℂ) ∞ (ℂ × ℂ)
-      (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
-    (T : UnitaryNormalTube D) (x : D) where
-  embedding : SmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ D A
-  embedding_eq : ∀ b : D, embedding b = (b : A)
-  hn : (∞ : ℕ∞ω) ≠ 0
-  hermitian : ∀ (y : A) (v w : TangentSpace 𝓘(ℝ, ℂ × ℂ) y),
-    inner ℝ (show TangentSpace 𝓘(ℝ, ℂ × ℂ) y from Complex.I • (show ℂ × ℂ from v))
-      (show TangentSpace 𝓘(ℝ, ℂ × ℂ) y from Complex.I • (show ℂ × ℂ from w)) = inner ℝ v w
-  scale : T.base x → ℝ
-  scale_pos : ∀ b, 0 < scale b
-  embedding_closed : IsClosed (range embedding)
-  normalRank : Module.finrank ℝ ℂ = Module.finrank ℝ (ℂ × ℂ) - Module.finrank ℝ ℂ
-  closedDiskCoordinates :
-    letI := embedding.normalSpaceFiberBundle hn normalRank
-    let ν : D → Type := fun b => embedding.NormalSpace b hn
-    letI : RiemannianBundle ν := ⟨embedding.normalRiemannianMetric hn⟩
-    ∃ (Φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
-          (TotalSpace ℂ ν) A ∞)
-      (r : C^∞⟮𝓘(ℝ, ℂ), D; 𝓘(ℝ), ℝ⟯),
-      ⇑Φ = embedding.normalExp hn ∧ (∀ b, 0 < r b) ∧
-      {p : TotalSpace ℂ ν | ‖p.2‖ ≤ r p.proj} ⊆ Φ.source ∧
-      Φ.source ⊆ embedding.normalExpDomain hn ∧
-      ∀ b : T.base x, scale b ≤ r b.1
-  normalFrame : ∀ b : T.base x, LinearIsometryEquiv (RingHom.id ℝ) ℂ ((embedding.tangentRange b.1 hn)ᗮ : Submodule ℝ _)
-  normalFrame_complex : ∀ (b : T.base x) (w : ℂ),
-    (show ℂ × ℂ from (normalFrame b (Complex.I * w) : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1))) =
-      Complex.I • (show ℂ × ℂ from (normalFrame b w : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1)))
-  exp_eq : ∀ (b : T.base x) (w : ℂ), w ∈ Metric.closedBall (0 : ℂ) 1 →
-    let p : TotalSpace ℂ (fun d => embedding.NormalSpace d hn) :=
-      ⟨b.1, embedding.normalClass b.1 hn
-        (↑(scale b • normalFrame b w) : TangentSpace 𝓘(ℝ, ℂ × ℂ) (embedding b.1))⟩
-    T.extendedChart x (b.1, w) = embedding.normalExp (P := ℂ) hn p
-
-theorem_as_axiom UnitaryNormalTube.closedProductChart_complexLinearAtZero [IsManifold 𝓘(ℂ, ℂ) ⊤ D] [IsManifold 𝓘(ℂ, ℂ × ℂ) ⊤ A]
-    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
-    [T2Space A] [SecondCountableTopology A]
-    [RiemannianBundle (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
-    [IsContMDiffRiemannianBundle 𝓘(ℝ, ℂ × ℂ) ∞ (ℂ × ℂ)
-      (fun y : A => TangentSpace 𝓘(ℝ, ℂ × ℂ) y)]
-    (T : UnitaryNormalTube D) (x : D) (R : T.ExponentialRealization x)
-    (hD : MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) (Subtype.val : D → A))
-    (b : T.base x) :
-    let L := mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
-      (T.extendedChart x) (b.1, (0 : ℂ))
-    L.IsInvertible ∧
-    (∀ v : ℂ × ℂ, (show ℂ × ℂ from L (Complex.I • v)) =
-      Complex.I • (show ℂ × ℂ from L v)) ∧
-    (∃ N : LinearMap (RingHom.id ℂ) ℂ (ℂ × ℂ), Function.Injective N ∧
-      (∀ w : ℂ, N w = (show ℂ × ℂ from L (0, w))) ∧
-      Set.range N = (fun v : TangentSpace 𝓘(ℝ, ℂ × ℂ) (R.embedding b.1) =>
-        (show ℂ × ℂ from v)) '' ((R.embedding.tangentRange b.1 R.hn)ᗮ : Set _))
-
-/-- The extended tube map written in a base and an ambient coordinate chart. -/
-noncomputable def UnitaryNormalTube.productCoordinates (T : UnitaryNormalTube D) (x : D)
-    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
-    (z : ℂ × ℂ) : ℂ × ℂ := a (T.extendedChart x (c.symm z.1, z.2))
-
-/-- Its inverse in the same coordinate charts. -/
-noncomputable def UnitaryNormalTube.productCoordinatesInv (T : UnitaryNormalTube D) (x : D)
-    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
-    (w : ℂ × ℂ) : ℂ × ℂ :=
-  let z := (T.extendedChart x).symm (a.symm w)
-  (c z.1, z.2)
-
-/-- The ambient complex structure written in the real product coordinates:
-conjugate multiplication by `i` in the ambient holomorphic chart by the coordinate
-Jacobians. This expression is used where the two coordinate maps are inverses. -/
-noncomputable def UnitaryNormalTube.productComplexStructure (T : UnitaryNormalTube D) (x : D)
-    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
-    (z : ℂ × ℂ) : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) :=
-  let I := 𝓘(ℝ, ℂ × ℂ)
-  let F := T.productCoordinates x c a
-  let G := T.productCoordinatesInv x c a
-  (mfderiv I I G (F z)).comp
-    ((Complex.I • ContinuousLinearMap.id ℝ (ℂ × ℂ)).comp (mfderiv I I F z))
-
-theorem_as_axiom UnitaryNormalTube.closedProductChart_derivatives_bounded [IsManifold 𝓘(ℂ, ℂ) ⊤ D] [IsManifold 𝓘(ℂ, ℂ × ℂ) ⊤ A]
-    [IsManifold 𝓘(ℝ, ℂ) ∞ D] [IsManifold 𝓘(ℝ, ℂ × ℂ) ∞ A]
-    (T : UnitaryNormalTube D) (x : D) (Ω : Opens D)
-    (c : OpenPartialHomeomorph D ℂ) (a : OpenPartialHomeomorph A (ℂ × ℂ))
-    (hc : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c c.source)
-    (hc' : MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) c.symm c.target)
-    (ha : MDifferentiableOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) a a.source)
-    (ha' : MDifferentiableOn 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) a.symm a.target)
-    (hΩ : closure (Ω : Set D) ⊆ (T.base x : Set D) ∩ c.source)
-    (hcompact : IsCompact (closure (Ω : Set D)))
-    (W : Set A) (hW : IsCompact W) (hWa : W ⊆ a.source) :
-    let U := ((fun p : D × ℂ => (c p.1, p.2)) ''
-      (((Ω : Set D) ×ˢ Metric.closedBall (0 : ℂ) 1) ∩ (T.extendedChart x) ⁻¹' W))
-    let F := T.productCoordinates x c a
-    let G := T.productCoordinatesInv x c a
-    let J := T.productComplexStructure x c a
-    ∀ n : ℕ,
-      Bornology.IsBounded (iteratedFDeriv ℝ n F '' U) ∧
-      Bornology.IsBounded (iteratedFDeriv ℝ n G '' (F '' U)) ∧
-      Bornology.IsBounded (iteratedFDeriv ℝ n J '' U)
-end
-
-/-! NODE
   \title: Punctured curve setup: disks, cores, peripheral circle energies
   \source_id: definition_prose_a7b464b829
   \inputs: ["PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff"]
@@ -10437,154 +10589,6 @@ theorem zz_close : True := trivial
 end
 
 /-! NODE
-  \title: Normal and tangential energy densities, circle defect F
-  \source_id: definition_prose_72f392f8cd
-  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "ksVectorFieldInChart", "IsLocallyLipschitzKSVectorField", "ksPullbackTensor_ae_symmetric_nonnegative", "ksPullbackTensor_integrableOn_compact", "ksPullbackTensor_continuousOn_lipschitzFields", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "ksSliceContinuousMetric", "ksPolydisk", "ksComplementaryPolydisk", "ksInsertDiskCoordinate", "ksDiskSlice", "ksCoordinatePairDensity", "ksDiskSliceEnergy", "ks_polydisk_coordinateLines", "ks_polydisk_energyDensity_trace", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "HasLocallyFiniteKSEnergy", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension"]
-  \type: definition
-  \natural: Over a coordinate disk $\Omega\subset\Sigma_j^\circ$, the unitary frame identifies the punctured normal disk bundle with $\Omega\times\D^*$. For a section $f$ over this patch set \[ e_\perp(f)=\Bigl|\frac{\partial f}{\partial t}\Bigr|^2+\Bigl|\frac{\partial f}{\partial\theta}\Bigr|^2,\qquad e_\parallel(f)=\Bigl|\frac{\partial f}{\partial x}\Bigr|^2+\Bigl|\frac{\partial f}{\partial y}\Bigr|^2,\qquad F(f;p,t)=\int_0^{2\pi}e_\perp(f)\,d\theta-\mathsf E_j , \] with derivatives taken in flat trivializations, and $dA=dx\,dy$. [context: E_j is the circle energy of the peripheral isometry around Σ_j. Nonnegativity of e_⊥ and e_∥ almost everywhere is the theorem fact_ks_pullback_props (a.e. nonnegativity of π_f), not a property of the definition.]
-  \NL_proof: 
--/
-noncomputable section
-open Bundle Manifold MeasureTheory TauCeti
-open scoped Manifold ENNReal
-
-/-- Euclidean coordinates `(x,y,t,θ)` on the logarithmic covering of a normal tube patch. -/
-abbrev NormalTubeCylinder := EuclideanSpace ℝ (Fin 4)
-
-/-- Pack the base coordinate and the two cylinder coordinates. -/
-noncomputable def normalTubeCylinderPoint (p : ℂ) (t θ : ℝ) : NormalTubeCylinder :=
-  WithLp.toLp 2 ![p.re, p.im, t, θ]
-
-/-- The normal coordinate downstairs is `exp(-t + iθ)`. The chart coordinate
-of the base disk is `x + iy`. -/
-noncomputable def normalTubeCylinderProjection (q : NormalTubeCylinder) : ℂ × ℂ :=
-  (⟨q 0, q 1⟩, Complex.exp (-(q 2 : ℂ) + (q 3 : ℂ) * Complex.I))
-
-/-- The cylinder parametrization in the ambient manifold. Here `c` is the base
-coordinate chart, used on a disk in its target whose inverse lies in `T.base a`. -/
-noncomputable def UnitaryNormalTube.cylinderParametrization
-    {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A]
-    {D : Set A} [ChartedSpace ℂ D] (T : UnitaryNormalTube D) (a : D)
-    (c : OpenPartialHomeomorph D ℂ) (q : NormalTubeCylinder) : A :=
-  let pz := normalTubeCylinderProjection q
-  T.productChart a (c.symm pz.1, pz.2)
-
-/-- The lift of the coordinate disk times the punctured unit disk. -/
-def normalTubeCylinderDomain (Ω : Set ℂ) : Set NormalTubeCylinder :=
-  {q | (⟨q 0, q 1⟩ : ℂ) ∈ Ω ∧ 0 < q 2}
-
-/-- A section written in a flat trivialization on the logarithmic covering.
-The angle increases by `2π` under the positive meridian. -/
-structure NormalTubeCylinderSection (Ω : Set ℂ) (Z : Type*) [MetricSpace Z] where
-  lift : NormalTubeCylinder → Z
-  monodromy : Z ≃ᵢ Z
-  twist : ∀ p ∈ Ω, ∀ t > 0, ∀ θ : ℝ,
-    lift (normalTubeCylinderPoint p t (θ + 2 * Real.pi)) =
-      monodromy (lift (normalTubeCylinderPoint p t θ))
-
-instance instNormalTubeCylinderContinuousRiemannianBundle :
-    IsContinuousRiemannianBundle NormalTubeCylinder
-      (fun q : NormalTubeCylinder => TangentSpace (modelWithCornersSelf ℝ NormalTubeCylinder) q) :=
-  Bundle.instIsContinuousRiemannianBundle
-    (riemannianMetricVectorSpace NormalTubeCylinder).toContinuousRiemannianMetric
-
-variable {Ω : Set ℂ} {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {f : NormalTubeCylinderSection Ω Z}
-
-/-- The squared directional derivative in the indicated cylinder coordinate.
-This is the real KS diagonal; its a.e. nonnegativity is supplied by
-`ksPullbackTensor_ae_symmetric_nonnegative`. -/
-noncomputable def normalTubeDirectionalEnergy
-    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
-      (normalTubeCylinderDomain Ω) f.lift)
-    (i : Fin 4) (q : NormalTubeCylinder) : ℝ :=
-  ksDirectionalEnergy ((ksPullbackTensor (modelWithCornersSelf ℝ NormalTubeCylinder) hf).form q)
-    (EuclideanSpace.single i 1)
-
-/-- The sum of the squared logarithmic radial and angular derivatives. -/
-noncomputable def normalTubePerpEnergy
-    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
-      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
-  normalTubeDirectionalEnergy hf 2 q + normalTubeDirectionalEnergy hf 3 q
-
-/-- The sum of the squared real base-coordinate derivatives. -/
-noncomputable def normalTubeParallelEnergy
-    (hf : HasLocallyFiniteKSEnergy (modelWithCornersSelf ℝ NormalTubeCylinder)
-      (normalTubeCylinderDomain Ω) f.lift) (q : NormalTubeCylinder) : ℝ :=
-  normalTubeDirectionalEnergy hf 0 q + normalTubeDirectionalEnergy hf 1 q
-
-/-- The area measure `dx dy` in the base coordinate. -/
-noncomputable def normalTubeBaseArea : Measure ℂ := volume
-
-/-- Restriction of the lift to the logarithmic cover of the normal disk at `p`. -/
-noncomputable def NormalTubeCylinderSection.diskSlice
-    (f : NormalTubeCylinderSection Ω Z) (p : Ω) : DiskSection 1 f.monodromy where
-  toFun w := f.lift (normalTubeCylinderPoint p.1 w.1.re w.1.im)
-  equivariant w := by
-    have hw : 0 < w.1.re := by
-      simpa [diskHalfCylinder, diskLogRadius] using w.2
-    simpa [diskAngularShift] using f.twist p.1 p.2 w.1.re hw w.1.im
-
-/-- The radial and angular KS density of a single restricted disk, computed
-from its own two-variable pullback tensor, not the ambient tensor. -/
-noncomputable def normalTubeSlicePerpEnergy {g : Z ≃ᵢ Z} {s : DiskSection 1 g}
-    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient)
-    (w : ℂ) : ℝ :=
-  let form := (ksPullbackTensor 𝓘(ℝ, ℂ) hs).form w
-  ksDirectionalEnergy form (1 : ℂ) + ksDirectionalEnergy form Complex.I
-
-/-- The excess is a functional of the restricted disk section, including its
-peripheral holonomy. The angular integral uses the nonnegative representative
-of the slice density. Its values for Sobolev slices are used up to a.e. equality
-in logarithmic time. Non-Sobolev slices are assigned `+∞` at every time. -/
-noncomputable def normalTubeDiskEnergyExcess {g : Z ≃ᵢ Z} (s : DiskSection 1 g)
-    (t : ℝ) : EReal := by
-  classical
-  exact if hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) s.ambient then
-    ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
-      ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
-        (circleEnergy g : EReal)
-    else ⊤
-
-/-- The angular normal energy minus the circle energy, evaluated on the
-restriction to the normal disk at `p`. -/
-noncomputable def normalTubeEnergyExcess
-    (f : NormalTubeCylinderSection Ω Z) (p : Ω) (t : ℝ) : EReal :=
-  normalTubeDiskEnergyExcess (f.diskSlice p) t
-
-theorem normalTubeEnergyExcess_eq (p : Ω) (t : ℝ)
-    (hs : HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient) :
-    normalTubeEnergyExcess f p t =
-      ((∫⁻ θ in Set.Icc (0 : ℝ) (2 * Real.pi),
-        ENNReal.ofReal (normalTubeSlicePerpEnergy hs ⟨t, θ⟩)) : EReal) -
-          (circleEnergy f.monodromy : EReal) := by
-  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
-
-theorem normalTubeEnergyExcess_congr {f' : NormalTubeCylinderSection Ω Z} (p : Ω)
-    (hg : f.monodromy = f'.monodromy)
-    (hs : (f.diskSlice p).toFun = (f'.diskSlice p).toFun) :
-    normalTubeEnergyExcess f p = normalTubeEnergyExcess f' p := by
-  have pack {g g' : Z ≃ᵢ Z} (s : DiskSection 1 g) (s' : DiskSection 1 g')
-      (h : g = g') (he : s.toFun = s'.toFun) :
-      (⟨g, s⟩ : Σ k : Z ≃ᵢ Z, DiskSection 1 k) = ⟨g', s'⟩ := by
-    cases h
-    cases s with
-    | mk a ha =>
-      cases s' with
-      | mk b hb =>
-        change a = b at he
-        cases he
-        rfl
-  exact congrArg (fun s : Σ k : Z ≃ᵢ Z, DiskSection 1 k => normalTubeDiskEnergyExcess s.2)
-    (pack (f.diskSlice p) (f'.diskSlice p) hg hs)
-
-theorem normalTubeEnergyExcess_eq_top (p : Ω)
-    (hs : ¬HasLocallyFiniteKSEnergy 𝓘(ℝ, ℂ) (diskHalfCylinder 1) (f.diskSlice p).ambient)
-    (t : ℝ) : normalTubeEnergyExcess f p t = ⊤ := by
-  simp [normalTubeEnergyExcess, normalTubeDiskEnergyExcess, hs]
-end
-
-/-! NODE
   \title: Crossing coordinates and model integral
   \source_id: definition_prose_96d5db74ae
   \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "KSPullbackTensor", "ksPullbackTensor", "ksDirectionalEnergy", "ksComplexBilinearExtension", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary"]
@@ -10706,6 +10710,881 @@ def crossingShell (R r₁ r₂ : ℝ) : Set (ℂ × ℂ) :=
 
 theorem crossingModelMeasure_mono_additive (R r₁ r₂ : ℝ) :
     crossingShell R r₁ r₂ = crossingTruncatedBidisk R r₁ \ crossingTruncatedBidisk R r₂ := rfl
+end
+
+/-! NODE
+  \title: Coordinates and functions near a smooth point of Σ
+  \source_id: definition_prose_09129439dc
+  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top"]
+  \type: definition
+  \natural: Fix $\Sigma_j$ and $\Omega$ as above, and use the product coordinates of \cite[Definition~3.1]{DMsurface}, with $z^1=x+iy$ along $\Sigma_j$ and $z^2=re^{i\theta}$ complex linear on each normal disk. Put $t=\log(1/r)$ and use the frame and measure \[ X_1=\partial_x,\ X_2=\partial_y,\ X_3=r\partial_r,\ X_4=\partial_\theta,\qquad dV_0=dA\,dt\,d\theta . \] Write $g_{\Sigma_j}=\lambda|dz^1|^2$ on $\Omega$. Let $e$ be the holomorphic frame of $\mathcal O(\Sigma_j)$ of \cite[(3.15)--(3.16)]{DMsurface}, and write $\sigma_j=\zeta e$ and $b=|e|_{h_j}^{-2}$. By \cite[(3.17)--(3.19)]{DMsurface}, $\zeta=z^2(1+\varepsilon)/a_0(z^1)$ with $a_0$ smooth and nonvanishing, $\varepsilon=O(r)$, and $d\log\zeta-d\log z^2$ has bounded coefficients. Put \[ \kappa=\bigl(\log b|_{\Sigma_j}\bigr)_{z^1\bar z^1},\qquad A=c_0+\log|a_0|^2+\log b|_{\Sigma_j},\qquad\ell=2t+A . \] Then $\frac i2\partial\bar\partial\log b|_{\Sigma_j}=\kappa\,dA$, $T_j=\ell+O(r)$, and $t\leq\ell\leq3t$ for large $t$. [context: Product coordinates of Daskalopoulos–Mese §3 (Definition 3.1, (3.15)-(3.19)).]
+  \NL_proof: 
+-/
+noncomputable section
+open AlgebraicGeometry TopologicalSpace MeasureTheory TauCeti Manifold
+open scoped Manifold ContDiff TauCeti.ComplexManifold
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
+  [ConnectedSpace M] {S : SmoothQuasiProjectiveStructure E M}
+  {C : QPCompactification S} {B : C.SNCBoundary} {N : C.NormalTubes B}
+  {P : C.PoincareKahlerInput N}
+
+/-- Scalars from the height constant, normal derivative normalization, and squared
+frame length in product coordinates. -/
+structure PoincareTubeScalars where
+  c₀ : ℝ
+  a₀ : ℂ → ℂ
+  weight : ℂ × ℂ → ℝ
+
+/-- The reciprocal of the squared length of the local frame. -/
+noncomputable def PoincareTubeScalars.b (D : PoincareTubeScalars) (p : ℂ × ℂ) : ℝ :=
+  (D.weight p)⁻¹
+
+noncomputable def PoincareTubeScalars.logBaseB (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
+  Real.log (D.b (u, 0))
+
+/-- The mixed coordinate derivative in complex dimension one. -/
+noncomputable def PoincareTubeScalars.kappa (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
+  (leviForm D.logBaseB u 1 1).re
+
+noncomputable def PoincareTubeScalars.A (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
+  D.c₀ + Real.log (Complex.normSq (D.a₀ u)) + D.logBaseB u
+
+noncomputable def PoincareTubeScalars.ell (D : PoincareTubeScalars) (u : ℂ) (t : ℝ) : ℝ :=
+  2 * t + D.A u
+
+theorem PoincareTubeScalars.ell_eq (D : PoincareTubeScalars)
+    (u : ℂ) (t : ℝ) : D.ell u t = 2 * t + D.A u := rfl
+
+theorem PoincareTubeScalars.kappa_eq (D : PoincareTubeScalars)
+    (u : ℂ) : D.kappa u = (leviForm (fun z => Real.log (D.b (z, 0))) u 1 1).re := rfl
+
+/-- A relatively compact product patch and a local holomorphic frame of the
+actual divisor line used in the height. The closure of the base avoids the crossing
+points, but it need not avoid the sources of the crossing bidisk charts. -/
+structure PoincareTubeCoordinates (K : C.PoincareKahler P) (j : Fin B.numComponents)
+    (Ω : Set ℂ) where
+  isOpen_base : IsOpen Ω
+  compact_base : IsCompact (closure Ω)
+  center : B.component j
+  chart : OpenPartialHomeomorph (B.component j) ℂ
+  holo : letI := N.componentCharts j
+    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source
+  holo_inv : letI := N.componentCharts j
+    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target
+  base_target : closure Ω ⊆ chart.target
+  base_tube : letI := N.ambientCharts; letI := N.componentCharts j
+    chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j))
+  base_smooth : ∀ u ∈ Ω, chart.symm u ∈ B.smoothComponent j
+  closure_base_smooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j))
+  frameIndex : letI := N.ambientCharts
+    (P.sectionNorm j).line.Index
+  patchRadius : ℝ
+  patchRadius_pos : 0 < patchRadius
+  patchRadius_lt_one : patchRadius < 1
+  frame_covers : letI := N.ambientCharts; letI := N.componentCharts j
+    (fun p : ℂ × ℂ => (N.tube j).productChart center (chart.symm p.1, p.2)) ''
+      (closure Ω ×ˢ Metric.closedBall (0 : ℂ) patchRadius) ⊆
+      (P.sectionNorm j).line.domain frameIndex
+  lambda : ℂ → ℝ
+  metric_eq : letI := N.componentCharts j; letI := N.componentComplex j
+    ∀ (u : ℂ) (_hu : u ∈ Ω) (x : B.smoothComponent j), x.1 = chart.symm u →
+      0 < lambda u ∧ ∀ v w : ℂ,
+        let d (v : ℂ) : ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun z : ℂ => chart.symm z) u v
+        (K.curvePair j).metric.inner x (d v) (d w) = lambda u * (star v * w).re
+
+variable {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
+
+/-- The product map in the two complex coordinates. -/
+noncomputable def PoincareTubeCoordinates.point (D : PoincareTubeCoordinates K j Ω)
+    (p : ℂ × ℂ) : C.analyticSpace :=
+  letI := N.ambientCharts
+  letI := N.componentCharts j
+  (N.tube j).productChart D.center (D.chart.symm p.1, p.2)
+
+/-- The coefficient of the defining section in the chosen frame, pulled back
+by the product chart. -/
+noncomputable def PoincareTubeCoordinates.zetaInCoordinates (D : PoincareTubeCoordinates K j Ω)
+    (p : ℂ × ℂ) : ℂ :=
+  letI := N.ambientCharts
+  (P.sectionNorm j).equation D.frameIndex (D.point p)
+
+/-- The reciprocal of the first normal Taylor coefficient. -/
+noncomputable def PoincareTubeCoordinates.a₀ (D : PoincareTubeCoordinates K j Ω)
+    (u : ℂ) : ℂ :=
+  (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates (u, 0) (0, 1))⁻¹
+
+/-- Relative remainder off the divisor, extended by zero on the zero section. -/
+noncomputable def PoincareTubeCoordinates.ε (D : PoincareTubeCoordinates K j Ω)
+    (p : ℂ × ℂ) : ℂ :=
+  if p.2 = 0 then 0 else D.a₀ p.1 * D.zetaInCoordinates p / p.2 - 1
+
+/-- The scalar data of the actual product patch, in its chosen frame. -/
+noncomputable def PoincareTubeCoordinates.scalars (D : PoincareTubeCoordinates K j Ω) :
+    PoincareTubeScalars :=
+  letI := N.ambientCharts
+  { c₀ := P.c₀
+    a₀ := D.a₀
+    weight := (P.sectionNorm j).weight D.frameIndex ∘ D.point }
+
+noncomputable abbrev PoincareTubeCoordinates.b (D : PoincareTubeCoordinates K j Ω) := D.scalars.b
+noncomputable abbrev PoincareTubeCoordinates.logBaseB (D : PoincareTubeCoordinates K j Ω) :=
+  D.scalars.logBaseB
+noncomputable abbrev PoincareTubeCoordinates.kappa (D : PoincareTubeCoordinates K j Ω) :=
+  D.scalars.kappa
+noncomputable abbrev PoincareTubeCoordinates.A (D : PoincareTubeCoordinates K j Ω) := D.scalars.A
+noncomputable abbrev PoincareTubeCoordinates.ell (D : PoincareTubeCoordinates K j Ω) := D.scalars.ell
+
+open Set Filter
+
+theorem tubeSmallClosedBall_09129439dc {V : Set ℂ} (hV : IsOpen V) {u : ℂ} (hu : u ∈ V)
+    {η : ℝ} (hη : 0 < η) : ∃ r : ℝ, 0 < r ∧ r < η ∧ Metric.closedBall u r ⊆ V := by
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hV u hu
+  refine ⟨min δ η / 2, by positivity, ?_, ?_⟩
+  · linarith [min_le_right δ η]
+  · exact (Metric.closedBall_subset_ball (by linarith [min_le_left δ η])).trans hball
+
+theorem tubeHermitianBilinear_09129439dc (g : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) (d : ℂ →L[ℝ] ℂ)
+    (hsymm : ∀ v w : ℂ, g v w = g w v)
+    (hinv : ∀ v w : ℂ, g (Complex.I • v) (Complex.I • w) = g v w)
+    (hd : d Complex.I = Complex.I • d 1) (v w : ℂ) :
+    g (d v) (d w) = g (d 1) (d 1) * (star v * w).re := by
+  have hdiag : g (d Complex.I) (d Complex.I) = g (d 1) (d 1) := by
+    rw [hd, hinv]
+  have hcross : g (d 1) (d Complex.I) = 0 := by
+    have h := hinv (d 1) (d Complex.I)
+    have hneg : Complex.I • d Complex.I = -d 1 := by
+      rw [hd, smul_smul, Complex.I_mul_I, neg_one_smul]
+    rw [← hd, hneg, map_neg, hsymm (d Complex.I) (d 1)] at h
+    linarith
+  have hcross' : g (d Complex.I) (d 1) = 0 := (hsymm ..).trans hcross
+  have hexpand (z : ℂ) : z.re • (1 : ℂ) + z.im • Complex.I = z := by
+    simpa only [Complex.real_smul, mul_one] using Complex.re_add_im z
+  calc
+    g (d v) (d w) = g (d (v.re • 1 + v.im • Complex.I)) (d (w.re • 1 + w.im • Complex.I)) :=
+      congrArg₂ (fun a b ↦ g (d a) (d b)) (hexpand v).symm (hexpand w).symm
+    _ = _ := by
+      simp only [map_add, map_smul, add_apply, smul_apply,
+        hdiag, hcross, hcross', smul_eq_mul, Complex.mul_re, Complex.star_def, Complex.conj_re,
+        Complex.conj_im]
+      ring
+
+/-- On a prescribed base patch contained at radius zero in a single frame domain,
+shrink only the normal radius to obtain product coordinates for the Poincaré data. -/
+theorem PoincareTubeCoordinates.exists_of_base (K : C.PoincareKahler P)
+    (j : Fin B.numComponents) (Ω : Set ℂ) (center : B.component j)
+    (chart : OpenPartialHomeomorph (B.component j) ℂ)
+    (_hopen : IsOpen Ω) (_hcompact : IsCompact (closure Ω))
+    (_hholo : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
+    (_hinv : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
+    (_htarget : closure Ω ⊆ chart.target)
+    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
+      chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j)))
+    (_hsmooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j)))
+    (i : letI := N.ambientCharts; (P.sectionNorm j).line.Index)
+    (_hframe : letI := N.ambientCharts
+      (fun u : ℂ => (chart.symm u : C.analyticSpace)) '' closure Ω ⊆
+        (P.sectionNorm j).line.domain i) :
+    ∃ D : PoincareTubeCoordinates K j Ω,
+      D.center = center ∧ D.chart = chart ∧ D.frameIndex = i := by
+  classical
+  let ambientCharts := N.ambientCharts
+  let componentCharts := N.componentCharts j
+  let componentComplex := N.componentComplex j
+  let tube := N.tube j
+  let line := (P.sectionNorm j).line
+  let baseDomain := chart.target ∩ chart.symm ⁻¹' (tube.base center : Set (B.component j))
+  let coordDomain := baseDomain ×ˢ Metric.ball (0 : ℂ) 1
+  let coord : ℂ × ℂ → B.component j × ℂ := fun p ↦ (chart.symm p.1, p.2)
+  let point : ℂ × ℂ → C.analyticSpace := tube.productChart center ∘ coord
+  have hopen : IsOpen coordDomain :=
+    (chart.symm.isOpen_inter_preimage (tube.base center).isOpen).prod Metric.isOpen_ball
+  have hcoord : ContinuousOn coord coordDomain := by
+    have hfst : MapsTo Prod.fst coordDomain chart.target := fun _ hp ↦ hp.1.1
+    exact (chart.symm.continuousOn.comp continuous_fst.continuousOn hfst).prodMk
+      continuous_snd.continuousOn
+  have hmaps : MapsTo coord coordDomain (tube.productChart center).source := by
+    rw [tube.source_eq]
+    exact fun _ hp ↦ ⟨hp.1.2, hp.2⟩
+  have hpoint : ContinuousOn point coordDomain :=
+    (tube.productChart center).continuousOn.comp hcoord hmaps
+  let V := coordDomain ∩ point ⁻¹' line.domain i
+  have hV : IsOpen V := hpoint.isOpen_inter_preimage hopen (line.isOpen_domain i)
+  have hzero : closure Ω ×ˢ ({0} : Set ℂ) ⊆ V := by
+    rintro ⟨u, z⟩ ⟨hu, hz⟩
+    have hb := _htube ⟨u, hu, rfl⟩
+    have hz' : z = 0 := hz
+    subst z
+    refine ⟨⟨⟨_htarget hu, hb⟩, Metric.mem_ball_self zero_lt_one⟩, ?_⟩
+    change tube.productChart center (chart.symm u, 0) ∈ line.domain i
+    rw [tube.zero_section _ _ hb]
+    exact _hframe ⟨u, hu, rfl⟩
+  obtain ⟨U, W, _, hW, hU, h0W, hUW⟩ := generalized_tube_lemma _hcompact isCompact_singleton hV hzero
+  obtain ⟨r, hr, hrone, hrW⟩ := tubeSmallClosedBall_09129439dc hW (h0W rfl) zero_lt_one
+  let pair := K.curvePair j
+  let d (u : ℂ) : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) chart.symm u
+  let scale (u : ℂ) : ℝ := if h : chart.symm u ∈ B.smoothComponent j then
+    pair.metric.inner ⟨chart.symm u, h⟩ (d u 1) (d u 1) else 0
+  refine ⟨{ isOpen_base := _hopen, compact_base := _hcompact, center := center, chart := chart
+            holo := _hholo, holo_inv := _hinv, base_target := _htarget, base_tube := _htube
+            base_smooth := fun u hu ↦ _hsmooth ⟨u, subset_closure hu, rfl⟩
+            closure_base_smooth := _hsmooth, frameIndex := i, patchRadius := r
+            patchRadius_pos := hr, patchRadius_lt_one := hrone
+            frame_covers := ?_, lambda := scale, metric_eq := ?_ }, rfl, rfl, rfl⟩
+  · rintro _ ⟨p, hp, rfl⟩
+    exact (hUW ⟨hU hp.1, hrW hp.2⟩).2
+  · intro u hu x hx
+    have hu' := _htarget (subset_closure hu)
+    have hds := _hinv.mdifferentiableAt (chart.open_target.mem_nhds hu')
+    have hdc := _hholo.mdifferentiableAt (chart.open_source.mem_nhds (chart.map_target hu'))
+    have hlocal : (chart ∘ chart.symm) =ᶠ[𝓝 u] id := by
+      filter_upwards [chart.open_target.mem_nhds hu'] with v hv
+      exact chart.right_inv hv
+    have hchain := hlocal.mfderiv_eq (I := 𝓘(ℂ, ℂ)) (I' := 𝓘(ℂ, ℂ))
+    rw [mfderiv_comp _ hdc hds, mfderiv_id] at hchain
+    have hd₁ : d u 1 ≠ 0 := by
+      intro heq
+      let forwardDeriv : ℂ →L[ℂ] ℂ := mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart (chart.symm u)
+      have h := DFunLike.congr_fun hchain (1 : ℂ)
+      change forwardDeriv (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm u (1 : ℂ)) = 1 at h
+      have hdz := poincareRealDerivative hds (1 : ℂ)
+      change d u 1 = _ at hdz
+      exact zero_ne_one <| calc
+        (0 : ℂ) = forwardDeriv 0 := forwardDeriv.map_zero.symm
+        _ = forwardDeriv (d u 1) := congrArg forwardDeriv heq.symm
+        _ = 1 := (congrArg forwardDeriv hdz).trans h
+    have hdI : d u Complex.I = Complex.I • d u 1 := by
+      have h := poincareDerivativeRotate hds (1 : ℂ)
+      change d u (Complex.I * 1) = Complex.I • d u 1 at h
+      simpa only [mul_one] using h
+    have hxs : chart.symm u ∈ B.smoothComponent j := hx ▸ x.2
+    have hxeq : (⟨chart.symm u, hxs⟩ : B.smoothComponent j) = x := Subtype.ext hx.symm
+    have hlambda : scale u = pair.metric.inner x (d u 1) (d u 1) := by
+      dsimp only [scale]
+      rw [dite_eq_left hxs, hxeq]
+    have hinv (v w : ℂ) : pair.metric.inner x (Complex.I • v) (Complex.I • w) =
+        pair.metric.inner x v w := by
+      rw [pair.metric_eq, pair.metric_eq]
+      have h := pair.isKahler.compatible.invariant.apply x v (Complex.I • w)
+      simpa only [SmoothAlmostComplexStructure.ofComplexManifold_apply, poincareTwoFormValue,
+        SmoothBundleForm.eval₂] using h
+    rw [hlambda]
+    exact ⟨pair.metric.pos _ _ hd₁,
+      tubeHermitianBilinear_09129439dc (pair.metric.inner x) (d u) (pair.metric.symm x) hinv hdI⟩
+
+/-- Local availability in the given base chart and tube trivialization. The disks
+can be taken arbitrarily small, so patches not contained in one frame domain can
+be refined without excising any crossing chart sources. -/
+theorem PoincareTubeCoordinates.exists_on_small_disks (K : C.PoincareKahler P)
+    (j : Fin B.numComponents) (center : B.component j)
+    (chart : OpenPartialHomeomorph (B.component j) ℂ)
+    (_hholo : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
+    (_hinv : letI := N.componentCharts j
+      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
+    (u : ℂ) (_hu : u ∈ chart.target)
+    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
+      chart.symm u ∈ (N.tube j).base center)
+    (_hsmooth : chart.symm u ∈ B.smoothComponent j) (η : ℝ) (_hη : 0 < η) :
+    ∃ s : ℝ, 0 < s ∧ s < η ∧
+      ∃ D : PoincareTubeCoordinates K j (Metric.ball u s),
+        D.center = center ∧ D.chart = chart := by
+  let ambientCharts := N.ambientCharts
+  let componentCharts := N.componentCharts j
+  let line := (P.sectionNorm j).line
+  obtain ⟨i, hi⟩ := line.covers (chart.symm u : C.analyticSpace)
+  let W : Set (B.component j) := (N.tube j).base center ∩
+    ((B.smoothComponent j : Set (B.component j)) ∩ Subtype.val ⁻¹' line.domain i)
+  have hW : IsOpen W := (N.tube j).base center |>.isOpen.inter
+    ((B.smoothComponent j).isOpen.inter ((line.isOpen_domain i).preimage continuous_subtype_val))
+  obtain ⟨s, hs, hsη, hball⟩ := tubeSmallClosedBall_09129439dc
+    (chart.symm.isOpen_inter_preimage hW) (show u ∈ chart.target ∩ chart.symm ⁻¹' W from
+      ⟨_hu, _htube, _hsmooth, hi⟩) _hη
+  have hclosure := Metric.closure_ball_subset_closedBall.trans hball
+  obtain ⟨D, hcenter, hchart, _⟩ := PoincareTubeCoordinates.exists_of_base K j (Metric.ball u s)
+    center chart Metric.isOpen_ball Metric.isCompact_closure_ball _hholo _hinv
+    (fun _ hv ↦ (hclosure hv).1)
+    (by rintro _ ⟨v, hv, rfl⟩; exact (hclosure hv).2.1)
+    (by rintro _ ⟨v, hv, rfl⟩; exact (hclosure hv).2.2.1)
+    i (by rintro _ ⟨v, hv, rfl⟩; exact (hclosure hv).2.2.2)
+  exact ⟨s, hs, hsη, D, hcenter, hchart⟩
+
+set_option maxHeartbeats 1500000 in
+theorem PoincareTubeCoordinates.patch_regular_09129439dc (D : PoincareTubeCoordinates K j Ω) :
+    ∃ U : Set (ℂ × ℂ), IsOpen U ∧
+      closure Ω ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius ⊆ U ∧
+      ContDiffOn ℝ ∞ D.zetaInCoordinates U ∧ ContDiffOn ℝ ∞ D.scalars.weight U ∧
+      (∀ p ∈ U, 0 < D.scalars.weight p) ∧
+      ∀ u : ℂ, (u, (0 : ℂ)) ∈ U →
+        D.zetaInCoordinates (u, 0) = 0 ∧
+        fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1) ≠ 0 ∧
+        ∀ v : ℂ × ℂ, fderiv ℝ D.zetaInCoordinates (u, 0) v =
+          fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1) * v.2 := by
+  letI := N.ambientCharts
+  letI := N.ambientComplex
+  letI := N.ambientReal
+  letI := N.componentCharts j
+  letI := N.componentComplex j
+  letI := N.componentReal j
+  let tube := N.tube j
+  let T := tube.productChart D.center
+  let H := P.sectionNorm j
+  let frameDom := H.line.domain D.frameIndex
+  let eqn := H.equation D.frameIndex
+  let wt := H.weight D.frameIndex
+  let f := D.zetaInCoordinates
+  have hred : IsReducedHypersurfaceEquation (B.component j) frameDom eqn := H.reduced _
+  obtain ⟨hdom, heqn, hzero, hnonzero⟩ := hred
+  let V := D.chart.target ∩ D.chart.symm ⁻¹' (tube.base D.center : Set (B.component j))
+  have hV : IsOpen V := D.chart.symm.continuousOn.isOpen_inter_preimage
+    D.chart.open_target (tube.base D.center).isOpen
+  let U₀ := V ×ˢ Metric.ball (0 : ℂ) 1
+  have hU₀ : IsOpen U₀ := hV.prod Metric.isOpen_ball
+  let baseCoord : ℂ × ℂ → B.component j × ℂ := fun p => (D.chart.symm p.1, p.2)
+  have hbaseC : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ D.chart.symm D.chart.target :=
+    D.holo_inv.contMDiffOn D.chart.open_target
+  have hbaseR : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ D.chart.symm D.chart.target := by
+    simpa only [modelWithCornersSelf_restrictScalars] using hbaseC.restrictScalars ℝ
+  have hcoord : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ baseCoord U₀ := by
+    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+    have hfst : MapsTo Prod.fst U₀ D.chart.target := fun _ hp => hp.1.1
+    exact (hbaseR.comp contMDiff_fst.contMDiffOn hfst).prodMk contMDiff_snd.contMDiffOn
+  have hT : MapsTo baseCoord U₀ T.source := by
+    intro p hp
+    rw [tube.source_eq]
+    exact ⟨hp.1.2, hp.2⟩
+  have hpoint : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ D.point U₀ :=
+    (tube.smooth_product D.center).comp hcoord hT
+  let U := U₀ ∩ D.point ⁻¹' frameDom
+  have hU : IsOpen U := hpoint.continuousOn.isOpen_inter_preimage hU₀ hdom
+  have hsub : closure Ω ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius ⊆ U := by
+    intro p hp
+    refine ⟨⟨⟨D.base_target hp.1, D.base_tube ⟨p.1, hp.1, rfl⟩⟩, ?_⟩,
+      D.frame_covers ⟨p, hp, rfl⟩⟩
+    exact Metric.closedBall_subset_ball D.patchRadius_lt_one hp.2
+  have hpointU := hpoint.mono (inter_subset_left (s := U₀) (t := D.point ⁻¹' frameDom))
+  have heqnR : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) ∞ eqn frameDom := by
+    simpa only [modelWithCornersSelf_restrictScalars] using
+      (heqn.contMDiffOn (n := ∞) hdom).restrictScalars ℝ
+  have hf : ContDiffOn ℝ ∞ f U := contMDiffOn_iff_contDiffOn.mp
+    (heqnR.comp hpointU fun _ hp => hp.2)
+  have hwt : ContDiffOn ℝ ∞ D.scalars.weight U := contMDiffOn_iff_contDiffOn.mp
+    ((H.weight_smooth D.frameIndex).comp hpointU fun _ hp => hp.2)
+  refine ⟨U, hU, hsub, hf, hwt, (fun p hp => H.weight_pos _ _ hp.2), ?_⟩
+  intro u hu
+  let b := D.chart.symm u
+  have hb : b ∈ tube.base D.center := hu.1.1.2
+  have hbpoint : D.point (u, 0) = (b : C.analyticSpace) := tube.zero_section _ _ hb
+  have hbdom : (b : C.analyticSpace) ∈ frameDom := hbpoint ▸ hu.2
+  have hfb : f (u, 0) = 0 := by
+    change eqn (D.point (u, 0)) = 0
+    rw [hbpoint]
+    exact (hzero _ hbdom).2 b.2
+  let val : B.component j → C.analyticSpace := Subtype.val
+  have hval : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b := N.component_holo j b
+  have hder : MDifferentiableAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b) :=
+    heqn.mdifferentiableAt (hdom.mem_nhds hbdom)
+  let A : (ℂ × ℂ) →L[ℂ] ℂ := mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b)
+  let tangent : Submodule ℂ (ℂ × ℂ) :=
+    LinearMap.range (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b).toLinearMap
+  have hcompZero : eqn ∘ val =ᶠ[𝓝 b] fun _ => (0 : ℂ) := by
+    filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
+      (hdom.mem_nhds hbdom)] with c hc
+    exact (hzero _ hc).2 c.2
+  have hker : tangent ≤ LinearMap.ker A.toLinearMap := by
+    rintro _ ⟨w, rfl⟩
+    change mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b)
+      (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b w) = 0
+    rw [← ContinuousLinearMap.comp_apply, ← mfderiv_comp b hder hval, hcompZero.mfderiv_eq]
+    simp
+  let Q := tangent.liftQ A.toLinearMap hker
+  let line : ℂ →ₗ[ℂ] ℂ := Q.comp (tube.frame D.center ⟨b, hb⟩).toLinearMap
+  have hline (z : ℂ) : line z = line 1 * z := by
+    calc
+      line z = line (z • (1 : ℂ)) := by simp
+      _ = line 1 * z := by rw [map_smul, smul_eq_mul, mul_comm]
+  have hlineNZ : line 1 ≠ 0 := by
+    intro hz
+    have hA : A ≠ 0 := hnonzero _ ⟨hbdom, b.2⟩
+    apply hA
+    apply ContinuousLinearMap.ext
+    intro v
+    obtain ⟨z, hz'⟩ := (tube.frame D.center ⟨b, hb⟩).surjective (tangent.mkQ v)
+    change Q (tangent.mkQ v) = 0
+    rw [← hz']
+    change line z = 0
+    rw [hline, hz, zero_mul]
+  have hfd := hf.differentiableOn (by simp) |>.differentiableAt (hU.mem_nhds hu)
+  have hslice (z : ℂ) : fderiv ℝ f (u, 0) (0, z) = line z := by
+    have hTV : (b, (0 : ℂ)) ∈ T.source := hT hu.1
+    have hTd := (tube.smooth_product D.center).contMDiffAt (T.open_source.mem_nhds hTV)
+      |>.mdifferentiableAt (by simp)
+    let slice : ℂ → B.component j × ℂ := fun w => (b, w)
+    have hsliceD : HasMFDerivAt 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) slice 0
+        ((0 : ℂ →L[ℝ] ℂ).prod (ContinuousLinearMap.id ℝ ℂ)) :=
+      (hasMFDerivAt_const (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, ℂ)) b (0 : ℂ)).prodMk
+        (hasMFDerivAt_id (I := 𝓘(ℝ, ℂ)) (0 : ℂ))
+    have hder' : MDifferentiableAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (T (slice 0)) := by
+      rw [show T (slice 0) = val b from hbpoint]
+      exact hder
+    have hchain := (hder'.restrictScalars ℝ).hasMFDerivAt.comp 0
+      (hTd.hasMFDerivAt.comp 0 hsliceD)
+    have hvertical : HasFDerivAt (fun w : ℂ => f (u, w))
+        ((fderiv ℝ f (u, 0)).comp (ContinuousLinearMap.inr ℝ ℂ ℂ)) 0 := by
+      have h := hfd.hasFDerivAt.comp (0 : ℂ)
+        ((hasFDerivAt_const u (0 : ℂ) (𝕜 := ℝ)).prodMk (hasFDerivAt_id (𝕜 := ℝ) (0 : ℂ)))
+      exact h
+    have hh := hchain.mfderiv
+    change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun w : ℂ => f (u, w)) 0 = _ at hh
+    rw [mfderiv_eq_fderiv, hvertical.fderiv] at hh
+    have heq : fderiv ℝ f (u, 0) (0, z) =
+      mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) eqn (val b)
+        (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ) T (b, 0) (0, z)) := by
+      rw [← show (T (slice 0)) = val b from hbpoint]
+      exact DFunLike.congr_fun hh z
+    rw [heq]
+    have hrestrict := DFunLike.congr_fun (hder.mfderiv_restrictScalars ℝ)
+      (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ) T (b, 0) (0, z))
+    refine hrestrict.trans ?_
+    change Q (tangent.mkQ (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
+      T (b, 0) (0, z))) = Q (tube.frame D.center ⟨b, hb⟩ z)
+    rw [tube.frame_eq_derivative]
+    rfl
+  have hhorizontal (w : ℂ) : fderiv ℝ f (u, 0) (w, 0) = 0 := by
+    have hsmooth : HasFDerivAt (fun v : ℂ => f (v, 0))
+        ((fderiv ℝ f (u, 0)).comp (ContinuousLinearMap.inl ℝ ℂ ℂ)) u := by
+      exact hfd.hasFDerivAt.comp u
+        ((hasFDerivAt_id (𝕜 := ℝ) u).prodMk (hasFDerivAt_const (0 : ℂ) u (𝕜 := ℝ)))
+    have hloc : (fun v : ℂ => f (v, 0)) =ᶠ[𝓝 u] fun _ => (0 : ℂ) := by
+      filter_upwards [(continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds
+        (hU.mem_nhds hu)] with v hv
+      have he := tube.zero_section D.center (D.chart.symm v) hv.1.1.2
+      change D.point (v, 0) = (D.chart.symm v : C.analyticSpace) at he
+      exact (hzero _ hv.2).2 (he.symm ▸ (D.chart.symm v).2)
+    simpa using DFunLike.congr_fun (hsmooth.fderiv.symm.trans
+      (hloc.fderiv_eq.trans (fderiv_const_apply (𝕜 := ℝ) (x := u) (c := (0 : ℂ))))) w
+  refine ⟨hfb, by rwa [hslice], ?_⟩
+  intro v
+  have hv : v = (v.1, 0) + (0, v.2) := by simp
+  conv_lhs => rw [hv, map_add, hhorizontal, zero_add, hslice, hline]
+  rw [hslice]
+
+theorem tubeCompactBound_09129439dc {X : Type*} [TopologicalSpace X]
+    {S : Set X} (hS : IsCompact S) {g : X → ℝ} (hg : ContinuousOn g S) :
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ S, g p ≤ L := by
+  obtain ⟨L, hL⟩ := (hS.image_of_continuousOn hg).bddAbove
+  exact ⟨max 0 L, le_max_left _ _, fun p hp => (hL ⟨p, hp, rfl⟩).trans (le_max_right _ _)⟩
+
+theorem tubeVerticalBound_09129439dc {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {S : Set ℂ} (hS : IsCompact S) {R : ℝ} {U : Set (ℂ × ℂ)} (hU : IsOpen U)
+    (hsub : S ×ˢ Metric.closedBall (0 : ℂ) R ⊆ U) {g : ℂ × ℂ → F}
+    (hg : ContDiffOn ℝ ∞ g U) :
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ u ∈ S, ∀ z ∈ Metric.closedBall (0 : ℂ) R,
+      ∀ w ∈ Metric.closedBall (0 : ℂ) R, ‖g (u, z) - g (u, w)‖ ≤ L * ‖z - w‖ := by
+  obtain ⟨L, hL, hbound⟩ := tubeCompactBound_09129439dc
+    (hS.prod (isCompact_closedBall (0 : ℂ) R))
+    ((hg.continuousOn_fderiv_of_isOpen hU (by simp)).norm.mono hsub)
+  refine ⟨L, hL, fun u hu z hz w hw => ?_⟩
+  let fiber := {u} ×ˢ Metric.closedBall (0 : ℂ) R
+  have hconv : Convex ℝ fiber := (convex_singleton u).prod (convex_closedBall _ _)
+  have hfib : fiber ⊆ S ×ˢ Metric.closedBall (0 : ℂ) R :=
+    prod_mono (singleton_subset_iff.mpr hu) Subset.rfl
+  have h := Convex.norm_image_sub_le_of_norm_fderiv_le
+    (fun p hp => (hg.differentiableOn (by simp)).differentiableAt (hU.mem_nhds (hsub (hfib hp))))
+    (fun p hp => hbound p (hfib hp)) hconv
+    (show (u, w) ∈ fiber from ⟨rfl, hw⟩) (show (u, z) ∈ fiber from ⟨rfl, hz⟩)
+  simpa [Prod.norm_def] using h
+
+noncomputable def PoincareTubeCoordinates.normalSlope_09129439dc
+    (D : PoincareTubeCoordinates K j Ω) (u : ℂ) : ℂ :=
+  fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1)
+
+theorem PoincareTubeCoordinates.a₀_eq_09129439dc (D : PoincareTubeCoordinates K j Ω) (u : ℂ) :
+    D.a₀ u = (D.normalSlope_09129439dc u)⁻¹ := by
+  rw [PoincareTubeCoordinates.a₀, mfderiv_eq_fderiv]
+  rfl
+
+theorem PoincareTubeCoordinates.taylor_control_09129439dc (D : PoincareTubeCoordinates K j Ω) :
+    (∃ W : Set ℂ, IsOpen W ∧ closure Ω ⊆ W ∧ ContDiffOn ℝ ∞ D.a₀ W ∧
+      ContinuousOn D.A W) ∧
+    ∃ m L : ℝ, 0 < m ∧ 0 ≤ L ∧
+      (∀ u ∈ closure Ω, m ≤ ‖D.normalSlope_09129439dc u‖ ∧
+        D.zetaInCoordinates (u, 0) = 0 ∧
+        ∀ v : ℂ × ℂ, fderiv ℝ D.zetaInCoordinates (u, 0) v =
+          D.normalSlope_09129439dc u * v.2) ∧
+      ∀ u ∈ closure Ω, ∀ z ∈ Metric.closedBall (0 : ℂ) D.patchRadius,
+        ‖fderiv ℝ D.zetaInCoordinates (u, z) - fderiv ℝ D.zetaInCoordinates (u, 0)‖ ≤ L * ‖z‖ ∧
+        ‖D.zetaInCoordinates (u, z) - D.normalSlope_09129439dc u * z‖ ≤ L * ‖z‖ ^ 2 := by
+  obtain ⟨U, hU, hsub, hf, hw, hwpos, hzero⟩ := D.patch_regular_09129439dc
+  have hz : (0 : ℂ) ∈ Metric.closedBall (0 : ℂ) D.patchRadius :=
+    Metric.mem_closedBall_self D.patchRadius_pos.le
+  let W := (fun u : ℂ => (u, (0 : ℂ))) ⁻¹' U
+  have hW : IsOpen W := hU.preimage (continuous_id.prodMk continuous_const)
+  have hWsub : closure Ω ⊆ W := fun u hu => hsub ⟨hu, hz⟩
+  have hdf : ContDiffOn ℝ ∞ (fderiv ℝ D.zetaInCoordinates) U := hf.fderiv_of_isOpen hU (by simp)
+  have hsl : ContDiffOn ℝ ∞ D.normalSlope_09129439dc W :=
+    (hdf.comp (contDiff_id.prodMk contDiff_const).contDiffOn (fun _ hp => hp)).clm_apply
+      contDiff_const.contDiffOn
+  have hslNZ : ∀ u ∈ W, D.normalSlope_09129439dc u ≠ 0 := fun u hu => (hzero u hu).2.1
+  have ha : ContDiffOn ℝ ∞ D.a₀ W := by
+    rw [show D.a₀ = fun u => (D.normalSlope_09129439dc u)⁻¹ from funext D.a₀_eq_09129439dc]
+    exact hsl.inv hslNZ
+  have haNZ : ∀ u ∈ W, D.a₀ u ≠ 0 := fun u hu => by
+    rw [D.a₀_eq_09129439dc]
+    exact inv_ne_zero (hslNZ u hu)
+  have hw₀ : ContinuousOn (fun u : ℂ => D.scalars.weight (u, 0)) W :=
+    hw.continuousOn.comp (continuous_id.prodMk continuous_const).continuousOn (fun _ hp => hp)
+  have hA : ContinuousOn D.A W := by
+    change ContinuousOn (fun u : ℂ => P.c₀ + Real.log (Complex.normSq (D.a₀ u)) +
+      Real.log ((D.scalars.weight (u, 0))⁻¹)) W
+    exact (continuousOn_const.add ((Complex.continuous_normSq.comp_continuousOn ha.continuousOn).log
+      (fun u hu => (Complex.normSq_pos.mpr (haNZ u hu)).ne'))).add
+        ((hw₀.inv₀ (fun u hu => (hwpos (u, 0) hu).ne')).log
+          (fun u hu => inv_ne_zero (hwpos (u, 0) hu).ne'))
+  refine ⟨⟨W, hW, hWsub, ha, hA⟩, ?_⟩
+  have hm : ∃ m : ℝ, 0 < m ∧ ∀ u ∈ closure Ω, m ≤ ‖D.normalSlope_09129439dc u‖ := by
+    by_cases hne : (closure Ω).Nonempty
+    · obtain ⟨u, hu, hmin⟩ := D.compact_base.exists_isMinOn hne (hsl.continuousOn.norm.mono hWsub)
+      exact ⟨_, norm_pos_iff.mpr (hslNZ u (hWsub hu)), fun v hv => hmin hv⟩
+    · exact ⟨1, zero_lt_one, fun u hu => (hne ⟨u, hu⟩).elim⟩
+  obtain ⟨m, hmpos, hm⟩ := hm
+  obtain ⟨L, hL, hgrad⟩ := tubeVerticalBound_09129439dc D.compact_base hU hsub hdf
+  refine ⟨m, L, hmpos, hL, fun u hu => ⟨hm u hu, (hzero u (hWsub hu)).1,
+    (hzero u (hWsub hu)).2.2⟩, ?_⟩
+  intro u hu z hz'
+  let p : ℂ × ℂ := (u, z)
+  let q : ℂ × ℂ := (u, 0)
+  let g := D.zetaInCoordinates
+  have hnorm : ‖p - q‖ = ‖z‖ := by simp [p, q, Prod.norm_def]
+  refine ⟨by simpa using hgrad u hu z hz' 0 hz, ?_⟩
+  have hseg : segment ℝ q p ⊆ {u} ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius :=
+    ((convex_singleton u).prod (convex_closedBall _ _)).segment_subset ⟨rfl, hz⟩ ⟨rfl, hz'⟩
+  let rem : ℂ × ℂ → ℂ := fun v => g v - fderiv ℝ g q v
+  have hder (v : ℂ × ℂ) (hv : v ∈ segment ℝ q p) :
+      HasFDerivAt rem (fderiv ℝ g v - fderiv ℝ g q) v :=
+    ((hf.differentiableOn (by simp)).differentiableAt
+      (hU.mem_nhds (hsub ⟨(mem_singleton_iff.mp (hseg hv).1).symm ▸ hu, (hseg hv).2⟩)))
+      |>.hasFDerivAt.sub (fderiv ℝ g q).hasFDerivAt
+  have hbound (v : ℂ × ℂ) (hv : v ∈ segment ℝ q p) :
+      ‖fderiv ℝ g v - fderiv ℝ g q‖ ≤ L * ‖z‖ := by
+    obtain ⟨hv₁, hv₂⟩ := hseg hv
+    have hveq : v.1 = u := mem_singleton_iff.mp hv₁
+    have heq : v = (u, v.2) := Prod.ext hveq rfl
+    have hd : ‖v.2‖ ≤ ‖z‖ := by
+      have h := norm_sub_le_of_mem_segment hv
+      have hq : ‖v - q‖ = ‖v.2‖ := by
+        change max ‖v.1 - u‖ ‖v.2 - 0‖ = ‖v.2‖
+        simp [hveq]
+      rwa [hnorm, hq] at h
+    calc
+      ‖fderiv ℝ g v - fderiv ℝ g q‖ ≤ L * ‖v.2‖ := by
+        have h := hgrad u hu v.2 hv₂ 0 hz
+        simpa [show (u, v.2) = v from heq.symm, q, g] using h
+      _ ≤ L * ‖z‖ := mul_le_mul_of_nonneg_left hd hL
+  have h := (convex_segment q p).norm_image_sub_le_of_norm_hasFDerivWithin_le
+    (fun v hv => (hder v hv).hasFDerivWithinAt) hbound
+    (left_mem_segment ℝ q p) (right_mem_segment ℝ q p)
+  have hrem : rem p - rem q = g p - D.normalSlope_09129439dc u * z := by
+    change g p - fderiv ℝ D.zetaInCoordinates (u, 0) p -
+      (D.zetaInCoordinates (u, 0) - fderiv ℝ D.zetaInCoordinates (u, 0) q) = _
+    rw [(hzero u (hWsub hu)).2.2 p, (hzero u (hWsub hu)).2.2 q, (hzero u (hWsub hu)).1]
+    simp [p, q, PoincareTubeCoordinates.normalSlope_09129439dc]
+  rw [hrem, hnorm, mul_assoc, ← pow_two] at h
+  exact h
+
+/-- First-order expansion of the reduced equation, using its complex-linear
+normal differential at the zero section. -/
+theorem PoincareTubeCoordinates.expansion (D : PoincareTubeCoordinates K j Ω) :
+    (∃ W : Set ℂ, IsOpen W ∧ closure Ω ⊆ W ∧ ContDiffOn ℝ ∞ D.a₀ W) ∧
+    (∀ u ∈ closure Ω, D.a₀ u ≠ 0) ∧
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) D.patchRadius,
+      D.zetaInCoordinates p = p.2 * (1 + D.ε p) / D.a₀ p.1 ∧
+      ‖D.ε p‖ ≤ L * ‖p.2‖ := by
+  obtain ⟨⟨W, hW, hsub, ha, _⟩, m, L, hm, hL, hcoeff, hTaylor⟩ := D.taylor_control_09129439dc
+  have hslope (u : ℂ) (hu : u ∈ closure Ω) : D.normalSlope_09129439dc u ≠ 0 :=
+    norm_pos_iff.mp (hm.trans_le (hcoeff u hu).1)
+  have hanonzero (u : ℂ) (hu : u ∈ closure Ω) : D.a₀ u ≠ 0 := by
+    rw [D.a₀_eq_09129439dc]
+    exact inv_ne_zero (hslope u hu)
+  refine ⟨⟨W, hW, hsub, ha⟩, hanonzero, L / m, div_nonneg hL hm.le, ?_⟩
+  rintro ⟨u, z⟩ ⟨hu, hz⟩
+  have hu' := subset_closure hu
+  have hT := (hTaylor u hu' z (Metric.ball_subset_closedBall hz)).2
+  by_cases hn : z = 0
+  · subst z
+    simpa [PoincareTubeCoordinates.ε] using (hcoeff u hu').2.1
+  · have hr : D.ε (u, z) = (D.zetaInCoordinates (u, z) -
+        D.normalSlope_09129439dc u * z) / (D.normalSlope_09129439dc u * z) := by
+      simp only [PoincareTubeCoordinates.ε, hn, ite_false, D.a₀_eq_09129439dc]
+      field_simp [hslope u hu', hn]
+    constructor
+    · rw [hr, D.a₀_eq_09129439dc]
+      field_simp [hslope u hu', hn]
+      ring
+    · rw [hr, norm_div, norm_mul]
+      apply (div_le_iff₀ (mul_pos (norm_pos_iff.mpr (hslope u hu')) (norm_pos_iff.mpr hn))).2
+      refine hT.trans ?_
+      calc
+        L * ‖z‖ ^ 2 = L / m * ‖z‖ * (m * ‖z‖) := by field_simp
+        _ ≤ L / m * ‖z‖ * (‖D.normalSlope_09129439dc u‖ * ‖z‖) := by
+          gcongr
+          exact (hcoeff u hu').1
+
+theorem tubeSmallRadius_09129439dc {R m L : ℝ} (hR : 0 < R) (hm : 0 < m) (hL : 0 ≤ L) :
+    ∃ r : ℝ, 0 < r ∧ r ≤ R ∧ ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ r → L * ρ ≤ m / 2 := by
+  have hp : 0 < 2 * (L + 1) := by positivity
+  refine ⟨min R (m / (2 * (L + 1))), lt_min hR (div_pos hm hp), min_le_left _ _, ?_⟩
+  intro ρ hρ hr
+  have h := (le_div_iff₀ hp).mp (hr.trans (min_le_right R _))
+  linarith
+
+theorem tubeRealLinearCoeffs_09129439dc (G : (ℂ × ℂ) →L[ℝ] ℂ) (L : ℝ)
+    (hG : ∀ v, ‖G v‖ ≤ L * ‖v‖) :
+    ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
+      ∀ v : ℂ × ℂ, G v = a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := by
+  let A := G (1, 0)
+  let B := G (Complex.I, 0)
+  let D := G (0, 1)
+  let E := G (0, Complex.I)
+  have hA : ‖A‖ ≤ L := by simpa [A, Prod.norm_def] using hG (1, 0)
+  have hB : ‖B‖ ≤ L := by simpa [B, Prod.norm_def] using hG (Complex.I, 0)
+  have hD : ‖D‖ ≤ L := by simpa [D, Prod.norm_def] using hG (0, 1)
+  have hE : ‖E‖ ≤ L := by simpa [E, Prod.norm_def] using hG (0, Complex.I)
+  have hplus (a b : ℂ) (ha : ‖a‖ ≤ L) (hb : ‖b‖ ≤ L) : ‖(a + Complex.I * b) / 2‖ ≤ L := by
+    rw [norm_div, show ‖(2 : ℂ)‖ = 2 by norm_num]
+    have h := norm_add_le a (Complex.I * b)
+    rw [norm_mul, Complex.norm_I, one_mul] at h
+    linarith
+  have hminus (a b : ℂ) (ha : ‖a‖ ≤ L) (hb : ‖b‖ ≤ L) : ‖(a - Complex.I * b) / 2‖ ≤ L := by
+    simpa [sub_eq_add_neg] using hplus a (-b) ha (by simpa using hb)
+  refine ⟨(A - Complex.I * B) / 2, (A + Complex.I * B) / 2,
+    (D - Complex.I * E) / 2, (D + Complex.I * E) / 2,
+    hminus A B hA hB, hplus A B hA hB, hminus D E hD hE, hplus D E hD hE, ?_⟩
+  intro v
+  have hv : v = v.1.re • ((1, 0) : ℂ × ℂ) + v.1.im • (Complex.I, 0) +
+      v.2.re • (0, 1) + v.2.im • (0, Complex.I) := by
+    apply Prod.ext
+    · simp [Complex.real_smul]
+    · simp [Complex.real_smul]
+  have hmap : G v = (v.1.re : ℂ) * A + (v.1.im : ℂ) * B +
+      (v.2.re : ℂ) * D + (v.2.im : ℂ) * E := by
+    conv_lhs => rw [hv]
+    simp only [map_add, map_smul, Complex.real_smul, A, B, D, E]
+  have hstar (z : ℂ) : star z = (z.re : ℂ) - z.im * Complex.I := by
+    apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
+  have hcombine (a b z : ℂ) :
+      (a - Complex.I * b) / 2 * z + (a + Complex.I * b) / 2 * star z =
+        (z.re : ℂ) * a + (z.im : ℂ) * b := by
+    rw [hstar z]
+    conv_lhs => arg 1; arg 2; rw [← Complex.re_add_im z]
+    linear_combination (-(z.im : ℂ) * b) * Complex.I_mul_I
+  rw [hmap]
+  linear_combination -(hcombine A B v.1) - (hcombine D E v.2)
+
+/-- The difference of logarithmic differentials has bounded coefficients
+in the real product frame near the divisor. -/
+theorem PoincareTubeCoordinates.logDeriv_bounded (D : PoincareTubeCoordinates K j Ω) :
+    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
+      ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) R, p.2 ≠ 0 →
+        let f := D.zetaInCoordinates
+        ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
+          ∀ v : ℂ × ℂ, (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) f p v) / f p - v.2 / p.2 =
+            a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := by
+  obtain ⟨_, m, L, hm, hL, hcoeff, hTaylor⟩ := D.taylor_control_09129439dc
+  obtain ⟨R, hR, hRle, hsmall⟩ := tubeSmallRadius_09129439dc D.patchRadius_pos hm hL
+  refine ⟨R, 4 * L / m, hR, hRle, by positivity, ?_⟩
+  intro p hp hz
+  dsimp only
+  let f := D.zetaInCoordinates
+  let q : ℂ × ℂ := (p.1, 0)
+  let slope := D.normalSlope_09129439dc p.1
+  let r : ℝ := ‖p.2‖
+  have hr : 0 < r := norm_pos_iff.mpr hz
+  have hrR : r < R := by simpa [Metric.mem_ball, dist_eq_norm] using hp.2
+  have hu := subset_closure hp.1
+  have hpatch : p.2 ∈ Metric.closedBall (0 : ℂ) D.patchRadius := by
+    simpa [Metric.mem_closedBall, dist_eq_norm] using hrR.le.trans hRle
+  have ⟨hgrad, hrem⟩ := hTaylor p.1 hu p.2 hpatch
+  have hlower : m / 2 * r ≤ ‖f p‖ := by
+    have hh : ‖slope * p.2‖ ≤ ‖f p‖ + ‖f p - slope * p.2‖ := by
+      simpa [norm_sub_rev, add_comm] using norm_sub_le (f p) (f p - slope * p.2)
+    rw [norm_mul] at hh
+    have h₁ := mul_le_mul_of_nonneg_right (hcoeff p.1 hu).1 hr.le
+    have h₂ := mul_le_mul_of_nonneg_right (hsmall r hr.le hrR.le) hr.le
+    change ‖f p - slope * p.2‖ ≤ L * r ^ 2 at hrem
+    change m * r ≤ ‖slope‖ * r at h₁
+    change ‖slope‖ * r ≤ ‖f p‖ + ‖f p - slope * p.2‖ at hh
+    rw [mul_assoc, ← pow_two] at h₂
+    linarith
+  have hfpos : 0 < ‖f p‖ := (mul_pos (by positivity) hr).trans_le hlower
+  have hfne := norm_pos_iff.mp hfpos
+  let G : (ℂ × ℂ) →L[ℝ] ℂ := (f p)⁻¹ • fderiv ℝ f p - (p.2)⁻¹ • ContinuousLinearMap.snd ℝ ℂ ℂ
+  have hG (v : ℂ × ℂ) : G v = fderiv ℝ f p v / f p - v.2 / p.2 := by
+    simp [G, div_eq_mul_inv, mul_comm]
+  have hsplit (v : ℂ × ℂ) : G v =
+      ((fderiv ℝ f p - fderiv ℝ f q) v + (slope * p.2 - f p) / p.2 * v.2) / f p := by
+    rw [hG, sub_apply, (hcoeff p.1 hu).2.2 v]
+    field_simp [hfne, hz]
+    ring
+  have hbound (v : ℂ × ℂ) : ‖G v‖ ≤ (4 * L / m) * ‖v‖ := by
+    rw [hsplit, norm_div]
+    apply (div_le_iff₀ hfpos).2
+    have hterm : ‖(slope * p.2 - f p) / p.2 * v.2‖ ≤ L * r * ‖v‖ := by
+      rw [norm_mul, norm_div, norm_sub_rev]
+      refine mul_le_mul ?_ (norm_snd_le v) (norm_nonneg _) (by positivity)
+      apply (div_le_iff₀ hr).2
+      simpa [pow_two, mul_assoc] using hrem
+    calc
+      ‖(fderiv ℝ f p - fderiv ℝ f q) v + (slope * p.2 - f p) / p.2 * v.2‖ ≤
+          (L * r) * ‖v‖ + (L * r) * ‖v‖ := (norm_add_le _ _).trans
+        (add_le_add (((fderiv ℝ f p - fderiv ℝ f q).le_opNorm v).trans
+          (mul_le_mul_of_nonneg_right hgrad (norm_nonneg _))) hterm)
+      _ = (4 * L / m) * ‖v‖ * (m / 2 * r) := by field_simp; ring
+      _ ≤ (4 * L / m) * ‖v‖ * ‖f p‖ := mul_le_mul_of_nonneg_left hlower (by positivity)
+  obtain ⟨a, b, d, e, ha, hb, hd, he, heq⟩ := tubeRealLinearCoeffs_09129439dc G _ hbound
+  refine ⟨a, b, d, e, ha, hb, hd, he, fun v => ?_⟩
+  rw [mfderiv_eq_fderiv]
+  exact (hG v).symm.trans (heq v)
+
+/-- In punctured product coordinates the logarithmic coordinate is `log (1/r)`. -/
+noncomputable def poincareTubeLogRadius (z : ℂ) : ℝ := Real.log (1 / ‖z‖)
+
+/-- The ordered frame on the logarithmic covering: `r ∂r = -∂t`. -/
+noncomputable def poincareTubeFrame (i : Fin 4) : NormalTubeCylinder :=
+  EuclideanSpace.single i (if i = 2 then -1 else 1)
+
+/-- The coordinate product measure `dA dt dθ` lifted to the cylinder patch. -/
+noncomputable def poincareTubeReferenceMeasure (Ω : Set ℂ) : Measure NormalTubeCylinder :=
+  volume.restrict (normalTubeCylinderDomain Ω)
+
+/-- `(i/2) ∂∂̄ log b` on the zero section is `κ dx ∧ dy`. -/
+theorem PoincareTubeCoordinates.levi_logBaseB (D : PoincareTubeCoordinates K j Ω)
+    (u : ℂ) (_hu : u ∈ Ω) (v w : ℂ) :
+    poincareLeviTwoFormValue D.logBaseB u v w = D.kappa u * (v.re * w.im - v.im * w.re) := by
+  unfold poincareLeviTwoFormValue
+  rw [manifoldLeviForm_eq_leviForm]
+  let form := leviForm D.logBaseB u
+  change (form v w).im = (form 1 1).re * (v.re * w.im - v.im * w.re)
+  have hform : form v w = (star v * w) * form 1 1 := by
+    calc
+      form v w = form (v • (1 : ℂ)) (w • (1 : ℂ)) := by simp
+      _ = (star v * w) * form 1 1 := by
+        have hfirst : form (v • (1 : ℂ)) = star v • form 1 := form.map_smulₛₗ v 1
+        rw [hfirst, LinearMap.smul_apply, map_smul]
+        simp only [smul_eq_mul, mul_assoc]
+  have hreal : (form 1 1).im = 0 := by
+    obtain ⟨U, hU, hsub, _, hw, hwpos, _⟩ := D.patch_regular_09129439dc
+    let W := (fun v : ℂ => (v, (0 : ℂ))) ⁻¹' U
+    have hW : IsOpen W := hU.preimage (continuous_id.prodMk continuous_const)
+    have huW : u ∈ W := hsub ⟨subset_closure _hu, Metric.mem_closedBall_self D.patchRadius_pos.le⟩
+    have hweight : ContDiffOn ℝ ∞ (fun v : ℂ => D.scalars.weight (v, 0)) W :=
+      hw.comp (contDiff_id.prodMk contDiff_const).contDiffOn fun _ hp => hp
+    have hlog : ContDiffOn ℝ ∞ D.logBaseB W := by
+      change ContDiffOn ℝ ∞ (fun v : ℂ => Real.log ((D.scalars.weight (v, 0))⁻¹)) W
+      exact (hweight.inv (fun v hv => (hwpos (v, 0) hv).ne')).log
+        (fun v hv => inv_ne_zero (hwpos (v, 0) hv).ne')
+    have hc : ContDiffAt ℝ 2 D.logBaseB u := (hlog.contDiffAt (hW.mem_nhds huW)).of_le (by simp)
+    dsimp only [form]
+    rw [leviForm_apply_self hc]
+    exact Complex.ofReal_im _
+  rw [hform, Complex.mul_im, hreal, mul_zero, zero_add, Complex.mul_im, Complex.star_def,
+    Complex.conj_re, Complex.conj_im]
+  ring
+
+theorem tubeLogBound_09129439dc {y : ℝ} (hy : (1 / 2 : ℝ) ≤ y) :
+    |Real.log y| ≤ 2 * |y - 1| := by
+  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    (f := Real.log) (f' := fun v : ℝ => v⁻¹) (C := 2)
+    (fun v hv => by
+      have hv' : (1 / 2 : ℝ) ≤ v := hv
+      exact (Real.hasDerivAt_log (by linarith)).hasDerivWithinAt)
+    (fun v hv => by
+      have hv' : (1 / 2 : ℝ) ≤ v := hv
+      have hp : 0 < v := by linarith
+      rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp), inv_eq_one_div, div_le_iff₀ hp]
+      linarith)
+    (convex_Ici (1 / 2 : ℝ)) (show (1 : ℝ) ∈ Ici (1 / 2 : ℝ) by norm_num) hy
+  simpa [Real.norm_eq_abs] using h
+
+/-- The height expansion, uniformly over the base patch, at sufficiently small positive radius. -/
+theorem PoincareTubeCoordinates.height_expansion (D : PoincareTubeCoordinates K j Ω) :
+    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
+      ∀ (x : M) (u : ℂ) (z : ℂ), u ∈ Ω → 0 < ‖z‖ → ‖z‖ < R →
+        D.point (u, z) = C.inclusion x →
+        |P.T j x - D.ell u (poincareTubeLogRadius z)| ≤ L * ‖z‖ := by
+  obtain ⟨_, hanz, L, hL, hexp⟩ := D.expansion
+  obtain ⟨U, hU, hsub, _, hw, hwpos, _⟩ := D.patch_regular_09129439dc
+  let wt := D.scalars.weight
+  have hlogw : ContDiffOn ℝ ∞ (fun p => Real.log (wt p)) U :=
+    hw.log (fun p hp => (hwpos p hp).ne')
+  obtain ⟨Lw, hLw, hlog⟩ := tubeVerticalBound_09129439dc D.compact_base hU hsub hlogw
+  obtain ⟨R, hR, hRp, hsmall⟩ := tubeSmallRadius_09129439dc D.patchRadius_pos zero_lt_one hL
+  refine ⟨R, 4 * L + Lw, hR, hRp, by positivity, ?_⟩
+  intro x u z hu hz hzr hx
+  have hu' := subset_closure hu
+  have hzball : z ∈ Metric.ball (0 : ℂ) D.patchRadius := by
+    simpa [Metric.mem_ball, dist_eq_norm] using hzr.trans_le hRp
+  have hzclosed := Metric.ball_subset_closedBall hzball
+  have hz₀ := Metric.mem_closedBall_self (x := (0 : ℂ)) D.patchRadius_pos.le
+  obtain ⟨heq, herr⟩ := hexp (u, z) ⟨hu, hzball⟩
+  let eps := D.ε (u, z)
+  let a := D.a₀ u
+  have ha : a ≠ 0 := hanz u hu'
+  have her : ‖eps‖ ≤ L * ‖z‖ := herr
+  have hehalf : ‖eps‖ ≤ 1 / 2 := her.trans (hsmall _ hz.le hzr.le)
+  have hnorm : |‖1 + eps‖ - 1| ≤ ‖eps‖ := by
+    simpa using abs_norm_sub_norm_le (1 + eps) (1 : ℂ)
+  have hhalf : (1 / 2 : ℝ) ≤ ‖1 + eps‖ := by
+    have h := (abs_le.mp hnorm).1
+    linarith
+  have heps : 1 + eps ≠ 0 := norm_pos_iff.mp (by linarith)
+  have hlogeps : |Real.log ‖1 + eps‖| ≤ 2 * (L * ‖z‖) :=
+    (tubeLogBound_09129439dc hhalf).trans (mul_le_mul_of_nonneg_left (hnorm.trans her) (by norm_num))
+  letI := N.ambientCharts
+  let H := P.sectionNorm j
+  have hframe : D.point (u, z) ∈ H.line.domain D.frameIndex := D.frame_covers ⟨(u, z), ⟨hu', hzclosed⟩, rfl⟩
+  have hwt : 0 < wt (u, z) := hwpos _ (hsub ⟨hu', hzclosed⟩)
+  have hT : P.T j x = P.c₀ - Real.log (Complex.normSq (z * (1 + eps) / a) * wt (u, z)) := by
+    unfold QPCompactification.PoincareKahlerInput.T poincareLogHeight
+    rw [← hx, H.normSq_eq D.frameIndex _ hframe]
+    change P.c₀ - Real.log (Complex.normSq (D.zetaInCoordinates (u, z)) * wt (u, z)) = _
+    rw [heq]
+  have hnormz : (Complex.normSq z) ≠ 0 := (Complex.normSq_pos.mpr (norm_pos_iff.mp hz)).ne'
+  have hnorme : (Complex.normSq (1 + eps)) ≠ 0 := (Complex.normSq_pos.mpr heps).ne'
+  have hnorma : (Complex.normSq a) ≠ 0 := (Complex.normSq_pos.mpr ha).ne'
+  have hform : P.T j x - D.ell u (poincareTubeLogRadius z) =
+      -(2 * Real.log ‖1 + eps‖) - (Real.log (wt (u, z)) - Real.log (wt (u, 0))) := by
+    rw [hT, Complex.normSq_div, Complex.normSq_mul, Real.log_mul (div_ne_zero (mul_ne_zero hnormz hnorme) hnorma) hwt.ne',
+      Real.log_div (mul_ne_zero hnormz hnorme) hnorma, Real.log_mul hnormz hnorme,
+      Complex.normSq_eq_norm_sq z, Complex.normSq_eq_norm_sq (1 + eps), Real.log_pow, Real.log_pow]
+    change _ - (2 * Real.log (1 / ‖z‖) +
+      (P.c₀ + Real.log (Complex.normSq a) + Real.log (wt (u, 0))⁻¹)) = _
+    rw [one_div, Real.log_inv, Real.log_inv]
+    push_cast
+    ring
+  have hwtlog : |Real.log (wt (u, z)) - Real.log (wt (u, 0))| ≤ Lw * ‖z‖ := by
+    simpa [wt, Real.norm_eq_abs] using hlog u hu' z hzclosed 0 hz₀
+  rw [hform]
+  calc
+    |-(2 * Real.log ‖1 + eps‖) - (Real.log (wt (u, z)) - Real.log (wt (u, 0)))| ≤
+        2 * |Real.log ‖1 + eps‖| + |Real.log (wt (u, z)) - Real.log (wt (u, 0))| := by
+      simpa only [Real.norm_eq_abs, abs_neg, abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num)]
+        using norm_sub_le (-(2 * Real.log ‖1 + eps‖))
+          (Real.log (wt (u, z)) - Real.log (wt (u, 0)))
+    _ ≤ (4 * L + Lw) * ‖z‖ := by linarith
+
+/-- On the relatively compact base the shifted height is uniformly comparable to `t`. -/
+theorem PoincareTubeCoordinates.ell_bounds (D : PoincareTubeCoordinates K j Ω) :
+    ∃ t₀ : ℝ, ∀ u ∈ Ω, ∀ t ≥ t₀, t ≤ D.ell u t ∧ D.ell u t ≤ 3 * t := by
+  obtain ⟨⟨W, _, hsub, _, hA⟩, _⟩ := D.taylor_control_09129439dc
+  obtain ⟨L, _, hL⟩ := tubeCompactBound_09129439dc D.compact_base (hA.abs.mono hsub)
+  refine ⟨L, fun u hu t ht => ?_⟩
+  have hb := abs_le.mp (hL u (subset_closure hu))
+  change t ≤ 2 * t + D.A u ∧ 2 * t + D.A u ≤ 3 * t
+  constructor <;> linarith
 end
 
 /-! NODE
@@ -12272,3004 +13151,6 @@ def PuncturedSurfaceSection.HasLogarithmicEnergyGrowth : Prop :=
 
  theorem PuncturedSurfaceSection.hasSublogarithmicGrowth_iff :
     f.HasSublogarithmicGrowth ↔ ∀ j, (f.restrictDisk j).HasSublogarithmicGrowth := Iff.rfl
-end
-
-/-! NODE
-  \title: Coordinates and functions near a smooth point of Σ
-  \source_id: definition_prose_09129439dc
-  \inputs: ["complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "QPCompactification.SNCBoundary.smoothComponent", "QPCompactification.SNCBoundary.smoothComponentInclusion", "PoincareSectionNorm", "poincareLogHeight", "poincareLeviTwoFormValue", "poincareTwoFormValue", "PoincareKahlerPair", "QPCompactification.PoincareKahlerInput", "QPCompactification.PoincareKahlerInput.T", "QPCompactification.PoincareKahlerInput.openFormValue", "PoincareOpenData", "PoincareOpenData.one_le_T", "PoincareOpenData.isKahler", "QPCompactification.PoincareKahler", "QPCompactification.poincareKahler", "UnitaryNormalTube.ExponentialRealization", "UnitaryNormalTube.closedProductChart_complexLinearAtZero", "UnitaryNormalTube.productCoordinates", "UnitaryNormalTube.productCoordinatesInv", "UnitaryNormalTube.productComplexStructure", "UnitaryNormalTube.closedProductChart_derivatives_bounded", "IsReducedHypersurfaceEquation", "HolomorphicLineBundleAtlas", "exists_divisor_line_bundle", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top"]
-  \type: definition
-  \natural: Fix $\Sigma_j$ and $\Omega$ as above, and use the product coordinates of \cite[Definition~3.1]{DMsurface}, with $z^1=x+iy$ along $\Sigma_j$ and $z^2=re^{i\theta}$ complex linear on each normal disk. Put $t=\log(1/r)$ and use the frame and measure \[ X_1=\partial_x,\ X_2=\partial_y,\ X_3=r\partial_r,\ X_4=\partial_\theta,\qquad dV_0=dA\,dt\,d\theta . \] Write $g_{\Sigma_j}=\lambda|dz^1|^2$ on $\Omega$. Let $e$ be the holomorphic frame of $\mathcal O(\Sigma_j)$ of \cite[(3.15)--(3.16)]{DMsurface}, and write $\sigma_j=\zeta e$ and $b=|e|_{h_j}^{-2}$. By \cite[(3.17)--(3.19)]{DMsurface}, $\zeta=z^2(1+\varepsilon)/a_0(z^1)$ with $a_0$ smooth and nonvanishing, $\varepsilon=O(r)$, and $d\log\zeta-d\log z^2$ has bounded coefficients. Put \[ \kappa=\bigl(\log b|_{\Sigma_j}\bigr)_{z^1\bar z^1},\qquad A=c_0+\log|a_0|^2+\log b|_{\Sigma_j},\qquad\ell=2t+A . \] Then $\frac i2\partial\bar\partial\log b|_{\Sigma_j}=\kappa\,dA$, $T_j=\ell+O(r)$, and $t\leq\ell\leq3t$ for large $t$. [context: Product coordinates of Daskalopoulos–Mese §3 (Definition 3.1, (3.15)-(3.19)).]
-  \NL_proof: 
--/
-noncomputable section
-open AlgebraicGeometry TopologicalSpace MeasureTheory TauCeti Manifold
-open scoped Manifold ContDiff TauCeti.ComplexManifold
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-  [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ⊤ M]
-  [ConnectedSpace M] {S : SmoothQuasiProjectiveStructure E M}
-  {C : QPCompactification S} {B : C.SNCBoundary} {N : C.NormalTubes B}
-  {P : C.PoincareKahlerInput N}
-
-/-- Scalars from the height constant, normal derivative normalization, and squared
-frame length in product coordinates. -/
-structure PoincareTubeScalars where
-  c₀ : ℝ
-  a₀ : ℂ → ℂ
-  weight : ℂ × ℂ → ℝ
-
-/-- The reciprocal of the squared length of the local frame. -/
-noncomputable def PoincareTubeScalars.b (D : PoincareTubeScalars) (p : ℂ × ℂ) : ℝ :=
-  (D.weight p)⁻¹
-
-noncomputable def PoincareTubeScalars.logBaseB (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
-  Real.log (D.b (u, 0))
-
-/-- The mixed coordinate derivative in complex dimension one. -/
-noncomputable def PoincareTubeScalars.kappa (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
-  (leviForm D.logBaseB u 1 1).re
-
-noncomputable def PoincareTubeScalars.A (D : PoincareTubeScalars) (u : ℂ) : ℝ :=
-  D.c₀ + Real.log (Complex.normSq (D.a₀ u)) + D.logBaseB u
-
-noncomputable def PoincareTubeScalars.ell (D : PoincareTubeScalars) (u : ℂ) (t : ℝ) : ℝ :=
-  2 * t + D.A u
-
-theorem PoincareTubeScalars.ell_eq (D : PoincareTubeScalars)
-    (u : ℂ) (t : ℝ) : D.ell u t = 2 * t + D.A u := rfl
-
-theorem PoincareTubeScalars.kappa_eq (D : PoincareTubeScalars)
-    (u : ℂ) : D.kappa u = (leviForm (fun z => Real.log (D.b (z, 0))) u 1 1).re := rfl
-
-/-- A relatively compact product patch and a local holomorphic frame of the
-actual divisor line used in the height. The closure of the base avoids the crossing
-points, but it need not avoid the sources of the crossing bidisk charts. -/
-structure PoincareTubeCoordinates (K : C.PoincareKahler P) (j : Fin B.numComponents)
-    (Ω : Set ℂ) where
-  isOpen_base : IsOpen Ω
-  compact_base : IsCompact (closure Ω)
-  center : B.component j
-  chart : OpenPartialHomeomorph (B.component j) ℂ
-  holo : letI := N.componentCharts j
-    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source
-  holo_inv : letI := N.componentCharts j
-    MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target
-  base_target : closure Ω ⊆ chart.target
-  base_tube : letI := N.ambientCharts; letI := N.componentCharts j
-    chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j))
-  base_smooth : ∀ u ∈ Ω, chart.symm u ∈ B.smoothComponent j
-  closure_base_smooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j))
-  frameIndex : letI := N.ambientCharts
-    (P.sectionNorm j).line.Index
-  patchRadius : ℝ
-  patchRadius_pos : 0 < patchRadius
-  patchRadius_lt_one : patchRadius < 1
-  frame_covers : letI := N.ambientCharts; letI := N.componentCharts j
-    (fun p : ℂ × ℂ => (N.tube j).productChart center (chart.symm p.1, p.2)) ''
-      (closure Ω ×ˢ Metric.closedBall (0 : ℂ) patchRadius) ⊆
-      (P.sectionNorm j).line.domain frameIndex
-  lambda : ℂ → ℝ
-  metric_eq : letI := N.componentCharts j; letI := N.componentComplex j
-    ∀ (u : ℂ) (_hu : u ∈ Ω) (x : B.smoothComponent j), x.1 = chart.symm u →
-      0 < lambda u ∧ ∀ v w : ℂ,
-        let d (v : ℂ) : ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun z : ℂ => chart.symm z) u v
-        (K.curvePair j).metric.inner x (d v) (d w) = lambda u * (star v * w).re
-
-variable {K : C.PoincareKahler P} {j : Fin B.numComponents} {Ω : Set ℂ}
-
-/-- The product map in the two complex coordinates. -/
-noncomputable def PoincareTubeCoordinates.point (D : PoincareTubeCoordinates K j Ω)
-    (p : ℂ × ℂ) : C.analyticSpace :=
-  letI := N.ambientCharts
-  letI := N.componentCharts j
-  (N.tube j).productChart D.center (D.chart.symm p.1, p.2)
-
-/-- The coefficient of the defining section in the chosen frame, pulled back
-by the product chart. -/
-noncomputable def PoincareTubeCoordinates.zetaInCoordinates (D : PoincareTubeCoordinates K j Ω)
-    (p : ℂ × ℂ) : ℂ :=
-  letI := N.ambientCharts
-  (P.sectionNorm j).equation D.frameIndex (D.point p)
-
-/-- The reciprocal of the first normal Taylor coefficient. -/
-noncomputable def PoincareTubeCoordinates.a₀ (D : PoincareTubeCoordinates K j Ω)
-    (u : ℂ) : ℂ :=
-  (mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) D.zetaInCoordinates (u, 0) (0, 1))⁻¹
-
-/-- Relative remainder off the divisor, extended by zero on the zero section. -/
-noncomputable def PoincareTubeCoordinates.ε (D : PoincareTubeCoordinates K j Ω)
-    (p : ℂ × ℂ) : ℂ :=
-  if p.2 = 0 then 0 else D.a₀ p.1 * D.zetaInCoordinates p / p.2 - 1
-
-/-- The scalar data of the actual product patch, in its chosen frame. -/
-noncomputable def PoincareTubeCoordinates.scalars (D : PoincareTubeCoordinates K j Ω) :
-    PoincareTubeScalars :=
-  letI := N.ambientCharts
-  { c₀ := P.c₀
-    a₀ := D.a₀
-    weight := (P.sectionNorm j).weight D.frameIndex ∘ D.point }
-
-noncomputable abbrev PoincareTubeCoordinates.b (D : PoincareTubeCoordinates K j Ω) := D.scalars.b
-noncomputable abbrev PoincareTubeCoordinates.logBaseB (D : PoincareTubeCoordinates K j Ω) :=
-  D.scalars.logBaseB
-noncomputable abbrev PoincareTubeCoordinates.kappa (D : PoincareTubeCoordinates K j Ω) :=
-  D.scalars.kappa
-noncomputable abbrev PoincareTubeCoordinates.A (D : PoincareTubeCoordinates K j Ω) := D.scalars.A
-noncomputable abbrev PoincareTubeCoordinates.ell (D : PoincareTubeCoordinates K j Ω) := D.scalars.ell
-
-open Set Filter
-
-theorem tubeSmallClosedBall_09129439dc {V : Set ℂ} (hV : IsOpen V) {u : ℂ} (hu : u ∈ V)
-    {η : ℝ} (hη : 0 < η) : ∃ r : ℝ, 0 < r ∧ r < η ∧ Metric.closedBall u r ⊆ V := by
-  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hV u hu
-  refine ⟨min δ η / 2, by positivity, ?_, ?_⟩
-  · linarith [min_le_right δ η]
-  · exact (Metric.closedBall_subset_ball (by linarith [min_le_left δ η])).trans hball
-
-theorem tubeHermitianBilinear_09129439dc (g : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) (d : ℂ →L[ℝ] ℂ)
-    (hsymm : ∀ v w : ℂ, g v w = g w v)
-    (hinv : ∀ v w : ℂ, g (Complex.I • v) (Complex.I • w) = g v w)
-    (hd : d Complex.I = Complex.I • d 1) (v w : ℂ) :
-    g (d v) (d w) = g (d 1) (d 1) * (star v * w).re := by
-  have hdiag : g (d Complex.I) (d Complex.I) = g (d 1) (d 1) := by
-    rw [hd, hinv]
-  have hcross : g (d 1) (d Complex.I) = 0 := by
-    have h := hinv (d 1) (d Complex.I)
-    have hneg : Complex.I • d Complex.I = -d 1 := by
-      rw [hd, smul_smul, Complex.I_mul_I, neg_one_smul]
-    rw [← hd, hneg, map_neg, hsymm (d Complex.I) (d 1)] at h
-    linarith
-  have hcross' : g (d Complex.I) (d 1) = 0 := (hsymm ..).trans hcross
-  have hexpand (z : ℂ) : z.re • (1 : ℂ) + z.im • Complex.I = z := by
-    simpa only [Complex.real_smul, mul_one] using Complex.re_add_im z
-  calc
-    g (d v) (d w) = g (d (v.re • 1 + v.im • Complex.I)) (d (w.re • 1 + w.im • Complex.I)) :=
-      congrArg₂ (fun a b ↦ g (d a) (d b)) (hexpand v).symm (hexpand w).symm
-    _ = _ := by
-      simp only [map_add, map_smul, add_apply, smul_apply,
-        hdiag, hcross, hcross', smul_eq_mul, Complex.mul_re, Complex.star_def, Complex.conj_re,
-        Complex.conj_im]
-      ring
-
-/-- On a prescribed base patch contained at radius zero in a single frame domain,
-shrink only the normal radius to obtain product coordinates for the Poincaré data. -/
-theorem PoincareTubeCoordinates.exists_of_base (K : C.PoincareKahler P)
-    (j : Fin B.numComponents) (Ω : Set ℂ) (center : B.component j)
-    (chart : OpenPartialHomeomorph (B.component j) ℂ)
-    (_hopen : IsOpen Ω) (_hcompact : IsCompact (closure Ω))
-    (_hholo : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
-    (_hinv : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
-    (_htarget : closure Ω ⊆ chart.target)
-    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
-      chart.symm '' closure Ω ⊆ ((N.tube j).base center : Set (B.component j)))
-    (_hsmooth : chart.symm '' closure Ω ⊆ (B.smoothComponent j : Set (B.component j)))
-    (i : letI := N.ambientCharts; (P.sectionNorm j).line.Index)
-    (_hframe : letI := N.ambientCharts
-      (fun u : ℂ => (chart.symm u : C.analyticSpace)) '' closure Ω ⊆
-        (P.sectionNorm j).line.domain i) :
-    ∃ D : PoincareTubeCoordinates K j Ω,
-      D.center = center ∧ D.chart = chart ∧ D.frameIndex = i := by
-  classical
-  let ambientCharts := N.ambientCharts
-  let componentCharts := N.componentCharts j
-  let componentComplex := N.componentComplex j
-  let tube := N.tube j
-  let line := (P.sectionNorm j).line
-  let baseDomain := chart.target ∩ chart.symm ⁻¹' (tube.base center : Set (B.component j))
-  let coordDomain := baseDomain ×ˢ Metric.ball (0 : ℂ) 1
-  let coord : ℂ × ℂ → B.component j × ℂ := fun p ↦ (chart.symm p.1, p.2)
-  let point : ℂ × ℂ → C.analyticSpace := tube.productChart center ∘ coord
-  have hopen : IsOpen coordDomain :=
-    (chart.symm.isOpen_inter_preimage (tube.base center).isOpen).prod Metric.isOpen_ball
-  have hcoord : ContinuousOn coord coordDomain := by
-    have hfst : MapsTo Prod.fst coordDomain chart.target := fun _ hp ↦ hp.1.1
-    exact (chart.symm.continuousOn.comp continuous_fst.continuousOn hfst).prodMk
-      continuous_snd.continuousOn
-  have hmaps : MapsTo coord coordDomain (tube.productChart center).source := by
-    rw [tube.source_eq]
-    exact fun _ hp ↦ ⟨hp.1.2, hp.2⟩
-  have hpoint : ContinuousOn point coordDomain :=
-    (tube.productChart center).continuousOn.comp hcoord hmaps
-  let V := coordDomain ∩ point ⁻¹' line.domain i
-  have hV : IsOpen V := hpoint.isOpen_inter_preimage hopen (line.isOpen_domain i)
-  have hzero : closure Ω ×ˢ ({0} : Set ℂ) ⊆ V := by
-    rintro ⟨u, z⟩ ⟨hu, hz⟩
-    have hb := _htube ⟨u, hu, rfl⟩
-    have hz' : z = 0 := hz
-    subst z
-    refine ⟨⟨⟨_htarget hu, hb⟩, Metric.mem_ball_self zero_lt_one⟩, ?_⟩
-    change tube.productChart center (chart.symm u, 0) ∈ line.domain i
-    rw [tube.zero_section _ _ hb]
-    exact _hframe ⟨u, hu, rfl⟩
-  obtain ⟨U, W, _, hW, hU, h0W, hUW⟩ := generalized_tube_lemma _hcompact isCompact_singleton hV hzero
-  obtain ⟨r, hr, hrone, hrW⟩ := tubeSmallClosedBall_09129439dc hW (h0W rfl) zero_lt_one
-  let pair := K.curvePair j
-  let d (u : ℂ) : ℂ →L[ℝ] ℂ := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) chart.symm u
-  let scale (u : ℂ) : ℝ := if h : chart.symm u ∈ B.smoothComponent j then
-    pair.metric.inner ⟨chart.symm u, h⟩ (d u 1) (d u 1) else 0
-  refine ⟨{ isOpen_base := _hopen, compact_base := _hcompact, center := center, chart := chart
-            holo := _hholo, holo_inv := _hinv, base_target := _htarget, base_tube := _htube
-            base_smooth := fun u hu ↦ _hsmooth ⟨u, subset_closure hu, rfl⟩
-            closure_base_smooth := _hsmooth, frameIndex := i, patchRadius := r
-            patchRadius_pos := hr, patchRadius_lt_one := hrone
-            frame_covers := ?_, lambda := scale, metric_eq := ?_ }, rfl, rfl, rfl⟩
-  · rintro _ ⟨p, hp, rfl⟩
-    exact (hUW ⟨hU hp.1, hrW hp.2⟩).2
-  · intro u hu x hx
-    have hu' := _htarget (subset_closure hu)
-    have hds := _hinv.mdifferentiableAt (chart.open_target.mem_nhds hu')
-    have hdc := _hholo.mdifferentiableAt (chart.open_source.mem_nhds (chart.map_target hu'))
-    have hlocal : (chart ∘ chart.symm) =ᶠ[𝓝 u] id := by
-      filter_upwards [chart.open_target.mem_nhds hu'] with v hv
-      exact chart.right_inv hv
-    have hchain := hlocal.mfderiv_eq (I := 𝓘(ℂ, ℂ)) (I' := 𝓘(ℂ, ℂ))
-    rw [mfderiv_comp _ hdc hds, mfderiv_id] at hchain
-    have hd₁ : d u 1 ≠ 0 := by
-      intro heq
-      let forwardDeriv : ℂ →L[ℂ] ℂ := mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart (chart.symm u)
-      have h := DFunLike.congr_fun hchain (1 : ℂ)
-      change forwardDeriv (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm u (1 : ℂ)) = 1 at h
-      have hdz := poincareRealDerivative hds (1 : ℂ)
-      change d u 1 = _ at hdz
-      exact zero_ne_one <| calc
-        (0 : ℂ) = forwardDeriv 0 := forwardDeriv.map_zero.symm
-        _ = forwardDeriv (d u 1) := congrArg forwardDeriv heq.symm
-        _ = 1 := (congrArg forwardDeriv hdz).trans h
-    have hdI : d u Complex.I = Complex.I • d u 1 := by
-      have h := poincareDerivativeRotate hds (1 : ℂ)
-      change d u (Complex.I * 1) = Complex.I • d u 1 at h
-      simpa only [mul_one] using h
-    have hxs : chart.symm u ∈ B.smoothComponent j := hx ▸ x.2
-    have hxeq : (⟨chart.symm u, hxs⟩ : B.smoothComponent j) = x := Subtype.ext hx.symm
-    have hlambda : scale u = pair.metric.inner x (d u 1) (d u 1) := by
-      dsimp only [scale]
-      rw [dite_eq_left hxs, hxeq]
-    have hinv (v w : ℂ) : pair.metric.inner x (Complex.I • v) (Complex.I • w) =
-        pair.metric.inner x v w := by
-      rw [pair.metric_eq, pair.metric_eq]
-      have h := pair.isKahler.compatible.invariant.apply x v (Complex.I • w)
-      simpa only [SmoothAlmostComplexStructure.ofComplexManifold_apply, poincareTwoFormValue,
-        SmoothBundleForm.eval₂] using h
-    rw [hlambda]
-    exact ⟨pair.metric.pos _ _ hd₁,
-      tubeHermitianBilinear_09129439dc (pair.metric.inner x) (d u) (pair.metric.symm x) hinv hdI⟩
-
-/-- Local availability in the given base chart and tube trivialization. The disks
-can be taken arbitrarily small, so patches not contained in one frame domain can
-be refined without excising any crossing chart sources. -/
-theorem PoincareTubeCoordinates.exists_on_small_disks (K : C.PoincareKahler P)
-    (j : Fin B.numComponents) (center : B.component j)
-    (chart : OpenPartialHomeomorph (B.component j) ℂ)
-    (_hholo : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart chart.source)
-    (_hinv : letI := N.componentCharts j
-      MDifferentiableOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) chart.symm chart.target)
-    (u : ℂ) (_hu : u ∈ chart.target)
-    (_htube : letI := N.ambientCharts; letI := N.componentCharts j
-      chart.symm u ∈ (N.tube j).base center)
-    (_hsmooth : chart.symm u ∈ B.smoothComponent j) (η : ℝ) (_hη : 0 < η) :
-    ∃ s : ℝ, 0 < s ∧ s < η ∧
-      ∃ D : PoincareTubeCoordinates K j (Metric.ball u s),
-        D.center = center ∧ D.chart = chart := by
-  let ambientCharts := N.ambientCharts
-  let componentCharts := N.componentCharts j
-  let line := (P.sectionNorm j).line
-  obtain ⟨i, hi⟩ := line.covers (chart.symm u : C.analyticSpace)
-  let W : Set (B.component j) := (N.tube j).base center ∩
-    ((B.smoothComponent j : Set (B.component j)) ∩ Subtype.val ⁻¹' line.domain i)
-  have hW : IsOpen W := (N.tube j).base center |>.isOpen.inter
-    ((B.smoothComponent j).isOpen.inter ((line.isOpen_domain i).preimage continuous_subtype_val))
-  obtain ⟨s, hs, hsη, hball⟩ := tubeSmallClosedBall_09129439dc
-    (chart.symm.isOpen_inter_preimage hW) (show u ∈ chart.target ∩ chart.symm ⁻¹' W from
-      ⟨_hu, _htube, _hsmooth, hi⟩) _hη
-  have hclosure := Metric.closure_ball_subset_closedBall.trans hball
-  obtain ⟨D, hcenter, hchart, _⟩ := PoincareTubeCoordinates.exists_of_base K j (Metric.ball u s)
-    center chart Metric.isOpen_ball Metric.isCompact_closure_ball _hholo _hinv
-    (fun _ hv ↦ (hclosure hv).1)
-    (by rintro _ ⟨v, hv, rfl⟩; exact (hclosure hv).2.1)
-    (by rintro _ ⟨v, hv, rfl⟩; exact (hclosure hv).2.2.1)
-    i (by rintro _ ⟨v, hv, rfl⟩; exact (hclosure hv).2.2.2)
-  exact ⟨s, hs, hsη, D, hcenter, hchart⟩
-
-set_option maxHeartbeats 1500000 in
-theorem PoincareTubeCoordinates.patch_regular_09129439dc (D : PoincareTubeCoordinates K j Ω) :
-    ∃ U : Set (ℂ × ℂ), IsOpen U ∧
-      closure Ω ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius ⊆ U ∧
-      ContDiffOn ℝ ∞ D.zetaInCoordinates U ∧ ContDiffOn ℝ ∞ D.scalars.weight U ∧
-      (∀ p ∈ U, 0 < D.scalars.weight p) ∧
-      ∀ u : ℂ, (u, (0 : ℂ)) ∈ U →
-        D.zetaInCoordinates (u, 0) = 0 ∧
-        fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1) ≠ 0 ∧
-        ∀ v : ℂ × ℂ, fderiv ℝ D.zetaInCoordinates (u, 0) v =
-          fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1) * v.2 := by
-  letI := N.ambientCharts
-  letI := N.ambientComplex
-  letI := N.ambientReal
-  letI := N.componentCharts j
-  letI := N.componentComplex j
-  letI := N.componentReal j
-  let tube := N.tube j
-  let T := tube.productChart D.center
-  let H := P.sectionNorm j
-  let frameDom := H.line.domain D.frameIndex
-  let eqn := H.equation D.frameIndex
-  let wt := H.weight D.frameIndex
-  let f := D.zetaInCoordinates
-  have hred : IsReducedHypersurfaceEquation (B.component j) frameDom eqn := H.reduced _
-  obtain ⟨hdom, heqn, hzero, hnonzero⟩ := hred
-  let V := D.chart.target ∩ D.chart.symm ⁻¹' (tube.base D.center : Set (B.component j))
-  have hV : IsOpen V := D.chart.symm.continuousOn.isOpen_inter_preimage
-    D.chart.open_target (tube.base D.center).isOpen
-  let U₀ := V ×ˢ Metric.ball (0 : ℂ) 1
-  have hU₀ : IsOpen U₀ := hV.prod Metric.isOpen_ball
-  let baseCoord : ℂ × ℂ → B.component j × ℂ := fun p => (D.chart.symm p.1, p.2)
-  have hbaseC : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ D.chart.symm D.chart.target :=
-    D.holo_inv.contMDiffOn D.chart.open_target
-  have hbaseR : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ D.chart.symm D.chart.target := by
-    simpa only [modelWithCornersSelf_restrictScalars] using hbaseC.restrictScalars ℝ
-  have hcoord : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ baseCoord U₀ := by
-    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    have hfst : MapsTo Prod.fst U₀ D.chart.target := fun _ hp => hp.1.1
-    exact (hbaseR.comp contMDiff_fst.contMDiffOn hfst).prodMk contMDiff_snd.contMDiffOn
-  have hT : MapsTo baseCoord U₀ T.source := by
-    intro p hp
-    rw [tube.source_eq]
-    exact ⟨hp.1.2, hp.2⟩
-  have hpoint : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ D.point U₀ :=
-    (tube.smooth_product D.center).comp hcoord hT
-  let U := U₀ ∩ D.point ⁻¹' frameDom
-  have hU : IsOpen U := hpoint.continuousOn.isOpen_inter_preimage hU₀ hdom
-  have hsub : closure Ω ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius ⊆ U := by
-    intro p hp
-    refine ⟨⟨⟨D.base_target hp.1, D.base_tube ⟨p.1, hp.1, rfl⟩⟩, ?_⟩,
-      D.frame_covers ⟨p, hp, rfl⟩⟩
-    exact Metric.closedBall_subset_ball D.patchRadius_lt_one hp.2
-  have hpointU := hpoint.mono (inter_subset_left (s := U₀) (t := D.point ⁻¹' frameDom))
-  have heqnR : ContMDiffOn 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) ∞ eqn frameDom := by
-    simpa only [modelWithCornersSelf_restrictScalars] using
-      (heqn.contMDiffOn (n := ∞) hdom).restrictScalars ℝ
-  have hf : ContDiffOn ℝ ∞ f U := contMDiffOn_iff_contDiffOn.mp
-    (heqnR.comp hpointU fun _ hp => hp.2)
-  have hwt : ContDiffOn ℝ ∞ D.scalars.weight U := contMDiffOn_iff_contDiffOn.mp
-    ((H.weight_smooth D.frameIndex).comp hpointU fun _ hp => hp.2)
-  refine ⟨U, hU, hsub, hf, hwt, (fun p hp => H.weight_pos _ _ hp.2), ?_⟩
-  intro u hu
-  let b := D.chart.symm u
-  have hb : b ∈ tube.base D.center := hu.1.1.2
-  have hbpoint : D.point (u, 0) = (b : C.analyticSpace) := tube.zero_section _ _ hb
-  have hbdom : (b : C.analyticSpace) ∈ frameDom := hbpoint ▸ hu.2
-  have hfb : f (u, 0) = 0 := by
-    change eqn (D.point (u, 0)) = 0
-    rw [hbpoint]
-    exact (hzero _ hbdom).2 b.2
-  let val : B.component j → C.analyticSpace := Subtype.val
-  have hval : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b := N.component_holo j b
-  have hder : MDifferentiableAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b) :=
-    heqn.mdifferentiableAt (hdom.mem_nhds hbdom)
-  let A : (ℂ × ℂ) →L[ℂ] ℂ := mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b)
-  let tangent : Submodule ℂ (ℂ × ℂ) :=
-    LinearMap.range (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b).toLinearMap
-  have hcompZero : eqn ∘ val =ᶠ[𝓝 b] fun _ => (0 : ℂ) := by
-    filter_upwards [continuous_subtype_val.continuousAt.preimage_mem_nhds
-      (hdom.mem_nhds hbdom)] with c hc
-    exact (hzero _ hc).2 c.2
-  have hker : tangent ≤ LinearMap.ker A.toLinearMap := by
-    rintro _ ⟨w, rfl⟩
-    change mfderiv 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (val b)
-      (mfderiv 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) val b w) = 0
-    rw [← ContinuousLinearMap.comp_apply, ← mfderiv_comp b hder hval, hcompZero.mfderiv_eq]
-    simp
-  let Q := tangent.liftQ A.toLinearMap hker
-  let line : ℂ →ₗ[ℂ] ℂ := Q.comp (tube.frame D.center ⟨b, hb⟩).toLinearMap
-  have hline (z : ℂ) : line z = line 1 * z := by
-    calc
-      line z = line (z • (1 : ℂ)) := by simp
-      _ = line 1 * z := by rw [map_smul, smul_eq_mul, mul_comm]
-  have hlineNZ : line 1 ≠ 0 := by
-    intro hz
-    have hA : A ≠ 0 := hnonzero _ ⟨hbdom, b.2⟩
-    apply hA
-    apply ContinuousLinearMap.ext
-    intro v
-    obtain ⟨z, hz'⟩ := (tube.frame D.center ⟨b, hb⟩).surjective (tangent.mkQ v)
-    change Q (tangent.mkQ v) = 0
-    rw [← hz']
-    change line z = 0
-    rw [hline, hz, zero_mul]
-  have hfd := hf.differentiableOn (by simp) |>.differentiableAt (hU.mem_nhds hu)
-  have hslice (z : ℂ) : fderiv ℝ f (u, 0) (0, z) = line z := by
-    have hTV : (b, (0 : ℂ)) ∈ T.source := hT hu.1
-    have hTd := (tube.smooth_product D.center).contMDiffAt (T.open_source.mem_nhds hTV)
-      |>.mdifferentiableAt (by simp)
-    let slice : ℂ → B.component j × ℂ := fun w => (b, w)
-    have hsliceD : HasMFDerivAt 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) slice 0
-        ((0 : ℂ →L[ℝ] ℂ).prod (ContinuousLinearMap.id ℝ ℂ)) :=
-      (hasMFDerivAt_const (I := 𝓘(ℝ, ℂ)) (I' := 𝓘(ℝ, ℂ)) b (0 : ℂ)).prodMk
-        (hasMFDerivAt_id (I := 𝓘(ℝ, ℂ)) (0 : ℂ))
-    have hder' : MDifferentiableAt 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ) eqn (T (slice 0)) := by
-      rw [show T (slice 0) = val b from hbpoint]
-      exact hder
-    have hchain := (hder'.restrictScalars ℝ).hasMFDerivAt.comp 0
-      (hTd.hasMFDerivAt.comp 0 hsliceD)
-    have hvertical : HasFDerivAt (fun w : ℂ => f (u, w))
-        ((fderiv ℝ f (u, 0)).comp (ContinuousLinearMap.inr ℝ ℂ ℂ)) 0 := by
-      have h := hfd.hasFDerivAt.comp (0 : ℂ)
-        ((hasFDerivAt_const u (0 : ℂ) (𝕜 := ℝ)).prodMk (hasFDerivAt_id (𝕜 := ℝ) (0 : ℂ)))
-      exact h
-    have hh := hchain.mfderiv
-    change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun w : ℂ => f (u, w)) 0 = _ at hh
-    rw [mfderiv_eq_fderiv, hvertical.fderiv] at hh
-    have heq : fderiv ℝ f (u, 0) (0, z) =
-      mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) eqn (val b)
-        (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ) T (b, 0) (0, z)) := by
-      rw [← show (T (slice 0)) = val b from hbpoint]
-      exact DFunLike.congr_fun hh z
-    rw [heq]
-    have hrestrict := DFunLike.congr_fun (hder.mfderiv_restrictScalars ℝ)
-      (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ) T (b, 0) (0, z))
-    refine hrestrict.trans ?_
-    change Q (tangent.mkQ (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, ℂ × ℂ)
-      T (b, 0) (0, z))) = Q (tube.frame D.center ⟨b, hb⟩ z)
-    rw [tube.frame_eq_derivative]
-    rfl
-  have hhorizontal (w : ℂ) : fderiv ℝ f (u, 0) (w, 0) = 0 := by
-    have hsmooth : HasFDerivAt (fun v : ℂ => f (v, 0))
-        ((fderiv ℝ f (u, 0)).comp (ContinuousLinearMap.inl ℝ ℂ ℂ)) u := by
-      exact hfd.hasFDerivAt.comp u
-        ((hasFDerivAt_id (𝕜 := ℝ) u).prodMk (hasFDerivAt_const (0 : ℂ) u (𝕜 := ℝ)))
-    have hloc : (fun v : ℂ => f (v, 0)) =ᶠ[𝓝 u] fun _ => (0 : ℂ) := by
-      filter_upwards [(continuous_id.prodMk continuous_const).continuousAt.preimage_mem_nhds
-        (hU.mem_nhds hu)] with v hv
-      have he := tube.zero_section D.center (D.chart.symm v) hv.1.1.2
-      change D.point (v, 0) = (D.chart.symm v : C.analyticSpace) at he
-      exact (hzero _ hv.2).2 (he.symm ▸ (D.chart.symm v).2)
-    simpa using DFunLike.congr_fun (hsmooth.fderiv.symm.trans
-      (hloc.fderiv_eq.trans (fderiv_const_apply (𝕜 := ℝ) (x := u) (c := (0 : ℂ))))) w
-  refine ⟨hfb, by rwa [hslice], ?_⟩
-  intro v
-  have hv : v = (v.1, 0) + (0, v.2) := by simp
-  conv_lhs => rw [hv, map_add, hhorizontal, zero_add, hslice, hline]
-  rw [hslice]
-
-theorem tubeCompactBound_09129439dc {X : Type*} [TopologicalSpace X]
-    {S : Set X} (hS : IsCompact S) {g : X → ℝ} (hg : ContinuousOn g S) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ S, g p ≤ L := by
-  obtain ⟨L, hL⟩ := (hS.image_of_continuousOn hg).bddAbove
-  exact ⟨max 0 L, le_max_left _ _, fun p hp => (hL ⟨p, hp, rfl⟩).trans (le_max_right _ _)⟩
-
-theorem tubeVerticalBound_09129439dc {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {S : Set ℂ} (hS : IsCompact S) {R : ℝ} {U : Set (ℂ × ℂ)} (hU : IsOpen U)
-    (hsub : S ×ˢ Metric.closedBall (0 : ℂ) R ⊆ U) {g : ℂ × ℂ → F}
-    (hg : ContDiffOn ℝ ∞ g U) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ u ∈ S, ∀ z ∈ Metric.closedBall (0 : ℂ) R,
-      ∀ w ∈ Metric.closedBall (0 : ℂ) R, ‖g (u, z) - g (u, w)‖ ≤ L * ‖z - w‖ := by
-  obtain ⟨L, hL, hbound⟩ := tubeCompactBound_09129439dc
-    (hS.prod (isCompact_closedBall (0 : ℂ) R))
-    ((hg.continuousOn_fderiv_of_isOpen hU (by simp)).norm.mono hsub)
-  refine ⟨L, hL, fun u hu z hz w hw => ?_⟩
-  let fiber := {u} ×ˢ Metric.closedBall (0 : ℂ) R
-  have hconv : Convex ℝ fiber := (convex_singleton u).prod (convex_closedBall _ _)
-  have hfib : fiber ⊆ S ×ˢ Metric.closedBall (0 : ℂ) R :=
-    prod_mono (singleton_subset_iff.mpr hu) Subset.rfl
-  have h := Convex.norm_image_sub_le_of_norm_fderiv_le
-    (fun p hp => (hg.differentiableOn (by simp)).differentiableAt (hU.mem_nhds (hsub (hfib hp))))
-    (fun p hp => hbound p (hfib hp)) hconv
-    (show (u, w) ∈ fiber from ⟨rfl, hw⟩) (show (u, z) ∈ fiber from ⟨rfl, hz⟩)
-  simpa [Prod.norm_def] using h
-
-noncomputable def PoincareTubeCoordinates.normalSlope_09129439dc
-    (D : PoincareTubeCoordinates K j Ω) (u : ℂ) : ℂ :=
-  fderiv ℝ D.zetaInCoordinates (u, 0) (0, 1)
-
-theorem PoincareTubeCoordinates.a₀_eq_09129439dc (D : PoincareTubeCoordinates K j Ω) (u : ℂ) :
-    D.a₀ u = (D.normalSlope_09129439dc u)⁻¹ := by
-  rw [PoincareTubeCoordinates.a₀, mfderiv_eq_fderiv]
-  rfl
-
-theorem PoincareTubeCoordinates.taylor_control_09129439dc (D : PoincareTubeCoordinates K j Ω) :
-    (∃ W : Set ℂ, IsOpen W ∧ closure Ω ⊆ W ∧ ContDiffOn ℝ ∞ D.a₀ W ∧
-      ContinuousOn D.A W) ∧
-    ∃ m L : ℝ, 0 < m ∧ 0 ≤ L ∧
-      (∀ u ∈ closure Ω, m ≤ ‖D.normalSlope_09129439dc u‖ ∧
-        D.zetaInCoordinates (u, 0) = 0 ∧
-        ∀ v : ℂ × ℂ, fderiv ℝ D.zetaInCoordinates (u, 0) v =
-          D.normalSlope_09129439dc u * v.2) ∧
-      ∀ u ∈ closure Ω, ∀ z ∈ Metric.closedBall (0 : ℂ) D.patchRadius,
-        ‖fderiv ℝ D.zetaInCoordinates (u, z) - fderiv ℝ D.zetaInCoordinates (u, 0)‖ ≤ L * ‖z‖ ∧
-        ‖D.zetaInCoordinates (u, z) - D.normalSlope_09129439dc u * z‖ ≤ L * ‖z‖ ^ 2 := by
-  obtain ⟨U, hU, hsub, hf, hw, hwpos, hzero⟩ := D.patch_regular_09129439dc
-  have hz : (0 : ℂ) ∈ Metric.closedBall (0 : ℂ) D.patchRadius :=
-    Metric.mem_closedBall_self D.patchRadius_pos.le
-  let W := (fun u : ℂ => (u, (0 : ℂ))) ⁻¹' U
-  have hW : IsOpen W := hU.preimage (continuous_id.prodMk continuous_const)
-  have hWsub : closure Ω ⊆ W := fun u hu => hsub ⟨hu, hz⟩
-  have hdf : ContDiffOn ℝ ∞ (fderiv ℝ D.zetaInCoordinates) U := hf.fderiv_of_isOpen hU (by simp)
-  have hsl : ContDiffOn ℝ ∞ D.normalSlope_09129439dc W :=
-    (hdf.comp (contDiff_id.prodMk contDiff_const).contDiffOn (fun _ hp => hp)).clm_apply
-      contDiff_const.contDiffOn
-  have hslNZ : ∀ u ∈ W, D.normalSlope_09129439dc u ≠ 0 := fun u hu => (hzero u hu).2.1
-  have ha : ContDiffOn ℝ ∞ D.a₀ W := by
-    rw [show D.a₀ = fun u => (D.normalSlope_09129439dc u)⁻¹ from funext D.a₀_eq_09129439dc]
-    exact hsl.inv hslNZ
-  have haNZ : ∀ u ∈ W, D.a₀ u ≠ 0 := fun u hu => by
-    rw [D.a₀_eq_09129439dc]
-    exact inv_ne_zero (hslNZ u hu)
-  have hw₀ : ContinuousOn (fun u : ℂ => D.scalars.weight (u, 0)) W :=
-    hw.continuousOn.comp (continuous_id.prodMk continuous_const).continuousOn (fun _ hp => hp)
-  have hA : ContinuousOn D.A W := by
-    change ContinuousOn (fun u : ℂ => P.c₀ + Real.log (Complex.normSq (D.a₀ u)) +
-      Real.log ((D.scalars.weight (u, 0))⁻¹)) W
-    exact (continuousOn_const.add ((Complex.continuous_normSq.comp_continuousOn ha.continuousOn).log
-      (fun u hu => (Complex.normSq_pos.mpr (haNZ u hu)).ne'))).add
-        ((hw₀.inv₀ (fun u hu => (hwpos (u, 0) hu).ne')).log
-          (fun u hu => inv_ne_zero (hwpos (u, 0) hu).ne'))
-  refine ⟨⟨W, hW, hWsub, ha, hA⟩, ?_⟩
-  have hm : ∃ m : ℝ, 0 < m ∧ ∀ u ∈ closure Ω, m ≤ ‖D.normalSlope_09129439dc u‖ := by
-    by_cases hne : (closure Ω).Nonempty
-    · obtain ⟨u, hu, hmin⟩ := D.compact_base.exists_isMinOn hne (hsl.continuousOn.norm.mono hWsub)
-      exact ⟨_, norm_pos_iff.mpr (hslNZ u (hWsub hu)), fun v hv => hmin hv⟩
-    · exact ⟨1, zero_lt_one, fun u hu => (hne ⟨u, hu⟩).elim⟩
-  obtain ⟨m, hmpos, hm⟩ := hm
-  obtain ⟨L, hL, hgrad⟩ := tubeVerticalBound_09129439dc D.compact_base hU hsub hdf
-  refine ⟨m, L, hmpos, hL, fun u hu => ⟨hm u hu, (hzero u (hWsub hu)).1,
-    (hzero u (hWsub hu)).2.2⟩, ?_⟩
-  intro u hu z hz'
-  let p : ℂ × ℂ := (u, z)
-  let q : ℂ × ℂ := (u, 0)
-  let g := D.zetaInCoordinates
-  have hnorm : ‖p - q‖ = ‖z‖ := by simp [p, q, Prod.norm_def]
-  refine ⟨by simpa using hgrad u hu z hz' 0 hz, ?_⟩
-  have hseg : segment ℝ q p ⊆ {u} ×ˢ Metric.closedBall (0 : ℂ) D.patchRadius :=
-    ((convex_singleton u).prod (convex_closedBall _ _)).segment_subset ⟨rfl, hz⟩ ⟨rfl, hz'⟩
-  let rem : ℂ × ℂ → ℂ := fun v => g v - fderiv ℝ g q v
-  have hder (v : ℂ × ℂ) (hv : v ∈ segment ℝ q p) :
-      HasFDerivAt rem (fderiv ℝ g v - fderiv ℝ g q) v :=
-    ((hf.differentiableOn (by simp)).differentiableAt
-      (hU.mem_nhds (hsub ⟨(mem_singleton_iff.mp (hseg hv).1).symm ▸ hu, (hseg hv).2⟩)))
-      |>.hasFDerivAt.sub (fderiv ℝ g q).hasFDerivAt
-  have hbound (v : ℂ × ℂ) (hv : v ∈ segment ℝ q p) :
-      ‖fderiv ℝ g v - fderiv ℝ g q‖ ≤ L * ‖z‖ := by
-    obtain ⟨hv₁, hv₂⟩ := hseg hv
-    have hveq : v.1 = u := mem_singleton_iff.mp hv₁
-    have heq : v = (u, v.2) := Prod.ext hveq rfl
-    have hd : ‖v.2‖ ≤ ‖z‖ := by
-      have h := norm_sub_le_of_mem_segment hv
-      have hq : ‖v - q‖ = ‖v.2‖ := by
-        change max ‖v.1 - u‖ ‖v.2 - 0‖ = ‖v.2‖
-        simp [hveq]
-      rwa [hnorm, hq] at h
-    calc
-      ‖fderiv ℝ g v - fderiv ℝ g q‖ ≤ L * ‖v.2‖ := by
-        have h := hgrad u hu v.2 hv₂ 0 hz
-        simpa [show (u, v.2) = v from heq.symm, q, g] using h
-      _ ≤ L * ‖z‖ := mul_le_mul_of_nonneg_left hd hL
-  have h := (convex_segment q p).norm_image_sub_le_of_norm_hasFDerivWithin_le
-    (fun v hv => (hder v hv).hasFDerivWithinAt) hbound
-    (left_mem_segment ℝ q p) (right_mem_segment ℝ q p)
-  have hrem : rem p - rem q = g p - D.normalSlope_09129439dc u * z := by
-    change g p - fderiv ℝ D.zetaInCoordinates (u, 0) p -
-      (D.zetaInCoordinates (u, 0) - fderiv ℝ D.zetaInCoordinates (u, 0) q) = _
-    rw [(hzero u (hWsub hu)).2.2 p, (hzero u (hWsub hu)).2.2 q, (hzero u (hWsub hu)).1]
-    simp [p, q, PoincareTubeCoordinates.normalSlope_09129439dc]
-  rw [hrem, hnorm, mul_assoc, ← pow_two] at h
-  exact h
-
-/-- First-order expansion of the reduced equation, using its complex-linear
-normal differential at the zero section. -/
-theorem PoincareTubeCoordinates.expansion (D : PoincareTubeCoordinates K j Ω) :
-    (∃ W : Set ℂ, IsOpen W ∧ closure Ω ⊆ W ∧ ContDiffOn ℝ ∞ D.a₀ W) ∧
-    (∀ u ∈ closure Ω, D.a₀ u ≠ 0) ∧
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) D.patchRadius,
-      D.zetaInCoordinates p = p.2 * (1 + D.ε p) / D.a₀ p.1 ∧
-      ‖D.ε p‖ ≤ L * ‖p.2‖ := by
-  obtain ⟨⟨W, hW, hsub, ha, _⟩, m, L, hm, hL, hcoeff, hTaylor⟩ := D.taylor_control_09129439dc
-  have hslope (u : ℂ) (hu : u ∈ closure Ω) : D.normalSlope_09129439dc u ≠ 0 :=
-    norm_pos_iff.mp (hm.trans_le (hcoeff u hu).1)
-  have hanonzero (u : ℂ) (hu : u ∈ closure Ω) : D.a₀ u ≠ 0 := by
-    rw [D.a₀_eq_09129439dc]
-    exact inv_ne_zero (hslope u hu)
-  refine ⟨⟨W, hW, hsub, ha⟩, hanonzero, L / m, div_nonneg hL hm.le, ?_⟩
-  rintro ⟨u, z⟩ ⟨hu, hz⟩
-  have hu' := subset_closure hu
-  have hT := (hTaylor u hu' z (Metric.ball_subset_closedBall hz)).2
-  by_cases hn : z = 0
-  · subst z
-    simpa [PoincareTubeCoordinates.ε] using (hcoeff u hu').2.1
-  · have hr : D.ε (u, z) = (D.zetaInCoordinates (u, z) -
-        D.normalSlope_09129439dc u * z) / (D.normalSlope_09129439dc u * z) := by
-      simp only [PoincareTubeCoordinates.ε, hn, ite_false, D.a₀_eq_09129439dc]
-      field_simp [hslope u hu', hn]
-    constructor
-    · rw [hr, D.a₀_eq_09129439dc]
-      field_simp [hslope u hu', hn]
-      ring
-    · rw [hr, norm_div, norm_mul]
-      apply (div_le_iff₀ (mul_pos (norm_pos_iff.mpr (hslope u hu')) (norm_pos_iff.mpr hn))).2
-      refine hT.trans ?_
-      calc
-        L * ‖z‖ ^ 2 = L / m * ‖z‖ * (m * ‖z‖) := by field_simp
-        _ ≤ L / m * ‖z‖ * (‖D.normalSlope_09129439dc u‖ * ‖z‖) := by
-          gcongr
-          exact (hcoeff u hu').1
-
-theorem tubeSmallRadius_09129439dc {R m L : ℝ} (hR : 0 < R) (hm : 0 < m) (hL : 0 ≤ L) :
-    ∃ r : ℝ, 0 < r ∧ r ≤ R ∧ ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ r → L * ρ ≤ m / 2 := by
-  have hp : 0 < 2 * (L + 1) := by positivity
-  refine ⟨min R (m / (2 * (L + 1))), lt_min hR (div_pos hm hp), min_le_left _ _, ?_⟩
-  intro ρ hρ hr
-  have h := (le_div_iff₀ hp).mp (hr.trans (min_le_right R _))
-  linarith
-
-theorem tubeRealLinearCoeffs_09129439dc (G : (ℂ × ℂ) →L[ℝ] ℂ) (L : ℝ)
-    (hG : ∀ v, ‖G v‖ ≤ L * ‖v‖) :
-    ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
-      ∀ v : ℂ × ℂ, G v = a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := by
-  let A := G (1, 0)
-  let B := G (Complex.I, 0)
-  let D := G (0, 1)
-  let E := G (0, Complex.I)
-  have hA : ‖A‖ ≤ L := by simpa [A, Prod.norm_def] using hG (1, 0)
-  have hB : ‖B‖ ≤ L := by simpa [B, Prod.norm_def] using hG (Complex.I, 0)
-  have hD : ‖D‖ ≤ L := by simpa [D, Prod.norm_def] using hG (0, 1)
-  have hE : ‖E‖ ≤ L := by simpa [E, Prod.norm_def] using hG (0, Complex.I)
-  have hplus (a b : ℂ) (ha : ‖a‖ ≤ L) (hb : ‖b‖ ≤ L) : ‖(a + Complex.I * b) / 2‖ ≤ L := by
-    rw [norm_div, show ‖(2 : ℂ)‖ = 2 by norm_num]
-    have h := norm_add_le a (Complex.I * b)
-    rw [norm_mul, Complex.norm_I, one_mul] at h
-    linarith
-  have hminus (a b : ℂ) (ha : ‖a‖ ≤ L) (hb : ‖b‖ ≤ L) : ‖(a - Complex.I * b) / 2‖ ≤ L := by
-    simpa [sub_eq_add_neg] using hplus a (-b) ha (by simpa using hb)
-  refine ⟨(A - Complex.I * B) / 2, (A + Complex.I * B) / 2,
-    (D - Complex.I * E) / 2, (D + Complex.I * E) / 2,
-    hminus A B hA hB, hplus A B hA hB, hminus D E hD hE, hplus D E hD hE, ?_⟩
-  intro v
-  have hv : v = v.1.re • ((1, 0) : ℂ × ℂ) + v.1.im • (Complex.I, 0) +
-      v.2.re • (0, 1) + v.2.im • (0, Complex.I) := by
-    apply Prod.ext
-    · simp [Complex.real_smul]
-    · simp [Complex.real_smul]
-  have hmap : G v = (v.1.re : ℂ) * A + (v.1.im : ℂ) * B +
-      (v.2.re : ℂ) * D + (v.2.im : ℂ) * E := by
-    conv_lhs => rw [hv]
-    simp only [map_add, map_smul, Complex.real_smul, A, B, D, E]
-  have hstar (z : ℂ) : star z = (z.re : ℂ) - z.im * Complex.I := by
-    apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
-  have hcombine (a b z : ℂ) :
-      (a - Complex.I * b) / 2 * z + (a + Complex.I * b) / 2 * star z =
-        (z.re : ℂ) * a + (z.im : ℂ) * b := by
-    rw [hstar z]
-    conv_lhs => arg 1; arg 2; rw [← Complex.re_add_im z]
-    linear_combination (-(z.im : ℂ) * b) * Complex.I_mul_I
-  rw [hmap]
-  linear_combination -(hcombine A B v.1) - (hcombine D E v.2)
-
-/-- The difference of logarithmic differentials has bounded coefficients
-in the real product frame near the divisor. -/
-theorem PoincareTubeCoordinates.logDeriv_bounded (D : PoincareTubeCoordinates K j Ω) :
-    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
-      ∀ p ∈ Ω ×ˢ Metric.ball (0 : ℂ) R, p.2 ≠ 0 →
-        let f := D.zetaInCoordinates
-        ∃ a b d e : ℂ, ‖a‖ ≤ L ∧ ‖b‖ ≤ L ∧ ‖d‖ ≤ L ∧ ‖e‖ ≤ L ∧
-          ∀ v : ℂ × ℂ, (show ℂ from mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ) f p v) / f p - v.2 / p.2 =
-            a * v.1 + b * star v.1 + d * v.2 + e * star v.2 := by
-  obtain ⟨_, m, L, hm, hL, hcoeff, hTaylor⟩ := D.taylor_control_09129439dc
-  obtain ⟨R, hR, hRle, hsmall⟩ := tubeSmallRadius_09129439dc D.patchRadius_pos hm hL
-  refine ⟨R, 4 * L / m, hR, hRle, by positivity, ?_⟩
-  intro p hp hz
-  dsimp only
-  let f := D.zetaInCoordinates
-  let q : ℂ × ℂ := (p.1, 0)
-  let slope := D.normalSlope_09129439dc p.1
-  let r : ℝ := ‖p.2‖
-  have hr : 0 < r := norm_pos_iff.mpr hz
-  have hrR : r < R := by simpa [Metric.mem_ball, dist_eq_norm] using hp.2
-  have hu := subset_closure hp.1
-  have hpatch : p.2 ∈ Metric.closedBall (0 : ℂ) D.patchRadius := by
-    simpa [Metric.mem_closedBall, dist_eq_norm] using hrR.le.trans hRle
-  have ⟨hgrad, hrem⟩ := hTaylor p.1 hu p.2 hpatch
-  have hlower : m / 2 * r ≤ ‖f p‖ := by
-    have hh : ‖slope * p.2‖ ≤ ‖f p‖ + ‖f p - slope * p.2‖ := by
-      simpa [norm_sub_rev, add_comm] using norm_sub_le (f p) (f p - slope * p.2)
-    rw [norm_mul] at hh
-    have h₁ := mul_le_mul_of_nonneg_right (hcoeff p.1 hu).1 hr.le
-    have h₂ := mul_le_mul_of_nonneg_right (hsmall r hr.le hrR.le) hr.le
-    change ‖f p - slope * p.2‖ ≤ L * r ^ 2 at hrem
-    change m * r ≤ ‖slope‖ * r at h₁
-    change ‖slope‖ * r ≤ ‖f p‖ + ‖f p - slope * p.2‖ at hh
-    rw [mul_assoc, ← pow_two] at h₂
-    linarith
-  have hfpos : 0 < ‖f p‖ := (mul_pos (by positivity) hr).trans_le hlower
-  have hfne := norm_pos_iff.mp hfpos
-  let G : (ℂ × ℂ) →L[ℝ] ℂ := (f p)⁻¹ • fderiv ℝ f p - (p.2)⁻¹ • ContinuousLinearMap.snd ℝ ℂ ℂ
-  have hG (v : ℂ × ℂ) : G v = fderiv ℝ f p v / f p - v.2 / p.2 := by
-    simp [G, div_eq_mul_inv, mul_comm]
-  have hsplit (v : ℂ × ℂ) : G v =
-      ((fderiv ℝ f p - fderiv ℝ f q) v + (slope * p.2 - f p) / p.2 * v.2) / f p := by
-    rw [hG, sub_apply, (hcoeff p.1 hu).2.2 v]
-    field_simp [hfne, hz]
-    ring
-  have hbound (v : ℂ × ℂ) : ‖G v‖ ≤ (4 * L / m) * ‖v‖ := by
-    rw [hsplit, norm_div]
-    apply (div_le_iff₀ hfpos).2
-    have hterm : ‖(slope * p.2 - f p) / p.2 * v.2‖ ≤ L * r * ‖v‖ := by
-      rw [norm_mul, norm_div, norm_sub_rev]
-      refine mul_le_mul ?_ (norm_snd_le v) (norm_nonneg _) (by positivity)
-      apply (div_le_iff₀ hr).2
-      simpa [pow_two, mul_assoc] using hrem
-    calc
-      ‖(fderiv ℝ f p - fderiv ℝ f q) v + (slope * p.2 - f p) / p.2 * v.2‖ ≤
-          (L * r) * ‖v‖ + (L * r) * ‖v‖ := (norm_add_le _ _).trans
-        (add_le_add (((fderiv ℝ f p - fderiv ℝ f q).le_opNorm v).trans
-          (mul_le_mul_of_nonneg_right hgrad (norm_nonneg _))) hterm)
-      _ = (4 * L / m) * ‖v‖ * (m / 2 * r) := by field_simp; ring
-      _ ≤ (4 * L / m) * ‖v‖ * ‖f p‖ := mul_le_mul_of_nonneg_left hlower (by positivity)
-  obtain ⟨a, b, d, e, ha, hb, hd, he, heq⟩ := tubeRealLinearCoeffs_09129439dc G _ hbound
-  refine ⟨a, b, d, e, ha, hb, hd, he, fun v => ?_⟩
-  rw [mfderiv_eq_fderiv]
-  exact (hG v).symm.trans (heq v)
-
-/-- In punctured product coordinates the logarithmic coordinate is `log (1/r)`. -/
-noncomputable def poincareTubeLogRadius (z : ℂ) : ℝ := Real.log (1 / ‖z‖)
-
-/-- The ordered frame on the logarithmic covering: `r ∂r = -∂t`. -/
-noncomputable def poincareTubeFrame (i : Fin 4) : NormalTubeCylinder :=
-  EuclideanSpace.single i (if i = 2 then -1 else 1)
-
-/-- The coordinate product measure `dA dt dθ` lifted to the cylinder patch. -/
-noncomputable def poincareTubeReferenceMeasure (Ω : Set ℂ) : Measure NormalTubeCylinder :=
-  volume.restrict (normalTubeCylinderDomain Ω)
-
-/-- `(i/2) ∂∂̄ log b` on the zero section is `κ dx ∧ dy`. -/
-theorem PoincareTubeCoordinates.levi_logBaseB (D : PoincareTubeCoordinates K j Ω)
-    (u : ℂ) (_hu : u ∈ Ω) (v w : ℂ) :
-    poincareLeviTwoFormValue D.logBaseB u v w = D.kappa u * (v.re * w.im - v.im * w.re) := by
-  unfold poincareLeviTwoFormValue
-  rw [manifoldLeviForm_eq_leviForm]
-  let form := leviForm D.logBaseB u
-  change (form v w).im = (form 1 1).re * (v.re * w.im - v.im * w.re)
-  have hform : form v w = (star v * w) * form 1 1 := by
-    calc
-      form v w = form (v • (1 : ℂ)) (w • (1 : ℂ)) := by simp
-      _ = (star v * w) * form 1 1 := by
-        have hfirst : form (v • (1 : ℂ)) = star v • form 1 := form.map_smulₛₗ v 1
-        rw [hfirst, LinearMap.smul_apply, map_smul]
-        simp only [smul_eq_mul, mul_assoc]
-  have hreal : (form 1 1).im = 0 := by
-    obtain ⟨U, hU, hsub, _, hw, hwpos, _⟩ := D.patch_regular_09129439dc
-    let W := (fun v : ℂ => (v, (0 : ℂ))) ⁻¹' U
-    have hW : IsOpen W := hU.preimage (continuous_id.prodMk continuous_const)
-    have huW : u ∈ W := hsub ⟨subset_closure _hu, Metric.mem_closedBall_self D.patchRadius_pos.le⟩
-    have hweight : ContDiffOn ℝ ∞ (fun v : ℂ => D.scalars.weight (v, 0)) W :=
-      hw.comp (contDiff_id.prodMk contDiff_const).contDiffOn fun _ hp => hp
-    have hlog : ContDiffOn ℝ ∞ D.logBaseB W := by
-      change ContDiffOn ℝ ∞ (fun v : ℂ => Real.log ((D.scalars.weight (v, 0))⁻¹)) W
-      exact (hweight.inv (fun v hv => (hwpos (v, 0) hv).ne')).log
-        (fun v hv => inv_ne_zero (hwpos (v, 0) hv).ne')
-    have hc : ContDiffAt ℝ 2 D.logBaseB u := (hlog.contDiffAt (hW.mem_nhds huW)).of_le (by simp)
-    dsimp only [form]
-    rw [leviForm_apply_self hc]
-    exact Complex.ofReal_im _
-  rw [hform, Complex.mul_im, hreal, mul_zero, zero_add, Complex.mul_im, Complex.star_def,
-    Complex.conj_re, Complex.conj_im]
-  ring
-
-theorem tubeLogBound_09129439dc {y : ℝ} (hy : (1 / 2 : ℝ) ≤ y) :
-    |Real.log y| ≤ 2 * |y - 1| := by
-  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-    (f := Real.log) (f' := fun v : ℝ => v⁻¹) (C := 2)
-    (fun v hv => by
-      have hv' : (1 / 2 : ℝ) ≤ v := hv
-      exact (Real.hasDerivAt_log (by linarith)).hasDerivWithinAt)
-    (fun v hv => by
-      have hv' : (1 / 2 : ℝ) ≤ v := hv
-      have hp : 0 < v := by linarith
-      rw [Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp), inv_eq_one_div, div_le_iff₀ hp]
-      linarith)
-    (convex_Ici (1 / 2 : ℝ)) (show (1 : ℝ) ∈ Ici (1 / 2 : ℝ) by norm_num) hy
-  simpa [Real.norm_eq_abs] using h
-
-/-- The height expansion, uniformly over the base patch, at sufficiently small positive radius. -/
-theorem PoincareTubeCoordinates.height_expansion (D : PoincareTubeCoordinates K j Ω) :
-    ∃ R L : ℝ, 0 < R ∧ R ≤ D.patchRadius ∧ 0 ≤ L ∧
-      ∀ (x : M) (u : ℂ) (z : ℂ), u ∈ Ω → 0 < ‖z‖ → ‖z‖ < R →
-        D.point (u, z) = C.inclusion x →
-        |P.T j x - D.ell u (poincareTubeLogRadius z)| ≤ L * ‖z‖ := by
-  obtain ⟨_, hanz, L, hL, hexp⟩ := D.expansion
-  obtain ⟨U, hU, hsub, _, hw, hwpos, _⟩ := D.patch_regular_09129439dc
-  let wt := D.scalars.weight
-  have hlogw : ContDiffOn ℝ ∞ (fun p => Real.log (wt p)) U :=
-    hw.log (fun p hp => (hwpos p hp).ne')
-  obtain ⟨Lw, hLw, hlog⟩ := tubeVerticalBound_09129439dc D.compact_base hU hsub hlogw
-  obtain ⟨R, hR, hRp, hsmall⟩ := tubeSmallRadius_09129439dc D.patchRadius_pos zero_lt_one hL
-  refine ⟨R, 4 * L + Lw, hR, hRp, by positivity, ?_⟩
-  intro x u z hu hz hzr hx
-  have hu' := subset_closure hu
-  have hzball : z ∈ Metric.ball (0 : ℂ) D.patchRadius := by
-    simpa [Metric.mem_ball, dist_eq_norm] using hzr.trans_le hRp
-  have hzclosed := Metric.ball_subset_closedBall hzball
-  have hz₀ := Metric.mem_closedBall_self (x := (0 : ℂ)) D.patchRadius_pos.le
-  obtain ⟨heq, herr⟩ := hexp (u, z) ⟨hu, hzball⟩
-  let eps := D.ε (u, z)
-  let a := D.a₀ u
-  have ha : a ≠ 0 := hanz u hu'
-  have her : ‖eps‖ ≤ L * ‖z‖ := herr
-  have hehalf : ‖eps‖ ≤ 1 / 2 := her.trans (hsmall _ hz.le hzr.le)
-  have hnorm : |‖1 + eps‖ - 1| ≤ ‖eps‖ := by
-    simpa using abs_norm_sub_norm_le (1 + eps) (1 : ℂ)
-  have hhalf : (1 / 2 : ℝ) ≤ ‖1 + eps‖ := by
-    have h := (abs_le.mp hnorm).1
-    linarith
-  have heps : 1 + eps ≠ 0 := norm_pos_iff.mp (by linarith)
-  have hlogeps : |Real.log ‖1 + eps‖| ≤ 2 * (L * ‖z‖) :=
-    (tubeLogBound_09129439dc hhalf).trans (mul_le_mul_of_nonneg_left (hnorm.trans her) (by norm_num))
-  letI := N.ambientCharts
-  let H := P.sectionNorm j
-  have hframe : D.point (u, z) ∈ H.line.domain D.frameIndex := D.frame_covers ⟨(u, z), ⟨hu', hzclosed⟩, rfl⟩
-  have hwt : 0 < wt (u, z) := hwpos _ (hsub ⟨hu', hzclosed⟩)
-  have hT : P.T j x = P.c₀ - Real.log (Complex.normSq (z * (1 + eps) / a) * wt (u, z)) := by
-    unfold QPCompactification.PoincareKahlerInput.T poincareLogHeight
-    rw [← hx, H.normSq_eq D.frameIndex _ hframe]
-    change P.c₀ - Real.log (Complex.normSq (D.zetaInCoordinates (u, z)) * wt (u, z)) = _
-    rw [heq]
-  have hnormz : (Complex.normSq z) ≠ 0 := (Complex.normSq_pos.mpr (norm_pos_iff.mp hz)).ne'
-  have hnorme : (Complex.normSq (1 + eps)) ≠ 0 := (Complex.normSq_pos.mpr heps).ne'
-  have hnorma : (Complex.normSq a) ≠ 0 := (Complex.normSq_pos.mpr ha).ne'
-  have hform : P.T j x - D.ell u (poincareTubeLogRadius z) =
-      -(2 * Real.log ‖1 + eps‖) - (Real.log (wt (u, z)) - Real.log (wt (u, 0))) := by
-    rw [hT, Complex.normSq_div, Complex.normSq_mul, Real.log_mul (div_ne_zero (mul_ne_zero hnormz hnorme) hnorma) hwt.ne',
-      Real.log_div (mul_ne_zero hnormz hnorme) hnorma, Real.log_mul hnormz hnorme,
-      Complex.normSq_eq_norm_sq z, Complex.normSq_eq_norm_sq (1 + eps), Real.log_pow, Real.log_pow]
-    change _ - (2 * Real.log (1 / ‖z‖) +
-      (P.c₀ + Real.log (Complex.normSq a) + Real.log (wt (u, 0))⁻¹)) = _
-    rw [one_div, Real.log_inv, Real.log_inv]
-    push_cast
-    ring
-  have hwtlog : |Real.log (wt (u, z)) - Real.log (wt (u, 0))| ≤ Lw * ‖z‖ := by
-    simpa [wt, Real.norm_eq_abs] using hlog u hu' z hzclosed 0 hz₀
-  rw [hform]
-  calc
-    |-(2 * Real.log ‖1 + eps‖) - (Real.log (wt (u, z)) - Real.log (wt (u, 0)))| ≤
-        2 * |Real.log ‖1 + eps‖| + |Real.log (wt (u, z)) - Real.log (wt (u, 0))| := by
-      simpa only [Real.norm_eq_abs, abs_neg, abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num)]
-        using norm_sub_le (-(2 * Real.log ‖1 + eps‖))
-          (Real.log (wt (u, z)) - Real.log (wt (u, 0)))
-    _ ≤ (4 * L + Lw) * ‖z‖ := by linarith
-
-/-- On the relatively compact base the shifted height is uniformly comparable to `t`. -/
-theorem PoincareTubeCoordinates.ell_bounds (D : PoincareTubeCoordinates K j Ω) :
-    ∃ t₀ : ℝ, ∀ u ∈ Ω, ∀ t ≥ t₀, t ≤ D.ell u t ∧ D.ell u t ≤ 3 * t := by
-  obtain ⟨⟨W, _, hsub, _, hA⟩, _⟩ := D.taylor_control_09129439dc
-  obtain ⟨L, _, hL⟩ := tubeCompactBound_09129439dc D.compact_base (hA.abs.mono hsub)
-  refine ⟨L, fun u hu t ht => ?_⟩
-  have hb := abs_le.mp (hL u (subset_closure hu))
-  change t ≤ 2 * t + D.A u ∧ 2 * t + D.A u ≤ 3 * t
-  constructor <;> linarith
-end
-
-/-! NODE
-  \title: The prototype section
-  \source_id: definition_prose_d66fe329bb
-  \inputs: ["diskRadialUpperSpeedSq", "DiskSection.IsInteriorHarmonic", "diskSection_dirichlet", "diskSection_dirichlet_unique", "DiskSection.hasSublogarithmicGrowth_of_harmonic_of_hasLogarithmicEnergyGrowth", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy", "exists_equivariant_flat_torus_map", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "ksHarmonic_lipschitzOnWith_halfBall", "IsKSHarmonicOn.locallyLipschitzOn", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "DiskSection.IsLocallyLipschitzExtension", "exists_diskSection_prototype", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "diskSection_harmonic_exhaustion", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "diskRadialDirectionalEnergy", "DiskSection.IsClosedLift", "diskHasOuterLogarithmicEnergyBound", "DiskSection.radial_energy_estimate", "DiskSection.radial_energy_vanishes"]
-  \type: definition
-  \natural: \emph{Away from the crossings.} Fix a locally Lipschitz section $k$ of $\mathbb E$. For $p\in\Omega$ let $v_p$ be the solution of Theorem~\ref{thm:disk-dirichlet} on the punctured normal disk over $p$ with outer trace $k(p,\cdot)$, and set $v_A(p,\eta)=v_p(\eta)$ \cite[\S4.1]{DMsurface}. Changes of unitary frame rotate the disks, so the uniqueness in Theorem~\ref{thm:disk-dirichlet} shows that $v_A$ is well defined. Lemma~\ref{lem:sh-puncture}(a) and Theorem~\ref{thm:disk-dirichlet}, applied to $d(v_p,v_q)$ in a flat identification, give $d(v_p(\eta),v_q(\eta))\leq\max_{|\xi|=1}d(k(p,\xi),k(q,\xi))\leq C|p-q|$, so $e_\parallel(v_A)$ is bounded. Theorem~\ref{thm:disk-dirichlet}(i) gives $\int_{\log4}^\infty F(v_A;p,t)\,dt\leq C$ uniformly in $p$, since on each relatively compact patch the outer traces have a common Lipschitz bound and uniformly bounded distance from a single minimizing angular model in a flat identification. Interpolation on a fixed outer collar therefore costs uniformly bounded energy. The interior Lipschitz estimate then shows that $v_A$ is locally Lipschitz. \emph{At a crossing.} Write $z^a=e^{-s_a+i\theta_a}$, $a=1,2$, let $\mathsf E_a$ be the circle energy of the isometry $I_a$ of the $\theta_a$-loop, and define $e_a(f)$ and $F_a(f)$ as above in the coordinates $(s_a,\theta_a)$. The isometries $I_1,I_2$ commute and are semisimple, so Lemma~\ref{lem:flat-torus} gives a totally geodesic equivariant map $h$. Set \[ \widetilde v_B(s_1,\theta_1,s_2,\theta_2)=h(\theta_1,\theta_2). \] It descends to a section $v_B$ with \[ \frac{\partial v_B}{\partial s_a}=0,\qquad\Bigl|\frac{\partial v_B}{\partial\theta_a}\Bigr|^2=\frac{\mathsf E_a}{2\pi},\qquad e_a(v_B)=\frac{\mathsf E_a}{2\pi},\qquad F_a(v_B)=0 . \] This replaces the construction of \cite[\S4.2]{DMsurface}. \emph{Joining.} Near $\{z^2=0\}$ in the crossing chart, use $p=z^1$ as the coordinate along the component and $\eta=z^2$ as the normal coordinate; near $\{z^1=0\}$, interchange them. Choose a smooth $\chi(p)$ equal to $0$ for $|p|\leq\frac12$ and to $1$ for $|p|\geq\frac34$. On $\frac12\leq|p|\leq\frac34$, $0<|\eta|<R$, let $v(p,\eta)$ be the point at parameter $\chi(p)$ of the geodesic from $v_B(p,\eta)$ to $v_A(p,\eta)$; use $v_B$ closer to the crossing and $v_A$ outside the crossing charts. A cutoff and geodesic interpolation with $k$ on a compact collar extend $v$ over $M$. We call $v$ the \emph{prototype section}. [context: M = M̄ \ Σ, Σ SNC, ρ proper with semisimple peripheral isometries; k is a fixed locally Lipschitz section of E. Render with these Lean carriers (fixed by the plan): inlib_geodesic_dist_convex ↦ TauCeti.IsGeodesicSegment.dist_le_add, TauCeti.isGeodesicSegment_catZeroGeodesic; voc_geodesic ↦ TauCeti.IsGeodesicSegment γ x y; convex sets Metric.IsGeodesicallyConvex]
-  \NL_proof: 
--/
-noncomputable section
-open Set TauCeti Manifold
-open scoped Manifold
-
-attribute [local instance] IsometryEquiv.instMulAction
-
-variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
-  [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
-  [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
-  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
-  {B : C.SNCBoundary} (T : C.NormalTubes B)
-  {X G Z : Type*} [TopologicalSpace X] [Group G] [MulAction G X]
-  [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {π : X → M} {ρ : G →* (Z ≃ᵢ Z)} (k : FlatBundleSection ρ X)
-
-/-- A lift of a closed normal disk product to the deck covering, on a base patch
-away from the crossings. The unit-circle trace is read on the same lift. -/
-structure PrototypeNormalChart where
-  component : Fin B.numComponents
-  center : B.component component
-  base : TopologicalSpace.Opens (B.component component)
-  liftPoint : base → ℂ → X
-  continuous_lift : ContinuousOn (fun q : base × ℂ => liftPoint q.1 q.2)
-    {q | diskLogRadius 1 ≤ q.2.re}
-  projection_eq : ∀ (p : base) (w : ℂ), diskLogRadius 1 ≤ w.re →
-    letI := T.ambientCharts
-    letI := T.componentCharts component
-    (p.1 ∈ (T.tube component).base center) ∧
-    C.inclusion (π (liftPoint p w)) =
-      (T.tube component).extendedChart center (p.1, ksLogPolarPoint w.re w.im)
-  meridian : G
-  shift : ∀ (p : base) (w : ℂ), diskLogRadius 1 ≤ w.re →
-    liftPoint p (w + ⟨0, 2 * Real.pi⟩) = meridian • liftPoint p w
-  traceSection : ∀ p : base, DiskSection 1 (ρ meridian)
-  traceExtension : ∀ p : base, (traceSection p).IsLocallyLipschitzExtension
-    (fun w => k (liftPoint p w))
-  semisimple : Metric.IsSemisimple (ρ meridian)
-
-/-- The away-from-crossings local model, obtained by solving independently on
- each normal disk with outer data from the fixed section. -/
-noncomputable def PrototypeNormalChart.diskModel {T : C.NormalTubes B} {k : FlatBundleSection ρ X} (P : PrototypeNormalChart (π := π) T k)
-    (p : P.base) : DiskSection 1 (ρ P.meridian) :=
-  Classical.choose (diskSection_dirichlet P.semisimple (P.traceSection p) _ (P.traceExtension p))
-
-/-- An angular model on the logarithmic cover of a crossing bidisk, in a lift
-of that cover to the universal cover of the complement. -/
-structure PrototypeCrossingModel (b : B.crossings) where
-  liftPoint : ℂ × ℂ → X
-  meridian₁ : G
-  meridian₂ : G
-  commute : Commute (ρ meridian₁) (ρ meridian₂)
-  angular : ℝ × ℝ → Z
-  equivariant : ∀ (m n : ℤ) (θ φ : ℝ),
-    angular (θ + (2 * Real.pi) * (m : ℝ), φ + (2 * Real.pi) * (n : ℝ)) =
-      ((ρ meridian₁) ^ m * (ρ meridian₂) ^ n) (angular (θ, φ))
-  flat : ∀ p q : ℝ × ℝ,
-    IsGeodesicSegment (fun t : ℝ => angular ((1 - t) • p + t • q)) (angular p) (angular q)
-  speed₁ : ∀ x x' y : ℝ, dist (angular (x, y)) (angular (x', y)) =
-    Metric.translationLength (ρ meridian₁) * |x - x'| / (2 * Real.pi)
-  speed₂ : ∀ x y y' : ℝ, dist (angular (x, y)) (angular (x, y')) =
-    Metric.translationLength (ρ meridian₂) * |y - y'| / (2 * Real.pi)
-  continuous_lift : ContinuousOn liftPoint (letI := T.ambientCharts
-    {w | diskLogRadius (T.crossingChart b).firstRadius < w.1.re ∧
-         diskLogRadius (T.crossingChart b).secondRadius < w.2.re})
-  projection_eq : letI := T.ambientCharts
-    ∀ w : ℂ × ℂ, diskLogRadius (T.crossingChart b).firstRadius < w.1.re →
-      diskLogRadius (T.crossingChart b).secondRadius < w.2.re →
-      C.inclusion (π (liftPoint w)) = (T.crossingChart b).chart.symm
-        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im)
-  shifts : letI := T.ambientCharts
-    ∀ w : ℂ × ℂ, diskLogRadius (T.crossingChart b).firstRadius < w.1.re →
-      diskLogRadius (T.crossingChart b).secondRadius < w.2.re →
-      liftPoint (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = meridian₁ • liftPoint w ∧
-      liftPoint (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = meridian₂ • liftPoint w
-
-/-- The crossing lift is independent of both logarithmic radii. -/
-def PrototypeCrossingModel.value {T : C.NormalTubes B} {b : B.crossings}
-    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) (w : ℂ × ℂ) : Z :=
-  H.angular (w.1.im, w.2.im)
-
-/-- The complement of the chosen crossing charts, downstairs on the open surface. -/
-def prototypeAwayFromCrossings : Set M :=
-  letI := T.ambientCharts
-  {x | ∀ b : B.crossings, C.inclusion x ∉ (T.crossingChart b).chart.source}
-
-/-- Normalized tangential radius for the wing along the axis `a` of a crossing. -/
-noncomputable def prototypeTangentialRadius (b : B.crossings) (a : Bool) (w : ℂ × ℂ) : ℝ :=
-  letI := T.ambientCharts
-  if a then Real.exp (-w.1.re) / (T.crossingChart b).firstRadius
-  else Real.exp (-w.2.re) / (T.crossingChart b).secondRadius
-
-/-- Local constructions and gluing specification of the prototype. The intermediate
-section is used only where the global collar cutoff is nonzero. Wing charts use
-parameter `χ` on the normalized tangential coordinate; the same normal disk
-models are used outside the crossing charts. -/
-structure PrototypeSectionData where
-  normalCharts : Set (PrototypeNormalChart (π := π) T k)
-  crossing : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b
-  innerRadius : ℝ
-  inner_pos : 0 < innerRadius
-  modelRadius : ℝ
-  inner_small : innerRadius < modelRadius
-  model_small : modelRadius ≤ normalTubeCutoffRadius
-  model_small_crossing : letI := T.ambientCharts
-    ∀ b : B.crossings, modelRadius < (T.crossingChart b).firstRadius / 2 ∧
-      modelRadius < (T.crossingChart b).secondRadius / 2
-  χ : ℝ → ℝ
-  χ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ
-  χ_range : ∀ r, χ r ∈ Icc (0 : ℝ) 1
-  χ_zero : ∀ r ≤ 1 / 2, χ r = 0
-  χ_one : ∀ r ≥ 3 / 4, χ r = 1
-  cutoff : M → ℝ
-  cutoff_range : ∀ x, cutoff x ∈ Icc (0 : ℝ) 1
-  cutoff_smooth : ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) (⊤ : ℕ∞) cutoff
-  cutoff_one : ∀ x ∈ T.openTubeUnion innerRadius, cutoff x = 1
-  collar : Set M
-  collar_compact : IsCompact collar
-  collar_contains_transition : {x | cutoff x ≠ 0 ∧ cutoff x ≠ 1} ⊆ collar
-  cutoff_zero : ∀ x ∈ T.truncatedManifold modelRadius, cutoff x = 0
-  joined : FlatBundleSection ρ X
-  sectionMap : FlatBundleSection ρ X
-  collar_formula : ∀ x : X,
-    sectionMap x = catZeroGeodesic (k x) (joined x) (cutoff (π x))
-  away_model : ∀ x : X, π x ∈ prototypeAwayFromCrossings T →
-    π x ∈ T.openTubeUnion modelRadius →
-    ∃ (P : PrototypeNormalChart (π := π) T k) (_ : P ∈ normalCharts)
-      (p : P.base) (w : diskHalfCylinder 1) (g : G),
-      x = g • P.liftPoint p w.1 ∧ joined x = ρ g ((P.diskModel p).toFun w)
-  crossing_core : letI := T.ambientCharts
-    ∀ (b : B.crossings) (w : ℂ × ℂ),
-      Real.exp (-w.1.re) ≤ (T.crossingChart b).firstRadius / 2 →
-      Real.exp (-w.2.re) ≤ (T.crossingChart b).secondRadius / 2 →
-      π ((crossing b).liftPoint w) ∈ T.openTubeUnion modelRadius →
-      joined ((crossing b).liftPoint w) = (crossing b).value w
-  crossing_wing : letI := T.ambientCharts
-    ∀ (b : B.crossings) (w : ℂ × ℂ) (a : Bool),
-      diskLogRadius (T.crossingChart b).firstRadius < w.1.re →
-      diskLogRadius (T.crossingChart b).secondRadius < w.2.re →
-      prototypeTangentialRadius T b a w ∈ Ioo (1 / 2 : ℝ) 1 →
-      (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < modelRadius →
-      ∃ (P : PrototypeNormalChart (π := π) T k) (_ : P ∈ normalCharts)
-        (p : P.base) (u : diskHalfCylinder 1) (g : G),
-        (∃ j : {j : Fin B.numComponents // b.1 ∈ B.component j},
-          j.1 = P.component ∧ (T.crossingChart b).axis j = a) ∧
-        (crossing b).liftPoint w = g • P.liftPoint p u.1 ∧
-        joined ((crossing b).liftPoint w) = catZeroGeodesic ((crossing b).value w)
-          (ρ g ((P.diskModel p).toFun u)) (χ (prototypeTangentialRadius T b a w))
-
-/-- Semisimplicity of the holonomy of positive meridian loops: a lifted
-normal circle with endpoint `g` times its initial point has semisimple image. -/
-def PrototypePeripheralSemisimple (π : X → M) (ρ : G →* (Z ≃ᵢ Z)) : Prop :=
-  letI := T.ambientCharts
-  ∀ (j : Fin B.numComponents),
-    letI := T.componentCharts j
-    ∀ (a p : B.component j), p ∈ (T.tube j).base a →
-      ∀ r : ℝ, 0 < r → r ≤ 1 → ∀ (θ : ℝ) (l : ℝ → X) (g : G),
-        ContinuousOn l (Icc 0 1) →
-        (∀ t ∈ Icc (0 : ℝ) 1, C.inclusion (π (l t)) =
-          (T.tube j).extendedChart a (p, ksLogPolarPoint (diskLogRadius r) (θ + 2 * Real.pi * t))) →
-        l 1 = g • l 0 → Metric.IsSemisimple (ρ g)
-
-/-- Local Lipschitz regularity on the covering for the lifted smooth structure,
-tested in coordinate charts pulled back on sheets of the covering. -/
-def PrototypeLocallyLipschitz (E : Type) [NormedAddCommGroup E] [ChartedSpace E M]
-    (π : X → M) (f : X → Z) : Prop :=
-  ∀ x : X, ∃ U ∈ nhds x, ∃ L : NNReal,
-    Set.MapsTo π U (chartAt E (π x)).source ∧
-    ∀ y ∈ U, ∀ z ∈ U,
-      dist (f y) (f z) ≤ (L : ℝ) * dist (chartAt E (π x) (π y)) (chartAt E (π x) (π z))
-
-section ProtoHelpers
-
-/-! general lemmas -/
-
-theorem protoAux_lift_exists {A X M G : Type*} [TopologicalSpace A] [SimplyConnectedSpace A]
-    [LocallyPathConnectedSpace A] [TopologicalSpace X] [TopologicalSpace M] [Group G]
-    [MulAction G X] {π : X → M} (hπ : IsQuotientCoveringMap π G) (f : A → M)
-    (hf : Continuous f) : ∃ F : A → X, Continuous F ∧ ∀ a, π (F a) = f a := by
-  obtain ⟨a₀⟩ : Nonempty A := inferInstance
-  obtain ⟨e₀, he₀⟩ := hπ.surjective (f a₀)
-  obtain ⟨F, ⟨-, hF⟩, -⟩ :=
-    hπ.isCoveringMap.existsUnique_continuousMap_lifts ⟨f, hf⟩ a₀ e₀ he₀
-  exact ⟨F, F.continuous, fun a => congrFun hF a⟩
-
-theorem protoAux_lift_deck {A X M G : Type*} [TopologicalSpace A] [PreconnectedSpace A]
-    [Nonempty A] [TopologicalSpace X] [TopologicalSpace M] [Group G]
-    [MulAction G X] {π : X → M} (hπ : IsQuotientCoveringMap π G) {F F' : A → X}
-    (hF : Continuous F) (hF' : Continuous F') (h : ∀ a, π (F' a) = π (F a)) :
-    ∃ g : G, ∀ a, F' a = g • F a := by
-  obtain ⟨a₀⟩ : Nonempty A := inferInstance
-  obtain ⟨g, hg⟩ := hπ.apply_eq_iff_mem_orbit.mp (h a₀)
-  have := hπ.toContinuousConstSMul
-  refine ⟨g, fun a => ?_⟩
-  have := hπ.isCoveringMap.eq_of_comp_eq hF' (hF.const_smul g)
-    (funext fun a => by simp only [Function.comp_apply, Pi.smul_apply]; rw [hπ.map_smul, h a]) a₀ hg.symm
-  exact congrFun this a
-
-theorem protoAux_smul_cancel {X M G : Type*} [TopologicalSpace X] [TopologicalSpace M] [Group G]
-    [MulAction G X] {π : X → M} (hπ : IsQuotientCoveringMap π G) {g h : G} {x : X}
-    (e : g • x = h • x) : g = h := by
-  have := hπ.isCancelSMul
-  exact IsCancelSMul.right_cancel _ _ x e
-
-/-- Orbitwise choice of an equivariant section satisfying an equivariant pointwise condition. -/
-theorem protoAux_select {X M G Z : Type*} [TopologicalSpace X] [TopologicalSpace M] [Group G]
-    [MulAction G X] [MetricSpace Z] {π : X → M} (hπ : IsQuotientCoveringMap π G)
-    (ρ : G →* (Z ≃ᵢ Z)) (Adm : X → Z → Prop) (hex : ∀ x, ∃ z, Adm x z)
-    (hequi : ∀ (g : G) (x : X) (z : Z), Adm x z → Adm (g • x) (ρ g z)) :
-    ∃ f : X → Z, (∀ (g : G) (x : X), f (g • x) = ρ g (f x)) ∧ ∀ x, Adm x (f x) := by
-  choose s hs using hπ.surjective
-  choose v hv using hex
-  have horb : ∀ x : X, ∃ g : G, g • s (π x) = x := fun x =>
-    hπ.apply_eq_iff_mem_orbit.mp (hs (π x)).symm
-  choose γ hγ using horb
-  refine ⟨fun x => ρ (γ x) (v (s (π x))), fun g x => ?_, fun x => ?_⟩
-  · have h1 : γ (g • x) = g * γ x := by
-      apply protoAux_smul_cancel hπ (x := s (π x))
-      rw [mul_smul, hγ x]
-      have := hγ (g • x)
-      rwa [hπ.map_smul] at this
-    simp only [h1, hπ.map_smul, map_mul]
-    rfl
-  · have := hequi (γ x) _ _ (hv (s (π x)))
-    rwa [hγ x] at this
-
-theorem protoAux_diskChart {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] (p : D)
-    (U : Set D) (hU : IsOpen U) (hp : p ∈ U) :
-    ∃ e : OpenPartialHomeomorph D ℂ, p ∈ e.source ∧ e.source ⊆ U ∧ e.target = univ := by
-  set c := chartAt ℂ p
-  have h1 : c.target ∩ c.symm ⁻¹' U ∈ 𝓝 (c p) := by
-    apply (c.symm.isOpen_inter_preimage hU).mem_nhds
-    refine ⟨c.map_source (mem_chart_source ℂ p), ?_⟩
-    simpa [c] using hp
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp h1
-  refine ⟨c.trans (OpenPartialHomeomorph.univBall (c p) r).symm, ?_, ?_, ?_⟩
-  · simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source,
-      OpenPartialHomeomorph.univBall_target _ hr, mem_inter_iff, mem_preimage]
-    exact ⟨mem_chart_source ℂ p, Metric.mem_ball_self hr⟩
-  · intro x hx
-    simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source,
-      OpenPartialHomeomorph.univBall_target _ hr, mem_inter_iff, mem_preimage] at hx
-    have := (hball hx.2).2
-    rwa [mem_preimage, c.left_inv hx.1] at this
-  · rw [OpenPartialHomeomorph.trans_target, OpenPartialHomeomorph.symm_target,
-      OpenPartialHomeomorph.univBall_source, OpenPartialHomeomorph.symm_symm, univ_inter]
-    refine eq_univ_of_forall fun z => (hball ?_).1
-    rw [← OpenPartialHomeomorph.univBall_target (c p) hr]
-    exact (OpenPartialHomeomorph.univBall (c p) r).map_source (by simp)
-
-theorem protoAux_logPolar_norm (t θ : ℝ) : ‖ksLogPolarPoint t θ‖ = Real.exp (-t) := by
-  simp [ksLogPolarPoint, Complex.norm_exp]
-
-theorem protoAux_logPolar_ne (t θ : ℝ) : ksLogPolarPoint t θ ≠ 0 := Complex.exp_ne_zero _
-
-theorem protoAux_logPolar_add (t θ : ℝ) (n : ℤ) :
-    ksLogPolarPoint t (θ + (2 * Real.pi) * (n : ℝ)) = ksLogPolarPoint t θ := by
-  unfold ksLogPolarPoint
-  rw [Complex.exp_eq_exp_iff_exists_int]
-  exact ⟨n, by push_cast; ring⟩
-
-theorem protoAux_logPolar_add_one (t θ : ℝ) :
-    ksLogPolarPoint t (θ + 2 * Real.pi) = ksLogPolarPoint t θ := by
-  simpa using protoAux_logPolar_add t θ 1
-
-theorem protoAux_logPolar_eq {w w' : ℂ}
-    (h : ksLogPolarPoint w.re w.im = ksLogPolarPoint w'.re w'.im) :
-    ∃ n : ℤ, w = ⟨w'.re, w'.im + (2 * Real.pi) * (n : ℝ)⟩ := by
-  unfold ksLogPolarPoint at h
-  rw [Complex.exp_eq_exp_iff_exists_int] at h
-  obtain ⟨n, hn⟩ := h
-  refine ⟨n, Complex.ext ?_ ?_⟩
-  · have := congrArg Complex.re hn
-    simpa using this
-  · have := congrArg Complex.im hn
-    simp at this
-    simp only [this]
-    ring
-
-theorem protoAux_logPolar_surj {z : ℂ} (hz : z ≠ 0) :
-    ∃ w : ℂ, ksLogPolarPoint w.re w.im = z ∧ Real.exp (-w.re) = ‖z‖ := by
-  refine ⟨⟨-Real.log ‖z‖, z.arg⟩, ?_, ?_⟩
-  · unfold ksLogPolarPoint
-    have : -((-Real.log ‖z‖ : ℝ) : ℂ) + (z.arg : ℂ) * Complex.I = Complex.log z := by
-      rw [Complex.log]; push_cast; ring
-    simp only [this]
-    exact Complex.exp_log hz
-  · simp [Real.exp_log (norm_pos_iff.mpr hz)]
-
-theorem protoAux_logPolar_contDiff : ContDiff ℝ (⊤ : ℕ∞) (fun w : ℂ => ksLogPolarPoint w.re w.im) := by
-  unfold ksLogPolarPoint
-  have h1 : ContDiff ℝ (⊤ : ℕ∞) (fun w : ℂ => (w.re : ℂ)) :=
-    Complex.ofRealCLM.contDiff.comp Complex.reCLM.contDiff
-  have h2 : ContDiff ℝ (⊤ : ℕ∞) (fun w : ℂ => (w.im : ℂ)) :=
-    Complex.ofRealCLM.contDiff.comp Complex.imCLM.contDiff
-  exact (h1.neg.add (h2.mul contDiff_const)).cexp
-
-theorem protoAux_logRadius_lt {R t : ℝ} (hR : 0 < R) : diskLogRadius R < t ↔ Real.exp (-t) < R := by
-  unfold diskLogRadius
-  rw [one_div, Real.log_inv, neg_lt, ← Real.lt_log_iff_exp_lt hR]
-
-theorem protoAux_logRadius_one : diskLogRadius 1 = 0 := by simp [diskLogRadius]
-
-/-! tube lemmas -/
-section ProtoTube
-variable {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A] {D : Set A}
-  [ChartedSpace ℂ D] (t : UnitaryNormalTube D)
-
-theorem protoTube_ext_source {x b : D} (hb : b ∈ t.base x) {z : ℂ}
-    (hz : ‖z‖ < t.extensionRadius) : ((b, z) : D × ℂ) ∈ (t.extendedChart x).source := by
-  rw [t.extended_source_eq]
-  exact ⟨hb, by simpa using hz⟩
-
-theorem protoTube_prod_source {x b : D} (hb : b ∈ t.base x) {z : ℂ}
-    (hz : ‖z‖ < 1) : ((b, z) : D × ℂ) ∈ (t.productChart x).source := by
-  rw [t.source_eq]
-  exact ⟨hb, by simpa using hz⟩
-
-theorem protoTube_agrees {x b : D} (hb : b ∈ t.base x) {z : ℂ} (hz : ‖z‖ < 1) :
-    t.extendedChart x (b, z) = t.productChart x (b, z) :=
-  t.extended_agrees x (protoTube_prod_source t hb hz)
-
-theorem protoTube_ext_proj {x b : D} (hb : b ∈ t.base x) {z : ℂ}
-    (hz : ‖z‖ < t.extensionRadius) :
-    ∃ h : t.extendedChart x (b, z) ∈ t.extendedRegion, t.extendedProjection ⟨_, h⟩ = b := by
-  have hs := protoTube_ext_source t hb hz
-  have ht := (t.extendedChart x).map_source hs
-  have ht' := ht
-  rw [t.extended_target_eq] at ht'
-  obtain ⟨y, hy, -⟩ := ht'
-  have h1 := t.extended_projection_eq x y (by rw [hy]; exact ht)
-  rw [hy, (t.extendedChart x).left_inv hs] at h1
-  refine ⟨by rw [← hy]; exact y.2, ?_⟩
-  have : (⟨t.extendedChart x (b, z), by rw [← hy]; exact y.2⟩ : t.extendedRegion) = y :=
-    Subtype.ext hy.symm
-  rw [this, ← h1]
-
-theorem protoTube_prod_proj {x b : D} (hb : b ∈ t.base x) {z : ℂ} (hz : ‖z‖ < 1) :
-    ∃ h : t.extendedChart x (b, z) ∈ t.region, t.projection ⟨_, h⟩ = b := by
-  have hs := protoTube_prod_source t hb hz
-  have ht := (t.productChart x).map_source hs
-  have ht' := ht
-  rw [t.target_eq] at ht'
-  obtain ⟨y, hy, -⟩ := ht'
-  have h1 := t.projection_eq x y (by rw [hy]; exact ht)
-  rw [hy, (t.productChart x).left_inv hs] at h1
-  rw [protoTube_agrees t hb hz]
-  refine ⟨by rw [← hy]; exact y.2, ?_⟩
-  have : (⟨t.productChart x (b, z), by rw [← hy]; exact y.2⟩ : t.region) = y :=
-    Subtype.ext hy.symm
-  rw [this, ← h1]
-
-theorem protoTube_ext_pos : 0 < t.extensionRadius := one_pos.trans t.one_lt_extensionRadius
-
-theorem protoTube_zero {x b : D} (hb : b ∈ t.base x) : t.extendedChart x (b, 0) = (b : A) := by
-  rw [protoTube_agrees t hb (by simp), t.zero_section x b hb]
-
-/-- The component meets the extended normal disks in the zero section only. -/
-theorem protoTube_mem_component {x b : D} (hb : b ∈ t.base x) {z : ℂ}
-    (hz : ‖z‖ < t.extensionRadius) (h : t.extendedChart x (b, z) ∈ D) : z = 0 := by
-  set c : D := ⟨_, h⟩ with hc
-  obtain ⟨h1, h2⟩ := protoTube_ext_proj t (t.base_mem c) (z := 0)
-    (by simpa using protoTube_ext_pos t)
-  obtain ⟨h3, h4⟩ := protoTube_ext_proj t hb hz
-  have h0 : t.extendedChart c (c, 0) = t.extendedChart x (b, z) := protoTube_zero t (t.base_mem c)
-  have h5 : c = b := by
-    rw [← h2, ← h4]
-    exact congrArg _ (Subtype.ext h0)
-  have h6 : t.extendedChart x (b, z) = t.extendedChart x (b, 0) :=
-    (h0.symm.trans (protoTube_zero t (t.base_mem c))).trans
-      ((congrArg Subtype.val h5).trans (protoTube_zero t hb).symm)
-  have h7 := (t.extendedChart x).injOn (protoTube_ext_source t hb hz)
-    (protoTube_ext_source t hb (by simpa using protoTube_ext_pos t)) h6
-  exact (Prod.ext_iff.mp h7).2
-
-theorem protoTube_change {x x' b : D} (hb : b ∈ t.base x) (hb' : b ∈ t.base x') :
-    ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ z : ℂ, ‖z‖ < t.extensionRadius →
-      t.extendedChart x (b, z) = t.extendedChart x' (b, u * z) := by
-  set L := (t.frame x ⟨b, hb⟩).trans (t.frame x' ⟨b, hb'⟩).symm with hL
-  have hnorm : ∀ z, ‖L z‖ = ‖z‖ := by
-    intro z
-    have h1 := t.normSq_frame x' ⟨b, hb'⟩ (L z)
-    have h2 := t.normSq_frame x ⟨b, hb⟩ z
-    have h3 : t.frame x' ⟨b, hb'⟩ (L z) = t.frame x ⟨b, hb⟩ z := by
-      simp only [hL, LinearEquiv.trans_apply]
-      exact (t.frame x' ⟨b, hb'⟩).apply_symm_apply _
-    rw [h3] at h1
-    have h4 : ‖L z‖ ^ 2 = ‖z‖ ^ 2 := h1.symm.trans h2
-    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h4
-  refine ⟨L 1, by simpa using hnorm 1, fun z hz => ?_⟩
-  rw [t.extended_transition x x' b hb hb' z hz]
-  have : L z = L 1 * z := by
-    have := L.map_smul z 1
-    rw [smul_eq_mul, mul_one, smul_eq_mul] at this
-    rw [this, mul_comm]
-  rw [← this]
-  rfl
-
-theorem protoTube_mem_open_of {x b : D} (hb : b ∈ t.base x) {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ}
-    (hs : ‖z‖ < s) : t.extendedChart x (b, z) ∈ t.openRegionAtRadius s := by
-  refine mem_iUnion.mpr ⟨x, ?_⟩
-  have h := protoTube_prod_source t hb hz
-  rw [protoTube_agrees t hb hz]
-  refine ⟨(t.productChart x).map_source h, ?_⟩
-  simpa [UnitaryNormalTube.normalCoordinate, (t.productChart x).left_inv h] using hs
-
-theorem protoTube_mem_open {s : ℝ} {y : A} :
-    y ∈ t.openRegionAtRadius s ↔
-      ∃ (b : D) (z : ℂ), ‖z‖ < 1 ∧ ‖z‖ < s ∧ t.extendedChart b (b, z) = y := by
-  constructor
-  · intro h
-    obtain ⟨x, hy, hs⟩ := mem_iUnion.mp h
-    have h1 := (t.productChart x).map_target hy
-    rw [t.source_eq] at h1
-    obtain ⟨h2, h3⟩ := h1
-    have h3' : ‖((t.productChart x).symm y).2‖ < 1 := by simpa using h3
-    obtain ⟨u, hu, hu'⟩ := protoTube_change t h2 (t.base_mem ((t.productChart x).symm y).1)
-    refine ⟨((t.productChart x).symm y).1, u * ((t.productChart x).symm y).2, ?_, ?_, ?_⟩
-    · rw [norm_mul, hu, one_mul]; exact h3'
-    · rw [norm_mul, hu, one_mul]; exact hs
-    · rw [← hu' _ (h3'.trans t.one_lt_extensionRadius), protoTube_agrees t h2 h3']
-      exact (t.productChart x).right_inv hy
-  · rintro ⟨b, z, hz, hs, rfl⟩
-    exact protoTube_mem_open_of t (t.base_mem b) hz hs
-
-theorem protoTube_isOpen (s : ℝ) : IsOpen (t.openRegionAtRadius s) := by
-  refine isOpen_iUnion fun x => ?_
-  have : {y : A | ∃ hy : y ∈ (t.productChart x).target, ‖t.normalCoordinate x ⟨y, hy⟩‖ < s} =
-      (t.productChart x).target ∩ (t.productChart x).symm ⁻¹' {q | ‖q.2‖ < s} := by
-    ext y
-    simp [UnitaryNormalTube.normalCoordinate]
-  rw [this]
-  exact (t.productChart x).isOpen_inter_preimage_symm (isOpen_lt (by fun_prop) continuous_const)
-
-theorem protoTube_component_subset {s : ℝ} (hs : 0 < s) : D ⊆ t.openRegionAtRadius s := by
-  intro y hy
-  exact (protoTube_mem_open t).mpr ⟨⟨y, hy⟩, 0, by simp, by simpa using hs,
-    protoTube_zero t (t.base_mem _)⟩
-
-theorem protoTube_closure [T2Space A] [CompactSpace D] {s s' : ℝ} (hs : s < 1) (hs' : s < s') :
-    closure (t.openRegionAtRadius s) ⊆ t.openRegionAtRadius s' := by
-  have hcpt : ∃ K : Set A, IsCompact K ∧ t.openRegionAtRadius s ⊆ K ∧
-      K ⊆ t.openRegionAtRadius s' := by
-    have hN : ∀ b : D, ∃ N ∈ 𝓝 b, N ⊆ (t.base b : Set D) ∧ IsCompact N := fun b =>
-      local_compact_nhds ((t.base b).isOpen.mem_nhds (t.base_mem b))
-    choose N hN1 hN2 hN3 using hN
-    obtain ⟨F, hF⟩ := isCompact_univ.elim_nhds_subcover N (fun b _ => hN1 b)
-    refine ⟨⋃ b ∈ F, t.extendedChart b '' (N b ×ˢ Metric.closedBall (0 : ℂ) s), ?_, ?_, ?_⟩
-    · refine F.isCompact_biUnion fun b _ => ?_
-      refine ((hN3 b).prod (isCompact_closedBall _ _)).image_of_continuousOn
-        ((t.extendedChart b).continuousOn.mono ?_)
-      rintro ⟨c, z⟩ ⟨hc, hz⟩
-      exact protoTube_ext_source t (hN2 b hc)
-        (((by simpa using hz : ‖z‖ ≤ s).trans_lt hs).trans t.one_lt_extensionRadius)
-    · intro y hy
-      obtain ⟨b, z, hz, hzs, rfl⟩ := (protoTube_mem_open t).mp hy
-      obtain ⟨c, hc, hbc⟩ := mem_iUnion₂.mp (hF.2 (mem_univ b))
-      obtain ⟨u, hu, hu'⟩ := protoTube_change t (t.base_mem b) (hN2 c hbc)
-      refine mem_iUnion₂.mpr ⟨c, hc, (b, u * z), ⟨hbc, ?_⟩, ?_⟩
-      · simp only [Metric.mem_closedBall, dist_zero_right, norm_mul, hu, one_mul]
-        exact hzs.le
-      · exact (hu' z (hz.trans t.one_lt_extensionRadius)).symm
-    · intro y hy
-      obtain ⟨c, hc, ⟨b, z⟩, ⟨hb, hz⟩, rfl⟩ := mem_iUnion₂.mp hy
-      have hz' : ‖z‖ ≤ s := by simpa using hz
-      exact protoTube_mem_open_of t (hN2 c hb) (hz'.trans_lt hs) (hz'.trans_lt hs')
-  obtain ⟨K, hK, h1, h2⟩ := hcpt
-  exact (closure_minimal h1 hK.isClosed).trans h2
-
-end ProtoTube
-
-/-! interface -/
-/-- The extended product chart of the tube of the component `j`, with the charts of `T`. -/
-def protoExt (j : Fin B.numComponents) (x : B.component j) :
-    OpenPartialHomeomorph (B.component j × ℂ) C.analyticSpace :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  (T.tube j).extendedChart x
-
-/-- The base patch of the product chart of the tube of the component `j`. -/
-def protoBase (j : Fin B.numComponents) (x : B.component j) :
-    TopologicalSpace.Opens (B.component j) :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  (T.tube j).base x
-
-/-- The open tube of radius `s` around the component `j`. -/
-def protoOpen (j : Fin B.numComponents) (s : ℝ) : Set C.analyticSpace :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  (T.tube j).openRegionAtRadius s
-
-/-- The crossing chart at `b`. -/
-def protoCross (b : B.crossings) : OpenPartialHomeomorph C.analyticSpace (ℂ × ℂ) :=
-  letI := T.ambientCharts
-  (T.crossingChart b).chart
-
-/-- The two radii of the crossing chart at `b`. -/
-def protoRad₁ (b : B.crossings) : ℝ :=
-  letI := T.ambientCharts
-  (T.crossingChart b).firstRadius
-
-/-- The second radius of the crossing chart at `b`. -/
-def protoRad₂ (b : B.crossings) : ℝ :=
-  letI := T.ambientCharts
-  (T.crossingChart b).secondRadius
-
-/-- The coordinate axis on which an incident component lies. -/
-def protoAxis (b : B.crossings) : {j : Fin B.numComponents // b.1 ∈ B.component j} ≃ Bool :=
-  letI := T.ambientCharts
-  (T.crossingChart b).axis
-
-/-- The coordinate normal to the axis `a`. -/
-def protoNrm (a : Bool) (z : ℂ × ℂ) : ℂ := if a then z.2 else z.1
-
-/-- The coordinate along the axis `a`. -/
-def protoTan (a : Bool) (z : ℂ × ℂ) : ℂ := if a then z.1 else z.2
-
-/-- The point of the axis `a` with the given tangential coordinate. -/
-def protoOnAxis (a : Bool) (τ : ℂ) : ℂ × ℂ := if a then (τ, 0) else (0, τ)
-
-theorem protoRad₁_pos (b : B.crossings) : 0 < protoRad₁ T b :=
-  letI := T.ambientCharts
-  (T.crossingChart b).firstRadius_pos
-
-theorem protoRad₂_pos (b : B.crossings) : 0 < protoRad₂ T b :=
-  letI := T.ambientCharts
-  (T.crossingChart b).secondRadius_pos
-
-theorem protoCross_target (b : B.crossings) : (protoCross T b).target =
-    Metric.ball (0 : ℂ) (protoRad₁ T b) ×ˢ Metric.ball (0 : ℂ) (protoRad₂ T b) :=
-  letI := T.ambientCharts
-  (T.crossingChart b).target_eq
-
-theorem protoBase_self (j : Fin B.numComponents) (x : B.component j) : x ∈ protoBase T j x :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  (T.tube j).base_mem x
-
-variable {T}
-
-theorem protoExt_source {j : Fin B.numComponents} {x p : B.component j}
-    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    ((p, z) : B.component j × ℂ) ∈ (protoExt T j x).source :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  protoTube_ext_source (T.tube j) hp (hz.trans_lt (T.tube j).one_lt_extensionRadius)
-
-theorem protoExt_zero {j : Fin B.numComponents} {x p : B.component j}
-    (hp : p ∈ protoBase T j x) : protoExt T j x (p, 0) = (p : C.analyticSpace) :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  protoTube_zero (T.tube j) hp
-
-theorem protoExt_mem_component {j : Fin B.numComponents} {x p : B.component j}
-    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ ≤ 1)
-    (h : protoExt T j x (p, z) ∈ B.component j) : z = 0 :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  protoTube_mem_component (T.tube j) hp (hz.trans_lt (T.tube j).one_lt_extensionRadius) h
-
-theorem protoExt_change {j : Fin B.numComponents} {x x' p : B.component j}
-    (hp : p ∈ protoBase T j x) (hp' : p ∈ protoBase T j x') :
-    ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ z : ℂ, ‖z‖ ≤ 1 →
-      protoExt T j x (p, z) = protoExt T j x' (p, u * z) := by
-  let := T.ambientCharts
-  let := T.componentCharts j
-  obtain ⟨u, hu, h⟩ := protoTube_change (T.tube j) hp hp'
-  exact ⟨u, hu, fun z hz => h z (hz.trans_lt (T.tube j).one_lt_extensionRadius)⟩
-
-theorem protoExt_base_inj {j : Fin B.numComponents} {x x' p p' : B.component j}
-    (hp : p ∈ protoBase T j x) (hp' : p' ∈ protoBase T j x') {z z' : ℂ} (hz : ‖z‖ ≤ 1)
-    (hz' : ‖z'‖ ≤ 1) (h : protoExt T j x (p, z) = protoExt T j x' (p', z')) : p = p' := by
-  let := T.ambientCharts
-  let := T.componentCharts j
-  obtain ⟨h1, h2⟩ := protoTube_ext_proj (T.tube j) hp
-    (hz.trans_lt (T.tube j).one_lt_extensionRadius)
-  obtain ⟨h3, h4⟩ := protoTube_ext_proj (T.tube j) hp'
-    (hz'.trans_lt (T.tube j).one_lt_extensionRadius)
-  rw [← h2, ← h4]
-  exact congrArg _ (Subtype.ext h)
-
-theorem protoOpen_iff {j : Fin B.numComponents} {s : ℝ} {y : C.analyticSpace} :
-    y ∈ protoOpen T j s ↔ ∃ (p : B.component j) (z : ℂ), ‖z‖ < 1 ∧ ‖z‖ < s ∧
-      protoExt T j p (p, z) = y :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  protoTube_mem_open (T.tube j)
-
-theorem protoOpen_of {j : Fin B.numComponents} {x p : B.component j}
-    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ} (hs : ‖z‖ < s) :
-    protoExt T j x (p, z) ∈ protoOpen T j s :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  protoTube_mem_open_of (T.tube j) hp hz hs
-
-variable (T) in
-theorem protoOpen_isOpen (j : Fin B.numComponents) (s : ℝ) : IsOpen (protoOpen T j s) :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  protoTube_isOpen (T.tube j) s
-
-variable (T) in
-theorem protoOpen_component (j : Fin B.numComponents) {s : ℝ} (hs : 0 < s) :
-    B.component j ⊆ protoOpen T j s :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  protoTube_component_subset (T.tube j) hs
-
-variable (T) in
-theorem protoOpen_closure (j : Fin B.numComponents) {s s' : ℝ} (hs : s < 1) (hs' : s < s') :
-    closure (protoOpen T j s) ⊆ protoOpen T j s' :=
-  letI := T.ambientCharts
-  letI := T.componentCharts j
-  haveI : CompactSpace (B.component j) :=
-    isCompact_iff_compactSpace.mp (B.component_closed j).isCompact
-  protoTube_closure (T.tube j) hs hs'
-
-theorem protoOpen_region {j : Fin B.numComponents} {s : ℝ} {y : C.analyticSpace}
-    (hy : y ∈ protoOpen T j s) :
-    letI := T.ambientCharts
-    letI := T.componentCharts j
-    y ∈ (T.tube j).region := by
-  let := T.ambientCharts
-  let := T.componentCharts j
-  obtain ⟨p, z, hz, -, rfl⟩ := protoOpen_iff.mp hy
-  exact (protoTube_prod_proj (T.tube j) ((T.tube j).base_mem p) hz).1
-
-theorem protoOpen_overlap {i j : Fin B.numComponents} (hij : i ≠ j) {s s' : ℝ}
-    {y : C.analyticSpace} (hi : y ∈ protoOpen T i s) (hj : y ∈ protoOpen T j s') :
-    ∃ b : B.crossings, b.1 ∈ B.component i ∧ b.1 ∈ B.component j ∧
-      y ∈ (protoCross T b).source := by
-  have h := T.tube_overlap i j hij ⟨protoOpen_region hi, protoOpen_region hj⟩
-  obtain ⟨⟨b, hb⟩, h⟩ := mem_iUnion.mp h
-  exact ⟨b, hb.1, hb.2, h⟩
-
-theorem protoCross_disjoint {b b' : B.crossings} {y : C.analyticSpace}
-    (hy : y ∈ (protoCross T b).source) (hy' : y ∈ (protoCross T b').source) : b = b' := by
-  by_contra h
-  exact (Set.disjoint_left.mp (T.crossing_disjoint b b' h)) hy hy'
-
-theorem protoCross_center (b : B.crossings) :
-    b.1 ∈ (protoCross T b).source ∧ protoCross T b b.1 = 0 :=
-  letI := T.ambientCharts
-  ⟨(T.crossingChart b).center_mem, (T.crossingChart b).center_eq⟩
-
-theorem protoCross_component (b : B.crossings)
-    (j : {j : Fin B.numComponents // b.1 ∈ B.component j}) {y : C.analyticSpace}
-    (hy : y ∈ (protoCross T b).source) :
-    y ∈ B.component j.1 ↔ protoNrm (protoAxis T b j) (protoCross T b y) = 0 :=
-  letI := T.ambientCharts
-  (T.crossingChart b).component_eq j ⟨y, hy⟩
-
-theorem protoCross_absent {b : B.crossings} {j : Fin B.numComponents}
-    (hb : b.1 ∉ B.component j) {y : C.analyticSpace} (hy : y ∈ (protoCross T b).source) :
-    y ∉ B.component j := fun h =>
-  letI := T.ambientCharts
-  (Set.disjoint_left.mp ((T.crossingChart b).absent j hb)) h hy
-
-theorem protoCross_tube_iff (b : B.crossings)
-    (j : {j : Fin B.numComponents // b.1 ∈ B.component j}) {y : C.analyticSpace}
-    (hy : y ∈ (protoCross T b).source) {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) :
-    y ∈ protoOpen T j.1 s ↔ ‖protoNrm (protoAxis T b j) (protoCross T b y)‖ < s := by
-  let := T.ambientCharts
-  let := T.componentCharts
-  have h := (T.crossingChart_radialDisks b s hs hs1).1 j
-  have h1 : y ∈ protoOpen T j.1 s ∩ (protoCross T b).source ↔
-      y ∈ (protoCross T b).source ∧ ‖protoNrm (protoAxis T b j) (protoCross T b y)‖ < s :=
-    Set.ext_iff.mp h y
-  constructor
-  · intro h2; exact (h1.mp ⟨h2, hy⟩).2
-  · intro h2; exact (h1.mpr ⟨hy, h2⟩).1
-
-/-- In a crossing chart, the tube of an incident component is the coordinate product. -/
-theorem protoCross_decomp (b : B.crossings)
-    (j : {j : Fin B.numComponents // b.1 ∈ B.component j}) :
-    ∃ x : B.component j.1, ∀ y ∈ (protoCross T b).source,
-      ‖protoNrm (protoAxis T b j) (protoCross T b y)‖ < 1 →
-      ∃ p ∈ protoBase T j.1 x,
-        protoExt T j.1 x (p, protoNrm (protoAxis T b j) (protoCross T b y)) = y ∧
-        (p : C.analyticSpace) = (protoCross T b).symm
-          (protoOnAxis (protoAxis T b j) (protoTan (protoAxis T b j) (protoCross T b y))) := by
-  let := T.ambientCharts
-  let := T.componentCharts j.1
-  refine ⟨T.crossingProductBase b j, fun y hy hn => ?_⟩
-  have hr := protoOpen_region ((protoCross_tube_iff b j hy one_pos le_rfl).mpr hn)
-  have h1 := T.crossing_product_mem b j ⟨y, hy⟩ hr
-  obtain ⟨h2, h3⟩ := T.crossing_product b j ⟨y, hy⟩ hr
-  have h4 := ((T.tube j.1).productChart (T.crossingProductBase b j)).map_target h1
-  rw [(T.tube j.1).source_eq] at h4
-  refine ⟨(((T.tube j.1).productChart (T.crossingProductBase b j)).symm y).1, h4.1, ?_, ?_⟩
-  · have h5 : (((T.tube j.1).productChart (T.crossingProductBase b j)).symm y).2 =
-        protoNrm (protoAxis T b j) (protoCross T b y) := h2
-    have h6 := protoTube_agrees (T.tube j.1) h4.1 (z := _) hn
-    refine (show _ = _ from h6).trans ?_
-    rw [← h5]
-    exact ((T.tube j.1).productChart (T.crossingProductBase b j)).right_inv h1
-  · refine h3.trans ?_
-    unfold protoOnAxis protoTan protoAxis protoCross
-    dsimp only
-    cases (T.crossingChart b).axis j <;> rfl
-
-theorem protoTubeUnion_iff {r : ℝ} {m : M} :
-    m ∈ T.openTubeUnion r ↔ ∃ j, C.inclusion m ∈ protoOpen T j r :=
-  mem_iUnion
-
-theorem protoAway_iff {m : M} :
-    m ∈ prototypeAwayFromCrossings T ↔ ∀ b, C.inclusion m ∉ (protoCross T b).source :=
-  Iff.rfl
-
-theorem protoIncl_embedding : Topology.IsEmbedding C.inclusion := C.interior_embedding
-
-theorem protoIncl_range : IsOpen (range C.inclusion) := C.interior_open
-
-theorem protoIncl_range_iff {y : C.analyticSpace} :
-    y ∈ range C.inclusion ↔ ∀ j, y ∉ B.component j := by
-  have h : (range C.inclusion)ᶜ = ⋃ j, B.component j := B.boundary_eq
-  have h2 := Set.ext_iff.mp h y
-  rw [mem_compl_iff, mem_iUnion] at h2
-  constructor
-  · intro h3 j hj
-    exact h2.mpr ⟨j, hj⟩ h3
-  · intro h3
-    by_contra h4
-    obtain ⟨j, hj⟩ := h2.mp h4
-    exact h3 j hj
-
-/-! geometry of the normal disks -/
-theorem protoNrm_eq_tan {a a' : Bool} (h : a ≠ a') (w : ℂ × ℂ) : protoNrm a w = protoTan a' w := by
-  cases a <;> cases a' <;> simp_all [protoNrm, protoTan]
-
-theorem protoTan_onAxis (a : Bool) (τ : ℂ) : protoTan a (protoOnAxis a τ) = τ := by
-  cases a <;> simp [protoTan, protoOnAxis]
-
-theorem protoOnAxis_continuous (a : Bool) : Continuous (protoOnAxis a) := by
-  cases a
-  · exact (by fun_prop : Continuous fun τ : ℂ => ((0, τ) : ℂ × ℂ))
-  · exact (by fun_prop : Continuous fun τ : ℂ => ((τ, 0) : ℂ × ℂ))
-
-theorem protoOnAxis_mem {b : B.crossings} {a : Bool} {w : ℂ × ℂ}
-    (hw : w ∈ (protoCross T b).target) :
-    protoOnAxis a (protoTan a w) ∈ (protoCross T b).target := by
-  rw [protoCross_target] at hw ⊢
-  have h1 := protoRad₁_pos T b
-  have h2 := protoRad₂_pos T b
-  obtain ⟨h3, h4⟩ := hw
-  cases a
-  · exact ⟨by simpa [protoOnAxis] using h1, by simpa [protoOnAxis, protoTan] using h4⟩
-  · exact ⟨by simpa [protoOnAxis, protoTan] using h3, by simpa [protoOnAxis] using h2⟩
-
-/-- In a crossing chart the foot point of a normal disk is the tangential projection. -/
-theorem protoGeo_foot (b : B.crossings) {j : Fin B.numComponents} (hj : b.1 ∈ B.component j)
-    {x p : B.component j} (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ < 1)
-    (hy : protoExt T j x (p, z) ∈ (protoCross T b).source) :
-    (p : C.analyticSpace) ∈ (protoCross T b).source ∧
-      protoCross T b p = protoOnAxis (protoAxis T b ⟨j, hj⟩)
-        (protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b (protoExt T j x (p, z)))) := by
-  have h1 := (protoCross_tube_iff b ⟨j, hj⟩ hy one_pos le_rfl).mp (protoOpen_of hp hz hz)
-  obtain ⟨x', hx'⟩ := protoCross_decomp (T := T) b ⟨j, hj⟩
-  obtain ⟨p', hp', h2, h3⟩ := hx' _ hy h1
-  have h4 : p' = p := protoExt_base_inj hp' hp h1.le hz.le h2
-  subst h4
-  have h5 := protoOnAxis_mem (a := protoAxis T b ⟨j, hj⟩) ((protoCross T b).map_source hy)
-  rw [h3]
-  exact ⟨(protoCross T b).map_target h5, (protoCross T b).right_inv h5⟩
-
-theorem protoGeo_overlap {i j : Fin B.numComponents} (hij : i ≠ j) {x p : B.component j}
-    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1)
-    (hy : protoExt T j x (p, z) ∈ protoOpen T i s) :
-    ∃ (b : B.crossings) (hj : b.1 ∈ B.component j),
-      (p : C.analyticSpace) ∈ (protoCross T b).source ∧
-      ‖protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b p)‖ < s := by
-  obtain ⟨b, hi, hj, hb⟩ := protoOpen_overlap hij hy (protoOpen_of hp hz hz)
-  obtain ⟨h1, h2⟩ := protoGeo_foot b hj hp hz hb
-  refine ⟨b, hj, h1, ?_⟩
-  have h3 := (protoCross_tube_iff b ⟨i, hi⟩ hb hs hs1).mp hy
-  have h4 : protoAxis T b ⟨i, hi⟩ ≠ protoAxis T b ⟨j, hj⟩ := fun h =>
-    hij (congrArg Subtype.val ((protoAxis T b).injective h))
-  rw [protoNrm_eq_tan h4] at h3
-  rwa [h2, protoTan_onAxis]
-
-theorem protoGeo_center {b : B.crossings} {j : Fin B.numComponents} (hj : b.1 ∈ B.component j)
-    {y : C.analyticSpace} (hy : y ∈ B.component j) (hyb : y ∈ (protoCross T b).source)
-    (h : protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b y) = 0) : y = b.1 := by
-  have h1 := (protoCross_component b ⟨j, hj⟩ hyb).mp hy
-  obtain ⟨h2, h3⟩ := protoCross_center (T := T) b
-  refine (protoCross T b).injOn hyb h2 ?_
-  rw [h3]
-  revert h h1
-  cases protoAxis T b ⟨j, hj⟩ <;> simp only [protoTan, protoNrm] <;> intro h h1 <;>
-    exact Prod.ext (by simp_all) (by simp_all)
-
-/-- The closed punctured normal disk over a point which is not a crossing lies in the
-open surface. -/
-theorem protoGeo_fiber {j : Fin B.numComponents} {x p : B.component j}
-    (hp : p ∈ protoBase T j x) (hpc : (p : C.analyticSpace) ∉ B.crossings) {z : ℂ}
-    (hz0 : z ≠ 0) (hz : ‖z‖ ≤ 1) : protoExt T j x (p, z) ∈ range C.inclusion := by
-  rw [protoIncl_range_iff]
-  intro i hi
-  by_cases hij : i = j
-  · subst hij
-    exact hz0 (protoExt_mem_component hp hz hi)
-  have hcont : ContinuousAt (fun r : ℝ => protoExt T j x (p, (r : ℂ) * z)) 1 := by
-    have h1 : ContinuousAt (protoExt T j x) (p, ((1 : ℝ) : ℂ) * z) := by
-      apply (protoExt T j x).continuousAt
-      apply protoExt_source hp
-      simpa using hz
-    exact ContinuousAt.comp (f := fun r : ℝ => (p, (r : ℂ) * z)) h1 (by fun_prop)
-  have key : ∀ s : ℝ, 0 < s → s ≤ 1 → ∃ (b : B.crossings) (hj : b.1 ∈ B.component j),
-      (p : C.analyticSpace) ∈ (protoCross T b).source ∧
-      ‖protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b p)‖ < s := by
-    intro s hs hs1
-    have h1 : ∀ᶠ r : ℝ in 𝓝 1, protoExt T j x (p, (r : ℂ) * z) ∈ protoOpen T i s := by
-      apply hcont.eventually_mem
-      apply (protoOpen_isOpen T i s).mem_nhds
-      simpa using protoOpen_component T i hs hi
-    have h2 : ∀ᶠ r : ℝ in 𝓝[<] 1, r ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsLT zero_lt_one
-    obtain ⟨r, h3, h4⟩ := ((h1.filter_mono nhdsWithin_le_nhds).and h2).exists
-    refine protoGeo_overlap hij hp ?_ hs hs1 h3
-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg h4.1.le]
-    calc r * ‖z‖ ≤ r * 1 := by gcongr; exact h4.1.le
-      _ < 1 := by linarith [h4.2]
-  obtain ⟨b, hj, h1, -⟩ := key 1 one_pos le_rfl
-  have h2 : 0 < ‖protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b p)‖ := by
-    rw [norm_pos_iff]
-    intro h
-    apply hpc
-    rw [protoGeo_center hj p.2 h1 h]
-    exact b.2
-  obtain ⟨b', hj', h3, h4⟩ := key _ (lt_min h2 one_pos) (min_le_right _ _)
-  obtain rfl := protoCross_disjoint h1 h3
-  exact absurd (h4.trans_le (min_le_left _ _)) (lt_irrefl _)
-
-/-- A small normal disk over a crossing lies in the crossing chart. -/
-theorem protoGeo_crossing_disk (b : B.crossings) {j : Fin B.numComponents}
-    (hj : b.1 ∈ B.component j) {x : B.component j} (hb : ⟨b.1, hj⟩ ∈ protoBase T j x) {z : ℂ}
-    (hz : ‖z‖ < 1) (hz₁ : ‖z‖ < protoRad₁ T b) (hz₂ : ‖z‖ < protoRad₂ T b) :
-    protoExt T j x (⟨b.1, hj⟩, z) ∈ (protoCross T b).source := by
-  set a := protoAxis T b ⟨j, hj⟩ with ha
-  set c := protoCross T b with hc
-  set q : unitInterval → C.analyticSpace := fun r =>
-    protoExt T j x (⟨b.1, hj⟩, ((r : ℝ) : ℂ) * z) with hq
-  have hnorm : ∀ r : unitInterval, ‖((r : ℝ) : ℂ) * z‖ ≤ ‖z‖ := by
-    intro r
-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg r.2.1]
-    exact mul_le_of_le_one_left (norm_nonneg _) r.2.2
-  have hqc : Continuous q := by
-    refine (protoExt T j x).continuousOn.comp_continuous (by fun_prop) fun r => ?_
-    exact protoExt_source hb ((hnorm r).trans hz.le)
-  set K : Set C.analyticSpace := c.symm '' (protoOnAxis (!a) '' Metric.closedBall 0 ‖z‖) with hK
-  have hKt : protoOnAxis (!a) '' Metric.closedBall 0 ‖z‖ ⊆ c.target := by
-    rintro - ⟨ζ, hζ, rfl⟩
-    have hζ' : ‖ζ‖ ≤ ‖z‖ := by simpa using hζ
-    rw [hc, protoCross_target]
-    have h1 := protoRad₁_pos T b
-    have h2 := protoRad₂_pos T b
-    cases a <;> simp only [protoOnAxis, Bool.not_true, Bool.not_false, ite_true] <;>
-      constructor <;> simp <;> first | exact h1 | exact h2 | linarith
-  have hKc : IsClosed K := by
-    refine IsCompact.isClosed (IsCompact.image_of_continuousOn ?_ (c.symm.continuousOn.mono hKt))
-    exact (isCompact_closedBall _ _).image (protoOnAxis_continuous _)
-  have hW : q ⁻¹' c.source = q ⁻¹' K := by
-    ext r
-    simp only [mem_preimage]
-    constructor
-    · intro hr
-      have hr1 : ‖((r : ℝ) : ℂ) * z‖ < 1 := (hnorm r).trans_lt hz
-      obtain ⟨h1, h2⟩ := protoGeo_foot b hj hb hr1 hr
-      rw [(protoCross_center b).2] at h2
-      have h3 : protoTan a (c (q r)) = 0 := by
-        have := congrArg (protoTan a) h2
-        rw [protoTan_onAxis] at this
-        rw [← this]
-        cases a <;> simp [protoTan]
-      have h4 : ‖protoNrm a (c (q r))‖ ≤ ‖z‖ := by
-        by_contra h5
-        push Not at h5
-        have h6 := (protoCross_tube_iff b ⟨j, hj⟩ hr (norm_pos_iff.mpr (norm_pos_iff.mp
-          ((norm_nonneg z).trans_lt h5))) ((protoCross_tube_iff b ⟨j, hj⟩ hr one_pos le_rfl).mp
-          (protoOpen_of hb hr1 hr1)).le).mp (protoOpen_of hb hr1 ((hnorm r).trans_lt h5))
-        exact lt_irrefl _ h6
-      refine ⟨c (q r), ⟨protoNrm a (c (q r)), by simpa using h4, ?_⟩, c.left_inv hr⟩
-      revert h3
-      cases a <;> simp only [protoOnAxis, protoNrm, protoTan, Bool.not_true, Bool.not_false,
-        ite_true] <;> intro h3 <;> exact Prod.ext (by simp_all) (by simp_all)
-    · rintro ⟨w, hw, hw'⟩
-      rw [← hw']
-      exact c.map_target (hKt hw)
-  have hclopen : IsClopen (q ⁻¹' c.source) :=
-    ⟨by rw [hW]; exact hKc.preimage hqc, c.open_source.preimage hqc⟩
-  have hne : (q ⁻¹' c.source).Nonempty := by
-    refine ⟨0, ?_⟩
-    simp only [mem_preimage, hq]
-    have : protoExt T j x (⟨b.1, hj⟩, (((0 : unitInterval) : ℝ) : ℂ) * z) = b.1 := by
-      simpa using protoExt_zero hb
-    rw [this]
-    exact (protoCross_center b).1
-  have h1 : (1 : unitInterval) ∈ q ⁻¹' c.source := by
-    rw [(isClopen_iff.mp hclopen).resolve_left hne.ne_empty]
-    exact mem_univ _
-  simpa [hq] using h1
-
-theorem protoGeo_away {m : M} (hm : m ∈ prototypeAwayFromCrossings T) {r : ℝ}
-    (hr : ∀ b, r ≤ protoRad₁ T b ∧ r ≤ protoRad₂ T b) (hmr : m ∈ T.openTubeUnion r) :
-    ∃ (j : Fin B.numComponents) (p : B.component j) (z : ℂ),
-      (p : C.analyticSpace) ∉ B.crossings ∧ z ≠ 0 ∧ ‖z‖ < 1 ∧
-      protoExt T j p (p, z) = C.inclusion m := by
-  obtain ⟨j, hj⟩ := protoTubeUnion_iff.mp hmr
-  obtain ⟨p, z, h1, h2, h3⟩ := protoOpen_iff.mp hj
-  refine ⟨j, p, z, fun hc => ?_, ?_, h1, h3⟩
-  · obtain ⟨p, hp⟩ := p
-    have h4 := hr ⟨p, hc⟩
-    apply hm ⟨p, hc⟩
-    have := protoGeo_crossing_disk (T := T) ⟨p, hc⟩ hp (protoBase_self T j _) h1 (h2.trans_le h4.1)
-      (h2.trans_le h4.2)
-    rw [← h3]
-    exact this
-  · rintro rfl
-    rw [protoExt_zero (protoBase_self T j p)] at h3
-    have hrange : ∀ i, C.inclusion m ∉ B.component i := protoIncl_range_iff.mp ⟨m, rfl⟩
-    exact hrange j (h3 ▸ p.2)
-
-theorem protoGeo_wing (b : B.crossings) (j : {j : Fin B.numComponents // b.1 ∈ B.component j})
-    {m : M} (hm : C.inclusion m ∈ (protoCross T b).source)
-    (hn : ‖protoNrm (protoAxis T b j) (protoCross T b (C.inclusion m))‖ < 1) :
-    ∃ (x p : B.component j.1) (z : ℂ), p ∈ protoBase T j.1 x ∧
-      (p : C.analyticSpace) ∉ B.crossings ∧ z ≠ 0 ∧ ‖z‖ < 1 ∧
-      protoExt T j.1 x (p, z) = C.inclusion m := by
-  obtain ⟨x, hx⟩ := protoCross_decomp (T := T) b j
-  obtain ⟨p, h1, h2, h3⟩ := hx _ hm hn
-  have hrange : ∀ i, C.inclusion m ∉ B.component i := protoIncl_range_iff.mp ⟨m, rfl⟩
-  refine ⟨x, p, _, h1, fun hc => ?_, fun h0 => ?_, hn, h2⟩
-  · have h4 := protoOnAxis_mem (a := protoAxis T b j) ((protoCross T b).map_source hm)
-    have h5 : (p : C.analyticSpace) ∈ (protoCross T b).source := by
-      rw [h3]; exact (protoCross T b).map_target h4
-    have h6 : b = ⟨p, hc⟩ := protoCross_disjoint h5 (protoCross_center (T := T) ⟨p, hc⟩).1
-    have h7 : protoCross T b p = 0 := by
-      have h6' : (p : C.analyticSpace) = b.1 := (congrArg Subtype.val h6).symm
-      rw [h6']
-      exact (protoCross_center (T := T) b).2
-    have h8 : protoTan (protoAxis T b j) (protoCross T b (C.inclusion m)) = 0 := by
-      rw [h3, (protoCross T b).right_inv h4] at h7
-      have := congrArg (protoTan (protoAxis T b j)) h7
-      rw [protoTan_onAxis] at this
-      rw [this]
-      cases protoAxis T b j <;> simp [protoTan]
-    set i := (protoAxis T b).symm (!protoAxis T b j) with hi
-    apply hrange i.1
-    rw [protoCross_component b i hm, protoNrm_eq_tan (a' := protoAxis T b j), h8]
-    rw [hi, Equiv.apply_symm_apply]
-    simp
-  · exact hrange j.1 ((protoCross_component b j hm).mpr h0)
-
-/-! smoothness of the inverse of the inclusion, and Lipschitz control of lifted disks -/
-theorem protoReal_manifold (E M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
-    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
-    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] :
-    IsManifold (modelWithCornersSelf ℝ E) (⊤ : ℕ∞) M :=
-  IsManifold.restrictScalars_of_ne_zero (E := E) (M := M) (m := ⊤) _ (by simp) inferInstance
-
-variable (T) in
-theorem protoIncl_inv_smooth : ∃ g : C.analyticSpace → M, (∀ m, g (C.inclusion m) = m) ∧
-    letI := T.ambientCharts
-    ∀ y ∈ range C.inclusion,
-      ContMDiffAt (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞) g y := by
-  let := T.ambientCharts
-  have := T.ambientComplex
-  have := T.ambientReal
-  let V : TopologicalSpace.Opens C.analyticSpace := ⟨range C.inclusion, protoIncl_range⟩
-  let g := Function.invFun C.inclusion
-  have hg : ∀ m, g (C.inclusion m) = m :=
-    Function.leftInverse_invFun protoIncl_embedding.injective
-  refine ⟨g, hg, ?_⟩
-  have h1 : MDifferentiable (modelWithCornersSelf ℂ (ℂ × ℂ)) (modelWithCornersSelf ℂ (ℂ × ℂ))
-      (Subtype.val : V → C.analyticSpace) :=
-    (contMDiff_subtype_val (n := 1)).mdifferentiable one_ne_zero
-  have h2 := (T.analytic_compatibility (Subtype.val : V → C.analyticSpace)).mp h1
-  have h3 : MDifferentiable (modelWithCornersSelf ℂ (ℂ × ℂ)) (modelWithCornersSelf ℂ E)
-      (fun y : V => g y) := by
-    rw [C.interior_test_holomorphic]
-    have : (fun y : V => (C.kappa (qpCompactificationInteriorPoint C.denseCompactification
-        (S.iota (g y)))).val) = C.ambientMap ∘ (Subtype.val : V → C.analyticSpace) := by
-      funext y
-      obtain ⟨m, hm⟩ := y.2
-      have : C.inclusion (g y) = y := by rw [← hm, hg]
-      exact congrArg Subtype.val this
-    rw [this]
-    exact h2
-  have h4 : ContMDiff (modelWithCornersSelf ℂ (ℂ × ℂ)) (modelWithCornersSelf ℂ E) (⊤ : ℕ∞)
-      (fun y : V => g y) := h3.contMDiff
-  have h5 : ContMDiff (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞)
-      (fun y : V => g y) := h4.restrictScalars (𝕜 := ℝ)
-  intro y hy
-  exact contMDiffAt_subtype_iff.mp (h5 ⟨y, hy⟩)
-
-theorem protoExt_lipschitz {j : Fin B.numComponents} {x p : B.component j}
-    (hp : p ∈ protoBase T j x) {w₀ : ℂ} (hw₀ : 0 ≤ w₀.re) {m₀ : M}
-    (hm₀ : C.inclusion m₀ = protoExt T j x (p, ksLogPolarPoint w₀.re w₀.im)) :
-    ∃ U ∈ 𝓝 w₀, ∃ K : NNReal, ∀ w ∈ U, ∀ w' ∈ U, ∀ m m' : M,
-      C.inclusion m = protoExt T j x (p, ksLogPolarPoint w.re w.im) →
-      C.inclusion m' = protoExt T j x (p, ksLogPolarPoint w'.re w'.im) →
-      dist (chartAt E m₀ m) (chartAt E m₀ m') ≤ K * dist w w' := by
-  let := T.ambientCharts
-  let := T.componentCharts j
-  have := protoReal_manifold E M
-  obtain ⟨g, hg, hgs⟩ := protoIncl_inv_smooth T
-  have h1 : ContMDiffAt (modelWithCornersSelf ℝ ℂ)
-      ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ)) (⊤ : ℕ∞)
-      (fun w : ℂ => ((p, ksLogPolarPoint w.re w.im) : B.component j × ℂ)) w₀ :=
-    contMDiffAt_const.prodMk protoAux_logPolar_contDiff.contMDiff.contMDiffAt
-  have hsrc : ((p, ksLogPolarPoint w₀.re w₀.im) : B.component j × ℂ) ∈
-      ((T.tube j).extendedChart x).source := by
-    apply protoExt_source hp
-    rw [protoAux_logPolar_norm]
-    exact Real.exp_le_one_iff.mpr (by linarith)
-  have h2 : ContMDiffAt ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ))
-      (modelWithCornersSelf ℝ (ℂ × ℂ)) (⊤ : ℕ∞) ((T.tube j).extendedChart x)
-      (p, ksLogPolarPoint w₀.re w₀.im) :=
-    ((T.tube j).extended_smooth x).contMDiffAt
-      (((T.tube j).extendedChart x).open_source.mem_nhds hsrc)
-  have hm₀' : C.inclusion m₀ = (T.tube j).extendedChart x (p, ksLogPolarPoint w₀.re w₀.im) := hm₀
-  have h3 : ContMDiffAt (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞) g
-      ((T.tube j).extendedChart x (p, ksLogPolarPoint w₀.re w₀.im)) :=
-    hgs _ ⟨m₀, hm₀'⟩
-  have h4 : ContMDiffAt (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞)
-      (chartAt E m₀) (g ((T.tube j).extendedChart x (p, ksLogPolarPoint w₀.re w₀.im))) := by
-    rw [← hm₀', hg]
-    exact contMDiffOn_chart.contMDiffAt ((chartAt E m₀).open_source.mem_nhds
-      (mem_chart_source E m₀))
-  have h5 : ContMDiffAt (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞)
-      (fun w : ℂ => chartAt E m₀ (g ((T.tube j).extendedChart x
-        (p, ksLogPolarPoint w.re w.im)))) w₀ :=
-    h4.comp w₀ (h3.comp w₀ (h2.comp w₀ h1))
-  have h6 := (contMDiffAt_iff_contDiffAt.mp h5).of_le (m := 1) (by exact_mod_cast le_top)
-  obtain ⟨K, U, hU, hK⟩ := h6.exists_lipschitzOnWith
-  refine ⟨U, hU, K, fun w hw w' hw' m m' hm hm' => ?_⟩
-  have h7 := hK.dist_le_mul w hw w' hw'
-  have e1 : g ((T.tube j).extendedChart x (p, ksLogPolarPoint w.re w.im)) = m := by
-    rw [← hg m, hm]; rfl
-  have e2 : g ((T.tube j).extendedChart x (p, ksLogPolarPoint w'.re w'.im)) = m' := by
-    rw [← hg m', hm']; rfl
-  simp only [e1, e2] at h7
-  exact h7
-
-/-! normal charts through points which are not crossings -/
-theorem protoCrossings_closed : IsClosed B.crossings := by
-  have h : B.crossings = ⋃ i : Fin B.numComponents, ⋃ j : Fin B.numComponents, ⋃ _ : i ≠ j,
-      (B.component i ∩ B.component j) := by
-    ext x
-    simp only [QPCompactification.SNCBoundary.crossings, mem_ofPred_eq, mem_iUnion, mem_inter_iff,
-      exists_prop]
-  rw [h]
-  exact isClosed_iUnion_of_finite fun i => isClosed_iUnion_of_finite fun j =>
-    isClosed_iUnion_of_finite fun _ => (B.component_closed i).inter (B.component_closed j)
-
-theorem protoAux_shift_eq (w : ℂ) :
-    ksLogPolarPoint (w + ⟨0, 2 * Real.pi⟩).re (w + ⟨0, 2 * Real.pi⟩).im =
-      ksLogPolarPoint w.re w.im := by
-  have h1 : (w + ⟨0, 2 * Real.pi⟩).re = w.re := by simp
-  have h2 : (w + ⟨0, 2 * Real.pi⟩).im = w.im + 2 * Real.pi := by simp
-  rw [h1, h2, protoAux_logPolar_add_one]
-
-variable (T) in
-/-- Lifting the closed punctured normal disks over a small base patch to the covering. -/
-theorem protoNormal_data (hπ : IsQuotientCoveringMap π G) {j : Fin B.numComponents}
-    (p₀ : B.component j) (hp₀ : (p₀ : C.analyticSpace) ∉ B.crossings) :
-    ∃ (base : TopologicalSpace.Opens (B.component j)) (lift : base → ℂ → X) (m : G),
-      p₀ ∈ base ∧ (∀ p ∈ base, p ∈ protoBase T j p₀) ∧
-      Continuous (fun q : base × ℂ => lift q.1 q.2) ∧
-      (∀ (p : base) (w : ℂ), 0 ≤ w.re →
-        C.inclusion (π (lift p w)) = protoExt T j p₀ (p.1, ksLogPolarPoint w.re w.im)) ∧
-      ∀ (p : base) (w : ℂ), lift p (w + ⟨0, 2 * Real.pi⟩) = m • lift p w := by
-  let := T.componentCharts j
-  obtain ⟨e, he1, he2, he3⟩ := protoAux_diskChart p₀
-    ((protoBase T j p₀ : Set (B.component j)) ∩ {p | (p : C.analyticSpace) ∉ B.crossings})
-    ((protoBase T j p₀).isOpen.inter
-      (protoCrossings_closed.isOpen_compl.preimage continuous_subtype_val))
-    ⟨protoBase_self T j p₀, hp₀⟩
-  have hsymm : ∀ z, e.symm z ∈ e.source := fun z => e.map_target (by rw [he3]; exact mem_univ z)
-  have hnorm : ∀ w : ℂ, ‖ksLogPolarPoint (max 0 w.re) w.im‖ ≤ 1 := by
-    intro w
-    rw [protoAux_logPolar_norm, Real.exp_le_one_iff]
-    linarith [le_max_left 0 w.re]
-  set F₀ : ℂ × ℂ → C.analyticSpace := fun q =>
-    protoExt T j p₀ (e.symm q.1, ksLogPolarPoint (max 0 q.2.re) q.2.im) with hF₀
-  have hF₀r : ∀ q, ∃ m, C.inclusion m = F₀ q := fun q =>
-    protoGeo_fiber (he2 (hsymm q.1)).1 (he2 (hsymm q.1)).2 (protoAux_logPolar_ne _ _) (hnorm q.2)
-  choose f hf using hF₀r
-  have hF₀c : Continuous F₀ := by
-    refine (protoExt T j p₀).continuousOn.comp_continuous ?_ fun q =>
-      protoExt_source (he2 (hsymm q.1)).1 (hnorm q.2)
-    have h1 : Continuous e.symm := by
-      have := e.continuousOn_symm
-      rw [he3] at this
-      exact continuousOn_univ.mp this
-    have h2 : Continuous (fun w : ℂ => ksLogPolarPoint (max 0 w.re) w.im) := by
-      unfold ksLogPolarPoint
-      fun_prop
-    exact (h1.comp continuous_fst).prodMk (h2.comp continuous_snd)
-  have hfc : Continuous f := by
-    rw [(protoIncl_embedding (C := C)).continuous_iff]
-    have : C.inclusion ∘ f = F₀ := funext hf
-    rw [this]
-    exact hF₀c
-  obtain ⟨F, hFc, hF⟩ := protoAux_lift_exists hπ f hfc
-  obtain ⟨m, hm⟩ := protoAux_lift_deck hπ hFc
-    (F' := fun q : ℂ × ℂ => F (q.1, q.2 + ⟨0, 2 * Real.pi⟩)) (by fun_prop) (by
-      intro q
-      rw [hF, hF]
-      apply (protoIncl_embedding (C := C)).injective
-      rw [hf, hf]
-      simp only [hF₀]
-      have h1 : (q.2 + ⟨0, 2 * Real.pi⟩).re = q.2.re := by simp
-      have h2 : (q.2 + ⟨0, 2 * Real.pi⟩).im = q.2.im + 2 * Real.pi := by simp
-      rw [h1, h2, protoAux_logPolar_add_one])
-  refine ⟨⟨e.source, e.open_source⟩, fun p w => F (e p.1, w), m, he1,
-    fun p hp => (he2 hp).1, ?_, ?_, ?_⟩
-  · refine hFc.comp (Continuous.prodMk ?_ continuous_snd)
-    exact (e.continuousOn.comp_continuous continuous_subtype_val fun p => p.2).comp continuous_fst
-  · intro p w hw
-    rw [hF, hf]
-    simp only [hF₀]
-    rw [max_eq_right hw, e.left_inv p.2]
-  · intro p w
-    exact hm (e p.1, w)
-
-variable {k}
-
-/-- The fixed section is locally Lipschitz along each lifted closed normal disk. -/
-theorem protoNormal_lipschitz (hk : PrototypeLocallyLipschitz E π (k : X → Z))
-    {j : Fin B.numComponents} {x p : B.component j} (hp : p ∈ protoBase T j x) {l : ℂ → X}
-    (hl : ContinuousOn l {w : ℂ | 0 ≤ w.re})
-    (hproj : ∀ w : ℂ, 0 ≤ w.re →
-      C.inclusion (π (l w)) = protoExt T j x (p, ksLogPolarPoint w.re w.im))
-    {w₀ : ℂ} (hw₀ : 0 ≤ w₀.re) :
-    ∃ U ∈ 𝓝 w₀, ∃ K : NNReal, LipschitzOnWith K (fun w => k (l w)) ({w : ℂ | 0 ≤ w.re} ∩ U) := by
-  obtain ⟨U₁, hU₁, L, -, hL⟩ := hk (l w₀)
-  obtain ⟨U₂, hU₂, K, hK⟩ := protoExt_lipschitz hp hw₀ (hproj w₀ hw₀)
-  obtain ⟨U₃, hU₃, h3⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp ((hl w₀ hw₀) hU₁)
-  refine ⟨U₂ ∩ U₃, Filter.inter_mem hU₂ hU₃, L * K, ?_⟩
-  rw [lipschitzOnWith_iff_dist_le_mul]
-  rintro w ⟨hw, hw2, hw3⟩ w' ⟨hw', hw2', hw3'⟩
-  have h1 := hL (l w) (h3 ⟨hw3, hw⟩) (l w') (h3 ⟨hw3', hw'⟩)
-  have h2 := hK w hw2 w' hw2' _ _ (hproj w hw) (hproj w' hw')
-  calc dist (k (l w)) (k (l w')) ≤ L * _ := h1
-    _ ≤ L * (K * dist w w') := by gcongr
-    _ = ((L * K : NNReal) : ℝ) * dist w w' := by push_cast; ring
-
-variable (k) in
-/-- A normal chart exists around every point of a component which is not a crossing, and it
-parametrizes the lifts of the punctured normal disks over its base. -/
-theorem protoNormal_chart (hπ : IsQuotientCoveringMap π G)
-    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
-    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {j : Fin B.numComponents}
-    {x p₀ : B.component j} (hp : p₀ ∈ protoBase T j x)
-    (hp₀ : (p₀ : C.analyticSpace) ∉ B.crossings) {z : ℂ} (hz0 : z ≠ 0) (hz : ‖z‖ < 1) {y : X}
-    (hy : protoExt T j x (p₀, z) = C.inclusion (π y)) :
-    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (w : diskHalfCylinder 1) (g : G),
-      P.component = j ∧ y = g • P.liftPoint p w.1 := by
-  obtain ⟨base, lift, m, h1, h2, h3, h4, h5⟩ := protoNormal_data T hπ p₀ hp₀
-  have hz1 : diskLogRadius 1 = 0 := protoAux_logRadius_one
-  let P : PrototypeNormalChart (π := π) T k :=
-    { component := j
-      center := p₀
-      base := base
-      liftPoint := lift
-      continuous_lift := h3.continuousOn
-      projection_eq := fun p w hw => ⟨h2 p.1 p.2, h4 p w (hz1 ▸ hw)⟩
-      meridian := m
-      shift := fun p w _ => h5 p w
-      traceSection := fun p => ⟨fun w => k (lift p w.1), fun w => by
-        have := k.map_smul' m (lift p w.1)
-        rw [← h5 p w.1] at this
-        exact this⟩
-      traceExtension := fun p => by
-        refine ⟨fun w hw => ?_, fun w _ => ?_, fun w hw => ?_⟩
-        · rw [diskProto_ambient_eq _ hw]
-        · have := k.map_smul' m (lift p w)
-          rw [← h5 p w] at this
-          exact this
-        · have hS : {q : ℂ | diskLogRadius 1 ≤ q.re} = {q : ℂ | 0 ≤ q.re} := by rw [hz1]
-          rw [hS] at hw ⊢
-          exact protoNormal_lipschitz hk (h2 p.1 p.2) (l := lift p)
-            (h3.comp (by fun_prop : Continuous fun w : ℂ => (p, w))).continuousOn (h4 p) hw
-      semisimple := by
-        refine hsemisimple j p₀ p₀ (protoBase_self T j p₀) 1 one_pos le_rfl 0
-          (fun r => lift ⟨p₀, h1⟩ ⟨0, 2 * Real.pi * r⟩) m ?_ ?_ ?_
-        · refine Continuous.continuousOn (h3.comp (Continuous.prodMk continuous_const ?_))
-          have : (fun r : ℝ => (⟨0, 2 * Real.pi * r⟩ : ℂ)) =
-              fun r : ℝ => ((2 * Real.pi * r : ℝ) : ℂ) * Complex.I := by
-            funext r
-            apply Complex.ext <;> simp
-          rw [this]
-          fun_prop
-        · intro r _
-          rw [hz1]
-          have := h4 ⟨p₀, h1⟩ ⟨0, 2 * Real.pi * r⟩ le_rfl
-          simp only at this
-          rw [zero_add]
-          exact this
-        · have := h5 ⟨p₀, h1⟩ 0
-          have e1 : (0 : ℂ) + ⟨0, 2 * Real.pi⟩ = ⟨0, 2 * Real.pi * 1⟩ := by
-            apply Complex.ext <;> simp
-          have e2 : (0 : ℂ) = ⟨0, 2 * Real.pi * 0⟩ := by
-            apply Complex.ext <;> simp
-          rw [e1] at this
-          rw [this, ← e2] }
-  obtain ⟨u, hu, hu'⟩ := protoExt_change hp (protoBase_self T j p₀)
-  have hu0 : u * z ≠ 0 := mul_ne_zero (norm_pos_iff.mp (by rw [hu]; exact one_pos)) hz0
-  obtain ⟨w, hw1, hw2⟩ := protoAux_logPolar_surj hu0
-  have hw0 : 0 < w.re := by
-    rw [norm_mul, hu, one_mul] at hw2
-    rw [← hw2, Real.exp_lt_one_iff] at hz
-    linarith
-  have hw3 : C.inclusion (π (lift ⟨p₀, h1⟩ w)) = C.inclusion (π y) := by
-    rw [h4 _ _ hw0.le, hw1, ← hu' z hz.le, hy]
-  obtain ⟨g, hg⟩ := hπ.apply_eq_iff_mem_orbit.mp (protoIncl_embedding.injective hw3).symm
-  exact ⟨P, ⟨p₀, h1⟩, ⟨w, by simpa [diskHalfCylinder, hz1] using hw0⟩, g, rfl, hg.symm⟩
-
-/-! crossing models -/
-theorem protoAux_zpow {G X : Type*} [Group G] [MulAction G X] (m : G) (φ : ℤ → X)
-    (h : ∀ n, φ (n + 1) = m • φ n) (n : ℤ) : φ n = m ^ n • φ 0 := by
-  induction n using Int.induction_on with
-  | zero => simp
-  | succ i ih => rw [h, ih, smul_smul, ← zpow_one_add, add_comm]
-  | pred i ih =>
-    have h1 := h (-(i : ℤ) - 1)
-    rw [sub_add_cancel, ih] at h1
-    rw [eq_inv_smul_iff.mpr h1.symm, smul_smul]
-    congr 1
-    group
-
-/-- The point with the given coordinates normal to and along the axis `a`. -/
-def protoPt (a : Bool) (ν τ : ℂ) : ℂ × ℂ := if a then (τ, ν) else (ν, τ)
-
-theorem protoNrm_pt (a : Bool) (ν τ : ℂ) : protoNrm a (protoPt a ν τ) = ν := by
-  cases a <;> simp [protoNrm, protoPt]
-
-theorem protoTan_pt (a : Bool) (ν τ : ℂ) : protoTan a (protoPt a ν τ) = τ := by
-  cases a <;> simp [protoTan, protoPt]
-
-theorem protoCross_range (b : B.crossings) {z : ℂ × ℂ} (hz : z ∈ (protoCross T b).target)
-    (h1 : z.1 ≠ 0) (h2 : z.2 ≠ 0) : (protoCross T b).symm z ∈ range C.inclusion := by
-  rw [protoIncl_range_iff (B := B)]
-  intro i hi
-  have hs := (protoCross T b).map_target hz
-  by_cases hb : b.1 ∈ B.component i
-  · have h3 := (protoCross_component b ⟨i, hb⟩ hs).mp hi
-    rw [(protoCross T b).right_inv hz] at h3
-    revert h3
-    cases protoAxis T b ⟨i, hb⟩ <;> simp [protoNrm, h1, h2]
-  · exact protoCross_absent hb hs hi
-
-/-- The holonomy of a small loop around either axis of a crossing is semisimple. -/
-theorem protoCrossing_semisimple (hsemisimple : PrototypePeripheralSemisimple T π ρ)
-    (b : B.crossings) (a : Bool) {s θ : ℝ} (hs : 0 < s) {τ : ℂ} {l : ℝ → X} {g : G}
-    (hl : ContinuousOn l (Icc 0 1))
-    (htar : ∀ r : ℝ, protoPt a (ksLogPolarPoint s (θ + 2 * Real.pi * r)) τ ∈
-      (protoCross T b).target)
-    (hproj : ∀ r ∈ Icc (0 : ℝ) 1, C.inclusion (π (l r)) = (protoCross T b).symm
-      (protoPt a (ksLogPolarPoint s (θ + 2 * Real.pi * r)) τ))
-    (hend : l 1 = g • l 0) : Metric.IsSemisimple (ρ g) := by
-  obtain ⟨x, hx⟩ := protoCross_decomp (T := T) b ((protoAxis T b).symm a)
-  rw [Equiv.apply_symm_apply] at hx
-  have key : ∀ r : ℝ, ∃ p ∈ protoBase T ((protoAxis T b).symm a).1 x,
-      protoExt T ((protoAxis T b).symm a).1 x (p, ksLogPolarPoint s (θ + 2 * Real.pi * r)) =
-        (protoCross T b).symm (protoPt a (ksLogPolarPoint s (θ + 2 * Real.pi * r)) τ) ∧
-      (p : C.analyticSpace) = (protoCross T b).symm (protoOnAxis a τ) := by
-    intro r
-    have h1 := hx _ ((protoCross T b).map_target (htar r))
-    rw [(protoCross T b).right_inv (htar r), protoNrm_pt, protoTan_pt] at h1
-    apply h1
-    rw [protoAux_logPolar_norm, Real.exp_lt_one_iff]
-    linarith
-  obtain ⟨p, hp, -, hp2⟩ := key 0
-  have hrad : diskLogRadius (Real.exp (-s)) = s := by simp [diskLogRadius]
-  refine hsemisimple ((protoAxis T b).symm a).1 x p hp (Real.exp (-s)) (Real.exp_pos _)
-    (Real.exp_le_one_iff.mpr (by linarith)) θ l g hl (fun r hr => ?_) hend
-  obtain ⟨p', hp', h1, h2⟩ := key r
-  have h3 : p' = p := Subtype.ext (h2.trans hp2.symm)
-  rw [h3] at h1
-  rw [hproj r hr, hrad]
-  exact h1.symm
-
-variable (T) in
-/-- The domain of logarithmic coordinates over the crossing bidisk. -/
-def protoDom (b : B.crossings) : Set (ℂ × ℂ) :=
-  {w | diskLogRadius (protoRad₁ T b) < w.1.re ∧ diskLogRadius (protoRad₂ T b) < w.2.re}
-
-theorem protoDom_target {b : B.crossings} {w : ℂ × ℂ} (hw : w ∈ protoDom T b) :
-    (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im) ∈ (protoCross T b).target := by
-  rw [protoCross_target]
-  constructor
-  · simpa [protoAux_logPolar_norm] using (protoAux_logRadius_lt (protoRad₁_pos T b)).mp hw.1
-  · simpa [protoAux_logPolar_norm] using (protoAux_logRadius_lt (protoRad₂_pos T b)).mp hw.2
-
-/-- Reparametrization of the real line onto the half line above `s`, on real parts. -/
-def protoAux_E (s : ℝ) (z : ℂ) : ℂ := ⟨s + Real.exp z.re, z.im⟩
-
-/-- The inverse reparametrization. -/
-def protoAux_L (s : ℝ) (w : ℂ) : ℂ := ⟨Real.log (w.re - s), w.im⟩
-
-theorem protoAux_E_re (s : ℝ) (z : ℂ) : s < (protoAux_E s z).re := by
-  simp only [protoAux_E]
-  linarith [Real.exp_pos z.re]
-
-theorem protoAux_E_continuous (s : ℝ) : Continuous (protoAux_E s) := by
-  have : protoAux_E s = fun z : ℂ => ((s + Real.exp z.re : ℝ) : ℂ) + (z.im : ℂ) * Complex.I := by
-    funext z
-    apply Complex.ext <;> simp [protoAux_E, Complex.exp_ofReal_re]
-  rw [this]
-  fun_prop
-
-theorem protoAux_L_continuousOn (s : ℝ) : ContinuousOn (protoAux_L s) {w | s < w.re} := by
-  have : protoAux_L s =
-      fun w : ℂ => ((Real.log (w.re - s) : ℝ) : ℂ) + (w.im : ℂ) * Complex.I := by
-    funext z
-    apply Complex.ext <;> simp [protoAux_L]
-  rw [this]
-  have h1 : ContinuousOn (fun w : ℂ => Real.log (w.re - s)) {w | s < w.re} :=
-    ContinuousOn.log (by fun_prop) fun w hw => (sub_pos.mpr hw).ne'
-  exact (Complex.continuous_ofReal.comp_continuousOn h1).add (by fun_prop)
-
-theorem protoAux_E_L {s : ℝ} {w : ℂ} (hw : s < w.re) : protoAux_E s (protoAux_L s w) = w := by
-  apply Complex.ext
-  · simp only [protoAux_E, protoAux_L]
-    rw [Real.exp_log (by linarith)]
-    ring
-  · simp [protoAux_E, protoAux_L]
-
-theorem protoAux_E_shift (s : ℝ) (z : ℂ) :
-    protoAux_E s (z + ⟨0, 2 * Real.pi⟩) = protoAux_E s z + ⟨0, 2 * Real.pi⟩ := by
-  apply Complex.ext <;> simp [protoAux_E]
-
-theorem protoAux_L_shift (s : ℝ) (w : ℂ) :
-    protoAux_L s (w + ⟨0, 2 * Real.pi⟩) = protoAux_L s w + ⟨0, 2 * Real.pi⟩ := by
-  apply Complex.ext <;> simp [protoAux_L]
-
-variable (T) in
-theorem protoCrossing_chart_lift (b : B.crossings) :
-    ∃ f : ℂ × ℂ → M, Continuous f ∧ ∀ q, C.inclusion (f q) = (protoCross T b).symm
-      (ksLogPolarPoint (protoAux_E (diskLogRadius (protoRad₁ T b)) q.1).re
-          (protoAux_E (diskLogRadius (protoRad₁ T b)) q.1).im,
-        ksLogPolarPoint (protoAux_E (diskLogRadius (protoRad₂ T b)) q.2).re
-          (protoAux_E (diskLogRadius (protoRad₂ T b)) q.2).im) := by
-  have hdom : ∀ q : ℂ × ℂ, (protoAux_E (diskLogRadius (protoRad₁ T b)) q.1,
-      protoAux_E (diskLogRadius (protoRad₂ T b)) q.2) ∈ protoDom T b := fun q =>
-    ⟨protoAux_E_re _ _, protoAux_E_re _ _⟩
-  have hF₀r := fun q => protoCross_range b (protoDom_target (hdom q)) (protoAux_logPolar_ne _ _)
-      (protoAux_logPolar_ne _ _)
-  choose f hf using hF₀r
-  refine ⟨f, ?_, hf⟩
-  rw [(protoIncl_embedding (C := C)).continuous_iff]
-  refine Continuous.congr ?_ fun q => (hf q).symm
-  refine (protoCross T b).symm.continuousOn.comp_continuous ?_ fun q => protoDom_target (hdom q)
-  exact ((protoAux_logPolar_contDiff.continuous.comp (protoAux_E_continuous _)).comp
-    continuous_fst).prodMk
-    ((protoAux_logPolar_contDiff.continuous.comp (protoAux_E_continuous _)).comp continuous_snd)
-
-variable (T) in
-/-- Lifting the punctured crossing bidisk to the covering, in logarithmic coordinates. -/
-theorem protoCrossing_data (hπ : IsQuotientCoveringMap π G) (b : B.crossings) :
-    ∃ (lift : ℂ × ℂ → X) (m₁ m₂ : G), ContinuousOn lift (protoDom T b) ∧
-      (∀ w ∈ protoDom T b, C.inclusion (π (lift w)) = (protoCross T b).symm
-        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im)) ∧
-      ∀ w ∈ protoDom T b, lift (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = m₁ • lift w ∧
-        lift (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = m₂ • lift w := by
-  obtain ⟨f, hfc, hf⟩ := protoCrossing_chart_lift T b
-  obtain ⟨F, hFc, hF⟩ := protoAux_lift_exists hπ f hfc
-  obtain ⟨m₁, hm₁⟩ := protoAux_lift_deck hπ hFc
-    (F' := fun q : ℂ × ℂ => F (q.1 + ⟨0, 2 * Real.pi⟩, q.2)) (by fun_prop) (by
-      intro q
-      rw [hF, hF]
-      apply (protoIncl_embedding (C := C)).injective
-      rw [hf, hf]
-      simp only
-      rw [protoAux_E_shift, protoAux_shift_eq])
-  obtain ⟨m₂, hm₂⟩ := protoAux_lift_deck hπ hFc
-    (F' := fun q : ℂ × ℂ => F (q.1, q.2 + ⟨0, 2 * Real.pi⟩)) (by fun_prop) (by
-      intro q
-      rw [hF, hF]
-      apply (protoIncl_embedding (C := C)).injective
-      rw [hf, hf]
-      simp only
-      rw [protoAux_E_shift, protoAux_shift_eq])
-  refine ⟨fun w => F (protoAux_L (diskLogRadius (protoRad₁ T b)) w.1,
-    protoAux_L (diskLogRadius (protoRad₂ T b)) w.2), m₁, m₂, ?_, ?_, ?_⟩
-  · refine hFc.comp_continuousOn (ContinuousOn.prodMk ?_ ?_)
-    · exact (protoAux_L_continuousOn _).comp continuousOn_fst fun w hw => hw.1
-    · exact (protoAux_L_continuousOn _).comp continuousOn_snd fun w hw => hw.2
-  · intro w hw
-    rw [hF, hf]
-    simp only
-    rw [protoAux_E_L hw.1, protoAux_E_L hw.2]
-  · intro w hw
-    simp only
-    rw [protoAux_L_shift, protoAux_L_shift]
-    exact ⟨hm₁ (protoAux_L (diskLogRadius (protoRad₁ T b)) w.1,
-      protoAux_L (diskLogRadius (protoRad₂ T b)) w.2),
-      hm₂ (protoAux_L (diskLogRadius (protoRad₁ T b)) w.1,
-        protoAux_L (diskLogRadius (protoRad₂ T b)) w.2)⟩
-
-theorem protoPt_false (ν τ : ℂ) : protoPt false ν τ = (ν, τ) := rfl
-
-theorem protoPt_true (ν τ : ℂ) : protoPt true ν τ = (τ, ν) := rfl
-
-theorem protoAux_vertical (s : ℝ) : Continuous fun r : ℝ => (⟨s, 0 + 2 * Real.pi * r⟩ : ℂ) := by
-  have : (fun r : ℝ => (⟨s, 0 + 2 * Real.pi * r⟩ : ℂ)) =
-      fun r : ℝ => (s : ℂ) + ((2 * Real.pi * r : ℝ) : ℂ) * Complex.I := by
-    funext r
-    apply Complex.ext <;> simp
-  rw [this]
-  fun_prop
-
-theorem protoAux_turn (s : ℝ) : (⟨s, 0 + 2 * Real.pi * 1⟩ : ℂ) =
-    ⟨s, 0 + 2 * Real.pi * 0⟩ + ⟨0, 2 * Real.pi⟩ := by
-  apply Complex.ext <;> simp
-
-/-- Both meridians of a crossing have semisimple holonomy. -/
-theorem protoCrossing_meridians (hsemisimple : PrototypePeripheralSemisimple T π ρ)
-    (b : B.crossings) {lift : ℂ × ℂ → X} {m₁ m₂ : G} (h1 : ContinuousOn lift (protoDom T b))
-    (h2 : ∀ w ∈ protoDom T b, C.inclusion (π (lift w)) = (protoCross T b).symm
-        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im))
-    (h3 : ∀ w ∈ protoDom T b, lift (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = m₁ • lift w ∧
-        lift (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = m₂ • lift w) :
-    Metric.IsSemisimple (ρ m₁) ∧ Metric.IsSemisimple (ρ m₂) := by
-  obtain ⟨s₁, h10, h11⟩ : ∃ s : ℝ, 0 < s ∧ diskLogRadius (protoRad₁ T b) < s :=
-    ⟨max (diskLogRadius (protoRad₁ T b)) 0 + 1,
-      by linarith [le_max_right (diskLogRadius (protoRad₁ T b)) 0],
-      by linarith [le_max_left (diskLogRadius (protoRad₁ T b)) 0]⟩
-  obtain ⟨s₂, h20, h21⟩ : ∃ s : ℝ, 0 < s ∧ diskLogRadius (protoRad₂ T b) < s :=
-    ⟨max (diskLogRadius (protoRad₂ T b)) 0 + 1,
-      by linarith [le_max_right (diskLogRadius (protoRad₂ T b)) 0],
-      by linarith [le_max_left (diskLogRadius (protoRad₂ T b)) 0]⟩
-  have hdom : ∀ r r' : ℝ, ((⟨s₁, r⟩, ⟨s₂, r'⟩) : ℂ × ℂ) ∈ protoDom T b := fun r r' => ⟨h11, h21⟩
-  constructor
-  · refine protoCrossing_semisimple hsemisimple b false (s := s₁) (θ := 0) h10
-      (τ := ksLogPolarPoint s₂ 0) (l := fun r => lift (⟨s₁, 0 + 2 * Real.pi * r⟩, ⟨s₂, 0⟩))
-      (g := m₁) ?_ (fun r => ?_) (fun r _ => ?_) ?_
-    · exact h1.comp ((protoAux_vertical s₁).prodMk continuous_const).continuousOn
-        fun r _ => hdom _ _
-    · rw [protoPt_false]
-      have h := protoDom_target (hdom (0 + 2 * Real.pi * r) 0)
-      exact h
-    · rw [protoPt_false]
-      have h := h2 _ (hdom (0 + 2 * Real.pi * r) 0)
-      exact h
-    · rw [protoAux_turn]
-      exact (h3 _ (hdom (0 + 2 * Real.pi * 0) 0)).1
-  · refine protoCrossing_semisimple hsemisimple b true (s := s₂) (θ := 0) h20
-      (τ := ksLogPolarPoint s₁ 0) (l := fun r => lift (⟨s₁, 0⟩, ⟨s₂, 0 + 2 * Real.pi * r⟩))
-      (g := m₂) ?_ (fun r => ?_) (fun r _ => ?_) ?_
-    · exact h1.comp (continuous_const.prodMk (protoAux_vertical s₂)).continuousOn
-        fun r _ => hdom _ _
-    · rw [protoPt_true]
-      have h := protoDom_target (hdom 0 (0 + 2 * Real.pi * r))
-      exact h
-    · rw [protoPt_true]
-      have h := h2 _ (hdom 0 (0 + 2 * Real.pi * r))
-      exact h
-    · rw [protoAux_turn]
-      exact (h3 _ (hdom 0 (0 + 2 * Real.pi * 0))).2
-
-/-- The two meridians of a crossing commute. -/
-theorem protoCrossing_commute (hπ : IsQuotientCoveringMap π G)
-    (b : B.crossings) {lift : ℂ × ℂ → X} {m₁ m₂ : G}
-    (h3 : ∀ w ∈ protoDom T b, lift (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = m₁ • lift w ∧
-        lift (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = m₂ • lift w) : Commute m₁ m₂ := by
-  obtain ⟨w, hw⟩ : ∃ w : ℂ × ℂ, w ∈ protoDom T b :=
-    ⟨(⟨diskLogRadius (protoRad₁ T b) + 1, 0⟩, ⟨diskLogRadius (protoRad₂ T b) + 1, 0⟩),
-      lt_add_one _, lt_add_one _⟩
-  have hw1 : (w.1 + ⟨0, 2 * Real.pi⟩, w.2) ∈ protoDom T b :=
-    ⟨by simpa using hw.1, hw.2⟩
-  have hw2 : (w.1, w.2 + ⟨0, 2 * Real.pi⟩) ∈ protoDom T b :=
-    ⟨hw.1, by simpa using hw.2⟩
-  have e1 := (h3 _ hw).1
-  have e2 := (h3 _ hw).2
-  have e3 := (h3 _ hw1).2
-  have e4 := (h3 _ hw2).1
-  refine protoAux_smul_cancel hπ (x := lift w) ?_
-  rw [mul_smul, mul_smul, ← e1, ← e2]
-  exact e4.symm.trans e3
-
-/-- The flat torus model over a crossing, read on a lift of the punctured bidisk. -/
-theorem protoCrossing_model (hπ : IsQuotientCoveringMap π G)
-    (hsemisimple : PrototypePeripheralSemisimple T π ρ) (b : B.crossings) :
-    Nonempty (PrototypeCrossingModel (π := π) (ρ := ρ) T b) := by
-  obtain ⟨lift, m₁, m₂, h1, h2, h3⟩ := protoCrossing_data T hπ b
-  have hcomm := protoCrossing_commute hπ b h3
-  obtain ⟨hss₁, hss₂⟩ := protoCrossing_meridians hsemisimple b h1 h2 h3
-  obtain ⟨h, e1, e2, e3, e4⟩ := exists_equivariant_flat_torus_map (hcomm.map ρ) hss₁ hss₂
-  exact ⟨{
-    liftPoint := lift
-    meridian₁ := m₁
-    meridian₂ := m₂
-    commute := hcomm.map ρ
-    angular := h
-    equivariant := e1
-    flat := e2
-    speed₁ := e3
-    speed₂ := e4
-    continuous_lift := h1
-    projection_eq := fun w hw1 hw2 => h2 w ⟨hw1, hw2⟩
-    shifts := fun w hw1 hw2 => h3 w ⟨hw1, hw2⟩ }⟩
-
-theorem protoCrossing_proj {b : B.crossings} (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b)
-    {w : ℂ × ℂ} (hw : w ∈ protoDom T b) : C.inclusion (π (H.liftPoint w)) =
-      (protoCross T b).symm (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im) :=
-  H.projection_eq w hw.1 hw.2
-
-/-- The angular model is a well-defined equivariant function on the lifts of the bidisk. -/
-theorem protoCrossing_consistent (hπ : IsQuotientCoveringMap π G) {b : B.crossings}
-    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w w' : ℂ × ℂ} (hw : w ∈ protoDom T b)
-    (hw' : w' ∈ protoDom T b) {g g' : G} (h : g • H.liftPoint w = g' • H.liftPoint w') :
-    w.1.re = w'.1.re ∧ w.2.re = w'.2.re ∧ ρ g (H.value w) = ρ g' (H.value w') := by
-  have h1 : π (H.liftPoint w) = π (H.liftPoint w') := by
-    rw [← hπ.map_smul g, h, hπ.map_smul]
-  have h2 := congrArg C.inclusion h1
-  rw [protoCrossing_proj H hw, protoCrossing_proj H hw'] at h2
-  have h3 := (protoCross T b).symm.injOn (protoDom_target hw) (protoDom_target hw') h2
-  obtain ⟨n₁, hn₁⟩ := protoAux_logPolar_eq (Prod.ext_iff.mp h3).1
-  obtain ⟨n₂, hn₂⟩ := protoAux_logPolar_eq (Prod.ext_iff.mp h3).2
-  have r1 : w.1.re = w'.1.re := by rw [hn₁]
-  have r2 : w.2.re = w'.2.re := by rw [hn₂]
-  refine ⟨r1, r2, ?_⟩
-  have h4 := protoAux_zpow H.meridian₁
-    (fun n : ℤ => H.liftPoint (⟨w'.1.re, w'.1.im + 2 * Real.pi * (n : ℝ)⟩, w.2)) (fun n => by
-      have := (H.shifts (⟨w'.1.re, w'.1.im + 2 * Real.pi * (n : ℝ)⟩, w.2) hw'.1 hw.2).1
-      simp only at this
-      rw [← this]
-      congr 2
-      apply Complex.ext <;> simp
-      ring) n₁
-  have h5 := protoAux_zpow H.meridian₂
-    (fun n : ℤ => H.liftPoint (w'.1, ⟨w'.2.re, w'.2.im + 2 * Real.pi * (n : ℝ)⟩)) (fun n => by
-      have := (H.shifts (w'.1, ⟨w'.2.re, w'.2.im + 2 * Real.pi * (n : ℝ)⟩) hw'.1 hw'.2).2
-      simp only at this
-      rw [← this]
-      congr 2
-      apply Complex.ext <;> simp
-      ring) n₂
-  simp only [Int.cast_zero, mul_zero, add_zero] at h4 h5
-  rw [← hn₁] at h4
-  rw [← hn₂] at h5
-  have h6 : H.liftPoint w = (H.meridian₁ ^ n₁ * H.meridian₂ ^ n₂) • H.liftPoint w' := by
-    rw [mul_smul]
-    exact h4.trans (congrArg _ h5)
-  rw [h6, smul_smul] at h
-  have h7 := protoAux_smul_cancel hπ h
-  have h8 : H.value w = ((ρ H.meridian₁) ^ n₁ * (ρ H.meridian₂) ^ n₂) (H.value w') := by
-    have := H.equivariant n₁ n₂ w'.1.im w'.2.im
-    unfold PrototypeCrossingModel.value
-    rw [← this]
-    congr 2
-    · rw [hn₁]
-    · rw [hn₂]
-  rw [h8, ← h7, map_mul, map_mul, map_zpow, map_zpow]
-  rfl
-
-/-! radii, cutoffs and the collar -/
-theorem protoCrossings_finite (N : C.NormalTubes B) : B.crossings.Finite := by
-  refine protoCrossings_closed.isCompact.finite ⟨discreteTopology_subtype_iff'.mpr fun y hy => ?_⟩
-  refine ⟨(protoCross N ⟨y, hy⟩).source, (protoCross N ⟨y, hy⟩).open_source, ?_⟩
-  ext y'
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact (congrArg Subtype.val (protoCross_disjoint h1 (protoCross_center (T := N) ⟨y', h2⟩).1)).symm
-  · rintro rfl
-    exact ⟨(protoCross_center (T := N) ⟨y', hy⟩).1, hy⟩
-
-variable (T) in
-/-- A radius below the fixed cutoff radius and below half of all crossing radii. -/
-theorem protoModelRadius_exists : ∃ r : ℝ, 0 < r ∧ r ≤ normalTubeCutoffRadius ∧
-    ∀ b : B.crossings, r < protoRad₁ T b / 2 ∧ r < protoRad₂ T b / 2 := by
-  have := (protoCrossings_finite T).to_subtype
-  have h1 : ∀ᶠ r : ℝ in 𝓝[>] 0, r ∈ Ioo 0 normalTubeCutoffRadius :=
-    Ioo_mem_nhdsGT (by norm_num [normalTubeCutoffRadius])
-  have h2 : ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ b : B.crossings,
-      r < protoRad₁ T b / 2 ∧ r < protoRad₂ T b / 2 := by
-    rw [Filter.eventually_all]
-    intro b
-    filter_upwards [Ioo_mem_nhdsGT (half_pos (protoRad₁_pos T b)),
-      Ioo_mem_nhdsGT (half_pos (protoRad₂_pos T b))] with r hr hr'
-    exact ⟨hr.2, hr'.2⟩
-  obtain ⟨r, hr, hr'⟩ := (h1.and h2).exists
-  exact ⟨r, hr.1, hr.2.le, hr'⟩
-
-theorem protoTubeUnion_eq (r : ℝ) :
-    T.openTubeUnion r = C.inclusion ⁻¹' ⋃ j, protoOpen T j r := rfl
-
-theorem protoTruncated_eq (r : ℝ) :
-    T.truncatedManifold r = C.inclusion ⁻¹' (⋃ j, protoOpen T j r)ᶜ := rfl
-
-variable (T) in
-/-- The complement of the open tubes is compact in the open surface. -/
-theorem protoTruncated_compact {r : ℝ} (hr : 0 < r) : IsCompact (T.truncatedManifold r) := by
-  rw [protoTruncated_eq]
-  refine (protoIncl_embedding (C := C)).toIsInducing.isCompact_preimage'
-    (isOpen_iUnion fun j => protoOpen_isOpen T j r).isClosed_compl.isCompact fun y hy => ?_
-  rw [protoIncl_range_iff (B := B)]
-  exact fun j hj => hy (mem_iUnion.mpr ⟨j, protoOpen_component T j hr hj⟩)
-
-variable (T) in
-theorem protoTubeUnion_closure {r r' : ℝ} (hr : r < 1) (h : r < r') :
-    closure (T.openTubeUnion r) ⊆ T.openTubeUnion r' := by
-  rw [protoTubeUnion_eq, protoTubeUnion_eq]
-  refine ((protoIncl_embedding (C := C)).continuous.closure_preimage_subset _).trans ?_
-  refine preimage_mono ?_
-  rw [closure_iUnion_of_finite]
-  exact iUnion_mono fun j => protoOpen_closure T j hr h
-
-variable (T) in
-/-- A smooth cutoff equal to one on the smaller tubes and to zero off the larger tubes. -/
-theorem protoCutoff_exists {r r' : ℝ} (hr : r < 1) (h : r < r') :
-    ∃ f : M → ℝ, (∀ x, f x ∈ Icc (0 : ℝ) 1) ∧
-      ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) (⊤ : ℕ∞) f ∧
-      (∀ x ∈ T.openTubeUnion r, f x = 1) ∧ ∀ x ∈ T.truncatedManifold r', f x = 0 := by
-  have := protoReal_manifold E M
-  have : T2Space M := (protoIncl_embedding (C := C)).t2Space
-  have : SecondCountableTopology M := (protoIncl_embedding (C := C)).secondCountableTopology
-  have : ProperSpace E := FiniteDimensional.proper ℂ E
-  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace E M
-  have : SigmaCompactSpace M := sigmaCompactSpace_of_locallyCompact_secondCountable
-  have hcl : IsClosed (T.truncatedManifold r') := by
-    rw [protoTruncated_eq]
-    exact (isOpen_iUnion fun j => protoOpen_isOpen T j r').isClosed_compl.preimage
-      (protoIncl_embedding (C := C)).continuous
-  have hdisj : Disjoint (T.truncatedManifold r') (closure (T.openTubeUnion r)) := by
-    rw [disjoint_left]
-    exact fun x hx hx' => hx (protoTubeUnion_closure T hr h hx')
-  obtain ⟨f, hf0, hf1, hf⟩ := exists_contMDiffMap_zero_one_of_isClosed
-    (modelWithCornersSelf ℝ E) (n := (⊤ : ℕ∞)) hcl isClosed_closure hdisj
-  exact ⟨f, hf, f.contMDiff, fun x hx => hf1 (subset_closure hx), fun x hx => hf0 hx⟩
-
-/-- The profile used for joining along the wings of the crossing charts. -/
-def protoChi (r : ℝ) : ℝ := Real.smoothTransition (4 * r - 2)
-
-theorem protoChi_contDiff : ContDiff ℝ (⊤ : ℕ∞) protoChi :=
-  Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
-
-theorem protoChi_range (r : ℝ) : protoChi r ∈ Icc (0 : ℝ) 1 :=
-  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-
-theorem protoChi_zero : ∀ r ≤ (1 / 2 : ℝ), protoChi r = 0 := fun r hr =>
-  Real.smoothTransition.zero_of_nonpos (by linarith)
-
-theorem protoChi_one : ∀ r ≥ (3 / 4 : ℝ), protoChi r = 1 := fun r hr =>
-  Real.smoothTransition.one_of_one_le (by linarith)
-
-/-! the joined section -/
-theorem protoTanRad_true (b : B.crossings) (w : ℂ × ℂ) :
-    prototypeTangentialRadius T b true w = Real.exp (-w.1.re) / protoRad₁ T b := rfl
-
-theorem protoTanRad_false (b : B.crossings) (w : ℂ × ℂ) :
-    prototypeTangentialRadius T b false w = Real.exp (-w.2.re) / protoRad₂ T b := rfl
-
-/-- The admissible values of the joined section at a point of the covering: the disk model
-away from the crossings, the flat torus model at a crossing, the geodesic interpolation of the
-two on the wings, and the fixed section off the tubes. -/
-def protoAdm (k : FlatBundleSection ρ X) (R : ℝ)
-    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b)
-    (χ : ℝ → ℝ) (x : X) (z : Z) : Prop :=
-  (π x ∈ prototypeAwayFromCrossings T → π x ∈ T.openTubeUnion R →
-    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (w : diskHalfCylinder 1) (g : G),
-      x = g • P.liftPoint p w.1 ∧ z = ρ g ((P.diskModel p).toFun w)) ∧
-  (∀ (b : B.crossings) (w : ℂ × ℂ) (g : G), w ∈ protoDom T b → x = g • (H b).liftPoint w →
-    Real.exp (-w.1.re) ≤ protoRad₁ T b / 2 → Real.exp (-w.2.re) ≤ protoRad₂ T b / 2 →
-    π x ∈ T.openTubeUnion R → z = ρ g ((H b).value w)) ∧
-  (∀ (b : B.crossings) (w : ℂ × ℂ) (a : Bool) (g : G), w ∈ protoDom T b →
-    x = g • (H b).liftPoint w → prototypeTangentialRadius T b a w ∈ Ioo (1 / 2 : ℝ) 1 →
-    (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < R →
-    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (u : diskHalfCylinder 1) (g' : G),
-      (∃ j : {j : Fin B.numComponents // b.1 ∈ B.component j},
-        j.1 = P.component ∧ protoAxis T b j = a) ∧
-      (H b).liftPoint w = g' • P.liftPoint p u.1 ∧
-      z = ρ g (catZeroGeodesic ((H b).value w) (ρ g' ((P.diskModel p).toFun u))
-        (χ (prototypeTangentialRadius T b a w)))) ∧
-  (π x ∉ T.openTubeUnion R → z = k x)
-
-theorem protoAdm_smul (hπ : IsQuotientCoveringMap π G) {R : ℝ}
-    {H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b} {χ : ℝ → ℝ}
-    (g₀ : G) (x : X) (z : Z) (h : protoAdm k R H χ x z) :
-    protoAdm k R H χ (g₀ • x) (ρ g₀ z) := by
-  obtain ⟨h1, h2, h3, h4⟩ := h
-  have hmul : ∀ (g g' : G) (y : Z), ρ g (ρ g' y) = ρ (g * g') y := by
-    intro g g' y
-    rw [map_mul]
-    rfl
-  have hback : ∀ (g : G) (y : X), g₀ • x = g • y → x = (g₀⁻¹ * g) • y := by
-    intro g y h
-    rw [mul_smul, ← h, inv_smul_smul]
-  refine ⟨fun ha ht => ?_, fun b w g hw hx hc1 hc2 ht => ?_, fun b w a g hw hx hr hn => ?_,
-    fun ht => ?_⟩
-  · rw [hπ.map_smul] at ha ht
-    obtain ⟨P, p, w, g, hx, hz⟩ := h1 ha ht
-    exact ⟨P, p, w, g₀ * g, by rw [mul_smul, ← hx], by rw [hz, hmul]⟩
-  · rw [hπ.map_smul] at ht
-    rw [h2 b w _ hw (hback g _ hx) hc1 hc2 ht, hmul, mul_inv_cancel_left]
-  · obtain ⟨P, p, u, g', hj, hl, hz⟩ := h3 b w a _ hw (hback g _ hx) hr hn
-    exact ⟨P, p, u, g', hj, hl, by rw [hz, hmul, mul_inv_cancel_left]⟩
-  · rw [hπ.map_smul] at ht
-    rw [h4 ht]
-    exact (k.map_smul' g₀ x).symm
-
-theorem protoCrossing_mem_source {b : B.crossings}
-    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b) :
-    C.inclusion (π (H.liftPoint w)) ∈ (protoCross T b).source ∧
-      protoCross T b (C.inclusion (π (H.liftPoint w))) =
-        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im) := by
-  rw [protoCrossing_proj H hw]
-  exact ⟨(protoCross T b).map_target (protoDom_target hw),
-    (protoCross T b).right_inv (protoDom_target hw)⟩
-
-theorem protoCrossing_nrm {b : B.crossings}
-    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b)
-    (a : Bool) : ‖protoNrm a (protoCross T b (C.inclusion (π (H.liftPoint w))))‖ =
-      if a then Real.exp (-w.2.re) else Real.exp (-w.1.re) := by
-  rw [(protoCrossing_mem_source H hw).2]
-  cases a <;> simp [protoNrm, protoAux_logPolar_norm]
-
-/-- The wing of a crossing lies in the tube of the corresponding component. -/
-theorem protoCrossing_mem_tube {b : B.crossings}
-    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b)
-    {a : Bool} {R : ℝ} (hR : 0 < R) (hR1 : R ≤ 1)
-    (h : (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < R) :
-    π (H.liftPoint w) ∈ T.openTubeUnion R := by
-  rw [protoTubeUnion_iff]
-  refine ⟨((protoAxis T b).symm a).1, ?_⟩
-  rw [protoCross_tube_iff b _ (protoCrossing_mem_source H hw).1 hR hR1, Equiv.apply_symm_apply,
-    protoCrossing_nrm H hw]
-  exact h
-
-/-- Every point over the crossing chart is a translate of a point of the logarithmic lift. -/
-theorem protoCrossing_reach (hπ : IsQuotientCoveringMap π G) {b : B.crossings}
-    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {x : X}
-    (hx : C.inclusion (π x) ∈ (protoCross T b).source) :
-    ∃ w ∈ protoDom T b, ∃ g : G, x = g • H.liftPoint w := by
-  have hrange : ∀ i, C.inclusion (π x) ∉ B.component i := protoIncl_range_iff.mp ⟨π x, rfl⟩
-  have hne : ∀ a, protoNrm a (protoCross T b (C.inclusion (π x))) ≠ 0 := by
-    intro a h
-    apply hrange ((protoAxis T b).symm a).1
-    rw [protoCross_component b _ hx, Equiv.apply_symm_apply]
-    exact h
-  have h1 : (protoCross T b (C.inclusion (π x))).1 ≠ 0 := by simpa [protoNrm] using hne false
-  have h2 : (protoCross T b (C.inclusion (π x))).2 ≠ 0 := by simpa [protoNrm] using hne true
-  obtain ⟨w₁, hw₁, hw₁'⟩ := protoAux_logPolar_surj h1
-  obtain ⟨w₂, hw₂, hw₂'⟩ := protoAux_logPolar_surj h2
-  have ht := (protoCross T b).map_source hx
-  rw [protoCross_target] at ht
-  have hw : (w₁, w₂) ∈ protoDom T b := by
-    constructor
-    · rw [protoAux_logRadius_lt (protoRad₁_pos T b)]
-      rw [hw₁']
-      simpa using ht.1
-    · rw [protoAux_logRadius_lt (protoRad₂_pos T b)]
-      rw [hw₂']
-      simpa using ht.2
-  refine ⟨(w₁, w₂), hw, ?_⟩
-  have h3 : C.inclusion (π (H.liftPoint (w₁, w₂))) = C.inclusion (π x) := by
-    rw [protoCrossing_proj H hw]
-    simp only [hw₁, hw₂, Prod.mk.eta]
-    exact (protoCross T b).left_inv hx
-  obtain ⟨g, hg⟩ := hπ.apply_eq_iff_mem_orbit.mp ((protoIncl_embedding (C := C)).injective h3).symm
-  exact ⟨g, hg.symm⟩
-
-/-- On a wing the value is prescribed by geodesic interpolation towards a disk model. -/
-theorem protoAdm_wing (hπ : IsQuotientCoveringMap π G)
-    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
-    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {b : B.crossings}
-    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b)
-    {a : Bool} (h : (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < 1) :
-    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (u : diskHalfCylinder 1) (g' : G),
-      (∃ j : {j : Fin B.numComponents // b.1 ∈ B.component j},
-        j.1 = P.component ∧ protoAxis T b j = a) ∧
-      H.liftPoint w = g' • P.liftPoint p u.1 := by
-  obtain ⟨x, p, z, h1, h2, h3, h4, h5⟩ := protoGeo_wing b ((protoAxis T b).symm a)
-    (protoCrossing_mem_source H hw).1 (by
-      rw [Equiv.apply_symm_apply, protoCrossing_nrm H hw]
-      exact h)
-  obtain ⟨P, p', u, g, hP, hy⟩ := protoNormal_chart k hπ hk hsemisimple h1 h2 h3 h4 h5
-  exact ⟨P, p', u, g, ⟨(protoAxis T b).symm a, hP.symm, Equiv.apply_symm_apply _ _⟩, hy⟩
-
-/-- Existence of an admissible value over the source of a crossing chart. -/
-theorem protoAdm_exists_crossing (hπ : IsQuotientCoveringMap π G)
-    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
-    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {R : ℝ} (hR1 : R ≤ 1)
-    (hR : ∀ b : B.crossings, R < protoRad₁ T b / 2 ∧ R < protoRad₂ T b / 2)
-    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b) (χ : ℝ → ℝ)
-    (x : X) (hx : π x ∈ T.openTubeUnion R) {b : B.crossings}
-    (hb : C.inclusion (π x) ∈ (protoCross T b).source) :
-    ∃ z, protoAdm k R H χ x z := by
-  have hR1' := protoRad₁_pos T b
-  have hR2' := protoRad₂_pos T b
-  have hnot : π x ∉ prototypeAwayFromCrossings T := fun h => protoAway_iff.mp h b hb
-  have huniq : ∀ {b' : B.crossings} {w : ℂ × ℂ} {g : G}, w ∈ protoDom T b' →
-      x = g • (H b').liftPoint w → b' = b := by
-    intro b' w g hw hx
-    refine protoCross_disjoint (protoCrossing_mem_source (H b') hw).1 ?_
-    rw [hx, hπ.map_smul] at hb
-    exact hb
-  obtain ⟨w₀, hw₀, g₀, hxw₀⟩ := protoCrossing_reach hπ (H b) hb
-  by_cases hcore : Real.exp (-w₀.1.re) ≤ protoRad₁ T b / 2 ∧
-      Real.exp (-w₀.2.re) ≤ protoRad₂ T b / 2
-  · refine ⟨ρ g₀ ((H b).value w₀), fun ha _ => absurd ha hnot, ?_, ?_, fun h => absurd hx h⟩
-    · intro b' w g hw hxw _ _ _
-      obtain rfl := huniq hw hxw
-      exact (protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)).2.2
-    · intro b' w a g hw hxw hr _
-      obtain rfl := huniq hw hxw
-      obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
-      exfalso
-      cases a
-      · rw [protoTanRad_false, ← r2] at hr
-        have := (lt_div_iff₀ hR2').mp hr.1
-        linarith [hcore.2]
-      · rw [protoTanRad_true, ← r1] at hr
-        have := (lt_div_iff₀ hR1').mp hr.1
-        linarith [hcore.1]
-  · by_cases hwing : ∃ a : Bool, prototypeTangentialRadius T b a w₀ ∈ Ioo (1 / 2 : ℝ) 1 ∧
-        (if a then Real.exp (-w₀.2.re) else Real.exp (-w₀.1.re)) < R
-    · obtain ⟨a, hr, hn⟩ := hwing
-      obtain ⟨P, p, u, g', hj, hl⟩ :=
-        protoAdm_wing hπ hk hsemisimple (H b) hw₀ (hn.trans_le hR1)
-      refine ⟨ρ g₀ (catZeroGeodesic ((H b).value w₀) (ρ g' ((P.diskModel p).toFun u))
-        (χ (prototypeTangentialRadius T b a w₀))), fun ha _ => absurd ha hnot, ?_, ?_,
-        fun h => absurd hx h⟩
-      · intro b' w g hw hxw hc1 hc2 _
-        obtain rfl := huniq hw hxw
-        obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
-        exact absurd ⟨by rw [r1]; exact hc1, by rw [r2]; exact hc2⟩ hcore
-      · intro b' w a' g hw hxw hr' hn'
-        obtain rfl := huniq hw hxw
-        obtain ⟨r1, r2, r3⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
-        have haa : a' = a := by
-          by_contra hne
-          have h1 := hR b'
-          cases a <;> cases a'
-          · exact hne rfl
-          · rw [protoTanRad_true, ← r1] at hr'
-            have := (lt_div_iff₀ hR1').mp hr'.1
-            simp only [Bool.false_eq_true, ite_false] at hn
-            linarith [h1.1]
-          · rw [protoTanRad_false, ← r2] at hr'
-            have := (lt_div_iff₀ hR2').mp hr'.1
-            simp only [ite_true] at hn
-            linarith [h1.2]
-          · exact hne rfl
-        subst haa
-        have hrad : prototypeTangentialRadius T b' a' w = prototypeTangentialRadius T b' a' w₀ := by
-          cases a'
-          · rw [protoTanRad_false, protoTanRad_false, r2]
-          · rw [protoTanRad_true, protoTanRad_true, r1]
-        refine ⟨P, p, u, g⁻¹ * g₀ * g', hj, ?_, ?_⟩
-        · rw [mul_smul, ← hl, mul_smul, ← hxw₀, hxw, inv_smul_smul]
-        · rw [Metric.catZeroGeodesic_isometryEquiv, Metric.catZeroGeodesic_isometryEquiv, r3, hrad]
-          congr 1
-          have : ∀ (g g' : G) (y : Z), ρ g (ρ g' y) = ρ (g * g') y := by
-            intro g g' y
-            rw [map_mul]
-            rfl
-          rw [this, this]
-          congr 2
-          group
-    · refine ⟨k x, fun ha _ => absurd ha hnot, ?_, ?_, fun _ => rfl⟩
-      · intro b' w g hw hxw hc1 hc2 _
-        obtain rfl := huniq hw hxw
-        obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
-        exact absurd ⟨by rw [r1]; exact hc1, by rw [r2]; exact hc2⟩ hcore
-      · intro b' w a g hw hxw hr hn
-        obtain rfl := huniq hw hxw
-        obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
-        refine absurd ⟨a, ?_, ?_⟩ hwing
-        · cases a
-          · rw [protoTanRad_false] at hr ⊢
-            rw [r2]
-            exact hr
-          · rw [protoTanRad_true] at hr ⊢
-            rw [r1]
-            exact hr
-        · rw [r1, r2]
-          exact hn
-
-/-- Every point of the covering has an admissible value for the joined section. -/
-theorem protoAdm_exists (hπ : IsQuotientCoveringMap π G)
-    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
-    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {R : ℝ} (hR0 : 0 < R) (hR1 : R ≤ 1)
-    (hR : ∀ b : B.crossings, R < protoRad₁ T b / 2 ∧ R < protoRad₂ T b / 2)
-    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b) (χ : ℝ → ℝ)
-    (x : X) : ∃ z, protoAdm k R H χ x z := by
-  by_cases hx : π x ∈ T.openTubeUnion R
-  · by_cases ha : π x ∈ prototypeAwayFromCrossings T
-    · obtain ⟨j, p, z, h1, h2, h3, h4⟩ := protoGeo_away ha (r := R) (fun b =>
-        ⟨by linarith [(hR b).1, protoRad₁_pos T b], by linarith [(hR b).2, protoRad₂_pos T b]⟩) hx
-      obtain ⟨P, p', w, g, -, hy⟩ :=
-        protoNormal_chart k hπ hk hsemisimple (protoBase_self T j p) h1 h2 h3 h4
-      have hno : ∀ {b : B.crossings} {w : ℂ × ℂ} {g : G}, w ∈ protoDom T b →
-          x = g • (H b).liftPoint w → False := by
-        intro b w g hw hxw
-        have := (protoCrossing_mem_source (H b) hw).1
-        rw [← hπ.map_smul g, ← hxw] at this
-        exact protoAway_iff.mp ha b this
-      exact ⟨ρ g ((P.diskModel p').toFun w), fun _ _ => ⟨P, p', w, g, hy, rfl⟩,
-        fun b w g hw hxw => (hno hw hxw).elim, fun b w a g hw hxw => (hno hw hxw).elim,
-        fun h => absurd hx h⟩
-    · rw [protoAway_iff] at ha
-      push Not at ha
-      obtain ⟨b, hb⟩ := ha
-      exact protoAdm_exists_crossing hπ hk hsemisimple hR1 hR H χ x hx hb
-  · refine ⟨k x, fun _ h => absurd h hx, fun b w g _ _ _ _ h => absurd h hx, ?_, fun _ => rfl⟩
-    intro b w a g hw hxw _ hn
-    refine absurd ?_ hx
-    rw [hxw, hπ.map_smul]
-    exact protoCrossing_mem_tube (H b) hw hR0 hR1 hn
-
-variable (k) in
-/-- The joined section: an equivariant map with admissible values everywhere. -/
-theorem protoJoined_exists (hπ : IsQuotientCoveringMap π G)
-    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
-    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {R : ℝ} (hR0 : 0 < R) (hR1 : R ≤ 1)
-    (hR : ∀ b : B.crossings, R < protoRad₁ T b / 2 ∧ R < protoRad₂ T b / 2)
-    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b) (χ : ℝ → ℝ) :
-    ∃ f : FlatBundleSection ρ X, ∀ x, protoAdm k R H χ x (f x) := by
-  obtain ⟨f, hf1, hf2⟩ := protoAux_select hπ ρ (protoAdm k R H χ)
-    (protoAdm_exists hπ hk hsemisimple hR0 hR1 hR H χ) (fun g x z h => protoAdm_smul hπ g x z h)
-  exact ⟨⟨f, hf1⟩, hf2⟩
-
-/-! the fields of the prototype -/
-variable (k) in
-/-- The section obtained by geodesic interpolation from `k` towards `f` with the parameter
-`cutoff`, which is constant on the fibers of the covering. -/
-def protoCollarSection (hπ : IsQuotientCoveringMap π G) (f : FlatBundleSection ρ X)
-    (cutoff : M → ℝ) : FlatBundleSection ρ X :=
-  ⟨fun x => catZeroGeodesic (k x) (f x) (cutoff (π x)), fun g x => by
-    have h1 : k (g • x) = ρ g (k x) := k.map_smul' g x
-    have h2 : f (g • x) = ρ g (f x) := f.map_smul' g x
-    rw [hπ.map_smul, h1, h2, ← Metric.catZeroGeodesic_isometryEquiv]
-    rfl⟩
-
-theorem protoDom_of_core {b : B.crossings} {w : ℂ × ℂ}
-    (h1 : Real.exp (-w.1.re) ≤ protoRad₁ T b / 2) (h2 : Real.exp (-w.2.re) ≤ protoRad₂ T b / 2) :
-    w ∈ protoDom T b :=
-  ⟨(protoAux_logRadius_lt (protoRad₁_pos T b)).mpr (by linarith [protoRad₁_pos T b]),
-    (protoAux_logRadius_lt (protoRad₂_pos T b)).mpr (by linarith [protoRad₂_pos T b])⟩
-
-theorem protoCutoffRadius_le : normalTubeCutoffRadius ≤ 1 := by norm_num [normalTubeCutoffRadius]
-
-end ProtoHelpers
-
-/-- The surface prototype, constructed from the disk Dirichlet and flat torus
-models and joined by geodesic interpolation. -/
-noncomputable def buildPrototypeSection (hπ : IsQuotientCoveringMap π G)
-    [SimplyConnectedSpace X] (hk : PrototypeLocallyLipschitz E π (k : X → Z))
-    (hsemisimple : PrototypePeripheralSemisimple T π ρ) :
-    PrototypeSectionData (π := π) T k :=
-  -- the model radius `R`, below the cutoff radius and half of all crossing radii
-  let R : ℝ := Classical.choose (protoModelRadius_exists T)
-  have hR := Classical.choose_spec (protoModelRadius_exists T)
-  have hR1 : R ≤ 1 := hR.2.1.trans protoCutoffRadius_le
-  -- the flat torus models at the crossings
-  let H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b := fun b =>
-    Classical.choice (protoCrossing_model hπ hsemisimple b)
-  -- the disk models and the torus models, joined along the wings
-  let J : FlatBundleSection ρ X := Classical.choose
-    (protoJoined_exists k hπ hk hsemisimple hR.1 hR1 hR.2.2 H protoChi)
-  have hJ := Classical.choose_spec
-    (protoJoined_exists k hπ hk hsemisimple hR.1 hR1 hR.2.2 H protoChi)
-  -- the global cutoff
-  let c : M → ℝ := Classical.choose
-    (protoCutoff_exists T (r := R / 2) (r' := R) (by linarith [hR.1]) (half_lt_self hR.1))
-  have hc := Classical.choose_spec
-    (protoCutoff_exists T (r := R / 2) (r' := R) (by linarith [hR.1]) (half_lt_self hR.1))
-  { normalCharts := Set.univ
-    crossing := H
-    innerRadius := R / 2
-    inner_pos := half_pos hR.1
-    modelRadius := R
-    inner_small := half_lt_self hR.1
-    model_small := hR.2.1
-    model_small_crossing := hR.2.2
-    χ := protoChi
-    χ_smooth := protoChi_contDiff
-    χ_range := protoChi_range
-    χ_zero := protoChi_zero
-    χ_one := protoChi_one
-    cutoff := c
-    cutoff_range := hc.1
-    cutoff_smooth := hc.2.1
-    cutoff_one := hc.2.2.1
-    collar := T.truncatedManifold (R / 2)
-    collar_compact := protoTruncated_compact T (half_pos hR.1)
-    collar_contains_transition := fun x hx hx' => hx.2 (hc.2.2.1 x hx')
-    cutoff_zero := hc.2.2.2
-    joined := J
-    sectionMap := protoCollarSection k hπ J c
-    collar_formula := fun _ => rfl
-    away_model := fun x ha hx => by
-      obtain ⟨P, p, w, g, h1, h2⟩ := (hJ x).1 ha hx
-      exact ⟨P, mem_univ P, p, w, g, h1, h2⟩
-    crossing_core := fun b w h1 h2 hx => by
-      have h := (hJ ((H b).liftPoint w)).2.1 b w 1 (protoDom_of_core h1 h2)
-        (one_smul G _).symm h1 h2 hx
-      rw [map_one] at h
-      exact h
-    crossing_wing := fun b w a h1 h2 hr hn => by
-      obtain ⟨P, p, u, g, h3, h4, h5⟩ := (hJ ((H b).liftPoint w)).2.2.1 b w a 1 ⟨h1, h2⟩
-        (one_smul G _).symm hr hn
-      rw [map_one] at h5
-      exact ⟨P, mem_univ P, p, u, g, h3, h4, h5⟩ }
-
-/-- The global equivariant lift of the prototype section. -/
-def prototypeSection (V : PrototypeSectionData (π := π) T k) : FlatBundleSection ρ X :=
-  V.sectionMap
-
-variable {T k}
-
- theorem prototypeSection_equivariant (V : PrototypeSectionData (π := π) T k)
-    (g : G) (x : X) : prototypeSection T k V (g • x) = ρ g (prototypeSection T k V x) :=
-  V.sectionMap.map_smul' g x
-
- theorem prototypeSection_agrees_models (V : PrototypeSectionData (π := π) T k) :
-    (letI := T.ambientCharts
-     ∀ (b : B.crossings) (w : ℂ × ℂ),
-      Real.exp (-w.1.re) ≤ (T.crossingChart b).firstRadius / 2 →
-      Real.exp (-w.2.re) ≤ (T.crossingChart b).secondRadius / 2 →
-      π ((V.crossing b).liftPoint w) ∈ T.openTubeUnion V.innerRadius →
-      prototypeSection T k V ((V.crossing b).liftPoint w) = (V.crossing b).value w) ∧
-    (∀ x : X, π x ∈ prototypeAwayFromCrossings T → π x ∈ T.openTubeUnion V.innerRadius →
-      ∃ (P : PrototypeNormalChart (π := π) T k) (_ : P ∈ V.normalCharts)
-        (p : P.base) (w : diskHalfCylinder 1) (g : G),
-        x = g • P.liftPoint p w.1 ∧
-        prototypeSection T k V x = ρ g ((P.diskModel p).toFun w)) := by
-  constructor
-  · intro b w h₁ h₂ hx
-    rw [prototypeSection, V.collar_formula, V.cutoff_one _ hx, catZeroGeodesic_one]
-    letI := T.ambientCharts
-    exact V.crossing_core b w h₁ h₂
-      (normalTubeOpenUnion_mono (charts := T.componentCharts) T.tube C.inclusion V.inner_small.le hx)
-  · intro x haway hx
-    letI := T.ambientCharts
-    have hx' : π x ∈ T.openTubeUnion V.modelRadius :=
-      normalTubeOpenUnion_mono (charts := T.componentCharts) T.tube C.inclusion V.inner_small.le hx
-    obtain ⟨P, hP, p, w, g, heq, hj⟩ := V.away_model x haway hx'
-    refine ⟨P, hP, p, w, g, heq, ?_⟩
-    rw [prototypeSection, V.collar_formula, V.cutoff_one _ hx, catZeroGeodesic_one, hj]
-
- theorem prototypeSection_agrees_fixed (V : PrototypeSectionData (π := π) T k)
-    (x : X) (hx : V.cutoff (π x) = 0) : prototypeSection T k V x = k x := by
-  rw [prototypeSection, V.collar_formula, hx, catZeroGeodesic_zero]
-end
-
-/-! NODE
-  \title: Renormalized energy J_0 at the punctures
-  \source_id: def_renormalized_energy
-  \inputs: ["sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "PuncturedRiemannSurface", "PuncturedRiemannSurface.regularSet", "PuncturedRiemannSurface.carrier", "PuncturedRiemannSurface.disk", "PuncturedRiemannSurface.puncturedDisk", "PuncturedRiemannSurface.core", "PuncturedRiemannSurface.core_exhaustion", "PuncturedRiemannSurface.isCompact_core", "PuncturedRiemannSurface.discInclusion", "PuncturedRiemannSurface.localRepresentation", "PuncturedSurfaceRepresentation", "PuncturedSurfaceRepresentation.peripheral", "PuncturedSurfaceRepresentation.energy", "PuncturedSurfaceRepresentation.energy_eq", "PuncturedSurfaceRepresentation.deckRepresentation", "PuncturedSurfaceRepresentation.Section", "curveDiskCoordinate", "curveDiskBaseLift", "PuncturedSurfaceRepresentation.peripheralLoop", "PuncturedSurfaceCover", "PuncturedSurfaceSection", "PuncturedSurfaceSection.restrictDisk", "PuncturedSurfaceSection.HasSublogarithmicGrowth", "PuncturedSurfaceSection.HasLogarithmicEnergyGrowth", "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff", "PuncturedSurfaceSection.hasSublogarithmicGrowth_iff"]
-  \type: definition
-  \natural: Transparent definition: for a locally finite energy section f of ℛ~ ×_ρ Z, J_0(f) := liminf_{r→0} ((E^f[ℛ_r] : EReal) − (Σ_j E_j log(1/r) : ℝ)), where E^f[ℛ_r] ∈ ℝ≥0∞ is coerced to EReal (so an infinite energy gives ⊤, never a truncated real) and the model term is real. No finiteness or lower bound is part of the definition.
-  \NL_proof: 
--/
-noncomputable section
-open Bundle Manifold MeasureTheory TauCeti Filter
-open scoped Manifold ENNReal Topology BigOperators
-
-variable {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
-  [ChartedSpace ℂ M] [IsManifold (𝓘(ℂ, ℂ)) ⊤ M] {n : ℕ}
-  {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-  {A : PuncturedSurfaceRepresentation M Z n}
-  {Mt : Type*} [EMetricSpace Mt] [SimplyConnectedSpace Mt]
-  [MulAction (FundamentalGroup A.surface.carrier A.basepoint) Mt]
-  [ChartedSpace ℂ Mt] [IsManifold (𝓘(ℝ, ℂ)) 1 Mt]
-  [MeasurableSpace Mt] [BorelSpace Mt] [SecondCountableTopology Mt]
-  [RiemannianBundle (fun x : Mt => TangentSpace (𝓘(ℝ, ℂ)) x)]
-  [IsContinuousRiemannianBundle ℂ (fun x : Mt => TangentSpace (𝓘(ℝ, ℂ)) x)]
-  [IsRiemannianManifold (𝓘(ℝ, ℂ)) Mt]
-  {U : PuncturedSurfaceCover A Mt} {F : Set Mt}
-
-/-- Energy on the core obtained by deleting the radius-`r` disks. -/
-noncomputable def PuncturedSurfaceSection.coreEnergy (f : PuncturedSurfaceSection U)
-    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
-      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) (r : ℝ) : ℝ≥0∞ :=
-  sectionEnergy 𝓘(ℝ, ℂ) (fun x => (U.projection x : M)) (ρ := A.rho) f.equivariant
-    f.locallyFiniteEnergy hF (A.surface.core r)
-
-/-- Core energy minus the real logarithmic model, computed in `EReal`. -/
-noncomputable def PuncturedSurfaceSection.coreEnergyExcess (f : PuncturedSurfaceSection U)
-    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
-      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) (r : ℝ) : EReal :=
-  (f.coreEnergy hF r : EReal) - ((∑ j : Fin n, A.energy j * Real.log (1 / r) : ℝ) : EReal)
-
-/-- The renormalized energy `J₀`, with positive radii tending to zero. -/
-noncomputable def PuncturedSurfaceSection.renormalizedEnergy (f : PuncturedSurfaceSection U)
-    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
-      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) : EReal :=
-  liminf (f.coreEnergyExcess hF) (nhdsWithin (0 : ℝ) (Set.Ioi 0))
-
-theorem PuncturedSurfaceSection.renormalizedEnergy_eq (f : PuncturedSurfaceSection U)
-    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
-      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) :
-    f.renormalizedEnergy hF =
-      liminf (fun r : ℝ => (f.coreEnergy hF r : EReal) -
-        ((∑ j : Fin n, A.energy j * Real.log (1 / r) : ℝ) : EReal))
-        (nhdsWithin (0 : ℝ) (Set.Ioi 0)) := rfl
-
-/-- The real model is cast only after summation, and its subtraction leaves infinite
-core energy infinite. -/
-theorem PuncturedSurfaceSection.renormalizedEnergy_eq_top (f : PuncturedSurfaceSection U)
-    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
-      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) (r : ℝ) :
-    f.coreEnergyExcess hF r = (f.coreEnergy hF r : EReal) -
-      ((∑ j : Fin n, A.energy j * Real.log (1 / r) : ℝ) : EReal) ∧
-    (f.coreEnergy hF r = ⊤ → f.coreEnergyExcess hF r = ⊤) := by
-  refine ⟨rfl, fun h => ?_⟩
-  unfold PuncturedSurfaceSection.coreEnergyExcess
-  rw [h]
-  exact EReal.top_sub_coe _
 end
 
 /-! NODE
@@ -18318,6 +16199,2129 @@ theorem PoincareTubeCoordinates.smooth_density
     rw [div_eq_mul_inv, ← inv_pow]
   rw [hperp, hparallel, hhalf, hconstant] at ht
   exact ht
+end
+
+/-! NODE
+  \title: The prototype section
+  \source_id: definition_prose_d66fe329bb
+  \inputs: ["diskRadialUpperSpeedSq", "DiskSection.IsInteriorHarmonic", "diskSection_dirichlet", "diskSection_dirichlet_unique", "DiskSection.hasSublogarithmicGrowth_of_harmonic_of_hasLogarithmicEnergyGrowth", "subharmonicOn_puncturedDisc_le_boundaryMax", "diskAnnulusLift", "diskAnnulusRect_subset_lift", "diskAnnulusRect_subset_halfCylinder", "DiskSection.circleEnergy_mul_log_le_energy", "exists_equivariant_flat_torus_map", "complexCurveNormalSpace", "UnitaryNormalTube", "UnitaryNormalTube.normalCoordinate", "UnitaryNormalTube.closedNormalCoordinate", "UnitaryNormalTube.closedRegion", "UnitaryNormalTube.level", "UnitaryNormalTube.radiusRegion", "QPCompactification.SNCBoundary.crossings", "QPCompactification.CrossingBidisk", "QPCompactification.NormalTubes", "QPCompactification.normalTubes", "NormalTubeCylinder", "normalTubeCylinderPoint", "normalTubeCylinderProjection", "UnitaryNormalTube.cylinderParametrization", "normalTubeCylinderDomain", "NormalTubeCylinderSection", "instNormalTubeCylinderContinuousRiemannianBundle", "normalTubeDirectionalEnergy", "normalTubePerpEnergy", "normalTubeParallelEnergy", "normalTubeBaseArea", "NormalTubeCylinderSection.diskSlice", "normalTubeSlicePerpEnergy", "normalTubeDiskEnergyExcess", "normalTubeEnergyExcess", "normalTubeEnergyExcess_eq", "normalTubeEnergyExcess_congr", "normalTubeEnergyExcess_eq_top", "ksHarmonic_lipschitzOnWith_halfBall", "IsKSHarmonicOn.locallyLipschitzOn", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "UnitaryNormalTube.openRegionAtRadius", "UnitaryNormalTube.productChart_radialLevels", "UnitaryNormalTube.productChart_transition_rotation", "QPCompactification.NormalTubes.crossingChart_radialDisks", "ksPullbackTensor_comp_target_isometry", "ksPullbackTensor_restrict_open", "ksPullbackTensor_comp_diffeomorph", "DiskSection.IsLocallyLipschitzExtension", "exists_diskSection_prototype", "ksEnergy_eq_of_conformal_change", "ksLogPolarPoint", "ksLogPolarPoint_pullback_inner", "ksEnergy_annulus_eq_logPolar", "isKSHarmonicOn_iff_of_conformal_change", "hasLocallyFiniteKSEnergy_of_locallyLipschitzOn", "ksDirectionalEnergy_le_of_lipschitzOnWith", "ksEnergy_le_of_lipschitzOnWith", "ksEnergy_lt_top_of_lipschitzOnWith_closure", "IsKSLocalFlow", "ks_absolutelyContinuous_coordinateLines", "ks_localFlow_increment_ae_eq", "ks_directionalSpeed_localFlow", "ks_directionalSpeed_le_of_localFlow_bound", "normalTubeCutoffRadius", "normalTubeOpenUnion", "normalTubeTruncation", "normalTubeAnnulus", "normalTubeOpenUnion_mono", "normalTubeAnnulus_disjoint_truncation", "normalTubeTruncation_union_openUnion", "QPCompactification.NormalTubes.openTubeUnion", "QPCompactification.NormalTubes.truncatedManifold", "QPCompactification.NormalTubes.tubeAnnulus", "diskSection_harmonic_exhaustion", "DiskSection.IsSublogarithmicAt", "DiskSection.HasSublogarithmicGrowth", "DiskSection.HasLogarithmicEnergyBound", "DiskSection.HasLogarithmicEnergyGrowth", "DiskSection.isSublogarithmicAt_iff", "DiskSection.hasSublogarithmicGrowth_iff", "DiskSection.hasLogarithmicEnergyGrowth_iff", "PuncturedDiscFundamentalGroup", "puncturedDiscMonodromy", "circleEnergy", "puncturedDiscEnergy", "puncturedDiscEnergyCoefficient", "complexAnnulus", "circleEnergy_formula", "circleEnergy_nonneg_and_zero_iff", "circleEnergy_eq_of_translationLength_eq", "equivariantKSEnergyDensity_descends", "equivariantKSPullbackTensor_descends", "flatBundleLiftDistanceOnBase", "flatBundleDistanceOnBase_apply_lift", "associatedBundleSectionDistance_descends", "IsACTwistedCircleMap", "twistedCircleMapEnergy", "circleReparametrize", "circleEnergy_le_twistedCircleMapEnergy", "circleEnergy_attained_by_geodesic", "crossingLogPolarMeasure", "crossingReferenceMeasure", "crossingPolarPoint", "crossingFirstEnergy", "crossingSecondEnergy", "crossingPuncturedDisk", "CrossingAxisParametrizations", "crossingComponentDensity", "CrossingAxisParametrizations.density\u2081", "CrossingAxisParametrizations.density\u2082", "crossingModelWeight", "crossingModelMeasure", "CrossingAxisParametrizations.modelMeasure", "crossingModelMeasure_eq", "crossingTruncatedBidisk", "crossingShell", "crossingModelMeasure_mono_additive", "diskLogRadius", "diskHalfCylinder", "diskAngularShift", "DiskSection", "diskSector", "diskCylinderRect", "diskAnnulusRect", "diskHalfCylinderInclusion", "DiskSection.restrict", "DiskSection.restrict_apply", "DiskSection.ambient", "diskCylinderContinuousRiemannianBundle", "DiskSection.energy", "DiskSection.energy_add", "diskCylinderRect_isKSLipschitzDomain", "diskCylinderRect_isCompact_closure", "diskCylinderBottom", "DiskSection.boundaryTrace", "DiskSection.boundaryTrace_eq_continuousExtension", "IsKSHarmonicOn", "IsKSHarmonicOn.continuous", "IsKSHarmonicOn.hasLocallyFiniteKSEnergy", "ksEnergyDensity", "ksEnergy", "ksEnergy_mono", "ksEnergy_union", "HasLocallyFiniteKSEnergy", "qpProjectivePointIdeal", "qpEmbeddingIdeal", "qpProjectiveZeroLocus", "QPComplexPoint.map", "qpCompactificationOver", "qpCompactificationJOver", "qpCompactificationInteriorPoint", "QPCompactification", "QPCompactification.Xbar_alg", "QPCompactification.overComplex", "QPCompactification.j", "QPCompactification.jOver", "QPCompactification.jOpen", "QPCompactification.analyticSpace", "QPCompactification.zeroLocusClosed", "QPCompactification.compactSpace", "QPCompactification.zeroLocusAnalytic", "QPCompactification.inclusion", "QPCompactification.ambientMap", "QPCompactification.IsHolomorphic", "QPCompactification.IsSmooth", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "diskRadialDirectionalEnergy", "DiskSection.IsClosedLift", "diskHasOuterLogarithmicEnergyBound", "DiskSection.radial_energy_estimate", "DiskSection.radial_energy_vanishes"]
+  \type: definition
+  \natural: \emph{Away from the crossings.} Fix a locally Lipschitz section $k$ of $\mathbb E$. For $p\in\Omega$ let $v_p$ be the solution of Theorem~\ref{thm:disk-dirichlet} on the punctured normal disk over $p$ with outer trace $k(p,\cdot)$, and set $v_A(p,\eta)=v_p(\eta)$ \cite[\S4.1]{DMsurface}. Changes of unitary frame rotate the disks, so the uniqueness in Theorem~\ref{thm:disk-dirichlet} shows that $v_A$ is well defined. Lemma~\ref{lem:sh-puncture}(a) and Theorem~\ref{thm:disk-dirichlet}, applied to $d(v_p,v_q)$ in a flat identification, give $d(v_p(\eta),v_q(\eta))\leq\max_{|\xi|=1}d(k(p,\xi),k(q,\xi))\leq C|p-q|$, so $e_\parallel(v_A)$ is bounded. Theorem~\ref{thm:disk-dirichlet}(i) gives $\int_{\log4}^\infty F(v_A;p,t)\,dt\leq C$ uniformly in $p$, since on each relatively compact patch the outer traces have a common Lipschitz bound and uniformly bounded distance from a single minimizing angular model in a flat identification. Interpolation on a fixed outer collar therefore costs uniformly bounded energy. The interior Lipschitz estimate then shows that $v_A$ is locally Lipschitz. \emph{At a crossing.} Write $z^a=e^{-s_a+i\theta_a}$, $a=1,2$, let $\mathsf E_a$ be the circle energy of the isometry $I_a$ of the $\theta_a$-loop, and define $e_a(f)$ and $F_a(f)$ as above in the coordinates $(s_a,\theta_a)$. The isometries $I_1,I_2$ commute and are semisimple, so Lemma~\ref{lem:flat-torus} gives a totally geodesic equivariant map $h$. Set \[ \widetilde v_B(s_1,\theta_1,s_2,\theta_2)=h(\theta_1,\theta_2). \] It descends to a section $v_B$ with \[ \frac{\partial v_B}{\partial s_a}=0,\qquad\Bigl|\frac{\partial v_B}{\partial\theta_a}\Bigr|^2=\frac{\mathsf E_a}{2\pi},\qquad e_a(v_B)=\frac{\mathsf E_a}{2\pi},\qquad F_a(v_B)=0 . \] This replaces the construction of \cite[\S4.2]{DMsurface}. \emph{Joining.} Near $\{z^2=0\}$ in the crossing chart, use $p=z^1$ as the coordinate along the component and $\eta=z^2$ as the normal coordinate; near $\{z^1=0\}$, interchange them. Choose a smooth $\chi(p)$ equal to $0$ for $|p|\leq\frac12$ and to $1$ for $|p|\geq\frac34$. On $\frac12\leq|p|\leq\frac34$, $0<|\eta|<R$, let $v(p,\eta)$ be the point at parameter $\chi(p)$ of the geodesic from $v_B(p,\eta)$ to $v_A(p,\eta)$; use $v_B$ closer to the crossing and $v_A$ outside the crossing charts. A cutoff and geodesic interpolation with $k$ on a compact collar extend $v$ over $M$. We call $v$ the \emph{prototype section}. [context: M = M̄ \ Σ, Σ SNC, ρ proper with semisimple peripheral isometries; k is a fixed locally Lipschitz section of E. Render with these Lean carriers (fixed by the plan): inlib_geodesic_dist_convex ↦ TauCeti.IsGeodesicSegment.dist_le_add, TauCeti.isGeodesicSegment_catZeroGeodesic; voc_geodesic ↦ TauCeti.IsGeodesicSegment γ x y; convex sets Metric.IsGeodesicallyConvex]
+  \NL_proof: 
+-/
+noncomputable section
+open Set TauCeti Manifold
+open scoped Manifold
+
+attribute [local instance] IsometryEquiv.instMulAction
+
+variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+  [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+  {S : SmoothQuasiProjectiveStructure E M} {C : QPCompactification S}
+  {B : C.SNCBoundary} (T : C.NormalTubes B)
+  {X G Z : Type*} [TopologicalSpace X] [Group G] [MulAction G X]
+  [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+  {π : X → M} {ρ : G →* (Z ≃ᵢ Z)} (k : FlatBundleSection ρ X)
+
+/-- A lift of a closed normal disk product to the deck covering, on a base patch
+away from the crossings. The unit-circle trace is read on the same lift. -/
+structure PrototypeNormalChart where
+  component : Fin B.numComponents
+  center : B.component component
+  base : TopologicalSpace.Opens (B.component component)
+  liftPoint : base → ℂ → X
+  continuous_lift : ContinuousOn (fun q : base × ℂ => liftPoint q.1 q.2)
+    {q | diskLogRadius 1 ≤ q.2.re}
+  projection_eq : ∀ (p : base) (w : ℂ), diskLogRadius 1 ≤ w.re →
+    letI := T.ambientCharts
+    letI := T.componentCharts component
+    (p.1 ∈ (T.tube component).base center) ∧
+    C.inclusion (π (liftPoint p w)) =
+      (T.tube component).extendedChart center (p.1, ksLogPolarPoint w.re w.im)
+  meridian : G
+  shift : ∀ (p : base) (w : ℂ), diskLogRadius 1 ≤ w.re →
+    liftPoint p (w + ⟨0, 2 * Real.pi⟩) = meridian • liftPoint p w
+  traceSection : ∀ p : base, DiskSection 1 (ρ meridian)
+  traceExtension : ∀ p : base, (traceSection p).IsLocallyLipschitzExtension
+    (fun w => k (liftPoint p w))
+  semisimple : Metric.IsSemisimple (ρ meridian)
+
+/-- The away-from-crossings local model, obtained by solving independently on
+ each normal disk with outer data from the fixed section. -/
+noncomputable def PrototypeNormalChart.diskModel {T : C.NormalTubes B} {k : FlatBundleSection ρ X} (P : PrototypeNormalChart (π := π) T k)
+    (p : P.base) : DiskSection 1 (ρ P.meridian) :=
+  Classical.choose (diskSection_dirichlet P.semisimple (P.traceSection p) _ (P.traceExtension p))
+
+/-- An angular model on the logarithmic cover of a crossing bidisk, in a lift
+of that cover to the universal cover of the complement. -/
+structure PrototypeCrossingModel (b : B.crossings) where
+  liftPoint : ℂ × ℂ → X
+  meridian₁ : G
+  meridian₂ : G
+  commute : Commute (ρ meridian₁) (ρ meridian₂)
+  angular : ℝ × ℝ → Z
+  equivariant : ∀ (m n : ℤ) (θ φ : ℝ),
+    angular (θ + (2 * Real.pi) * (m : ℝ), φ + (2 * Real.pi) * (n : ℝ)) =
+      ((ρ meridian₁) ^ m * (ρ meridian₂) ^ n) (angular (θ, φ))
+  flat : ∀ p q : ℝ × ℝ,
+    IsGeodesicSegment (fun t : ℝ => angular ((1 - t) • p + t • q)) (angular p) (angular q)
+  speed₁ : ∀ x x' y : ℝ, dist (angular (x, y)) (angular (x', y)) =
+    Metric.translationLength (ρ meridian₁) * |x - x'| / (2 * Real.pi)
+  speed₂ : ∀ x y y' : ℝ, dist (angular (x, y)) (angular (x, y')) =
+    Metric.translationLength (ρ meridian₂) * |y - y'| / (2 * Real.pi)
+  continuous_lift : ContinuousOn liftPoint (letI := T.ambientCharts
+    {w | diskLogRadius (T.crossingChart b).firstRadius < w.1.re ∧
+         diskLogRadius (T.crossingChart b).secondRadius < w.2.re})
+  projection_eq : letI := T.ambientCharts
+    ∀ w : ℂ × ℂ, diskLogRadius (T.crossingChart b).firstRadius < w.1.re →
+      diskLogRadius (T.crossingChart b).secondRadius < w.2.re →
+      C.inclusion (π (liftPoint w)) = (T.crossingChart b).chart.symm
+        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im)
+  shifts : letI := T.ambientCharts
+    ∀ w : ℂ × ℂ, diskLogRadius (T.crossingChart b).firstRadius < w.1.re →
+      diskLogRadius (T.crossingChart b).secondRadius < w.2.re →
+      liftPoint (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = meridian₁ • liftPoint w ∧
+      liftPoint (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = meridian₂ • liftPoint w
+
+/-- The crossing lift is independent of both logarithmic radii. -/
+def PrototypeCrossingModel.value {T : C.NormalTubes B} {b : B.crossings}
+    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) (w : ℂ × ℂ) : Z :=
+  H.angular (w.1.im, w.2.im)
+
+/-- The complement of the chosen crossing charts, downstairs on the open surface. -/
+def prototypeAwayFromCrossings : Set M :=
+  letI := T.ambientCharts
+  {x | ∀ b : B.crossings, C.inclusion x ∉ (T.crossingChart b).chart.source}
+
+/-- Normalized tangential radius for the wing along the axis `a` of a crossing. -/
+noncomputable def prototypeTangentialRadius (b : B.crossings) (a : Bool) (w : ℂ × ℂ) : ℝ :=
+  letI := T.ambientCharts
+  if a then Real.exp (-w.1.re) / (T.crossingChart b).firstRadius
+  else Real.exp (-w.2.re) / (T.crossingChart b).secondRadius
+
+/-- Local constructions and gluing specification of the prototype. The intermediate
+section is used only where the global collar cutoff is nonzero. Wing charts use
+parameter `χ` on the normalized tangential coordinate; the same normal disk
+models are used outside the crossing charts. -/
+structure PrototypeSectionData where
+  normalCharts : Set (PrototypeNormalChart (π := π) T k)
+  crossing : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b
+  innerRadius : ℝ
+  inner_pos : 0 < innerRadius
+  modelRadius : ℝ
+  inner_small : innerRadius < modelRadius
+  model_small : modelRadius ≤ normalTubeCutoffRadius
+  model_small_crossing : letI := T.ambientCharts
+    ∀ b : B.crossings, modelRadius < (T.crossingChart b).firstRadius / 2 ∧
+      modelRadius < (T.crossingChart b).secondRadius / 2
+  χ : ℝ → ℝ
+  χ_smooth : ContDiff ℝ (⊤ : ℕ∞) χ
+  χ_range : ∀ r, χ r ∈ Icc (0 : ℝ) 1
+  χ_zero : ∀ r ≤ 1 / 2, χ r = 0
+  χ_one : ∀ r ≥ 3 / 4, χ r = 1
+  cutoff : M → ℝ
+  cutoff_range : ∀ x, cutoff x ∈ Icc (0 : ℝ) 1
+  cutoff_smooth : ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) (⊤ : ℕ∞) cutoff
+  cutoff_one : ∀ x ∈ T.openTubeUnion innerRadius, cutoff x = 1
+  collar : Set M
+  collar_compact : IsCompact collar
+  collar_contains_transition : {x | cutoff x ≠ 0 ∧ cutoff x ≠ 1} ⊆ collar
+  cutoff_zero : ∀ x ∈ T.truncatedManifold modelRadius, cutoff x = 0
+  joined : FlatBundleSection ρ X
+  sectionMap : FlatBundleSection ρ X
+  collar_formula : ∀ x : X,
+    sectionMap x = catZeroGeodesic (k x) (joined x) (cutoff (π x))
+  away_model : ∀ x : X, π x ∈ prototypeAwayFromCrossings T →
+    π x ∈ T.openTubeUnion modelRadius →
+    ∃ (P : PrototypeNormalChart (π := π) T k) (_ : P ∈ normalCharts)
+      (p : P.base) (w : diskHalfCylinder 1) (g : G),
+      x = g • P.liftPoint p w.1 ∧ joined x = ρ g ((P.diskModel p).toFun w)
+  crossing_core : letI := T.ambientCharts
+    ∀ (b : B.crossings) (w : ℂ × ℂ),
+      Real.exp (-w.1.re) ≤ (T.crossingChart b).firstRadius / 2 →
+      Real.exp (-w.2.re) ≤ (T.crossingChart b).secondRadius / 2 →
+      π ((crossing b).liftPoint w) ∈ T.openTubeUnion modelRadius →
+      joined ((crossing b).liftPoint w) = (crossing b).value w
+  crossing_wing : letI := T.ambientCharts
+    ∀ (b : B.crossings) (w : ℂ × ℂ) (a : Bool),
+      diskLogRadius (T.crossingChart b).firstRadius < w.1.re →
+      diskLogRadius (T.crossingChart b).secondRadius < w.2.re →
+      prototypeTangentialRadius T b a w ∈ Ioo (1 / 2 : ℝ) 1 →
+      (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < modelRadius →
+      ∃ (P : PrototypeNormalChart (π := π) T k) (_ : P ∈ normalCharts)
+        (p : P.base) (u : diskHalfCylinder 1) (g : G),
+        (∃ j : {j : Fin B.numComponents // b.1 ∈ B.component j},
+          j.1 = P.component ∧ (T.crossingChart b).axis j = a) ∧
+        (crossing b).liftPoint w = g • P.liftPoint p u.1 ∧
+        joined ((crossing b).liftPoint w) = catZeroGeodesic ((crossing b).value w)
+          (ρ g ((P.diskModel p).toFun u)) (χ (prototypeTangentialRadius T b a w))
+
+/-- Semisimplicity of the holonomy of positive meridian loops: a lifted
+normal circle with endpoint `g` times its initial point has semisimple image. -/
+def PrototypePeripheralSemisimple (π : X → M) (ρ : G →* (Z ≃ᵢ Z)) : Prop :=
+  letI := T.ambientCharts
+  ∀ (j : Fin B.numComponents),
+    letI := T.componentCharts j
+    ∀ (a p : B.component j), p ∈ (T.tube j).base a →
+      ∀ r : ℝ, 0 < r → r ≤ 1 → ∀ (θ : ℝ) (l : ℝ → X) (g : G),
+        ContinuousOn l (Icc 0 1) →
+        (∀ t ∈ Icc (0 : ℝ) 1, C.inclusion (π (l t)) =
+          (T.tube j).extendedChart a (p, ksLogPolarPoint (diskLogRadius r) (θ + 2 * Real.pi * t))) →
+        l 1 = g • l 0 → Metric.IsSemisimple (ρ g)
+
+/-- Local Lipschitz regularity on the covering for the lifted smooth structure,
+tested in coordinate charts pulled back on sheets of the covering. -/
+def PrototypeLocallyLipschitz (E : Type) [NormedAddCommGroup E] [ChartedSpace E M]
+    (π : X → M) (f : X → Z) : Prop :=
+  ∀ x : X, ∃ U ∈ nhds x, ∃ L : NNReal,
+    Set.MapsTo π U (chartAt E (π x)).source ∧
+    ∀ y ∈ U, ∀ z ∈ U,
+      dist (f y) (f z) ≤ (L : ℝ) * dist (chartAt E (π x) (π y)) (chartAt E (π x) (π z))
+
+section ProtoHelpers
+
+/-! general lemmas -/
+
+theorem protoAux_lift_exists {A X M G : Type*} [TopologicalSpace A] [SimplyConnectedSpace A]
+    [LocallyPathConnectedSpace A] [TopologicalSpace X] [TopologicalSpace M] [Group G]
+    [MulAction G X] {π : X → M} (hπ : IsQuotientCoveringMap π G) (f : A → M)
+    (hf : Continuous f) : ∃ F : A → X, Continuous F ∧ ∀ a, π (F a) = f a := by
+  obtain ⟨a₀⟩ : Nonempty A := inferInstance
+  obtain ⟨e₀, he₀⟩ := hπ.surjective (f a₀)
+  obtain ⟨F, ⟨-, hF⟩, -⟩ :=
+    hπ.isCoveringMap.existsUnique_continuousMap_lifts ⟨f, hf⟩ a₀ e₀ he₀
+  exact ⟨F, F.continuous, fun a => congrFun hF a⟩
+
+theorem protoAux_lift_deck {A X M G : Type*} [TopologicalSpace A] [PreconnectedSpace A]
+    [Nonempty A] [TopologicalSpace X] [TopologicalSpace M] [Group G]
+    [MulAction G X] {π : X → M} (hπ : IsQuotientCoveringMap π G) {F F' : A → X}
+    (hF : Continuous F) (hF' : Continuous F') (h : ∀ a, π (F' a) = π (F a)) :
+    ∃ g : G, ∀ a, F' a = g • F a := by
+  obtain ⟨a₀⟩ : Nonempty A := inferInstance
+  obtain ⟨g, hg⟩ := hπ.apply_eq_iff_mem_orbit.mp (h a₀)
+  have := hπ.toContinuousConstSMul
+  refine ⟨g, fun a => ?_⟩
+  have := hπ.isCoveringMap.eq_of_comp_eq hF' (hF.const_smul g)
+    (funext fun a => by simp only [Function.comp_apply, Pi.smul_apply]; rw [hπ.map_smul, h a]) a₀ hg.symm
+  exact congrFun this a
+
+theorem protoAux_smul_cancel {X M G : Type*} [TopologicalSpace X] [TopologicalSpace M] [Group G]
+    [MulAction G X] {π : X → M} (hπ : IsQuotientCoveringMap π G) {g h : G} {x : X}
+    (e : g • x = h • x) : g = h := by
+  have := hπ.isCancelSMul
+  exact IsCancelSMul.right_cancel _ _ x e
+
+/-- Orbitwise choice of an equivariant section satisfying an equivariant pointwise condition. -/
+theorem protoAux_select {X M G Z : Type*} [TopologicalSpace X] [TopologicalSpace M] [Group G]
+    [MulAction G X] [MetricSpace Z] {π : X → M} (hπ : IsQuotientCoveringMap π G)
+    (ρ : G →* (Z ≃ᵢ Z)) (Adm : X → Z → Prop) (hex : ∀ x, ∃ z, Adm x z)
+    (hequi : ∀ (g : G) (x : X) (z : Z), Adm x z → Adm (g • x) (ρ g z)) :
+    ∃ f : X → Z, (∀ (g : G) (x : X), f (g • x) = ρ g (f x)) ∧ ∀ x, Adm x (f x) := by
+  choose s hs using hπ.surjective
+  choose v hv using hex
+  have horb : ∀ x : X, ∃ g : G, g • s (π x) = x := fun x =>
+    hπ.apply_eq_iff_mem_orbit.mp (hs (π x)).symm
+  choose γ hγ using horb
+  refine ⟨fun x => ρ (γ x) (v (s (π x))), fun g x => ?_, fun x => ?_⟩
+  · have h1 : γ (g • x) = g * γ x := by
+      apply protoAux_smul_cancel hπ (x := s (π x))
+      rw [mul_smul, hγ x]
+      have := hγ (g • x)
+      rwa [hπ.map_smul] at this
+    simp only [h1, hπ.map_smul, map_mul]
+    rfl
+  · have := hequi (γ x) _ _ (hv (s (π x)))
+    rwa [hγ x] at this
+
+theorem protoAux_diskChart {D : Type*} [TopologicalSpace D] [ChartedSpace ℂ D] (p : D)
+    (U : Set D) (hU : IsOpen U) (hp : p ∈ U) :
+    ∃ e : OpenPartialHomeomorph D ℂ, p ∈ e.source ∧ e.source ⊆ U ∧ e.target = univ := by
+  set c := chartAt ℂ p
+  have h1 : c.target ∩ c.symm ⁻¹' U ∈ 𝓝 (c p) := by
+    apply (c.symm.isOpen_inter_preimage hU).mem_nhds
+    refine ⟨c.map_source (mem_chart_source ℂ p), ?_⟩
+    simpa [c] using hp
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp h1
+  refine ⟨c.trans (OpenPartialHomeomorph.univBall (c p) r).symm, ?_, ?_, ?_⟩
+  · simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source,
+      OpenPartialHomeomorph.univBall_target _ hr, mem_inter_iff, mem_preimage]
+    exact ⟨mem_chart_source ℂ p, Metric.mem_ball_self hr⟩
+  · intro x hx
+    simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source,
+      OpenPartialHomeomorph.univBall_target _ hr, mem_inter_iff, mem_preimage] at hx
+    have := (hball hx.2).2
+    rwa [mem_preimage, c.left_inv hx.1] at this
+  · rw [OpenPartialHomeomorph.trans_target, OpenPartialHomeomorph.symm_target,
+      OpenPartialHomeomorph.univBall_source, OpenPartialHomeomorph.symm_symm, univ_inter]
+    refine eq_univ_of_forall fun z => (hball ?_).1
+    rw [← OpenPartialHomeomorph.univBall_target (c p) hr]
+    exact (OpenPartialHomeomorph.univBall (c p) r).map_source (by simp)
+
+theorem protoAux_logPolar_norm (t θ : ℝ) : ‖ksLogPolarPoint t θ‖ = Real.exp (-t) := by
+  simp [ksLogPolarPoint, Complex.norm_exp]
+
+theorem protoAux_logPolar_ne (t θ : ℝ) : ksLogPolarPoint t θ ≠ 0 := Complex.exp_ne_zero _
+
+theorem protoAux_logPolar_add (t θ : ℝ) (n : ℤ) :
+    ksLogPolarPoint t (θ + (2 * Real.pi) * (n : ℝ)) = ksLogPolarPoint t θ := by
+  unfold ksLogPolarPoint
+  rw [Complex.exp_eq_exp_iff_exists_int]
+  exact ⟨n, by push_cast; ring⟩
+
+theorem protoAux_logPolar_add_one (t θ : ℝ) :
+    ksLogPolarPoint t (θ + 2 * Real.pi) = ksLogPolarPoint t θ := by
+  simpa using protoAux_logPolar_add t θ 1
+
+theorem protoAux_logPolar_eq {w w' : ℂ}
+    (h : ksLogPolarPoint w.re w.im = ksLogPolarPoint w'.re w'.im) :
+    ∃ n : ℤ, w = ⟨w'.re, w'.im + (2 * Real.pi) * (n : ℝ)⟩ := by
+  unfold ksLogPolarPoint at h
+  rw [Complex.exp_eq_exp_iff_exists_int] at h
+  obtain ⟨n, hn⟩ := h
+  refine ⟨n, Complex.ext ?_ ?_⟩
+  · have := congrArg Complex.re hn
+    simpa using this
+  · have := congrArg Complex.im hn
+    simp at this
+    simp only [this]
+    ring
+
+theorem protoAux_logPolar_surj {z : ℂ} (hz : z ≠ 0) :
+    ∃ w : ℂ, ksLogPolarPoint w.re w.im = z ∧ Real.exp (-w.re) = ‖z‖ := by
+  refine ⟨⟨-Real.log ‖z‖, z.arg⟩, ?_, ?_⟩
+  · unfold ksLogPolarPoint
+    have : -((-Real.log ‖z‖ : ℝ) : ℂ) + (z.arg : ℂ) * Complex.I = Complex.log z := by
+      rw [Complex.log]; push_cast; ring
+    simp only [this]
+    exact Complex.exp_log hz
+  · simp [Real.exp_log (norm_pos_iff.mpr hz)]
+
+theorem protoAux_logPolar_contDiff : ContDiff ℝ (⊤ : ℕ∞) (fun w : ℂ => ksLogPolarPoint w.re w.im) := by
+  unfold ksLogPolarPoint
+  have h1 : ContDiff ℝ (⊤ : ℕ∞) (fun w : ℂ => (w.re : ℂ)) :=
+    Complex.ofRealCLM.contDiff.comp Complex.reCLM.contDiff
+  have h2 : ContDiff ℝ (⊤ : ℕ∞) (fun w : ℂ => (w.im : ℂ)) :=
+    Complex.ofRealCLM.contDiff.comp Complex.imCLM.contDiff
+  exact (h1.neg.add (h2.mul contDiff_const)).cexp
+
+theorem protoAux_logRadius_lt {R t : ℝ} (hR : 0 < R) : diskLogRadius R < t ↔ Real.exp (-t) < R := by
+  unfold diskLogRadius
+  rw [one_div, Real.log_inv, neg_lt, ← Real.lt_log_iff_exp_lt hR]
+
+theorem protoAux_logRadius_one : diskLogRadius 1 = 0 := by simp [diskLogRadius]
+
+/-! tube lemmas -/
+section ProtoTube
+variable {A : Type} [TopologicalSpace A] [ChartedSpace (ℂ × ℂ) A] {D : Set A}
+  [ChartedSpace ℂ D] (t : UnitaryNormalTube D)
+
+theorem protoTube_ext_source {x b : D} (hb : b ∈ t.base x) {z : ℂ}
+    (hz : ‖z‖ < t.extensionRadius) : ((b, z) : D × ℂ) ∈ (t.extendedChart x).source := by
+  rw [t.extended_source_eq]
+  exact ⟨hb, by simpa using hz⟩
+
+theorem protoTube_prod_source {x b : D} (hb : b ∈ t.base x) {z : ℂ}
+    (hz : ‖z‖ < 1) : ((b, z) : D × ℂ) ∈ (t.productChart x).source := by
+  rw [t.source_eq]
+  exact ⟨hb, by simpa using hz⟩
+
+theorem protoTube_agrees {x b : D} (hb : b ∈ t.base x) {z : ℂ} (hz : ‖z‖ < 1) :
+    t.extendedChart x (b, z) = t.productChart x (b, z) :=
+  t.extended_agrees x (protoTube_prod_source t hb hz)
+
+theorem protoTube_ext_proj {x b : D} (hb : b ∈ t.base x) {z : ℂ}
+    (hz : ‖z‖ < t.extensionRadius) :
+    ∃ h : t.extendedChart x (b, z) ∈ t.extendedRegion, t.extendedProjection ⟨_, h⟩ = b := by
+  have hs := protoTube_ext_source t hb hz
+  have ht := (t.extendedChart x).map_source hs
+  have ht' := ht
+  rw [t.extended_target_eq] at ht'
+  obtain ⟨y, hy, -⟩ := ht'
+  have h1 := t.extended_projection_eq x y (by rw [hy]; exact ht)
+  rw [hy, (t.extendedChart x).left_inv hs] at h1
+  refine ⟨by rw [← hy]; exact y.2, ?_⟩
+  have : (⟨t.extendedChart x (b, z), by rw [← hy]; exact y.2⟩ : t.extendedRegion) = y :=
+    Subtype.ext hy.symm
+  rw [this, ← h1]
+
+theorem protoTube_prod_proj {x b : D} (hb : b ∈ t.base x) {z : ℂ} (hz : ‖z‖ < 1) :
+    ∃ h : t.extendedChart x (b, z) ∈ t.region, t.projection ⟨_, h⟩ = b := by
+  have hs := protoTube_prod_source t hb hz
+  have ht := (t.productChart x).map_source hs
+  have ht' := ht
+  rw [t.target_eq] at ht'
+  obtain ⟨y, hy, -⟩ := ht'
+  have h1 := t.projection_eq x y (by rw [hy]; exact ht)
+  rw [hy, (t.productChart x).left_inv hs] at h1
+  rw [protoTube_agrees t hb hz]
+  refine ⟨by rw [← hy]; exact y.2, ?_⟩
+  have : (⟨t.productChart x (b, z), by rw [← hy]; exact y.2⟩ : t.region) = y :=
+    Subtype.ext hy.symm
+  rw [this, ← h1]
+
+theorem protoTube_ext_pos : 0 < t.extensionRadius := one_pos.trans t.one_lt_extensionRadius
+
+theorem protoTube_zero {x b : D} (hb : b ∈ t.base x) : t.extendedChart x (b, 0) = (b : A) := by
+  rw [protoTube_agrees t hb (by simp), t.zero_section x b hb]
+
+/-- The component meets the extended normal disks in the zero section only. -/
+theorem protoTube_mem_component {x b : D} (hb : b ∈ t.base x) {z : ℂ}
+    (hz : ‖z‖ < t.extensionRadius) (h : t.extendedChart x (b, z) ∈ D) : z = 0 := by
+  set c : D := ⟨_, h⟩ with hc
+  obtain ⟨h1, h2⟩ := protoTube_ext_proj t (t.base_mem c) (z := 0)
+    (by simpa using protoTube_ext_pos t)
+  obtain ⟨h3, h4⟩ := protoTube_ext_proj t hb hz
+  have h0 : t.extendedChart c (c, 0) = t.extendedChart x (b, z) := protoTube_zero t (t.base_mem c)
+  have h5 : c = b := by
+    rw [← h2, ← h4]
+    exact congrArg _ (Subtype.ext h0)
+  have h6 : t.extendedChart x (b, z) = t.extendedChart x (b, 0) :=
+    (h0.symm.trans (protoTube_zero t (t.base_mem c))).trans
+      ((congrArg Subtype.val h5).trans (protoTube_zero t hb).symm)
+  have h7 := (t.extendedChart x).injOn (protoTube_ext_source t hb hz)
+    (protoTube_ext_source t hb (by simpa using protoTube_ext_pos t)) h6
+  exact (Prod.ext_iff.mp h7).2
+
+theorem protoTube_change {x x' b : D} (hb : b ∈ t.base x) (hb' : b ∈ t.base x') :
+    ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ z : ℂ, ‖z‖ < t.extensionRadius →
+      t.extendedChart x (b, z) = t.extendedChart x' (b, u * z) := by
+  set L := (t.frame x ⟨b, hb⟩).trans (t.frame x' ⟨b, hb'⟩).symm with hL
+  have hnorm : ∀ z, ‖L z‖ = ‖z‖ := by
+    intro z
+    have h1 := t.normSq_frame x' ⟨b, hb'⟩ (L z)
+    have h2 := t.normSq_frame x ⟨b, hb⟩ z
+    have h3 : t.frame x' ⟨b, hb'⟩ (L z) = t.frame x ⟨b, hb⟩ z := by
+      simp only [hL, LinearEquiv.trans_apply]
+      exact (t.frame x' ⟨b, hb'⟩).apply_symm_apply _
+    rw [h3] at h1
+    have h4 : ‖L z‖ ^ 2 = ‖z‖ ^ 2 := h1.symm.trans h2
+    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp h4
+  refine ⟨L 1, by simpa using hnorm 1, fun z hz => ?_⟩
+  rw [t.extended_transition x x' b hb hb' z hz]
+  have : L z = L 1 * z := by
+    have := L.map_smul z 1
+    rw [smul_eq_mul, mul_one, smul_eq_mul] at this
+    rw [this, mul_comm]
+  rw [← this]
+  rfl
+
+theorem protoTube_mem_open_of {x b : D} (hb : b ∈ t.base x) {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ}
+    (hs : ‖z‖ < s) : t.extendedChart x (b, z) ∈ t.openRegionAtRadius s := by
+  refine mem_iUnion.mpr ⟨x, ?_⟩
+  have h := protoTube_prod_source t hb hz
+  rw [protoTube_agrees t hb hz]
+  refine ⟨(t.productChart x).map_source h, ?_⟩
+  simpa [UnitaryNormalTube.normalCoordinate, (t.productChart x).left_inv h] using hs
+
+theorem protoTube_mem_open {s : ℝ} {y : A} :
+    y ∈ t.openRegionAtRadius s ↔
+      ∃ (b : D) (z : ℂ), ‖z‖ < 1 ∧ ‖z‖ < s ∧ t.extendedChart b (b, z) = y := by
+  constructor
+  · intro h
+    obtain ⟨x, hy, hs⟩ := mem_iUnion.mp h
+    have h1 := (t.productChart x).map_target hy
+    rw [t.source_eq] at h1
+    obtain ⟨h2, h3⟩ := h1
+    have h3' : ‖((t.productChart x).symm y).2‖ < 1 := by simpa using h3
+    obtain ⟨u, hu, hu'⟩ := protoTube_change t h2 (t.base_mem ((t.productChart x).symm y).1)
+    refine ⟨((t.productChart x).symm y).1, u * ((t.productChart x).symm y).2, ?_, ?_, ?_⟩
+    · rw [norm_mul, hu, one_mul]; exact h3'
+    · rw [norm_mul, hu, one_mul]; exact hs
+    · rw [← hu' _ (h3'.trans t.one_lt_extensionRadius), protoTube_agrees t h2 h3']
+      exact (t.productChart x).right_inv hy
+  · rintro ⟨b, z, hz, hs, rfl⟩
+    exact protoTube_mem_open_of t (t.base_mem b) hz hs
+
+theorem protoTube_isOpen (s : ℝ) : IsOpen (t.openRegionAtRadius s) := by
+  refine isOpen_iUnion fun x => ?_
+  have : {y : A | ∃ hy : y ∈ (t.productChart x).target, ‖t.normalCoordinate x ⟨y, hy⟩‖ < s} =
+      (t.productChart x).target ∩ (t.productChart x).symm ⁻¹' {q | ‖q.2‖ < s} := by
+    ext y
+    simp [UnitaryNormalTube.normalCoordinate]
+  rw [this]
+  exact (t.productChart x).isOpen_inter_preimage_symm (isOpen_lt (by fun_prop) continuous_const)
+
+theorem protoTube_component_subset {s : ℝ} (hs : 0 < s) : D ⊆ t.openRegionAtRadius s := by
+  intro y hy
+  exact (protoTube_mem_open t).mpr ⟨⟨y, hy⟩, 0, by simp, by simpa using hs,
+    protoTube_zero t (t.base_mem _)⟩
+
+theorem protoTube_closure [T2Space A] [CompactSpace D] {s s' : ℝ} (hs : s < 1) (hs' : s < s') :
+    closure (t.openRegionAtRadius s) ⊆ t.openRegionAtRadius s' := by
+  have hcpt : ∃ K : Set A, IsCompact K ∧ t.openRegionAtRadius s ⊆ K ∧
+      K ⊆ t.openRegionAtRadius s' := by
+    have hN : ∀ b : D, ∃ N ∈ 𝓝 b, N ⊆ (t.base b : Set D) ∧ IsCompact N := fun b =>
+      local_compact_nhds ((t.base b).isOpen.mem_nhds (t.base_mem b))
+    choose N hN1 hN2 hN3 using hN
+    obtain ⟨F, hF⟩ := isCompact_univ.elim_nhds_subcover N (fun b _ => hN1 b)
+    refine ⟨⋃ b ∈ F, t.extendedChart b '' (N b ×ˢ Metric.closedBall (0 : ℂ) s), ?_, ?_, ?_⟩
+    · refine F.isCompact_biUnion fun b _ => ?_
+      refine ((hN3 b).prod (isCompact_closedBall _ _)).image_of_continuousOn
+        ((t.extendedChart b).continuousOn.mono ?_)
+      rintro ⟨c, z⟩ ⟨hc, hz⟩
+      exact protoTube_ext_source t (hN2 b hc)
+        (((by simpa using hz : ‖z‖ ≤ s).trans_lt hs).trans t.one_lt_extensionRadius)
+    · intro y hy
+      obtain ⟨b, z, hz, hzs, rfl⟩ := (protoTube_mem_open t).mp hy
+      obtain ⟨c, hc, hbc⟩ := mem_iUnion₂.mp (hF.2 (mem_univ b))
+      obtain ⟨u, hu, hu'⟩ := protoTube_change t (t.base_mem b) (hN2 c hbc)
+      refine mem_iUnion₂.mpr ⟨c, hc, (b, u * z), ⟨hbc, ?_⟩, ?_⟩
+      · simp only [Metric.mem_closedBall, dist_zero_right, norm_mul, hu, one_mul]
+        exact hzs.le
+      · exact (hu' z (hz.trans t.one_lt_extensionRadius)).symm
+    · intro y hy
+      obtain ⟨c, hc, ⟨b, z⟩, ⟨hb, hz⟩, rfl⟩ := mem_iUnion₂.mp hy
+      have hz' : ‖z‖ ≤ s := by simpa using hz
+      exact protoTube_mem_open_of t (hN2 c hb) (hz'.trans_lt hs) (hz'.trans_lt hs')
+  obtain ⟨K, hK, h1, h2⟩ := hcpt
+  exact (closure_minimal h1 hK.isClosed).trans h2
+
+end ProtoTube
+
+/-! interface -/
+/-- The extended product chart of the tube of the component `j`, with the charts of `T`. -/
+def protoExt (j : Fin B.numComponents) (x : B.component j) :
+    OpenPartialHomeomorph (B.component j × ℂ) C.analyticSpace :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  (T.tube j).extendedChart x
+
+/-- The base patch of the product chart of the tube of the component `j`. -/
+def protoBase (j : Fin B.numComponents) (x : B.component j) :
+    TopologicalSpace.Opens (B.component j) :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  (T.tube j).base x
+
+/-- The open tube of radius `s` around the component `j`. -/
+def protoOpen (j : Fin B.numComponents) (s : ℝ) : Set C.analyticSpace :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  (T.tube j).openRegionAtRadius s
+
+/-- The crossing chart at `b`. -/
+def protoCross (b : B.crossings) : OpenPartialHomeomorph C.analyticSpace (ℂ × ℂ) :=
+  letI := T.ambientCharts
+  (T.crossingChart b).chart
+
+/-- The two radii of the crossing chart at `b`. -/
+def protoRad₁ (b : B.crossings) : ℝ :=
+  letI := T.ambientCharts
+  (T.crossingChart b).firstRadius
+
+/-- The second radius of the crossing chart at `b`. -/
+def protoRad₂ (b : B.crossings) : ℝ :=
+  letI := T.ambientCharts
+  (T.crossingChart b).secondRadius
+
+/-- The coordinate axis on which an incident component lies. -/
+def protoAxis (b : B.crossings) : {j : Fin B.numComponents // b.1 ∈ B.component j} ≃ Bool :=
+  letI := T.ambientCharts
+  (T.crossingChart b).axis
+
+/-- The coordinate normal to the axis `a`. -/
+def protoNrm (a : Bool) (z : ℂ × ℂ) : ℂ := if a then z.2 else z.1
+
+/-- The coordinate along the axis `a`. -/
+def protoTan (a : Bool) (z : ℂ × ℂ) : ℂ := if a then z.1 else z.2
+
+/-- The point of the axis `a` with the given tangential coordinate. -/
+def protoOnAxis (a : Bool) (τ : ℂ) : ℂ × ℂ := if a then (τ, 0) else (0, τ)
+
+theorem protoRad₁_pos (b : B.crossings) : 0 < protoRad₁ T b :=
+  letI := T.ambientCharts
+  (T.crossingChart b).firstRadius_pos
+
+theorem protoRad₂_pos (b : B.crossings) : 0 < protoRad₂ T b :=
+  letI := T.ambientCharts
+  (T.crossingChart b).secondRadius_pos
+
+theorem protoCross_target (b : B.crossings) : (protoCross T b).target =
+    Metric.ball (0 : ℂ) (protoRad₁ T b) ×ˢ Metric.ball (0 : ℂ) (protoRad₂ T b) :=
+  letI := T.ambientCharts
+  (T.crossingChart b).target_eq
+
+theorem protoBase_self (j : Fin B.numComponents) (x : B.component j) : x ∈ protoBase T j x :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  (T.tube j).base_mem x
+
+variable {T}
+
+theorem protoExt_source {j : Fin B.numComponents} {x p : B.component j}
+    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ ≤ 1) :
+    ((p, z) : B.component j × ℂ) ∈ (protoExt T j x).source :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  protoTube_ext_source (T.tube j) hp (hz.trans_lt (T.tube j).one_lt_extensionRadius)
+
+theorem protoExt_zero {j : Fin B.numComponents} {x p : B.component j}
+    (hp : p ∈ protoBase T j x) : protoExt T j x (p, 0) = (p : C.analyticSpace) :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  protoTube_zero (T.tube j) hp
+
+theorem protoExt_mem_component {j : Fin B.numComponents} {x p : B.component j}
+    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ ≤ 1)
+    (h : protoExt T j x (p, z) ∈ B.component j) : z = 0 :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  protoTube_mem_component (T.tube j) hp (hz.trans_lt (T.tube j).one_lt_extensionRadius) h
+
+theorem protoExt_change {j : Fin B.numComponents} {x x' p : B.component j}
+    (hp : p ∈ protoBase T j x) (hp' : p ∈ protoBase T j x') :
+    ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ z : ℂ, ‖z‖ ≤ 1 →
+      protoExt T j x (p, z) = protoExt T j x' (p, u * z) := by
+  let := T.ambientCharts
+  let := T.componentCharts j
+  obtain ⟨u, hu, h⟩ := protoTube_change (T.tube j) hp hp'
+  exact ⟨u, hu, fun z hz => h z (hz.trans_lt (T.tube j).one_lt_extensionRadius)⟩
+
+theorem protoExt_base_inj {j : Fin B.numComponents} {x x' p p' : B.component j}
+    (hp : p ∈ protoBase T j x) (hp' : p' ∈ protoBase T j x') {z z' : ℂ} (hz : ‖z‖ ≤ 1)
+    (hz' : ‖z'‖ ≤ 1) (h : protoExt T j x (p, z) = protoExt T j x' (p', z')) : p = p' := by
+  let := T.ambientCharts
+  let := T.componentCharts j
+  obtain ⟨h1, h2⟩ := protoTube_ext_proj (T.tube j) hp
+    (hz.trans_lt (T.tube j).one_lt_extensionRadius)
+  obtain ⟨h3, h4⟩ := protoTube_ext_proj (T.tube j) hp'
+    (hz'.trans_lt (T.tube j).one_lt_extensionRadius)
+  rw [← h2, ← h4]
+  exact congrArg _ (Subtype.ext h)
+
+theorem protoOpen_iff {j : Fin B.numComponents} {s : ℝ} {y : C.analyticSpace} :
+    y ∈ protoOpen T j s ↔ ∃ (p : B.component j) (z : ℂ), ‖z‖ < 1 ∧ ‖z‖ < s ∧
+      protoExt T j p (p, z) = y :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  protoTube_mem_open (T.tube j)
+
+theorem protoOpen_of {j : Fin B.numComponents} {x p : B.component j}
+    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ} (hs : ‖z‖ < s) :
+    protoExt T j x (p, z) ∈ protoOpen T j s :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  protoTube_mem_open_of (T.tube j) hp hz hs
+
+variable (T) in
+theorem protoOpen_isOpen (j : Fin B.numComponents) (s : ℝ) : IsOpen (protoOpen T j s) :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  protoTube_isOpen (T.tube j) s
+
+variable (T) in
+theorem protoOpen_component (j : Fin B.numComponents) {s : ℝ} (hs : 0 < s) :
+    B.component j ⊆ protoOpen T j s :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  protoTube_component_subset (T.tube j) hs
+
+variable (T) in
+theorem protoOpen_closure (j : Fin B.numComponents) {s s' : ℝ} (hs : s < 1) (hs' : s < s') :
+    closure (protoOpen T j s) ⊆ protoOpen T j s' :=
+  letI := T.ambientCharts
+  letI := T.componentCharts j
+  haveI : CompactSpace (B.component j) :=
+    isCompact_iff_compactSpace.mp (B.component_closed j).isCompact
+  protoTube_closure (T.tube j) hs hs'
+
+theorem protoOpen_region {j : Fin B.numComponents} {s : ℝ} {y : C.analyticSpace}
+    (hy : y ∈ protoOpen T j s) :
+    letI := T.ambientCharts
+    letI := T.componentCharts j
+    y ∈ (T.tube j).region := by
+  let := T.ambientCharts
+  let := T.componentCharts j
+  obtain ⟨p, z, hz, -, rfl⟩ := protoOpen_iff.mp hy
+  exact (protoTube_prod_proj (T.tube j) ((T.tube j).base_mem p) hz).1
+
+theorem protoOpen_overlap {i j : Fin B.numComponents} (hij : i ≠ j) {s s' : ℝ}
+    {y : C.analyticSpace} (hi : y ∈ protoOpen T i s) (hj : y ∈ protoOpen T j s') :
+    ∃ b : B.crossings, b.1 ∈ B.component i ∧ b.1 ∈ B.component j ∧
+      y ∈ (protoCross T b).source := by
+  have h := T.tube_overlap i j hij ⟨protoOpen_region hi, protoOpen_region hj⟩
+  obtain ⟨⟨b, hb⟩, h⟩ := mem_iUnion.mp h
+  exact ⟨b, hb.1, hb.2, h⟩
+
+theorem protoCross_disjoint {b b' : B.crossings} {y : C.analyticSpace}
+    (hy : y ∈ (protoCross T b).source) (hy' : y ∈ (protoCross T b').source) : b = b' := by
+  by_contra h
+  exact (Set.disjoint_left.mp (T.crossing_disjoint b b' h)) hy hy'
+
+theorem protoCross_center (b : B.crossings) :
+    b.1 ∈ (protoCross T b).source ∧ protoCross T b b.1 = 0 :=
+  letI := T.ambientCharts
+  ⟨(T.crossingChart b).center_mem, (T.crossingChart b).center_eq⟩
+
+theorem protoCross_component (b : B.crossings)
+    (j : {j : Fin B.numComponents // b.1 ∈ B.component j}) {y : C.analyticSpace}
+    (hy : y ∈ (protoCross T b).source) :
+    y ∈ B.component j.1 ↔ protoNrm (protoAxis T b j) (protoCross T b y) = 0 :=
+  letI := T.ambientCharts
+  (T.crossingChart b).component_eq j ⟨y, hy⟩
+
+theorem protoCross_absent {b : B.crossings} {j : Fin B.numComponents}
+    (hb : b.1 ∉ B.component j) {y : C.analyticSpace} (hy : y ∈ (protoCross T b).source) :
+    y ∉ B.component j := fun h =>
+  letI := T.ambientCharts
+  (Set.disjoint_left.mp ((T.crossingChart b).absent j hb)) h hy
+
+theorem protoCross_tube_iff (b : B.crossings)
+    (j : {j : Fin B.numComponents // b.1 ∈ B.component j}) {y : C.analyticSpace}
+    (hy : y ∈ (protoCross T b).source) {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1) :
+    y ∈ protoOpen T j.1 s ↔ ‖protoNrm (protoAxis T b j) (protoCross T b y)‖ < s := by
+  let := T.ambientCharts
+  let := T.componentCharts
+  have h := (T.crossingChart_radialDisks b s hs hs1).1 j
+  have h1 : y ∈ protoOpen T j.1 s ∩ (protoCross T b).source ↔
+      y ∈ (protoCross T b).source ∧ ‖protoNrm (protoAxis T b j) (protoCross T b y)‖ < s :=
+    Set.ext_iff.mp h y
+  constructor
+  · intro h2; exact (h1.mp ⟨h2, hy⟩).2
+  · intro h2; exact (h1.mpr ⟨hy, h2⟩).1
+
+/-- In a crossing chart, the tube of an incident component is the coordinate product. -/
+theorem protoCross_decomp (b : B.crossings)
+    (j : {j : Fin B.numComponents // b.1 ∈ B.component j}) :
+    ∃ x : B.component j.1, ∀ y ∈ (protoCross T b).source,
+      ‖protoNrm (protoAxis T b j) (protoCross T b y)‖ < 1 →
+      ∃ p ∈ protoBase T j.1 x,
+        protoExt T j.1 x (p, protoNrm (protoAxis T b j) (protoCross T b y)) = y ∧
+        (p : C.analyticSpace) = (protoCross T b).symm
+          (protoOnAxis (protoAxis T b j) (protoTan (protoAxis T b j) (protoCross T b y))) := by
+  let := T.ambientCharts
+  let := T.componentCharts j.1
+  refine ⟨T.crossingProductBase b j, fun y hy hn => ?_⟩
+  have hr := protoOpen_region ((protoCross_tube_iff b j hy one_pos le_rfl).mpr hn)
+  have h1 := T.crossing_product_mem b j ⟨y, hy⟩ hr
+  obtain ⟨h2, h3⟩ := T.crossing_product b j ⟨y, hy⟩ hr
+  have h4 := ((T.tube j.1).productChart (T.crossingProductBase b j)).map_target h1
+  rw [(T.tube j.1).source_eq] at h4
+  refine ⟨(((T.tube j.1).productChart (T.crossingProductBase b j)).symm y).1, h4.1, ?_, ?_⟩
+  · have h5 : (((T.tube j.1).productChart (T.crossingProductBase b j)).symm y).2 =
+        protoNrm (protoAxis T b j) (protoCross T b y) := h2
+    have h6 := protoTube_agrees (T.tube j.1) h4.1 (z := _) hn
+    refine (show _ = _ from h6).trans ?_
+    rw [← h5]
+    exact ((T.tube j.1).productChart (T.crossingProductBase b j)).right_inv h1
+  · refine h3.trans ?_
+    unfold protoOnAxis protoTan protoAxis protoCross
+    dsimp only
+    cases (T.crossingChart b).axis j <;> rfl
+
+theorem protoTubeUnion_iff {r : ℝ} {m : M} :
+    m ∈ T.openTubeUnion r ↔ ∃ j, C.inclusion m ∈ protoOpen T j r :=
+  mem_iUnion
+
+theorem protoAway_iff {m : M} :
+    m ∈ prototypeAwayFromCrossings T ↔ ∀ b, C.inclusion m ∉ (protoCross T b).source :=
+  Iff.rfl
+
+theorem protoIncl_embedding : Topology.IsEmbedding C.inclusion := C.interior_embedding
+
+theorem protoIncl_range : IsOpen (range C.inclusion) := C.interior_open
+
+theorem protoIncl_range_iff {y : C.analyticSpace} :
+    y ∈ range C.inclusion ↔ ∀ j, y ∉ B.component j := by
+  have h : (range C.inclusion)ᶜ = ⋃ j, B.component j := B.boundary_eq
+  have h2 := Set.ext_iff.mp h y
+  rw [mem_compl_iff, mem_iUnion] at h2
+  constructor
+  · intro h3 j hj
+    exact h2.mpr ⟨j, hj⟩ h3
+  · intro h3
+    by_contra h4
+    obtain ⟨j, hj⟩ := h2.mp h4
+    exact h3 j hj
+
+/-! geometry of the normal disks -/
+theorem protoNrm_eq_tan {a a' : Bool} (h : a ≠ a') (w : ℂ × ℂ) : protoNrm a w = protoTan a' w := by
+  cases a <;> cases a' <;> simp_all [protoNrm, protoTan]
+
+theorem protoTan_onAxis (a : Bool) (τ : ℂ) : protoTan a (protoOnAxis a τ) = τ := by
+  cases a <;> simp [protoTan, protoOnAxis]
+
+theorem protoOnAxis_continuous (a : Bool) : Continuous (protoOnAxis a) := by
+  cases a
+  · exact (by fun_prop : Continuous fun τ : ℂ => ((0, τ) : ℂ × ℂ))
+  · exact (by fun_prop : Continuous fun τ : ℂ => ((τ, 0) : ℂ × ℂ))
+
+theorem protoOnAxis_mem {b : B.crossings} {a : Bool} {w : ℂ × ℂ}
+    (hw : w ∈ (protoCross T b).target) :
+    protoOnAxis a (protoTan a w) ∈ (protoCross T b).target := by
+  rw [protoCross_target] at hw ⊢
+  have h1 := protoRad₁_pos T b
+  have h2 := protoRad₂_pos T b
+  obtain ⟨h3, h4⟩ := hw
+  cases a
+  · exact ⟨by simpa [protoOnAxis] using h1, by simpa [protoOnAxis, protoTan] using h4⟩
+  · exact ⟨by simpa [protoOnAxis, protoTan] using h3, by simpa [protoOnAxis] using h2⟩
+
+/-- In a crossing chart the foot point of a normal disk is the tangential projection. -/
+theorem protoGeo_foot (b : B.crossings) {j : Fin B.numComponents} (hj : b.1 ∈ B.component j)
+    {x p : B.component j} (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ < 1)
+    (hy : protoExt T j x (p, z) ∈ (protoCross T b).source) :
+    (p : C.analyticSpace) ∈ (protoCross T b).source ∧
+      protoCross T b p = protoOnAxis (protoAxis T b ⟨j, hj⟩)
+        (protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b (protoExt T j x (p, z)))) := by
+  have h1 := (protoCross_tube_iff b ⟨j, hj⟩ hy one_pos le_rfl).mp (protoOpen_of hp hz hz)
+  obtain ⟨x', hx'⟩ := protoCross_decomp (T := T) b ⟨j, hj⟩
+  obtain ⟨p', hp', h2, h3⟩ := hx' _ hy h1
+  have h4 : p' = p := protoExt_base_inj hp' hp h1.le hz.le h2
+  subst h4
+  have h5 := protoOnAxis_mem (a := protoAxis T b ⟨j, hj⟩) ((protoCross T b).map_source hy)
+  rw [h3]
+  exact ⟨(protoCross T b).map_target h5, (protoCross T b).right_inv h5⟩
+
+theorem protoGeo_overlap {i j : Fin B.numComponents} (hij : i ≠ j) {x p : B.component j}
+    (hp : p ∈ protoBase T j x) {z : ℂ} (hz : ‖z‖ < 1) {s : ℝ} (hs : 0 < s) (hs1 : s ≤ 1)
+    (hy : protoExt T j x (p, z) ∈ protoOpen T i s) :
+    ∃ (b : B.crossings) (hj : b.1 ∈ B.component j),
+      (p : C.analyticSpace) ∈ (protoCross T b).source ∧
+      ‖protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b p)‖ < s := by
+  obtain ⟨b, hi, hj, hb⟩ := protoOpen_overlap hij hy (protoOpen_of hp hz hz)
+  obtain ⟨h1, h2⟩ := protoGeo_foot b hj hp hz hb
+  refine ⟨b, hj, h1, ?_⟩
+  have h3 := (protoCross_tube_iff b ⟨i, hi⟩ hb hs hs1).mp hy
+  have h4 : protoAxis T b ⟨i, hi⟩ ≠ protoAxis T b ⟨j, hj⟩ := fun h =>
+    hij (congrArg Subtype.val ((protoAxis T b).injective h))
+  rw [protoNrm_eq_tan h4] at h3
+  rwa [h2, protoTan_onAxis]
+
+theorem protoGeo_center {b : B.crossings} {j : Fin B.numComponents} (hj : b.1 ∈ B.component j)
+    {y : C.analyticSpace} (hy : y ∈ B.component j) (hyb : y ∈ (protoCross T b).source)
+    (h : protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b y) = 0) : y = b.1 := by
+  have h1 := (protoCross_component b ⟨j, hj⟩ hyb).mp hy
+  obtain ⟨h2, h3⟩ := protoCross_center (T := T) b
+  refine (protoCross T b).injOn hyb h2 ?_
+  rw [h3]
+  revert h h1
+  cases protoAxis T b ⟨j, hj⟩ <;> simp only [protoTan, protoNrm] <;> intro h h1 <;>
+    exact Prod.ext (by simp_all) (by simp_all)
+
+/-- The closed punctured normal disk over a point which is not a crossing lies in the
+open surface. -/
+theorem protoGeo_fiber {j : Fin B.numComponents} {x p : B.component j}
+    (hp : p ∈ protoBase T j x) (hpc : (p : C.analyticSpace) ∉ B.crossings) {z : ℂ}
+    (hz0 : z ≠ 0) (hz : ‖z‖ ≤ 1) : protoExt T j x (p, z) ∈ range C.inclusion := by
+  rw [protoIncl_range_iff]
+  intro i hi
+  by_cases hij : i = j
+  · subst hij
+    exact hz0 (protoExt_mem_component hp hz hi)
+  have hcont : ContinuousAt (fun r : ℝ => protoExt T j x (p, (r : ℂ) * z)) 1 := by
+    have h1 : ContinuousAt (protoExt T j x) (p, ((1 : ℝ) : ℂ) * z) := by
+      apply (protoExt T j x).continuousAt
+      apply protoExt_source hp
+      simpa using hz
+    exact ContinuousAt.comp (f := fun r : ℝ => (p, (r : ℂ) * z)) h1 (by fun_prop)
+  have key : ∀ s : ℝ, 0 < s → s ≤ 1 → ∃ (b : B.crossings) (hj : b.1 ∈ B.component j),
+      (p : C.analyticSpace) ∈ (protoCross T b).source ∧
+      ‖protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b p)‖ < s := by
+    intro s hs hs1
+    have h1 : ∀ᶠ r : ℝ in 𝓝 1, protoExt T j x (p, (r : ℂ) * z) ∈ protoOpen T i s := by
+      apply hcont.eventually_mem
+      apply (protoOpen_isOpen T i s).mem_nhds
+      simpa using protoOpen_component T i hs hi
+    have h2 : ∀ᶠ r : ℝ in 𝓝[<] 1, r ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsLT zero_lt_one
+    obtain ⟨r, h3, h4⟩ := ((h1.filter_mono nhdsWithin_le_nhds).and h2).exists
+    refine protoGeo_overlap hij hp ?_ hs hs1 h3
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg h4.1.le]
+    calc r * ‖z‖ ≤ r * 1 := by gcongr; exact h4.1.le
+      _ < 1 := by linarith [h4.2]
+  obtain ⟨b, hj, h1, -⟩ := key 1 one_pos le_rfl
+  have h2 : 0 < ‖protoTan (protoAxis T b ⟨j, hj⟩) (protoCross T b p)‖ := by
+    rw [norm_pos_iff]
+    intro h
+    apply hpc
+    rw [protoGeo_center hj p.2 h1 h]
+    exact b.2
+  obtain ⟨b', hj', h3, h4⟩ := key _ (lt_min h2 one_pos) (min_le_right _ _)
+  obtain rfl := protoCross_disjoint h1 h3
+  exact absurd (h4.trans_le (min_le_left _ _)) (lt_irrefl _)
+
+/-- A small normal disk over a crossing lies in the crossing chart. -/
+theorem protoGeo_crossing_disk (b : B.crossings) {j : Fin B.numComponents}
+    (hj : b.1 ∈ B.component j) {x : B.component j} (hb : ⟨b.1, hj⟩ ∈ protoBase T j x) {z : ℂ}
+    (hz : ‖z‖ < 1) (hz₁ : ‖z‖ < protoRad₁ T b) (hz₂ : ‖z‖ < protoRad₂ T b) :
+    protoExt T j x (⟨b.1, hj⟩, z) ∈ (protoCross T b).source := by
+  set a := protoAxis T b ⟨j, hj⟩ with ha
+  set c := protoCross T b with hc
+  set q : unitInterval → C.analyticSpace := fun r =>
+    protoExt T j x (⟨b.1, hj⟩, ((r : ℝ) : ℂ) * z) with hq
+  have hnorm : ∀ r : unitInterval, ‖((r : ℝ) : ℂ) * z‖ ≤ ‖z‖ := by
+    intro r
+    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg r.2.1]
+    exact mul_le_of_le_one_left (norm_nonneg _) r.2.2
+  have hqc : Continuous q := by
+    refine (protoExt T j x).continuousOn.comp_continuous (by fun_prop) fun r => ?_
+    exact protoExt_source hb ((hnorm r).trans hz.le)
+  set K : Set C.analyticSpace := c.symm '' (protoOnAxis (!a) '' Metric.closedBall 0 ‖z‖) with hK
+  have hKt : protoOnAxis (!a) '' Metric.closedBall 0 ‖z‖ ⊆ c.target := by
+    rintro - ⟨ζ, hζ, rfl⟩
+    have hζ' : ‖ζ‖ ≤ ‖z‖ := by simpa using hζ
+    rw [hc, protoCross_target]
+    have h1 := protoRad₁_pos T b
+    have h2 := protoRad₂_pos T b
+    cases a <;> simp only [protoOnAxis, Bool.not_true, Bool.not_false, ite_true] <;>
+      constructor <;> simp <;> first | exact h1 | exact h2 | linarith
+  have hKc : IsClosed K := by
+    refine IsCompact.isClosed (IsCompact.image_of_continuousOn ?_ (c.symm.continuousOn.mono hKt))
+    exact (isCompact_closedBall _ _).image (protoOnAxis_continuous _)
+  have hW : q ⁻¹' c.source = q ⁻¹' K := by
+    ext r
+    simp only [mem_preimage]
+    constructor
+    · intro hr
+      have hr1 : ‖((r : ℝ) : ℂ) * z‖ < 1 := (hnorm r).trans_lt hz
+      obtain ⟨h1, h2⟩ := protoGeo_foot b hj hb hr1 hr
+      rw [(protoCross_center b).2] at h2
+      have h3 : protoTan a (c (q r)) = 0 := by
+        have := congrArg (protoTan a) h2
+        rw [protoTan_onAxis] at this
+        rw [← this]
+        cases a <;> simp [protoTan]
+      have h4 : ‖protoNrm a (c (q r))‖ ≤ ‖z‖ := by
+        by_contra h5
+        push Not at h5
+        have h6 := (protoCross_tube_iff b ⟨j, hj⟩ hr (norm_pos_iff.mpr (norm_pos_iff.mp
+          ((norm_nonneg z).trans_lt h5))) ((protoCross_tube_iff b ⟨j, hj⟩ hr one_pos le_rfl).mp
+          (protoOpen_of hb hr1 hr1)).le).mp (protoOpen_of hb hr1 ((hnorm r).trans_lt h5))
+        exact lt_irrefl _ h6
+      refine ⟨c (q r), ⟨protoNrm a (c (q r)), by simpa using h4, ?_⟩, c.left_inv hr⟩
+      revert h3
+      cases a <;> simp only [protoOnAxis, protoNrm, protoTan, Bool.not_true, Bool.not_false,
+        ite_true] <;> intro h3 <;> exact Prod.ext (by simp_all) (by simp_all)
+    · rintro ⟨w, hw, hw'⟩
+      rw [← hw']
+      exact c.map_target (hKt hw)
+  have hclopen : IsClopen (q ⁻¹' c.source) :=
+    ⟨by rw [hW]; exact hKc.preimage hqc, c.open_source.preimage hqc⟩
+  have hne : (q ⁻¹' c.source).Nonempty := by
+    refine ⟨0, ?_⟩
+    simp only [mem_preimage, hq]
+    have : protoExt T j x (⟨b.1, hj⟩, (((0 : unitInterval) : ℝ) : ℂ) * z) = b.1 := by
+      simpa using protoExt_zero hb
+    rw [this]
+    exact (protoCross_center b).1
+  have h1 : (1 : unitInterval) ∈ q ⁻¹' c.source := by
+    rw [(isClopen_iff.mp hclopen).resolve_left hne.ne_empty]
+    exact mem_univ _
+  simpa [hq] using h1
+
+theorem protoGeo_away {m : M} (hm : m ∈ prototypeAwayFromCrossings T) {r : ℝ}
+    (hr : ∀ b, r ≤ protoRad₁ T b ∧ r ≤ protoRad₂ T b) (hmr : m ∈ T.openTubeUnion r) :
+    ∃ (j : Fin B.numComponents) (p : B.component j) (z : ℂ),
+      (p : C.analyticSpace) ∉ B.crossings ∧ z ≠ 0 ∧ ‖z‖ < 1 ∧
+      protoExt T j p (p, z) = C.inclusion m := by
+  obtain ⟨j, hj⟩ := protoTubeUnion_iff.mp hmr
+  obtain ⟨p, z, h1, h2, h3⟩ := protoOpen_iff.mp hj
+  refine ⟨j, p, z, fun hc => ?_, ?_, h1, h3⟩
+  · obtain ⟨p, hp⟩ := p
+    have h4 := hr ⟨p, hc⟩
+    apply hm ⟨p, hc⟩
+    have := protoGeo_crossing_disk (T := T) ⟨p, hc⟩ hp (protoBase_self T j _) h1 (h2.trans_le h4.1)
+      (h2.trans_le h4.2)
+    rw [← h3]
+    exact this
+  · rintro rfl
+    rw [protoExt_zero (protoBase_self T j p)] at h3
+    have hrange : ∀ i, C.inclusion m ∉ B.component i := protoIncl_range_iff.mp ⟨m, rfl⟩
+    exact hrange j (h3 ▸ p.2)
+
+theorem protoGeo_wing (b : B.crossings) (j : {j : Fin B.numComponents // b.1 ∈ B.component j})
+    {m : M} (hm : C.inclusion m ∈ (protoCross T b).source)
+    (hn : ‖protoNrm (protoAxis T b j) (protoCross T b (C.inclusion m))‖ < 1) :
+    ∃ (x p : B.component j.1) (z : ℂ), p ∈ protoBase T j.1 x ∧
+      (p : C.analyticSpace) ∉ B.crossings ∧ z ≠ 0 ∧ ‖z‖ < 1 ∧
+      protoExt T j.1 x (p, z) = C.inclusion m := by
+  obtain ⟨x, hx⟩ := protoCross_decomp (T := T) b j
+  obtain ⟨p, h1, h2, h3⟩ := hx _ hm hn
+  have hrange : ∀ i, C.inclusion m ∉ B.component i := protoIncl_range_iff.mp ⟨m, rfl⟩
+  refine ⟨x, p, _, h1, fun hc => ?_, fun h0 => ?_, hn, h2⟩
+  · have h4 := protoOnAxis_mem (a := protoAxis T b j) ((protoCross T b).map_source hm)
+    have h5 : (p : C.analyticSpace) ∈ (protoCross T b).source := by
+      rw [h3]; exact (protoCross T b).map_target h4
+    have h6 : b = ⟨p, hc⟩ := protoCross_disjoint h5 (protoCross_center (T := T) ⟨p, hc⟩).1
+    have h7 : protoCross T b p = 0 := by
+      have h6' : (p : C.analyticSpace) = b.1 := (congrArg Subtype.val h6).symm
+      rw [h6']
+      exact (protoCross_center (T := T) b).2
+    have h8 : protoTan (protoAxis T b j) (protoCross T b (C.inclusion m)) = 0 := by
+      rw [h3, (protoCross T b).right_inv h4] at h7
+      have := congrArg (protoTan (protoAxis T b j)) h7
+      rw [protoTan_onAxis] at this
+      rw [this]
+      cases protoAxis T b j <;> simp [protoTan]
+    set i := (protoAxis T b).symm (!protoAxis T b j) with hi
+    apply hrange i.1
+    rw [protoCross_component b i hm, protoNrm_eq_tan (a' := protoAxis T b j), h8]
+    rw [hi, Equiv.apply_symm_apply]
+    simp
+  · exact hrange j.1 ((protoCross_component b j hm).mpr h0)
+
+/-! smoothness of the inverse of the inclusion, and Lipschitz control of lifted disks -/
+theorem protoReal_manifold (E M : Type) [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] :
+    IsManifold (modelWithCornersSelf ℝ E) (⊤ : ℕ∞) M :=
+  IsManifold.restrictScalars_of_ne_zero (E := E) (M := M) (m := ⊤) _ (by simp) inferInstance
+
+variable (T) in
+theorem protoIncl_inv_smooth : ∃ g : C.analyticSpace → M, (∀ m, g (C.inclusion m) = m) ∧
+    letI := T.ambientCharts
+    ∀ y ∈ range C.inclusion,
+      ContMDiffAt (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞) g y := by
+  let := T.ambientCharts
+  have := T.ambientComplex
+  have := T.ambientReal
+  let V : TopologicalSpace.Opens C.analyticSpace := ⟨range C.inclusion, protoIncl_range⟩
+  let g := Function.invFun C.inclusion
+  have hg : ∀ m, g (C.inclusion m) = m :=
+    Function.leftInverse_invFun protoIncl_embedding.injective
+  refine ⟨g, hg, ?_⟩
+  have h1 : MDifferentiable (modelWithCornersSelf ℂ (ℂ × ℂ)) (modelWithCornersSelf ℂ (ℂ × ℂ))
+      (Subtype.val : V → C.analyticSpace) :=
+    (contMDiff_subtype_val (n := 1)).mdifferentiable one_ne_zero
+  have h2 := (T.analytic_compatibility (Subtype.val : V → C.analyticSpace)).mp h1
+  have h3 : MDifferentiable (modelWithCornersSelf ℂ (ℂ × ℂ)) (modelWithCornersSelf ℂ E)
+      (fun y : V => g y) := by
+    rw [C.interior_test_holomorphic]
+    have : (fun y : V => (C.kappa (qpCompactificationInteriorPoint C.denseCompactification
+        (S.iota (g y)))).val) = C.ambientMap ∘ (Subtype.val : V → C.analyticSpace) := by
+      funext y
+      obtain ⟨m, hm⟩ := y.2
+      have : C.inclusion (g y) = y := by rw [← hm, hg]
+      exact congrArg Subtype.val this
+    rw [this]
+    exact h2
+  have h4 : ContMDiff (modelWithCornersSelf ℂ (ℂ × ℂ)) (modelWithCornersSelf ℂ E) (⊤ : ℕ∞)
+      (fun y : V => g y) := h3.contMDiff
+  have h5 : ContMDiff (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞)
+      (fun y : V => g y) := h4.restrictScalars (𝕜 := ℝ)
+  intro y hy
+  exact contMDiffAt_subtype_iff.mp (h5 ⟨y, hy⟩)
+
+theorem protoExt_lipschitz {j : Fin B.numComponents} {x p : B.component j}
+    (hp : p ∈ protoBase T j x) {w₀ : ℂ} (hw₀ : 0 ≤ w₀.re) {m₀ : M}
+    (hm₀ : C.inclusion m₀ = protoExt T j x (p, ksLogPolarPoint w₀.re w₀.im)) :
+    ∃ U ∈ 𝓝 w₀, ∃ K : NNReal, ∀ w ∈ U, ∀ w' ∈ U, ∀ m m' : M,
+      C.inclusion m = protoExt T j x (p, ksLogPolarPoint w.re w.im) →
+      C.inclusion m' = protoExt T j x (p, ksLogPolarPoint w'.re w'.im) →
+      dist (chartAt E m₀ m) (chartAt E m₀ m') ≤ K * dist w w' := by
+  let := T.ambientCharts
+  let := T.componentCharts j
+  have := protoReal_manifold E M
+  obtain ⟨g, hg, hgs⟩ := protoIncl_inv_smooth T
+  have h1 : ContMDiffAt (modelWithCornersSelf ℝ ℂ)
+      ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ)) (⊤ : ℕ∞)
+      (fun w : ℂ => ((p, ksLogPolarPoint w.re w.im) : B.component j × ℂ)) w₀ :=
+    contMDiffAt_const.prodMk protoAux_logPolar_contDiff.contMDiff.contMDiffAt
+  have hsrc : ((p, ksLogPolarPoint w₀.re w₀.im) : B.component j × ℂ) ∈
+      ((T.tube j).extendedChart x).source := by
+    apply protoExt_source hp
+    rw [protoAux_logPolar_norm]
+    exact Real.exp_le_one_iff.mpr (by linarith)
+  have h2 : ContMDiffAt ((modelWithCornersSelf ℝ ℂ).prod (modelWithCornersSelf ℝ ℂ))
+      (modelWithCornersSelf ℝ (ℂ × ℂ)) (⊤ : ℕ∞) ((T.tube j).extendedChart x)
+      (p, ksLogPolarPoint w₀.re w₀.im) :=
+    ((T.tube j).extended_smooth x).contMDiffAt
+      (((T.tube j).extendedChart x).open_source.mem_nhds hsrc)
+  have hm₀' : C.inclusion m₀ = (T.tube j).extendedChart x (p, ksLogPolarPoint w₀.re w₀.im) := hm₀
+  have h3 : ContMDiffAt (modelWithCornersSelf ℝ (ℂ × ℂ)) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞) g
+      ((T.tube j).extendedChart x (p, ksLogPolarPoint w₀.re w₀.im)) :=
+    hgs _ ⟨m₀, hm₀'⟩
+  have h4 : ContMDiffAt (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞)
+      (chartAt E m₀) (g ((T.tube j).extendedChart x (p, ksLogPolarPoint w₀.re w₀.im))) := by
+    rw [← hm₀', hg]
+    exact contMDiffOn_chart.contMDiffAt ((chartAt E m₀).open_source.mem_nhds
+      (mem_chart_source E m₀))
+  have h5 : ContMDiffAt (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) (⊤ : ℕ∞)
+      (fun w : ℂ => chartAt E m₀ (g ((T.tube j).extendedChart x
+        (p, ksLogPolarPoint w.re w.im)))) w₀ :=
+    h4.comp w₀ (h3.comp w₀ (h2.comp w₀ h1))
+  have h6 := (contMDiffAt_iff_contDiffAt.mp h5).of_le (m := 1) (by exact_mod_cast le_top)
+  obtain ⟨K, U, hU, hK⟩ := h6.exists_lipschitzOnWith
+  refine ⟨U, hU, K, fun w hw w' hw' m m' hm hm' => ?_⟩
+  have h7 := hK.dist_le_mul w hw w' hw'
+  have e1 : g ((T.tube j).extendedChart x (p, ksLogPolarPoint w.re w.im)) = m := by
+    rw [← hg m, hm]; rfl
+  have e2 : g ((T.tube j).extendedChart x (p, ksLogPolarPoint w'.re w'.im)) = m' := by
+    rw [← hg m', hm']; rfl
+  simp only [e1, e2] at h7
+  exact h7
+
+/-! normal charts through points which are not crossings -/
+theorem protoCrossings_closed : IsClosed B.crossings := by
+  have h : B.crossings = ⋃ i : Fin B.numComponents, ⋃ j : Fin B.numComponents, ⋃ _ : i ≠ j,
+      (B.component i ∩ B.component j) := by
+    ext x
+    simp only [QPCompactification.SNCBoundary.crossings, mem_ofPred_eq, mem_iUnion, mem_inter_iff,
+      exists_prop]
+  rw [h]
+  exact isClosed_iUnion_of_finite fun i => isClosed_iUnion_of_finite fun j =>
+    isClosed_iUnion_of_finite fun _ => (B.component_closed i).inter (B.component_closed j)
+
+theorem protoAux_shift_eq (w : ℂ) :
+    ksLogPolarPoint (w + ⟨0, 2 * Real.pi⟩).re (w + ⟨0, 2 * Real.pi⟩).im =
+      ksLogPolarPoint w.re w.im := by
+  have h1 : (w + ⟨0, 2 * Real.pi⟩).re = w.re := by simp
+  have h2 : (w + ⟨0, 2 * Real.pi⟩).im = w.im + 2 * Real.pi := by simp
+  rw [h1, h2, protoAux_logPolar_add_one]
+
+variable (T) in
+/-- Lifting the closed punctured normal disks over a small base patch to the covering. -/
+theorem protoNormal_data (hπ : IsQuotientCoveringMap π G) {j : Fin B.numComponents}
+    (p₀ : B.component j) (hp₀ : (p₀ : C.analyticSpace) ∉ B.crossings) :
+    ∃ (base : TopologicalSpace.Opens (B.component j)) (lift : base → ℂ → X) (m : G),
+      p₀ ∈ base ∧ (∀ p ∈ base, p ∈ protoBase T j p₀) ∧
+      Continuous (fun q : base × ℂ => lift q.1 q.2) ∧
+      (∀ (p : base) (w : ℂ), 0 ≤ w.re →
+        C.inclusion (π (lift p w)) = protoExt T j p₀ (p.1, ksLogPolarPoint w.re w.im)) ∧
+      ∀ (p : base) (w : ℂ), lift p (w + ⟨0, 2 * Real.pi⟩) = m • lift p w := by
+  let := T.componentCharts j
+  obtain ⟨e, he1, he2, he3⟩ := protoAux_diskChart p₀
+    ((protoBase T j p₀ : Set (B.component j)) ∩ {p | (p : C.analyticSpace) ∉ B.crossings})
+    ((protoBase T j p₀).isOpen.inter
+      (protoCrossings_closed.isOpen_compl.preimage continuous_subtype_val))
+    ⟨protoBase_self T j p₀, hp₀⟩
+  have hsymm : ∀ z, e.symm z ∈ e.source := fun z => e.map_target (by rw [he3]; exact mem_univ z)
+  have hnorm : ∀ w : ℂ, ‖ksLogPolarPoint (max 0 w.re) w.im‖ ≤ 1 := by
+    intro w
+    rw [protoAux_logPolar_norm, Real.exp_le_one_iff]
+    linarith [le_max_left 0 w.re]
+  set F₀ : ℂ × ℂ → C.analyticSpace := fun q =>
+    protoExt T j p₀ (e.symm q.1, ksLogPolarPoint (max 0 q.2.re) q.2.im) with hF₀
+  have hF₀r : ∀ q, ∃ m, C.inclusion m = F₀ q := fun q =>
+    protoGeo_fiber (he2 (hsymm q.1)).1 (he2 (hsymm q.1)).2 (protoAux_logPolar_ne _ _) (hnorm q.2)
+  choose f hf using hF₀r
+  have hF₀c : Continuous F₀ := by
+    refine (protoExt T j p₀).continuousOn.comp_continuous ?_ fun q =>
+      protoExt_source (he2 (hsymm q.1)).1 (hnorm q.2)
+    have h1 : Continuous e.symm := by
+      have := e.continuousOn_symm
+      rw [he3] at this
+      exact continuousOn_univ.mp this
+    have h2 : Continuous (fun w : ℂ => ksLogPolarPoint (max 0 w.re) w.im) := by
+      unfold ksLogPolarPoint
+      fun_prop
+    exact (h1.comp continuous_fst).prodMk (h2.comp continuous_snd)
+  have hfc : Continuous f := by
+    rw [(protoIncl_embedding (C := C)).continuous_iff]
+    have : C.inclusion ∘ f = F₀ := funext hf
+    rw [this]
+    exact hF₀c
+  obtain ⟨F, hFc, hF⟩ := protoAux_lift_exists hπ f hfc
+  obtain ⟨m, hm⟩ := protoAux_lift_deck hπ hFc
+    (F' := fun q : ℂ × ℂ => F (q.1, q.2 + ⟨0, 2 * Real.pi⟩)) (by fun_prop) (by
+      intro q
+      rw [hF, hF]
+      apply (protoIncl_embedding (C := C)).injective
+      rw [hf, hf]
+      simp only [hF₀]
+      have h1 : (q.2 + ⟨0, 2 * Real.pi⟩).re = q.2.re := by simp
+      have h2 : (q.2 + ⟨0, 2 * Real.pi⟩).im = q.2.im + 2 * Real.pi := by simp
+      rw [h1, h2, protoAux_logPolar_add_one])
+  refine ⟨⟨e.source, e.open_source⟩, fun p w => F (e p.1, w), m, he1,
+    fun p hp => (he2 hp).1, ?_, ?_, ?_⟩
+  · refine hFc.comp (Continuous.prodMk ?_ continuous_snd)
+    exact (e.continuousOn.comp_continuous continuous_subtype_val fun p => p.2).comp continuous_fst
+  · intro p w hw
+    rw [hF, hf]
+    simp only [hF₀]
+    rw [max_eq_right hw, e.left_inv p.2]
+  · intro p w
+    exact hm (e p.1, w)
+
+variable {k}
+
+/-- The fixed section is locally Lipschitz along each lifted closed normal disk. -/
+theorem protoNormal_lipschitz (hk : PrototypeLocallyLipschitz E π (k : X → Z))
+    {j : Fin B.numComponents} {x p : B.component j} (hp : p ∈ protoBase T j x) {l : ℂ → X}
+    (hl : ContinuousOn l {w : ℂ | 0 ≤ w.re})
+    (hproj : ∀ w : ℂ, 0 ≤ w.re →
+      C.inclusion (π (l w)) = protoExt T j x (p, ksLogPolarPoint w.re w.im))
+    {w₀ : ℂ} (hw₀ : 0 ≤ w₀.re) :
+    ∃ U ∈ 𝓝 w₀, ∃ K : NNReal, LipschitzOnWith K (fun w => k (l w)) ({w : ℂ | 0 ≤ w.re} ∩ U) := by
+  obtain ⟨U₁, hU₁, L, -, hL⟩ := hk (l w₀)
+  obtain ⟨U₂, hU₂, K, hK⟩ := protoExt_lipschitz hp hw₀ (hproj w₀ hw₀)
+  obtain ⟨U₃, hU₃, h3⟩ := mem_nhdsWithin_iff_exists_mem_nhds_inter.mp ((hl w₀ hw₀) hU₁)
+  refine ⟨U₂ ∩ U₃, Filter.inter_mem hU₂ hU₃, L * K, ?_⟩
+  rw [lipschitzOnWith_iff_dist_le_mul]
+  rintro w ⟨hw, hw2, hw3⟩ w' ⟨hw', hw2', hw3'⟩
+  have h1 := hL (l w) (h3 ⟨hw3, hw⟩) (l w') (h3 ⟨hw3', hw'⟩)
+  have h2 := hK w hw2 w' hw2' _ _ (hproj w hw) (hproj w' hw')
+  calc dist (k (l w)) (k (l w')) ≤ L * _ := h1
+    _ ≤ L * (K * dist w w') := by gcongr
+    _ = ((L * K : NNReal) : ℝ) * dist w w' := by push_cast; ring
+
+variable (k) in
+/-- A normal chart exists around every point of a component which is not a crossing, and it
+parametrizes the lifts of the punctured normal disks over its base. -/
+theorem protoNormal_chart (hπ : IsQuotientCoveringMap π G)
+    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
+    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {j : Fin B.numComponents}
+    {x p₀ : B.component j} (hp : p₀ ∈ protoBase T j x)
+    (hp₀ : (p₀ : C.analyticSpace) ∉ B.crossings) {z : ℂ} (hz0 : z ≠ 0) (hz : ‖z‖ < 1) {y : X}
+    (hy : protoExt T j x (p₀, z) = C.inclusion (π y)) :
+    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (w : diskHalfCylinder 1) (g : G),
+      P.component = j ∧ y = g • P.liftPoint p w.1 := by
+  obtain ⟨base, lift, m, h1, h2, h3, h4, h5⟩ := protoNormal_data T hπ p₀ hp₀
+  have hz1 : diskLogRadius 1 = 0 := protoAux_logRadius_one
+  let P : PrototypeNormalChart (π := π) T k :=
+    { component := j
+      center := p₀
+      base := base
+      liftPoint := lift
+      continuous_lift := h3.continuousOn
+      projection_eq := fun p w hw => ⟨h2 p.1 p.2, h4 p w (hz1 ▸ hw)⟩
+      meridian := m
+      shift := fun p w _ => h5 p w
+      traceSection := fun p => ⟨fun w => k (lift p w.1), fun w => by
+        have := k.map_smul' m (lift p w.1)
+        rw [← h5 p w.1] at this
+        exact this⟩
+      traceExtension := fun p => by
+        refine ⟨fun w hw => ?_, fun w _ => ?_, fun w hw => ?_⟩
+        · rw [diskProto_ambient_eq _ hw]
+        · have := k.map_smul' m (lift p w)
+          rw [← h5 p w] at this
+          exact this
+        · have hS : {q : ℂ | diskLogRadius 1 ≤ q.re} = {q : ℂ | 0 ≤ q.re} := by rw [hz1]
+          rw [hS] at hw ⊢
+          exact protoNormal_lipschitz hk (h2 p.1 p.2) (l := lift p)
+            (h3.comp (by fun_prop : Continuous fun w : ℂ => (p, w))).continuousOn (h4 p) hw
+      semisimple := by
+        refine hsemisimple j p₀ p₀ (protoBase_self T j p₀) 1 one_pos le_rfl 0
+          (fun r => lift ⟨p₀, h1⟩ ⟨0, 2 * Real.pi * r⟩) m ?_ ?_ ?_
+        · refine Continuous.continuousOn (h3.comp (Continuous.prodMk continuous_const ?_))
+          have : (fun r : ℝ => (⟨0, 2 * Real.pi * r⟩ : ℂ)) =
+              fun r : ℝ => ((2 * Real.pi * r : ℝ) : ℂ) * Complex.I := by
+            funext r
+            apply Complex.ext <;> simp
+          rw [this]
+          fun_prop
+        · intro r _
+          rw [hz1]
+          have := h4 ⟨p₀, h1⟩ ⟨0, 2 * Real.pi * r⟩ le_rfl
+          simp only at this
+          rw [zero_add]
+          exact this
+        · have := h5 ⟨p₀, h1⟩ 0
+          have e1 : (0 : ℂ) + ⟨0, 2 * Real.pi⟩ = ⟨0, 2 * Real.pi * 1⟩ := by
+            apply Complex.ext <;> simp
+          have e2 : (0 : ℂ) = ⟨0, 2 * Real.pi * 0⟩ := by
+            apply Complex.ext <;> simp
+          rw [e1] at this
+          rw [this, ← e2] }
+  obtain ⟨u, hu, hu'⟩ := protoExt_change hp (protoBase_self T j p₀)
+  have hu0 : u * z ≠ 0 := mul_ne_zero (norm_pos_iff.mp (by rw [hu]; exact one_pos)) hz0
+  obtain ⟨w, hw1, hw2⟩ := protoAux_logPolar_surj hu0
+  have hw0 : 0 < w.re := by
+    rw [norm_mul, hu, one_mul] at hw2
+    rw [← hw2, Real.exp_lt_one_iff] at hz
+    linarith
+  have hw3 : C.inclusion (π (lift ⟨p₀, h1⟩ w)) = C.inclusion (π y) := by
+    rw [h4 _ _ hw0.le, hw1, ← hu' z hz.le, hy]
+  obtain ⟨g, hg⟩ := hπ.apply_eq_iff_mem_orbit.mp (protoIncl_embedding.injective hw3).symm
+  exact ⟨P, ⟨p₀, h1⟩, ⟨w, by simpa [diskHalfCylinder, hz1] using hw0⟩, g, rfl, hg.symm⟩
+
+/-! crossing models -/
+theorem protoAux_zpow {G X : Type*} [Group G] [MulAction G X] (m : G) (φ : ℤ → X)
+    (h : ∀ n, φ (n + 1) = m • φ n) (n : ℤ) : φ n = m ^ n • φ 0 := by
+  induction n using Int.induction_on with
+  | zero => simp
+  | succ i ih => rw [h, ih, smul_smul, ← zpow_one_add, add_comm]
+  | pred i ih =>
+    have h1 := h (-(i : ℤ) - 1)
+    rw [sub_add_cancel, ih] at h1
+    rw [eq_inv_smul_iff.mpr h1.symm, smul_smul]
+    congr 1
+    group
+
+/-- The point with the given coordinates normal to and along the axis `a`. -/
+def protoPt (a : Bool) (ν τ : ℂ) : ℂ × ℂ := if a then (τ, ν) else (ν, τ)
+
+theorem protoNrm_pt (a : Bool) (ν τ : ℂ) : protoNrm a (protoPt a ν τ) = ν := by
+  cases a <;> simp [protoNrm, protoPt]
+
+theorem protoTan_pt (a : Bool) (ν τ : ℂ) : protoTan a (protoPt a ν τ) = τ := by
+  cases a <;> simp [protoTan, protoPt]
+
+theorem protoCross_range (b : B.crossings) {z : ℂ × ℂ} (hz : z ∈ (protoCross T b).target)
+    (h1 : z.1 ≠ 0) (h2 : z.2 ≠ 0) : (protoCross T b).symm z ∈ range C.inclusion := by
+  rw [protoIncl_range_iff (B := B)]
+  intro i hi
+  have hs := (protoCross T b).map_target hz
+  by_cases hb : b.1 ∈ B.component i
+  · have h3 := (protoCross_component b ⟨i, hb⟩ hs).mp hi
+    rw [(protoCross T b).right_inv hz] at h3
+    revert h3
+    cases protoAxis T b ⟨i, hb⟩ <;> simp [protoNrm, h1, h2]
+  · exact protoCross_absent hb hs hi
+
+/-- The holonomy of a small loop around either axis of a crossing is semisimple. -/
+theorem protoCrossing_semisimple (hsemisimple : PrototypePeripheralSemisimple T π ρ)
+    (b : B.crossings) (a : Bool) {s θ : ℝ} (hs : 0 < s) {τ : ℂ} {l : ℝ → X} {g : G}
+    (hl : ContinuousOn l (Icc 0 1))
+    (htar : ∀ r : ℝ, protoPt a (ksLogPolarPoint s (θ + 2 * Real.pi * r)) τ ∈
+      (protoCross T b).target)
+    (hproj : ∀ r ∈ Icc (0 : ℝ) 1, C.inclusion (π (l r)) = (protoCross T b).symm
+      (protoPt a (ksLogPolarPoint s (θ + 2 * Real.pi * r)) τ))
+    (hend : l 1 = g • l 0) : Metric.IsSemisimple (ρ g) := by
+  obtain ⟨x, hx⟩ := protoCross_decomp (T := T) b ((protoAxis T b).symm a)
+  rw [Equiv.apply_symm_apply] at hx
+  have key : ∀ r : ℝ, ∃ p ∈ protoBase T ((protoAxis T b).symm a).1 x,
+      protoExt T ((protoAxis T b).symm a).1 x (p, ksLogPolarPoint s (θ + 2 * Real.pi * r)) =
+        (protoCross T b).symm (protoPt a (ksLogPolarPoint s (θ + 2 * Real.pi * r)) τ) ∧
+      (p : C.analyticSpace) = (protoCross T b).symm (protoOnAxis a τ) := by
+    intro r
+    have h1 := hx _ ((protoCross T b).map_target (htar r))
+    rw [(protoCross T b).right_inv (htar r), protoNrm_pt, protoTan_pt] at h1
+    apply h1
+    rw [protoAux_logPolar_norm, Real.exp_lt_one_iff]
+    linarith
+  obtain ⟨p, hp, -, hp2⟩ := key 0
+  have hrad : diskLogRadius (Real.exp (-s)) = s := by simp [diskLogRadius]
+  refine hsemisimple ((protoAxis T b).symm a).1 x p hp (Real.exp (-s)) (Real.exp_pos _)
+    (Real.exp_le_one_iff.mpr (by linarith)) θ l g hl (fun r hr => ?_) hend
+  obtain ⟨p', hp', h1, h2⟩ := key r
+  have h3 : p' = p := Subtype.ext (h2.trans hp2.symm)
+  rw [h3] at h1
+  rw [hproj r hr, hrad]
+  exact h1.symm
+
+variable (T) in
+/-- The domain of logarithmic coordinates over the crossing bidisk. -/
+def protoDom (b : B.crossings) : Set (ℂ × ℂ) :=
+  {w | diskLogRadius (protoRad₁ T b) < w.1.re ∧ diskLogRadius (protoRad₂ T b) < w.2.re}
+
+theorem protoDom_target {b : B.crossings} {w : ℂ × ℂ} (hw : w ∈ protoDom T b) :
+    (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im) ∈ (protoCross T b).target := by
+  rw [protoCross_target]
+  constructor
+  · simpa [protoAux_logPolar_norm] using (protoAux_logRadius_lt (protoRad₁_pos T b)).mp hw.1
+  · simpa [protoAux_logPolar_norm] using (protoAux_logRadius_lt (protoRad₂_pos T b)).mp hw.2
+
+/-- Reparametrization of the real line onto the half line above `s`, on real parts. -/
+def protoAux_E (s : ℝ) (z : ℂ) : ℂ := ⟨s + Real.exp z.re, z.im⟩
+
+/-- The inverse reparametrization. -/
+def protoAux_L (s : ℝ) (w : ℂ) : ℂ := ⟨Real.log (w.re - s), w.im⟩
+
+theorem protoAux_E_re (s : ℝ) (z : ℂ) : s < (protoAux_E s z).re := by
+  simp only [protoAux_E]
+  linarith [Real.exp_pos z.re]
+
+theorem protoAux_E_continuous (s : ℝ) : Continuous (protoAux_E s) := by
+  have : protoAux_E s = fun z : ℂ => ((s + Real.exp z.re : ℝ) : ℂ) + (z.im : ℂ) * Complex.I := by
+    funext z
+    apply Complex.ext <;> simp [protoAux_E, Complex.exp_ofReal_re]
+  rw [this]
+  fun_prop
+
+theorem protoAux_L_continuousOn (s : ℝ) : ContinuousOn (protoAux_L s) {w | s < w.re} := by
+  have : protoAux_L s =
+      fun w : ℂ => ((Real.log (w.re - s) : ℝ) : ℂ) + (w.im : ℂ) * Complex.I := by
+    funext z
+    apply Complex.ext <;> simp [protoAux_L]
+  rw [this]
+  have h1 : ContinuousOn (fun w : ℂ => Real.log (w.re - s)) {w | s < w.re} :=
+    ContinuousOn.log (by fun_prop) fun w hw => (sub_pos.mpr hw).ne'
+  exact (Complex.continuous_ofReal.comp_continuousOn h1).add (by fun_prop)
+
+theorem protoAux_E_L {s : ℝ} {w : ℂ} (hw : s < w.re) : protoAux_E s (protoAux_L s w) = w := by
+  apply Complex.ext
+  · simp only [protoAux_E, protoAux_L]
+    rw [Real.exp_log (by linarith)]
+    ring
+  · simp [protoAux_E, protoAux_L]
+
+theorem protoAux_E_shift (s : ℝ) (z : ℂ) :
+    protoAux_E s (z + ⟨0, 2 * Real.pi⟩) = protoAux_E s z + ⟨0, 2 * Real.pi⟩ := by
+  apply Complex.ext <;> simp [protoAux_E]
+
+theorem protoAux_L_shift (s : ℝ) (w : ℂ) :
+    protoAux_L s (w + ⟨0, 2 * Real.pi⟩) = protoAux_L s w + ⟨0, 2 * Real.pi⟩ := by
+  apply Complex.ext <;> simp [protoAux_L]
+
+variable (T) in
+theorem protoCrossing_chart_lift (b : B.crossings) :
+    ∃ f : ℂ × ℂ → M, Continuous f ∧ ∀ q, C.inclusion (f q) = (protoCross T b).symm
+      (ksLogPolarPoint (protoAux_E (diskLogRadius (protoRad₁ T b)) q.1).re
+          (protoAux_E (diskLogRadius (protoRad₁ T b)) q.1).im,
+        ksLogPolarPoint (protoAux_E (diskLogRadius (protoRad₂ T b)) q.2).re
+          (protoAux_E (diskLogRadius (protoRad₂ T b)) q.2).im) := by
+  have hdom : ∀ q : ℂ × ℂ, (protoAux_E (diskLogRadius (protoRad₁ T b)) q.1,
+      protoAux_E (diskLogRadius (protoRad₂ T b)) q.2) ∈ protoDom T b := fun q =>
+    ⟨protoAux_E_re _ _, protoAux_E_re _ _⟩
+  have hF₀r := fun q => protoCross_range b (protoDom_target (hdom q)) (protoAux_logPolar_ne _ _)
+      (protoAux_logPolar_ne _ _)
+  choose f hf using hF₀r
+  refine ⟨f, ?_, hf⟩
+  rw [(protoIncl_embedding (C := C)).continuous_iff]
+  refine Continuous.congr ?_ fun q => (hf q).symm
+  refine (protoCross T b).symm.continuousOn.comp_continuous ?_ fun q => protoDom_target (hdom q)
+  exact ((protoAux_logPolar_contDiff.continuous.comp (protoAux_E_continuous _)).comp
+    continuous_fst).prodMk
+    ((protoAux_logPolar_contDiff.continuous.comp (protoAux_E_continuous _)).comp continuous_snd)
+
+variable (T) in
+/-- Lifting the punctured crossing bidisk to the covering, in logarithmic coordinates. -/
+theorem protoCrossing_data (hπ : IsQuotientCoveringMap π G) (b : B.crossings) :
+    ∃ (lift : ℂ × ℂ → X) (m₁ m₂ : G), ContinuousOn lift (protoDom T b) ∧
+      (∀ w ∈ protoDom T b, C.inclusion (π (lift w)) = (protoCross T b).symm
+        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im)) ∧
+      ∀ w ∈ protoDom T b, lift (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = m₁ • lift w ∧
+        lift (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = m₂ • lift w := by
+  obtain ⟨f, hfc, hf⟩ := protoCrossing_chart_lift T b
+  obtain ⟨F, hFc, hF⟩ := protoAux_lift_exists hπ f hfc
+  obtain ⟨m₁, hm₁⟩ := protoAux_lift_deck hπ hFc
+    (F' := fun q : ℂ × ℂ => F (q.1 + ⟨0, 2 * Real.pi⟩, q.2)) (by fun_prop) (by
+      intro q
+      rw [hF, hF]
+      apply (protoIncl_embedding (C := C)).injective
+      rw [hf, hf]
+      simp only
+      rw [protoAux_E_shift, protoAux_shift_eq])
+  obtain ⟨m₂, hm₂⟩ := protoAux_lift_deck hπ hFc
+    (F' := fun q : ℂ × ℂ => F (q.1, q.2 + ⟨0, 2 * Real.pi⟩)) (by fun_prop) (by
+      intro q
+      rw [hF, hF]
+      apply (protoIncl_embedding (C := C)).injective
+      rw [hf, hf]
+      simp only
+      rw [protoAux_E_shift, protoAux_shift_eq])
+  refine ⟨fun w => F (protoAux_L (diskLogRadius (protoRad₁ T b)) w.1,
+    protoAux_L (diskLogRadius (protoRad₂ T b)) w.2), m₁, m₂, ?_, ?_, ?_⟩
+  · refine hFc.comp_continuousOn (ContinuousOn.prodMk ?_ ?_)
+    · exact (protoAux_L_continuousOn _).comp continuousOn_fst fun w hw => hw.1
+    · exact (protoAux_L_continuousOn _).comp continuousOn_snd fun w hw => hw.2
+  · intro w hw
+    rw [hF, hf]
+    simp only
+    rw [protoAux_E_L hw.1, protoAux_E_L hw.2]
+  · intro w hw
+    simp only
+    rw [protoAux_L_shift, protoAux_L_shift]
+    exact ⟨hm₁ (protoAux_L (diskLogRadius (protoRad₁ T b)) w.1,
+      protoAux_L (diskLogRadius (protoRad₂ T b)) w.2),
+      hm₂ (protoAux_L (diskLogRadius (protoRad₁ T b)) w.1,
+        protoAux_L (diskLogRadius (protoRad₂ T b)) w.2)⟩
+
+theorem protoPt_false (ν τ : ℂ) : protoPt false ν τ = (ν, τ) := rfl
+
+theorem protoPt_true (ν τ : ℂ) : protoPt true ν τ = (τ, ν) := rfl
+
+theorem protoAux_vertical (s : ℝ) : Continuous fun r : ℝ => (⟨s, 0 + 2 * Real.pi * r⟩ : ℂ) := by
+  have : (fun r : ℝ => (⟨s, 0 + 2 * Real.pi * r⟩ : ℂ)) =
+      fun r : ℝ => (s : ℂ) + ((2 * Real.pi * r : ℝ) : ℂ) * Complex.I := by
+    funext r
+    apply Complex.ext <;> simp
+  rw [this]
+  fun_prop
+
+theorem protoAux_turn (s : ℝ) : (⟨s, 0 + 2 * Real.pi * 1⟩ : ℂ) =
+    ⟨s, 0 + 2 * Real.pi * 0⟩ + ⟨0, 2 * Real.pi⟩ := by
+  apply Complex.ext <;> simp
+
+/-- Both meridians of a crossing have semisimple holonomy. -/
+theorem protoCrossing_meridians (hsemisimple : PrototypePeripheralSemisimple T π ρ)
+    (b : B.crossings) {lift : ℂ × ℂ → X} {m₁ m₂ : G} (h1 : ContinuousOn lift (protoDom T b))
+    (h2 : ∀ w ∈ protoDom T b, C.inclusion (π (lift w)) = (protoCross T b).symm
+        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im))
+    (h3 : ∀ w ∈ protoDom T b, lift (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = m₁ • lift w ∧
+        lift (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = m₂ • lift w) :
+    Metric.IsSemisimple (ρ m₁) ∧ Metric.IsSemisimple (ρ m₂) := by
+  obtain ⟨s₁, h10, h11⟩ : ∃ s : ℝ, 0 < s ∧ diskLogRadius (protoRad₁ T b) < s :=
+    ⟨max (diskLogRadius (protoRad₁ T b)) 0 + 1,
+      by linarith [le_max_right (diskLogRadius (protoRad₁ T b)) 0],
+      by linarith [le_max_left (diskLogRadius (protoRad₁ T b)) 0]⟩
+  obtain ⟨s₂, h20, h21⟩ : ∃ s : ℝ, 0 < s ∧ diskLogRadius (protoRad₂ T b) < s :=
+    ⟨max (diskLogRadius (protoRad₂ T b)) 0 + 1,
+      by linarith [le_max_right (diskLogRadius (protoRad₂ T b)) 0],
+      by linarith [le_max_left (diskLogRadius (protoRad₂ T b)) 0]⟩
+  have hdom : ∀ r r' : ℝ, ((⟨s₁, r⟩, ⟨s₂, r'⟩) : ℂ × ℂ) ∈ protoDom T b := fun r r' => ⟨h11, h21⟩
+  constructor
+  · refine protoCrossing_semisimple hsemisimple b false (s := s₁) (θ := 0) h10
+      (τ := ksLogPolarPoint s₂ 0) (l := fun r => lift (⟨s₁, 0 + 2 * Real.pi * r⟩, ⟨s₂, 0⟩))
+      (g := m₁) ?_ (fun r => ?_) (fun r _ => ?_) ?_
+    · exact h1.comp ((protoAux_vertical s₁).prodMk continuous_const).continuousOn
+        fun r _ => hdom _ _
+    · rw [protoPt_false]
+      have h := protoDom_target (hdom (0 + 2 * Real.pi * r) 0)
+      exact h
+    · rw [protoPt_false]
+      have h := h2 _ (hdom (0 + 2 * Real.pi * r) 0)
+      exact h
+    · rw [protoAux_turn]
+      exact (h3 _ (hdom (0 + 2 * Real.pi * 0) 0)).1
+  · refine protoCrossing_semisimple hsemisimple b true (s := s₂) (θ := 0) h20
+      (τ := ksLogPolarPoint s₁ 0) (l := fun r => lift (⟨s₁, 0⟩, ⟨s₂, 0 + 2 * Real.pi * r⟩))
+      (g := m₂) ?_ (fun r => ?_) (fun r _ => ?_) ?_
+    · exact h1.comp (continuous_const.prodMk (protoAux_vertical s₂)).continuousOn
+        fun r _ => hdom _ _
+    · rw [protoPt_true]
+      have h := protoDom_target (hdom 0 (0 + 2 * Real.pi * r))
+      exact h
+    · rw [protoPt_true]
+      have h := h2 _ (hdom 0 (0 + 2 * Real.pi * r))
+      exact h
+    · rw [protoAux_turn]
+      exact (h3 _ (hdom 0 (0 + 2 * Real.pi * 0))).2
+
+/-- The two meridians of a crossing commute. -/
+theorem protoCrossing_commute (hπ : IsQuotientCoveringMap π G)
+    (b : B.crossings) {lift : ℂ × ℂ → X} {m₁ m₂ : G}
+    (h3 : ∀ w ∈ protoDom T b, lift (w.1 + ⟨0, 2 * Real.pi⟩, w.2) = m₁ • lift w ∧
+        lift (w.1, w.2 + ⟨0, 2 * Real.pi⟩) = m₂ • lift w) : Commute m₁ m₂ := by
+  obtain ⟨w, hw⟩ : ∃ w : ℂ × ℂ, w ∈ protoDom T b :=
+    ⟨(⟨diskLogRadius (protoRad₁ T b) + 1, 0⟩, ⟨diskLogRadius (protoRad₂ T b) + 1, 0⟩),
+      lt_add_one _, lt_add_one _⟩
+  have hw1 : (w.1 + ⟨0, 2 * Real.pi⟩, w.2) ∈ protoDom T b :=
+    ⟨by simpa using hw.1, hw.2⟩
+  have hw2 : (w.1, w.2 + ⟨0, 2 * Real.pi⟩) ∈ protoDom T b :=
+    ⟨hw.1, by simpa using hw.2⟩
+  have e1 := (h3 _ hw).1
+  have e2 := (h3 _ hw).2
+  have e3 := (h3 _ hw1).2
+  have e4 := (h3 _ hw2).1
+  refine protoAux_smul_cancel hπ (x := lift w) ?_
+  rw [mul_smul, mul_smul, ← e1, ← e2]
+  exact e4.symm.trans e3
+
+/-- The flat torus model over a crossing, read on a lift of the punctured bidisk. -/
+theorem protoCrossing_model (hπ : IsQuotientCoveringMap π G)
+    (hsemisimple : PrototypePeripheralSemisimple T π ρ) (b : B.crossings) :
+    Nonempty (PrototypeCrossingModel (π := π) (ρ := ρ) T b) := by
+  obtain ⟨lift, m₁, m₂, h1, h2, h3⟩ := protoCrossing_data T hπ b
+  have hcomm := protoCrossing_commute hπ b h3
+  obtain ⟨hss₁, hss₂⟩ := protoCrossing_meridians hsemisimple b h1 h2 h3
+  obtain ⟨h, e1, e2, e3, e4⟩ := exists_equivariant_flat_torus_map (hcomm.map ρ) hss₁ hss₂
+  exact ⟨{
+    liftPoint := lift
+    meridian₁ := m₁
+    meridian₂ := m₂
+    commute := hcomm.map ρ
+    angular := h
+    equivariant := e1
+    flat := e2
+    speed₁ := e3
+    speed₂ := e4
+    continuous_lift := h1
+    projection_eq := fun w hw1 hw2 => h2 w ⟨hw1, hw2⟩
+    shifts := fun w hw1 hw2 => h3 w ⟨hw1, hw2⟩ }⟩
+
+theorem protoCrossing_proj {b : B.crossings} (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b)
+    {w : ℂ × ℂ} (hw : w ∈ protoDom T b) : C.inclusion (π (H.liftPoint w)) =
+      (protoCross T b).symm (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im) :=
+  H.projection_eq w hw.1 hw.2
+
+/-- The angular model is a well-defined equivariant function on the lifts of the bidisk. -/
+theorem protoCrossing_consistent (hπ : IsQuotientCoveringMap π G) {b : B.crossings}
+    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w w' : ℂ × ℂ} (hw : w ∈ protoDom T b)
+    (hw' : w' ∈ protoDom T b) {g g' : G} (h : g • H.liftPoint w = g' • H.liftPoint w') :
+    w.1.re = w'.1.re ∧ w.2.re = w'.2.re ∧ ρ g (H.value w) = ρ g' (H.value w') := by
+  have h1 : π (H.liftPoint w) = π (H.liftPoint w') := by
+    rw [← hπ.map_smul g, h, hπ.map_smul]
+  have h2 := congrArg C.inclusion h1
+  rw [protoCrossing_proj H hw, protoCrossing_proj H hw'] at h2
+  have h3 := (protoCross T b).symm.injOn (protoDom_target hw) (protoDom_target hw') h2
+  obtain ⟨n₁, hn₁⟩ := protoAux_logPolar_eq (Prod.ext_iff.mp h3).1
+  obtain ⟨n₂, hn₂⟩ := protoAux_logPolar_eq (Prod.ext_iff.mp h3).2
+  have r1 : w.1.re = w'.1.re := by rw [hn₁]
+  have r2 : w.2.re = w'.2.re := by rw [hn₂]
+  refine ⟨r1, r2, ?_⟩
+  have h4 := protoAux_zpow H.meridian₁
+    (fun n : ℤ => H.liftPoint (⟨w'.1.re, w'.1.im + 2 * Real.pi * (n : ℝ)⟩, w.2)) (fun n => by
+      have := (H.shifts (⟨w'.1.re, w'.1.im + 2 * Real.pi * (n : ℝ)⟩, w.2) hw'.1 hw.2).1
+      simp only at this
+      rw [← this]
+      congr 2
+      apply Complex.ext <;> simp
+      ring) n₁
+  have h5 := protoAux_zpow H.meridian₂
+    (fun n : ℤ => H.liftPoint (w'.1, ⟨w'.2.re, w'.2.im + 2 * Real.pi * (n : ℝ)⟩)) (fun n => by
+      have := (H.shifts (w'.1, ⟨w'.2.re, w'.2.im + 2 * Real.pi * (n : ℝ)⟩) hw'.1 hw'.2).2
+      simp only at this
+      rw [← this]
+      congr 2
+      apply Complex.ext <;> simp
+      ring) n₂
+  simp only [Int.cast_zero, mul_zero, add_zero] at h4 h5
+  rw [← hn₁] at h4
+  rw [← hn₂] at h5
+  have h6 : H.liftPoint w = (H.meridian₁ ^ n₁ * H.meridian₂ ^ n₂) • H.liftPoint w' := by
+    rw [mul_smul]
+    exact h4.trans (congrArg _ h5)
+  rw [h6, smul_smul] at h
+  have h7 := protoAux_smul_cancel hπ h
+  have h8 : H.value w = ((ρ H.meridian₁) ^ n₁ * (ρ H.meridian₂) ^ n₂) (H.value w') := by
+    have := H.equivariant n₁ n₂ w'.1.im w'.2.im
+    unfold PrototypeCrossingModel.value
+    rw [← this]
+    congr 2
+    · rw [hn₁]
+    · rw [hn₂]
+  rw [h8, ← h7, map_mul, map_mul, map_zpow, map_zpow]
+  rfl
+
+/-! radii, cutoffs and the collar -/
+theorem protoCrossings_finite (N : C.NormalTubes B) : B.crossings.Finite := by
+  refine protoCrossings_closed.isCompact.finite ⟨discreteTopology_subtype_iff'.mpr fun y hy => ?_⟩
+  refine ⟨(protoCross N ⟨y, hy⟩).source, (protoCross N ⟨y, hy⟩).open_source, ?_⟩
+  ext y'
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact (congrArg Subtype.val (protoCross_disjoint h1 (protoCross_center (T := N) ⟨y', h2⟩).1)).symm
+  · rintro rfl
+    exact ⟨(protoCross_center (T := N) ⟨y', hy⟩).1, hy⟩
+
+variable (T) in
+/-- A radius below the fixed cutoff radius and below half of all crossing radii. -/
+theorem protoModelRadius_exists : ∃ r : ℝ, 0 < r ∧ r ≤ normalTubeCutoffRadius ∧
+    ∀ b : B.crossings, r < protoRad₁ T b / 2 ∧ r < protoRad₂ T b / 2 := by
+  have := (protoCrossings_finite T).to_subtype
+  have h1 : ∀ᶠ r : ℝ in 𝓝[>] 0, r ∈ Ioo 0 normalTubeCutoffRadius :=
+    Ioo_mem_nhdsGT (by norm_num [normalTubeCutoffRadius])
+  have h2 : ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ b : B.crossings,
+      r < protoRad₁ T b / 2 ∧ r < protoRad₂ T b / 2 := by
+    rw [Filter.eventually_all]
+    intro b
+    filter_upwards [Ioo_mem_nhdsGT (half_pos (protoRad₁_pos T b)),
+      Ioo_mem_nhdsGT (half_pos (protoRad₂_pos T b))] with r hr hr'
+    exact ⟨hr.2, hr'.2⟩
+  obtain ⟨r, hr, hr'⟩ := (h1.and h2).exists
+  exact ⟨r, hr.1, hr.2.le, hr'⟩
+
+theorem protoTubeUnion_eq (r : ℝ) :
+    T.openTubeUnion r = C.inclusion ⁻¹' ⋃ j, protoOpen T j r := rfl
+
+theorem protoTruncated_eq (r : ℝ) :
+    T.truncatedManifold r = C.inclusion ⁻¹' (⋃ j, protoOpen T j r)ᶜ := rfl
+
+variable (T) in
+/-- The complement of the open tubes is compact in the open surface. -/
+theorem protoTruncated_compact {r : ℝ} (hr : 0 < r) : IsCompact (T.truncatedManifold r) := by
+  rw [protoTruncated_eq]
+  refine (protoIncl_embedding (C := C)).toIsInducing.isCompact_preimage'
+    (isOpen_iUnion fun j => protoOpen_isOpen T j r).isClosed_compl.isCompact fun y hy => ?_
+  rw [protoIncl_range_iff (B := B)]
+  exact fun j hj => hy (mem_iUnion.mpr ⟨j, protoOpen_component T j hr hj⟩)
+
+variable (T) in
+theorem protoTubeUnion_closure {r r' : ℝ} (hr : r < 1) (h : r < r') :
+    closure (T.openTubeUnion r) ⊆ T.openTubeUnion r' := by
+  rw [protoTubeUnion_eq, protoTubeUnion_eq]
+  refine ((protoIncl_embedding (C := C)).continuous.closure_preimage_subset _).trans ?_
+  refine preimage_mono ?_
+  rw [closure_iUnion_of_finite]
+  exact iUnion_mono fun j => protoOpen_closure T j hr h
+
+variable (T) in
+/-- A smooth cutoff equal to one on the smaller tubes and to zero off the larger tubes. -/
+theorem protoCutoff_exists {r r' : ℝ} (hr : r < 1) (h : r < r') :
+    ∃ f : M → ℝ, (∀ x, f x ∈ Icc (0 : ℝ) 1) ∧
+      ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ ℝ) (⊤ : ℕ∞) f ∧
+      (∀ x ∈ T.openTubeUnion r, f x = 1) ∧ ∀ x ∈ T.truncatedManifold r', f x = 0 := by
+  have := protoReal_manifold E M
+  have : T2Space M := (protoIncl_embedding (C := C)).t2Space
+  have : SecondCountableTopology M := (protoIncl_embedding (C := C)).secondCountableTopology
+  have : ProperSpace E := FiniteDimensional.proper ℂ E
+  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace E M
+  have : SigmaCompactSpace M := sigmaCompactSpace_of_locallyCompact_secondCountable
+  have hcl : IsClosed (T.truncatedManifold r') := by
+    rw [protoTruncated_eq]
+    exact (isOpen_iUnion fun j => protoOpen_isOpen T j r').isClosed_compl.preimage
+      (protoIncl_embedding (C := C)).continuous
+  have hdisj : Disjoint (T.truncatedManifold r') (closure (T.openTubeUnion r)) := by
+    rw [disjoint_left]
+    exact fun x hx hx' => hx (protoTubeUnion_closure T hr h hx')
+  obtain ⟨f, hf0, hf1, hf⟩ := exists_contMDiffMap_zero_one_of_isClosed
+    (modelWithCornersSelf ℝ E) (n := (⊤ : ℕ∞)) hcl isClosed_closure hdisj
+  exact ⟨f, hf, f.contMDiff, fun x hx => hf1 (subset_closure hx), fun x hx => hf0 hx⟩
+
+/-- The profile used for joining along the wings of the crossing charts. -/
+def protoChi (r : ℝ) : ℝ := Real.smoothTransition (4 * r - 2)
+
+theorem protoChi_contDiff : ContDiff ℝ (⊤ : ℕ∞) protoChi :=
+  Real.smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
+
+theorem protoChi_range (r : ℝ) : protoChi r ∈ Icc (0 : ℝ) 1 :=
+  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
+
+theorem protoChi_zero : ∀ r ≤ (1 / 2 : ℝ), protoChi r = 0 := fun r hr =>
+  Real.smoothTransition.zero_of_nonpos (by linarith)
+
+theorem protoChi_one : ∀ r ≥ (3 / 4 : ℝ), protoChi r = 1 := fun r hr =>
+  Real.smoothTransition.one_of_one_le (by linarith)
+
+/-! the joined section -/
+theorem protoTanRad_true (b : B.crossings) (w : ℂ × ℂ) :
+    prototypeTangentialRadius T b true w = Real.exp (-w.1.re) / protoRad₁ T b := rfl
+
+theorem protoTanRad_false (b : B.crossings) (w : ℂ × ℂ) :
+    prototypeTangentialRadius T b false w = Real.exp (-w.2.re) / protoRad₂ T b := rfl
+
+/-- The admissible values of the joined section at a point of the covering: the disk model
+away from the crossings, the flat torus model at a crossing, the geodesic interpolation of the
+two on the wings, and the fixed section off the tubes. -/
+def protoAdm (k : FlatBundleSection ρ X) (R : ℝ)
+    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b)
+    (χ : ℝ → ℝ) (x : X) (z : Z) : Prop :=
+  (π x ∈ prototypeAwayFromCrossings T → π x ∈ T.openTubeUnion R →
+    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (w : diskHalfCylinder 1) (g : G),
+      x = g • P.liftPoint p w.1 ∧ z = ρ g ((P.diskModel p).toFun w)) ∧
+  (∀ (b : B.crossings) (w : ℂ × ℂ) (g : G), w ∈ protoDom T b → x = g • (H b).liftPoint w →
+    Real.exp (-w.1.re) ≤ protoRad₁ T b / 2 → Real.exp (-w.2.re) ≤ protoRad₂ T b / 2 →
+    π x ∈ T.openTubeUnion R → z = ρ g ((H b).value w)) ∧
+  (∀ (b : B.crossings) (w : ℂ × ℂ) (a : Bool) (g : G), w ∈ protoDom T b →
+    x = g • (H b).liftPoint w → prototypeTangentialRadius T b a w ∈ Ioo (1 / 2 : ℝ) 1 →
+    (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < R →
+    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (u : diskHalfCylinder 1) (g' : G),
+      (∃ j : {j : Fin B.numComponents // b.1 ∈ B.component j},
+        j.1 = P.component ∧ protoAxis T b j = a) ∧
+      (H b).liftPoint w = g' • P.liftPoint p u.1 ∧
+      z = ρ g (catZeroGeodesic ((H b).value w) (ρ g' ((P.diskModel p).toFun u))
+        (χ (prototypeTangentialRadius T b a w)))) ∧
+  (π x ∉ T.openTubeUnion R → z = k x)
+
+theorem protoAdm_smul (hπ : IsQuotientCoveringMap π G) {R : ℝ}
+    {H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b} {χ : ℝ → ℝ}
+    (g₀ : G) (x : X) (z : Z) (h : protoAdm k R H χ x z) :
+    protoAdm k R H χ (g₀ • x) (ρ g₀ z) := by
+  obtain ⟨h1, h2, h3, h4⟩ := h
+  have hmul : ∀ (g g' : G) (y : Z), ρ g (ρ g' y) = ρ (g * g') y := by
+    intro g g' y
+    rw [map_mul]
+    rfl
+  have hback : ∀ (g : G) (y : X), g₀ • x = g • y → x = (g₀⁻¹ * g) • y := by
+    intro g y h
+    rw [mul_smul, ← h, inv_smul_smul]
+  refine ⟨fun ha ht => ?_, fun b w g hw hx hc1 hc2 ht => ?_, fun b w a g hw hx hr hn => ?_,
+    fun ht => ?_⟩
+  · rw [hπ.map_smul] at ha ht
+    obtain ⟨P, p, w, g, hx, hz⟩ := h1 ha ht
+    exact ⟨P, p, w, g₀ * g, by rw [mul_smul, ← hx], by rw [hz, hmul]⟩
+  · rw [hπ.map_smul] at ht
+    rw [h2 b w _ hw (hback g _ hx) hc1 hc2 ht, hmul, mul_inv_cancel_left]
+  · obtain ⟨P, p, u, g', hj, hl, hz⟩ := h3 b w a _ hw (hback g _ hx) hr hn
+    exact ⟨P, p, u, g', hj, hl, by rw [hz, hmul, mul_inv_cancel_left]⟩
+  · rw [hπ.map_smul] at ht
+    rw [h4 ht]
+    exact (k.map_smul' g₀ x).symm
+
+theorem protoCrossing_mem_source {b : B.crossings}
+    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b) :
+    C.inclusion (π (H.liftPoint w)) ∈ (protoCross T b).source ∧
+      protoCross T b (C.inclusion (π (H.liftPoint w))) =
+        (ksLogPolarPoint w.1.re w.1.im, ksLogPolarPoint w.2.re w.2.im) := by
+  rw [protoCrossing_proj H hw]
+  exact ⟨(protoCross T b).map_target (protoDom_target hw),
+    (protoCross T b).right_inv (protoDom_target hw)⟩
+
+theorem protoCrossing_nrm {b : B.crossings}
+    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b)
+    (a : Bool) : ‖protoNrm a (protoCross T b (C.inclusion (π (H.liftPoint w))))‖ =
+      if a then Real.exp (-w.2.re) else Real.exp (-w.1.re) := by
+  rw [(protoCrossing_mem_source H hw).2]
+  cases a <;> simp [protoNrm, protoAux_logPolar_norm]
+
+/-- The wing of a crossing lies in the tube of the corresponding component. -/
+theorem protoCrossing_mem_tube {b : B.crossings}
+    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b)
+    {a : Bool} {R : ℝ} (hR : 0 < R) (hR1 : R ≤ 1)
+    (h : (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < R) :
+    π (H.liftPoint w) ∈ T.openTubeUnion R := by
+  rw [protoTubeUnion_iff]
+  refine ⟨((protoAxis T b).symm a).1, ?_⟩
+  rw [protoCross_tube_iff b _ (protoCrossing_mem_source H hw).1 hR hR1, Equiv.apply_symm_apply,
+    protoCrossing_nrm H hw]
+  exact h
+
+/-- Every point over the crossing chart is a translate of a point of the logarithmic lift. -/
+theorem protoCrossing_reach (hπ : IsQuotientCoveringMap π G) {b : B.crossings}
+    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {x : X}
+    (hx : C.inclusion (π x) ∈ (protoCross T b).source) :
+    ∃ w ∈ protoDom T b, ∃ g : G, x = g • H.liftPoint w := by
+  have hrange : ∀ i, C.inclusion (π x) ∉ B.component i := protoIncl_range_iff.mp ⟨π x, rfl⟩
+  have hne : ∀ a, protoNrm a (protoCross T b (C.inclusion (π x))) ≠ 0 := by
+    intro a h
+    apply hrange ((protoAxis T b).symm a).1
+    rw [protoCross_component b _ hx, Equiv.apply_symm_apply]
+    exact h
+  have h1 : (protoCross T b (C.inclusion (π x))).1 ≠ 0 := by simpa [protoNrm] using hne false
+  have h2 : (protoCross T b (C.inclusion (π x))).2 ≠ 0 := by simpa [protoNrm] using hne true
+  obtain ⟨w₁, hw₁, hw₁'⟩ := protoAux_logPolar_surj h1
+  obtain ⟨w₂, hw₂, hw₂'⟩ := protoAux_logPolar_surj h2
+  have ht := (protoCross T b).map_source hx
+  rw [protoCross_target] at ht
+  have hw : (w₁, w₂) ∈ protoDom T b := by
+    constructor
+    · rw [protoAux_logRadius_lt (protoRad₁_pos T b)]
+      rw [hw₁']
+      simpa using ht.1
+    · rw [protoAux_logRadius_lt (protoRad₂_pos T b)]
+      rw [hw₂']
+      simpa using ht.2
+  refine ⟨(w₁, w₂), hw, ?_⟩
+  have h3 : C.inclusion (π (H.liftPoint (w₁, w₂))) = C.inclusion (π x) := by
+    rw [protoCrossing_proj H hw]
+    simp only [hw₁, hw₂, Prod.mk.eta]
+    exact (protoCross T b).left_inv hx
+  obtain ⟨g, hg⟩ := hπ.apply_eq_iff_mem_orbit.mp ((protoIncl_embedding (C := C)).injective h3).symm
+  exact ⟨g, hg.symm⟩
+
+/-- On a wing the value is prescribed by geodesic interpolation towards a disk model. -/
+theorem protoAdm_wing (hπ : IsQuotientCoveringMap π G)
+    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
+    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {b : B.crossings}
+    (H : PrototypeCrossingModel (π := π) (ρ := ρ) T b) {w : ℂ × ℂ} (hw : w ∈ protoDom T b)
+    {a : Bool} (h : (if a then Real.exp (-w.2.re) else Real.exp (-w.1.re)) < 1) :
+    ∃ (P : PrototypeNormalChart (π := π) T k) (p : P.base) (u : diskHalfCylinder 1) (g' : G),
+      (∃ j : {j : Fin B.numComponents // b.1 ∈ B.component j},
+        j.1 = P.component ∧ protoAxis T b j = a) ∧
+      H.liftPoint w = g' • P.liftPoint p u.1 := by
+  obtain ⟨x, p, z, h1, h2, h3, h4, h5⟩ := protoGeo_wing b ((protoAxis T b).symm a)
+    (protoCrossing_mem_source H hw).1 (by
+      rw [Equiv.apply_symm_apply, protoCrossing_nrm H hw]
+      exact h)
+  obtain ⟨P, p', u, g, hP, hy⟩ := protoNormal_chart k hπ hk hsemisimple h1 h2 h3 h4 h5
+  exact ⟨P, p', u, g, ⟨(protoAxis T b).symm a, hP.symm, Equiv.apply_symm_apply _ _⟩, hy⟩
+
+/-- Existence of an admissible value over the source of a crossing chart. -/
+theorem protoAdm_exists_crossing (hπ : IsQuotientCoveringMap π G)
+    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
+    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {R : ℝ} (hR1 : R ≤ 1)
+    (hR : ∀ b : B.crossings, R < protoRad₁ T b / 2 ∧ R < protoRad₂ T b / 2)
+    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b) (χ : ℝ → ℝ)
+    (x : X) (hx : π x ∈ T.openTubeUnion R) {b : B.crossings}
+    (hb : C.inclusion (π x) ∈ (protoCross T b).source) :
+    ∃ z, protoAdm k R H χ x z := by
+  have hR1' := protoRad₁_pos T b
+  have hR2' := protoRad₂_pos T b
+  have hnot : π x ∉ prototypeAwayFromCrossings T := fun h => protoAway_iff.mp h b hb
+  have huniq : ∀ {b' : B.crossings} {w : ℂ × ℂ} {g : G}, w ∈ protoDom T b' →
+      x = g • (H b').liftPoint w → b' = b := by
+    intro b' w g hw hx
+    refine protoCross_disjoint (protoCrossing_mem_source (H b') hw).1 ?_
+    rw [hx, hπ.map_smul] at hb
+    exact hb
+  obtain ⟨w₀, hw₀, g₀, hxw₀⟩ := protoCrossing_reach hπ (H b) hb
+  by_cases hcore : Real.exp (-w₀.1.re) ≤ protoRad₁ T b / 2 ∧
+      Real.exp (-w₀.2.re) ≤ protoRad₂ T b / 2
+  · refine ⟨ρ g₀ ((H b).value w₀), fun ha _ => absurd ha hnot, ?_, ?_, fun h => absurd hx h⟩
+    · intro b' w g hw hxw _ _ _
+      obtain rfl := huniq hw hxw
+      exact (protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)).2.2
+    · intro b' w a g hw hxw hr _
+      obtain rfl := huniq hw hxw
+      obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
+      exfalso
+      cases a
+      · rw [protoTanRad_false, ← r2] at hr
+        have := (lt_div_iff₀ hR2').mp hr.1
+        linarith [hcore.2]
+      · rw [protoTanRad_true, ← r1] at hr
+        have := (lt_div_iff₀ hR1').mp hr.1
+        linarith [hcore.1]
+  · by_cases hwing : ∃ a : Bool, prototypeTangentialRadius T b a w₀ ∈ Ioo (1 / 2 : ℝ) 1 ∧
+        (if a then Real.exp (-w₀.2.re) else Real.exp (-w₀.1.re)) < R
+    · obtain ⟨a, hr, hn⟩ := hwing
+      obtain ⟨P, p, u, g', hj, hl⟩ :=
+        protoAdm_wing hπ hk hsemisimple (H b) hw₀ (hn.trans_le hR1)
+      refine ⟨ρ g₀ (catZeroGeodesic ((H b).value w₀) (ρ g' ((P.diskModel p).toFun u))
+        (χ (prototypeTangentialRadius T b a w₀))), fun ha _ => absurd ha hnot, ?_, ?_,
+        fun h => absurd hx h⟩
+      · intro b' w g hw hxw hc1 hc2 _
+        obtain rfl := huniq hw hxw
+        obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
+        exact absurd ⟨by rw [r1]; exact hc1, by rw [r2]; exact hc2⟩ hcore
+      · intro b' w a' g hw hxw hr' hn'
+        obtain rfl := huniq hw hxw
+        obtain ⟨r1, r2, r3⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
+        have haa : a' = a := by
+          by_contra hne
+          have h1 := hR b'
+          cases a <;> cases a'
+          · exact hne rfl
+          · rw [protoTanRad_true, ← r1] at hr'
+            have := (lt_div_iff₀ hR1').mp hr'.1
+            simp only [Bool.false_eq_true, ite_false] at hn
+            linarith [h1.1]
+          · rw [protoTanRad_false, ← r2] at hr'
+            have := (lt_div_iff₀ hR2').mp hr'.1
+            simp only [ite_true] at hn
+            linarith [h1.2]
+          · exact hne rfl
+        subst haa
+        have hrad : prototypeTangentialRadius T b' a' w = prototypeTangentialRadius T b' a' w₀ := by
+          cases a'
+          · rw [protoTanRad_false, protoTanRad_false, r2]
+          · rw [protoTanRad_true, protoTanRad_true, r1]
+        refine ⟨P, p, u, g⁻¹ * g₀ * g', hj, ?_, ?_⟩
+        · rw [mul_smul, ← hl, mul_smul, ← hxw₀, hxw, inv_smul_smul]
+        · rw [Metric.catZeroGeodesic_isometryEquiv, Metric.catZeroGeodesic_isometryEquiv, r3, hrad]
+          congr 1
+          have : ∀ (g g' : G) (y : Z), ρ g (ρ g' y) = ρ (g * g') y := by
+            intro g g' y
+            rw [map_mul]
+            rfl
+          rw [this, this]
+          congr 2
+          group
+    · refine ⟨k x, fun ha _ => absurd ha hnot, ?_, ?_, fun _ => rfl⟩
+      · intro b' w g hw hxw hc1 hc2 _
+        obtain rfl := huniq hw hxw
+        obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
+        exact absurd ⟨by rw [r1]; exact hc1, by rw [r2]; exact hc2⟩ hcore
+      · intro b' w a g hw hxw hr hn
+        obtain rfl := huniq hw hxw
+        obtain ⟨r1, r2, -⟩ := protoCrossing_consistent hπ (H b') hw₀ hw (hxw₀.symm.trans hxw)
+        refine absurd ⟨a, ?_, ?_⟩ hwing
+        · cases a
+          · rw [protoTanRad_false] at hr ⊢
+            rw [r2]
+            exact hr
+          · rw [protoTanRad_true] at hr ⊢
+            rw [r1]
+            exact hr
+        · rw [r1, r2]
+          exact hn
+
+/-- Every point of the covering has an admissible value for the joined section. -/
+theorem protoAdm_exists (hπ : IsQuotientCoveringMap π G)
+    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
+    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {R : ℝ} (hR0 : 0 < R) (hR1 : R ≤ 1)
+    (hR : ∀ b : B.crossings, R < protoRad₁ T b / 2 ∧ R < protoRad₂ T b / 2)
+    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b) (χ : ℝ → ℝ)
+    (x : X) : ∃ z, protoAdm k R H χ x z := by
+  by_cases hx : π x ∈ T.openTubeUnion R
+  · by_cases ha : π x ∈ prototypeAwayFromCrossings T
+    · obtain ⟨j, p, z, h1, h2, h3, h4⟩ := protoGeo_away ha (r := R) (fun b =>
+        ⟨by linarith [(hR b).1, protoRad₁_pos T b], by linarith [(hR b).2, protoRad₂_pos T b]⟩) hx
+      obtain ⟨P, p', w, g, -, hy⟩ :=
+        protoNormal_chart k hπ hk hsemisimple (protoBase_self T j p) h1 h2 h3 h4
+      have hno : ∀ {b : B.crossings} {w : ℂ × ℂ} {g : G}, w ∈ protoDom T b →
+          x = g • (H b).liftPoint w → False := by
+        intro b w g hw hxw
+        have := (protoCrossing_mem_source (H b) hw).1
+        rw [← hπ.map_smul g, ← hxw] at this
+        exact protoAway_iff.mp ha b this
+      exact ⟨ρ g ((P.diskModel p').toFun w), fun _ _ => ⟨P, p', w, g, hy, rfl⟩,
+        fun b w g hw hxw => (hno hw hxw).elim, fun b w a g hw hxw => (hno hw hxw).elim,
+        fun h => absurd hx h⟩
+    · rw [protoAway_iff] at ha
+      push Not at ha
+      obtain ⟨b, hb⟩ := ha
+      exact protoAdm_exists_crossing hπ hk hsemisimple hR1 hR H χ x hx hb
+  · refine ⟨k x, fun _ h => absurd h hx, fun b w g _ _ _ _ h => absurd h hx, ?_, fun _ => rfl⟩
+    intro b w a g hw hxw _ hn
+    refine absurd ?_ hx
+    rw [hxw, hπ.map_smul]
+    exact protoCrossing_mem_tube (H b) hw hR0 hR1 hn
+
+variable (k) in
+/-- The joined section: an equivariant map with admissible values everywhere. -/
+theorem protoJoined_exists (hπ : IsQuotientCoveringMap π G)
+    (hk : PrototypeLocallyLipschitz E π (k : X → Z))
+    (hsemisimple : PrototypePeripheralSemisimple T π ρ) {R : ℝ} (hR0 : 0 < R) (hR1 : R ≤ 1)
+    (hR : ∀ b : B.crossings, R < protoRad₁ T b / 2 ∧ R < protoRad₂ T b / 2)
+    (H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b) (χ : ℝ → ℝ) :
+    ∃ f : FlatBundleSection ρ X, ∀ x, protoAdm k R H χ x (f x) := by
+  obtain ⟨f, hf1, hf2⟩ := protoAux_select hπ ρ (protoAdm k R H χ)
+    (protoAdm_exists hπ hk hsemisimple hR0 hR1 hR H χ) (fun g x z h => protoAdm_smul hπ g x z h)
+  exact ⟨⟨f, hf1⟩, hf2⟩
+
+/-! the fields of the prototype -/
+variable (k) in
+/-- The section obtained by geodesic interpolation from `k` towards `f` with the parameter
+`cutoff`, which is constant on the fibers of the covering. -/
+def protoCollarSection (hπ : IsQuotientCoveringMap π G) (f : FlatBundleSection ρ X)
+    (cutoff : M → ℝ) : FlatBundleSection ρ X :=
+  ⟨fun x => catZeroGeodesic (k x) (f x) (cutoff (π x)), fun g x => by
+    have h1 : k (g • x) = ρ g (k x) := k.map_smul' g x
+    have h2 : f (g • x) = ρ g (f x) := f.map_smul' g x
+    rw [hπ.map_smul, h1, h2, ← Metric.catZeroGeodesic_isometryEquiv]
+    rfl⟩
+
+theorem protoDom_of_core {b : B.crossings} {w : ℂ × ℂ}
+    (h1 : Real.exp (-w.1.re) ≤ protoRad₁ T b / 2) (h2 : Real.exp (-w.2.re) ≤ protoRad₂ T b / 2) :
+    w ∈ protoDom T b :=
+  ⟨(protoAux_logRadius_lt (protoRad₁_pos T b)).mpr (by linarith [protoRad₁_pos T b]),
+    (protoAux_logRadius_lt (protoRad₂_pos T b)).mpr (by linarith [protoRad₂_pos T b])⟩
+
+theorem protoCutoffRadius_le : normalTubeCutoffRadius ≤ 1 := by norm_num [normalTubeCutoffRadius]
+
+end ProtoHelpers
+
+/-- The surface prototype, constructed from the disk Dirichlet and flat torus
+models and joined by geodesic interpolation. -/
+noncomputable def buildPrototypeSection (hπ : IsQuotientCoveringMap π G)
+    [SimplyConnectedSpace X] (hk : PrototypeLocallyLipschitz E π (k : X → Z))
+    (hsemisimple : PrototypePeripheralSemisimple T π ρ) :
+    PrototypeSectionData (π := π) T k :=
+  -- the model radius `R`, below the cutoff radius and half of all crossing radii
+  let R : ℝ := Classical.choose (protoModelRadius_exists T)
+  have hR := Classical.choose_spec (protoModelRadius_exists T)
+  have hR1 : R ≤ 1 := hR.2.1.trans protoCutoffRadius_le
+  -- the flat torus models at the crossings
+  let H : ∀ b : B.crossings, PrototypeCrossingModel (π := π) (ρ := ρ) T b := fun b =>
+    Classical.choice (protoCrossing_model hπ hsemisimple b)
+  -- the disk models and the torus models, joined along the wings
+  let J : FlatBundleSection ρ X := Classical.choose
+    (protoJoined_exists k hπ hk hsemisimple hR.1 hR1 hR.2.2 H protoChi)
+  have hJ := Classical.choose_spec
+    (protoJoined_exists k hπ hk hsemisimple hR.1 hR1 hR.2.2 H protoChi)
+  -- the global cutoff
+  let c : M → ℝ := Classical.choose
+    (protoCutoff_exists T (r := R / 2) (r' := R) (by linarith [hR.1]) (half_lt_self hR.1))
+  have hc := Classical.choose_spec
+    (protoCutoff_exists T (r := R / 2) (r' := R) (by linarith [hR.1]) (half_lt_self hR.1))
+  { normalCharts := Set.univ
+    crossing := H
+    innerRadius := R / 2
+    inner_pos := half_pos hR.1
+    modelRadius := R
+    inner_small := half_lt_self hR.1
+    model_small := hR.2.1
+    model_small_crossing := hR.2.2
+    χ := protoChi
+    χ_smooth := protoChi_contDiff
+    χ_range := protoChi_range
+    χ_zero := protoChi_zero
+    χ_one := protoChi_one
+    cutoff := c
+    cutoff_range := hc.1
+    cutoff_smooth := hc.2.1
+    cutoff_one := hc.2.2.1
+    collar := T.truncatedManifold (R / 2)
+    collar_compact := protoTruncated_compact T (half_pos hR.1)
+    collar_contains_transition := fun x hx hx' => hx.2 (hc.2.2.1 x hx')
+    cutoff_zero := hc.2.2.2
+    joined := J
+    sectionMap := protoCollarSection k hπ J c
+    collar_formula := fun _ => rfl
+    away_model := fun x ha hx => by
+      obtain ⟨P, p, w, g, h1, h2⟩ := (hJ x).1 ha hx
+      exact ⟨P, mem_univ P, p, w, g, h1, h2⟩
+    crossing_core := fun b w h1 h2 hx => by
+      have h := (hJ ((H b).liftPoint w)).2.1 b w 1 (protoDom_of_core h1 h2)
+        (one_smul G _).symm h1 h2 hx
+      rw [map_one] at h
+      exact h
+    crossing_wing := fun b w a h1 h2 hr hn => by
+      obtain ⟨P, p, u, g, h3, h4, h5⟩ := (hJ ((H b).liftPoint w)).2.2.1 b w a 1 ⟨h1, h2⟩
+        (one_smul G _).symm hr hn
+      rw [map_one] at h5
+      exact ⟨P, mem_univ P, p, u, g, h3, h4, h5⟩ }
+
+/-- The global equivariant lift of the prototype section. -/
+def prototypeSection (V : PrototypeSectionData (π := π) T k) : FlatBundleSection ρ X :=
+  V.sectionMap
+
+variable {T k}
+
+ theorem prototypeSection_equivariant (V : PrototypeSectionData (π := π) T k)
+    (g : G) (x : X) : prototypeSection T k V (g • x) = ρ g (prototypeSection T k V x) :=
+  V.sectionMap.map_smul' g x
+
+ theorem prototypeSection_agrees_models (V : PrototypeSectionData (π := π) T k) :
+    (letI := T.ambientCharts
+     ∀ (b : B.crossings) (w : ℂ × ℂ),
+      Real.exp (-w.1.re) ≤ (T.crossingChart b).firstRadius / 2 →
+      Real.exp (-w.2.re) ≤ (T.crossingChart b).secondRadius / 2 →
+      π ((V.crossing b).liftPoint w) ∈ T.openTubeUnion V.innerRadius →
+      prototypeSection T k V ((V.crossing b).liftPoint w) = (V.crossing b).value w) ∧
+    (∀ x : X, π x ∈ prototypeAwayFromCrossings T → π x ∈ T.openTubeUnion V.innerRadius →
+      ∃ (P : PrototypeNormalChart (π := π) T k) (_ : P ∈ V.normalCharts)
+        (p : P.base) (w : diskHalfCylinder 1) (g : G),
+        x = g • P.liftPoint p w.1 ∧
+        prototypeSection T k V x = ρ g ((P.diskModel p).toFun w)) := by
+  constructor
+  · intro b w h₁ h₂ hx
+    rw [prototypeSection, V.collar_formula, V.cutoff_one _ hx, catZeroGeodesic_one]
+    letI := T.ambientCharts
+    exact V.crossing_core b w h₁ h₂
+      (normalTubeOpenUnion_mono (charts := T.componentCharts) T.tube C.inclusion V.inner_small.le hx)
+  · intro x haway hx
+    letI := T.ambientCharts
+    have hx' : π x ∈ T.openTubeUnion V.modelRadius :=
+      normalTubeOpenUnion_mono (charts := T.componentCharts) T.tube C.inclusion V.inner_small.le hx
+    obtain ⟨P, hP, p, w, g, heq, hj⟩ := V.away_model x haway hx'
+    refine ⟨P, hP, p, w, g, heq, ?_⟩
+    rw [prototypeSection, V.collar_formula, V.cutoff_one _ hx, catZeroGeodesic_one, hj]
+
+ theorem prototypeSection_agrees_fixed (V : PrototypeSectionData (π := π) T k)
+    (x : X) (hx : V.cutoff (π x) = 0) : prototypeSection T k V x = k x := by
+  rw [prototypeSection, V.collar_formula, hx, catZeroGeodesic_zero]
+end
+
+/-! NODE
+  \title: Renormalized energy J_0 at the punctures
+  \source_id: def_renormalized_energy
+  \inputs: ["sectionEnergy", "sectionEnergy_apply", "ksEnergyDensity_ae_deck_invariant", "sectionEnergy_eq_of_fundamentalDomain", "PuncturedRiemannSurface", "PuncturedRiemannSurface.regularSet", "PuncturedRiemannSurface.carrier", "PuncturedRiemannSurface.disk", "PuncturedRiemannSurface.puncturedDisk", "PuncturedRiemannSurface.core", "PuncturedRiemannSurface.core_exhaustion", "PuncturedRiemannSurface.isCompact_core", "PuncturedRiemannSurface.discInclusion", "PuncturedRiemannSurface.localRepresentation", "PuncturedSurfaceRepresentation", "PuncturedSurfaceRepresentation.peripheral", "PuncturedSurfaceRepresentation.energy", "PuncturedSurfaceRepresentation.energy_eq", "PuncturedSurfaceRepresentation.deckRepresentation", "PuncturedSurfaceRepresentation.Section", "curveDiskCoordinate", "curveDiskBaseLift", "PuncturedSurfaceRepresentation.peripheralLoop", "PuncturedSurfaceCover", "PuncturedSurfaceSection", "PuncturedSurfaceSection.restrictDisk", "PuncturedSurfaceSection.HasSublogarithmicGrowth", "PuncturedSurfaceSection.HasLogarithmicEnergyGrowth", "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff", "PuncturedSurfaceSection.hasSublogarithmicGrowth_iff"]
+  \type: definition
+  \natural: Transparent definition: for a locally finite energy section f of ℛ~ ×_ρ Z, J_0(f) := liminf_{r→0} ((E^f[ℛ_r] : EReal) − (Σ_j E_j log(1/r) : ℝ)), where E^f[ℛ_r] ∈ ℝ≥0∞ is coerced to EReal (so an infinite energy gives ⊤, never a truncated real) and the model term is real. No finiteness or lower bound is part of the definition.
+  \NL_proof: 
+-/
+noncomputable section
+open Bundle Manifold MeasureTheory TauCeti Filter
+open scoped Manifold ENNReal Topology BigOperators
+
+variable {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+  [ChartedSpace ℂ M] [IsManifold (𝓘(ℂ, ℂ)) ⊤ M] {n : ℕ}
+  {Z : Type*} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+  {A : PuncturedSurfaceRepresentation M Z n}
+  {Mt : Type*} [EMetricSpace Mt] [SimplyConnectedSpace Mt]
+  [MulAction (FundamentalGroup A.surface.carrier A.basepoint) Mt]
+  [ChartedSpace ℂ Mt] [IsManifold (𝓘(ℝ, ℂ)) 1 Mt]
+  [MeasurableSpace Mt] [BorelSpace Mt] [SecondCountableTopology Mt]
+  [RiemannianBundle (fun x : Mt => TangentSpace (𝓘(ℝ, ℂ)) x)]
+  [IsContinuousRiemannianBundle ℂ (fun x : Mt => TangentSpace (𝓘(ℝ, ℂ)) x)]
+  [IsRiemannianManifold (𝓘(ℝ, ℂ)) Mt]
+  {U : PuncturedSurfaceCover A Mt} {F : Set Mt}
+
+/-- Energy on the core obtained by deleting the radius-`r` disks. -/
+noncomputable def PuncturedSurfaceSection.coreEnergy (f : PuncturedSurfaceSection U)
+    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
+      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) (r : ℝ) : ℝ≥0∞ :=
+  sectionEnergy 𝓘(ℝ, ℂ) (fun x => (U.projection x : M)) (ρ := A.rho) f.equivariant
+    f.locallyFiniteEnergy hF (A.surface.core r)
+
+/-- Core energy minus the real logarithmic model, computed in `EReal`. -/
+noncomputable def PuncturedSurfaceSection.coreEnergyExcess (f : PuncturedSurfaceSection U)
+    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
+      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) (r : ℝ) : EReal :=
+  (f.coreEnergy hF r : EReal) - ((∑ j : Fin n, A.energy j * Real.log (1 / r) : ℝ) : EReal)
+
+/-- The renormalized energy `J₀`, with positive radii tending to zero. -/
+noncomputable def PuncturedSurfaceSection.renormalizedEnergy (f : PuncturedSurfaceSection U)
+    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
+      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) : EReal :=
+  liminf (f.coreEnergyExcess hF) (nhdsWithin (0 : ℝ) (Set.Ioi 0))
+
+theorem PuncturedSurfaceSection.renormalizedEnergy_eq (f : PuncturedSurfaceSection U)
+    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
+      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) :
+    f.renormalizedEnergy hF =
+      liminf (fun r : ℝ => (f.coreEnergy hF r : EReal) -
+        ((∑ j : Fin n, A.energy j * Real.log (1 / r) : ℝ) : EReal))
+        (nhdsWithin (0 : ℝ) (Set.Ioi 0)) := rfl
+
+/-- The real model is cast only after summation, and its subtraction leaves infinite
+core energy infinite. -/
+theorem PuncturedSurfaceSection.renormalizedEnergy_eq_top (f : PuncturedSurfaceSection U)
+    (hF : IsFundamentalDomain (FundamentalGroup A.surface.carrier A.basepoint) F
+      (riemannianVolume 𝓘(ℝ, ℂ) Mt)) (r : ℝ) :
+    f.coreEnergyExcess hF r = (f.coreEnergy hF r : EReal) -
+      ((∑ j : Fin n, A.energy j * Real.log (1 / r) : ℝ) : EReal) ∧
+    (f.coreEnergy hF r = ⊤ → f.coreEnergyExcess hF r = ⊤) := by
+  refine ⟨rfl, fun h => ?_⟩
+  unfold PuncturedSurfaceSection.coreEnergyExcess
+  rw [h]
+  exact EReal.top_sub_coe _
 end
 
 /-! NODE
@@ -51443,7 +51447,7 @@ end
 /-! NODE
   \title: Embedded resolution for surfaces
   \source_id: fact_resolution_surfaces
-  \inputs: ["ClosedSubvariety", "ClosedSubvariety.Z", "ClosedSubvariety.\u03b9", "ClosedSubvariety.overComplex", "ClosedSubvariety.reduced", "ClosedSubvariety.\u03b9Over", "ClosedSubvariety.closed", "ClosedSubvariety.complexPoints", "ClosedSubvariety.ofClosedSupport", "IsClosedSubvariety", "isClosedSubvariety_iff", "ClosedSubvariety.whole", "isClosedSubvariety_univ", "ClosedSubvariety.IsSmooth", "ClosedSubvariety.IsIrreducible", "ClosedSubvariety.IsNormal", "ClosedSubvariety.HasDimension", "ClosedSubvariety.manifoldPoints", "ClosedSubvariety.IsProjectiveIn", "ClosedSubvariety.IsProjective", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPProjectiveSubmanifoldChart", "qpSmoothProjective_local_polynomial_rank", "qpProjective_local_slice_chart", "qpSmoothProjective_submanifold", "qpSmoothProjective_holomorphic_iff"]
+  \inputs: ["ClosedSubvariety", "ClosedSubvariety.Z", "ClosedSubvariety.\u03b9", "ClosedSubvariety.overComplex", "ClosedSubvariety.reduced", "ClosedSubvariety.\u03b9Over", "ClosedSubvariety.closed", "ClosedSubvariety.complexPoints", "ClosedSubvariety.ofClosedSupport", "IsClosedSubvariety", "isClosedSubvariety_iff", "ClosedSubvariety.whole", "isClosedSubvariety_univ", "ClosedSubvariety.IsSmooth", "ClosedSubvariety.IsIrreducible", "ClosedSubvariety.IsNormal", "ClosedSubvariety.HasDimension", "ClosedSubvariety.manifoldPoints", "ClosedSubvariety.IsProjectiveIn", "ClosedSubvariety.IsProjective", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "QPProjectiveSubmanifoldChart", "qpSmoothProjective_local_polynomial_rank", "qpProjective_local_slice_chart", "qpSmoothProjective_submanifold", "qpSmoothProjective_holomorphic_iff", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open"]
   \type: theorem
   \natural: (Not part of this assumption: a simultaneous projective log resolution of the curves, which is the library's AlgebraicGeometry.exists_simultaneous_logResolution_fin_of_charZero (in_library inlib_simultaneous_log_resolution) applied over ℂ to the reduced projective surface S̄ and the ideal sheaves of B, C_1, …, C_m (each with dense complement). It gives a blow-up tower μ : Ŝ → S̄ that is a log resolution with Ŝ regular, such that the reduced divisor D̂ ⊂ Ŝ, the union of the total inverse image of B ∪ C_1 ∪ … ∪ C_m and the exceptional locus of μ (the radical of the product of the pulled-back ideals times the exceptional ideal; its support contains the whole exceptional locus, including exceptional curves over singular points of S̄ lying on no curve, so D̂ is in general larger than the inverse image of the curves), is a normal-crossings ideal sheaf, and the pulled-back ideal of B is effective Cartier with normal-crossings radical (normal crossings in the scheme sense, IdealSheafData.IsNormalCrossings). Smoothness of each irreducible component of a normal-crossings divisor is AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.smooth_irreducibleComponent, in_library inlib_nc_component_smooth.) Assumed: let B ⊂ S̄ be a curve and C_1, …, C_m ⊂ S̄ irreducible curves, none of which is a component of B and each of which meets the regular locus of S̄. For μ as above and U ⊆ S̄ the dense open set over which μ is an isomorphism (C_i ∩ U is dense in C_i), each strict transform Ĉ_i (the closure in Ŝ of μ⁻¹(C_i ∩ U)), with its reduced structure, is an irreducible component of D̂ (equivalently, of the reduced total inverse image of B ∪ C_1 ∪ … ∪ C_m, which it is contained in), and Ĉ_i meets the reduced inverse image of B transversely, only at smooth points of the latter. Also assumed (algebraic-to-analytic bridge): on the smooth projective complex surface Ŝ, with its complex points carrying the submanifold structure of the projective zero locus, a reduced divisor whose ideal is normal crossings in the scheme sense (in particular the reduced inverse image B̂ of B, and D̂) is a simple normal crossing divisor in the analytic sense of def_snc_boundary: its components are smooth complex curves and near each point it is {z^1⋯z^k = 0} in holomorphic coordinates, obtained from regular parameters of the local ring by the holomorphic inverse function theorem. [context: Over ℂ. Render with these Lean carriers (fixed by the plan): inlib_nc_component_smooth ↦ AlgebraicGeometry.Scheme.IdealSheafData.IsNormalCrossings.smooth_irreducibleComponent; inlib_simultaneous_log_resolution ↦ AlgebraicGeometry.exists_simultaneous_logResolution_fin_of_charZero]
   \NL_proof: 
@@ -51498,9 +51502,15 @@ def surfaceResolutionIdeals {S : Scheme.{0}} [S.Over (Spec (.of ℂ))]
     Fin (m + 1) → S.IdealSheafData :=
   Fin.cons (α := fun _ ↦ S.IdealSheafData) B.ι.ker (fun i ↦ (C i).ι.ker)
 
+/-- Pure surface dimension over `ℂ`: the local ring at every complex point has
+Krull dimension two. The global Krull dimension alone would allow components of
+smaller dimension, at which surface coordinates do not exist. -/
+def IsPureComplexSurface (T : Scheme.{0}) [T.Over (Spec (.of ℂ))] : Prop :=
+  ∀ p : QPComplexPoint T, ringKrullDim (T.presheaf.stalk p.point) = 2
+
 theorem_as_axiom exists_projective_surface_resolution_snc (S : Scheme.{0})
     [S.Over (Spec (.of ℂ))] [IsReduced S] [IsProjective (S ↘ Spec (.of ℂ))]
-    (hd : topologicalKrullDim S = 2) (B : ClosedSubvariety S) (hB : B.HasDimension 1)
+    (hd : IsPureComplexSurface S) (B : ClosedSubvariety S) (hB : B.HasDimension 1)
     {m : ℕ} (C : Fin m → ClosedSubvariety S)
     (hC : ∀ i, (C i).IsIrreducible ∧ (C i).HasDimension 1 ∧
       (¬ ∃ Z ∈ irreducibleComponents B.Z, (C i).schemePoints = B.ι.base '' Z) ∧
@@ -51532,7 +51542,7 @@ theorem_as_axiom exists_projective_surface_resolution_snc (S : Scheme.{0})
 
 theorem_as_axiom surface_normalCrossings_analyticSNC (T : Scheme.{0})
     [T.Over (Spec (.of ℂ))] [IsProjective (T ↘ Spec (.of ℂ))]
-    (hSmooth : Smooth (T ↘ Spec (.of ℂ))) (hd : topologicalKrullDim T = 2)
+    (hSmooth : Smooth (T ↘ Spec (.of ℂ))) (hd : IsPureComplexSurface T)
     (D : T.IdealSheafData) (hReduced : D.radical = D) (hD : D.IsNormalCrossings ℂ) :
     let Y := analytifyScheme T
     let e := (isAnalyticSpaceAnalytification_analytifyScheme T).topHomeomorph.val
@@ -52153,7 +52163,7 @@ end
 /-! NODE
   \title: Compatible harmonic sections on finitely many curves
   \source_id: lemma_finite_compat
-  \inputs: ["exists_normal_projective_surface_through_curves", "SurfaceDiskEnergyExcess", "IsSurfaceTransverseDisk", "HasSurfacePluriharmonicStratum", "exists_pluriharmonicSection_surface", "curveRestrictedRepresentation", "CurveHarmonicModel", "CurveHarmonicSections", "curveHarmonicSections_eq", "curveHarmonicEvaluation", "curveHarmonicSectionMetric", "curveHarmonicSectionMetric_dist", "curveHarmonicSections_nonempty_bounded_complete_catZero", "curveHarmonicEvaluation_isometry_closed_convex", "subvarietyInclusion", "subvarietyRepresentation", "pullbackCoverRepresentationAction", "pullbackCoverFrameMap", "IsClosedSubvariety.pullback_universalCover", "IsClosedSubvariety.proper_pullback_representation", "subvarietyLift_equivariant_comp", "associatedBundle_subvariety_sections", "SurfaceSNCChart", "ClosedSubvariety.schemePoints", "surfaceCurveTransform", "surfaceCurveTransformReduced", "surfaceResolutionIdeals", "exists_projective_surface_resolution_snc", "surface_normalCrossings_analyticSNC", "connectedSpace_analytification_of_proper", "proper_birational_connected_fibers", "proper_birational_connected_analytic_fibers", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "curveDiskCoordinate", "curveDiskBaseLift", "PuncturedSurfaceRepresentation.peripheralLoop", "PuncturedSurfaceCover", "PuncturedSurfaceSection", "PuncturedSurfaceSection.restrictDisk", "PuncturedSurfaceSection.HasSublogarithmicGrowth", "PuncturedSurfaceSection.HasLogarithmicEnergyGrowth", "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff", "PuncturedSurfaceSection.hasSublogarithmicGrowth_iff", "transverseUnitDisk", "transverseDiskLogProjection", "transverseDiskPullbackSection", "transverse_disk_energy_excess", "projectiveCurveNormalizationMap", "projective_curve_normalization", "projective_curve_normalization_riemann_surface", "isIso_of_proper_birational_smooth_curves", "curveGermDisk", "curveGermDiskSpace", "curveGermDiskCenter", "curveGermStalkPullback", "CurveGermHasFiniteNormalizationQuotient", "holomorphic_disk_image_normalization", "algebraicCurveInclusion", "piOneSurjectiveCurvesOfModel", "piOneSurjectiveCurves", "piOneSurjectiveCurves_isClosed", "piOneSurjectiveCurves_surjective", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "PuncturedRiemannSurface", "PuncturedRiemannSurface.regularSet", "PuncturedRiemannSurface.carrier", "PuncturedRiemannSurface.disk", "PuncturedRiemannSurface.puncturedDisk", "PuncturedRiemannSurface.core", "PuncturedRiemannSurface.core_exhaustion", "PuncturedRiemannSurface.isCompact_core", "PuncturedRiemannSurface.discInclusion", "PuncturedRiemannSurface.localRepresentation", "PuncturedSurfaceRepresentation", "PuncturedSurfaceRepresentation.peripheral", "PuncturedSurfaceRepresentation.energy", "PuncturedSurfaceRepresentation.energy_eq", "PuncturedSurfaceRepresentation.deckRepresentation", "PuncturedSurfaceRepresentation.Section", "PuncturedSurfaceCover.Fiber", "PuncturedSurfaceCover.fiberEquiv", "PuncturedSurfaceCover.harmonicSections", "PuncturedSurfaceCover.harmonicSections_harmonic_equivariant", "PuncturedSurfaceCover.harmonicSections_logarithmicGrowth", "wpCompletion_isCATZeroSpace"]
+  \inputs: ["exists_normal_projective_surface_through_curves", "SurfaceDiskEnergyExcess", "IsSurfaceTransverseDisk", "HasSurfacePluriharmonicStratum", "exists_pluriharmonicSection_surface", "curveRestrictedRepresentation", "CurveHarmonicModel", "CurveHarmonicSections", "curveHarmonicSections_eq", "curveHarmonicEvaluation", "curveHarmonicSectionMetric", "curveHarmonicSectionMetric_dist", "curveHarmonicSections_nonempty_bounded_complete_catZero", "curveHarmonicEvaluation_isometry_closed_convex", "subvarietyInclusion", "subvarietyRepresentation", "pullbackCoverRepresentationAction", "pullbackCoverFrameMap", "IsClosedSubvariety.pullback_universalCover", "IsClosedSubvariety.proper_pullback_representation", "subvarietyLift_equivariant_comp", "associatedBundle_subvariety_sections", "SurfaceSNCChart", "ClosedSubvariety.schemePoints", "surfaceCurveTransform", "surfaceCurveTransformReduced", "surfaceResolutionIdeals", "IsPureComplexSurface", "exists_projective_surface_resolution_snc", "surface_normalCrossings_analyticSNC", "connectedSpace_analytification_of_proper", "proper_birational_connected_fibers", "proper_birational_connected_analytic_fibers", "IsKSWeaklySubharmonicOn", "IsKSHarmonicOn.subharmonic_dist", "ksEuclideanContinuousMetric", "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean", "IsKSHarmonicOn.subharmonic_dist_euclidean", "FlatBundleSection.distanceOnBase", "IsHarmonicSection.subharmonic_dist", "curveDiskCoordinate", "curveDiskBaseLift", "PuncturedSurfaceRepresentation.peripheralLoop", "PuncturedSurfaceCover", "PuncturedSurfaceSection", "PuncturedSurfaceSection.restrictDisk", "PuncturedSurfaceSection.HasSublogarithmicGrowth", "PuncturedSurfaceSection.HasLogarithmicEnergyGrowth", "PuncturedSurfaceSection.hasLogarithmicEnergyGrowth_iff", "PuncturedSurfaceSection.hasSublogarithmicGrowth_iff", "transverseUnitDisk", "transverseDiskLogProjection", "transverseDiskPullbackSection", "transverse_disk_energy_excess", "projectiveCurveNormalizationMap", "projective_curve_normalization", "projective_curve_normalization_riemann_surface", "isIso_of_proper_birational_smooth_curves", "curveGermDisk", "curveGermDiskSpace", "curveGermDiskCenter", "curveGermStalkPullback", "CurveGermHasFiniteNormalizationQuotient", "holomorphic_disk_image_normalization", "algebraicCurveInclusion", "piOneSurjectiveCurvesOfModel", "piOneSurjectiveCurves", "piOneSurjectiveCurves_isClosed", "piOneSurjectiveCurves_surjective", "generatorDisplacement", "IsProperNPCRepresentation", "IsProperNPCRepresentation.of_bounded_sublevels", "IsProperNPCRepresentation.bounded_sublevel", "QPCompactification.boundary", "QPCompactification.SNCBoundaryChart", "QPCompactification.SNCBoundary", "QPCompactification.IsSNCBoundary", "FlatBundleSection", "FlatBundleSection.lift", "IsHarmonicSection", "isHarmonicSection_iff", "mcgWPIsometryHom", "mcgCompletionAction", "mcgCompletionAction_coe", "mcgCompletionAction_hom", "QPComplexPoint", "QPComplexPoint.point", "QPComplexPoint.eval", "SmoothQuasiProjectiveStructure", "SmoothQuasiProjectiveStructure.algebraic_properties", "SmoothQuasiProjectiveStructure.zariski_preimage_open", "teichmullerRealModel", "instWPChartedSpace", "teichmullerRealIsManifold", "IsWPHolomorphicQuadraticDifferential", "WPCotangent", "IsWPBeltramiVelocity", "WeilPeterssonMetricData", "weilPeterssonMetricData", "instWPRiemannianBundle", "instWPIsContMDiffRiemannianBundle", "instWPIsContinuousRiemannianBundle", "wp_t3Space", "wp_preconnectedSpace", "instWPMetricSpace", "instWPIsRiemannianManifold", "wp_edist_eq_riemannianEDist", "PuncturedRiemannSurface", "PuncturedRiemannSurface.regularSet", "PuncturedRiemannSurface.carrier", "PuncturedRiemannSurface.disk", "PuncturedRiemannSurface.puncturedDisk", "PuncturedRiemannSurface.core", "PuncturedRiemannSurface.core_exhaustion", "PuncturedRiemannSurface.isCompact_core", "PuncturedRiemannSurface.discInclusion", "PuncturedRiemannSurface.localRepresentation", "PuncturedSurfaceRepresentation", "PuncturedSurfaceRepresentation.peripheral", "PuncturedSurfaceRepresentation.energy", "PuncturedSurfaceRepresentation.energy_eq", "PuncturedSurfaceRepresentation.deckRepresentation", "PuncturedSurfaceRepresentation.Section", "PuncturedSurfaceCover.Fiber", "PuncturedSurfaceCover.fiberEquiv", "PuncturedSurfaceCover.harmonicSections", "PuncturedSurfaceCover.harmonicSections_harmonic_equivariant", "PuncturedSurfaceCover.harmonicSections_logarithmicGrowth", "wpCompletion_isCATZeroSpace"]
   \type: lemma
   \natural: For any $C_1,\dots,C_m\in\mathscr C$ there are $h_i\in\mathcal H_{C_i}$ with $h_i(x)=h_j(x)$ in $\mathbb E_x$ for every $x\in C_i\cap C_j$. [context: Section higher setting: ρ : π_1(M) → Γ proper on T̄, E = M~ ×_ρ T̄, C and H_C as defined in Section higher. Render with these Lean carriers (fixed by the plan): inlib_pullback_cover_bundle ↦ MulActionHom.orbitRelQuotientPullbackHomeomorph, MulActionHom.orbitRelQuotientPullbackHomeomorph_apply, MulActionHom.orbitRelQuotientPullback_val, TauCeti.AssociatedBundle.pullbackHomeomorph, TauCeti.AssociatedBundle.pullbackHomeomorph_apply, TauCeti.AssociatedBundle.pullbackEquiv_mk, TauCeti.AssociatedBundle.sectionEquiv, Quotient.instConnectedSpace]
   \NL_proof: Take $\overline S$ as in Lemma~\ref{lem:surface-through-curves} and a projective resolution $\mu:\widehat S\to\overline S$, with further point blowups so that the reduced inverse image of $\overline S\setminus M$ is a simple normal crossing divisor and the strict transforms $\widehat C_i$ are smooth and meet it transversely at smooth points. Put $S^\circ=\mu^{-1}(\overline S\cap M)$ and let $q:S^\circ\to M$ be induced by $\mu$. The restriction of $\mu$ to $\widehat C_i\cap S^\circ$ is a proper birational morphism of smooth curves onto $C_i$, hence an isomorphism; its inverse gives $j_i:C_i\to S^\circ$ with $q\circ j_i=\iota_i$. Since $(\iota_i)_*$ is surjective, so is $q_*$, and $\rho\circ q_*$ is proper. Let $v$ be the section of $q^*\mathbb E\to S^\circ$ given by Theorem~\ref{thm:surface}, and put $h_i=j_i^*v$, a section of $(q\circ j_i)^*\mathbb E=\mathbb E|_{C_i}$. It is harmonic because $v$ is harmonic on holomorphic disks, and it has logarithmic energy growth by the transverse disk estimate of Theorem~\ref{thm:surface}. Thus $h_i\in\mathcal H_{C_i}$. Fix $x\in C_i\cap C_j$. The fiber $F=\mu^{-1}(x)$ is compact and connected, by the connectedness of fibers of a proper birational morphism onto a normal variety. Since $q$ is constant on $F$, $q^*\mathbb E|_F=F\times \mathbb E_x$, and $v(y)=(y,b(y))$ for a map $b:F\to \mathbb E_x$. For each irreducible curve $A\subset F$ with normalization $\nu:A^\nu\to A$, the map $b\circ\nu$ is harmonic on the compact Riemann surface $A^\nu$, so for any $a\in A^\nu$ the function $d_{\mathbb E_x}(b\circ\nu,b(\nu(a)))^2$ is subharmonic and hence constant, equal to zero. By connectedness $b$ is constant on $F$, and $h_i(x)=b(j_i(x))=b(j_j(x))=h_j(x)$.

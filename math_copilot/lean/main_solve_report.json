@@ -92,13 +92,6 @@
       "statement_sha": "db6d3b536636792d"
     },
     {
-      "source_id": "theorem_disk_dirichlet",
-      "status": "solved",
-      "attempts": 0,
-      "diagnostics": "",
-      "statement_sha": "b18897f5b64ad19c"
-    },
-    {
       "source_id": "definition_prose_09129439dc",
       "status": "solved",
       "attempts": 0,
@@ -106,11 +99,11 @@
       "statement_sha": "28839b328c77cfbb"
     },
     {
-      "source_id": "definition_prose_d66fe329bb",
+      "source_id": "theorem_disk_dirichlet",
       "status": "solved",
       "attempts": 0,
       "diagnostics": "",
-      "statement_sha": "4afa50570c60f27f"
+      "statement_sha": "b18897f5b64ad19c"
     },
     {
       "source_id": "lemma_smooth_density",
@@ -118,6 +111,13 @@
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "3df1bb4d01f21923"
+    },
+    {
+      "source_id": "definition_prose_d66fe329bb",
+      "status": "solved",
+      "attempts": 0,
+      "diagnostics": "",
+      "statement_sha": "4afa50570c60f27f"
     },
     {
       "source_id": "lemma_prose_c775244cea",
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798360811.0264323,
+  "store_read_at": 1798375418.5433826,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7011 declaration(s) replayed through the kernel in 93s",
+  "final_assembly_kernel": "7012 declaration(s) replayed through the kernel in 98s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6656,
+    "declarations": 6657,
     "count": 351,
     "beyond_standard": [
       {
