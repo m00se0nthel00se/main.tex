@@ -6,17 +6,17 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 57,
-  "goal_denominator": 81,
-  "percent_closed": 70.4,
-  "gradable": 81,
-  "percent_of_gradable": 70.4,
+  "closed": 59,
+  "goal_denominator": 83,
+  "percent_closed": 71.1,
+  "gradable": 83,
+  "percent_of_gradable": 71.1,
   "blocked": 0,
   "ungradeable": {},
-  "author_blocked": 2,
+  "author_blocked": 0,
   "author_blocked_nodes": [],
-  "unsettled": 2,
-  "pipeline_blocked": 2,
+  "unsettled": 0,
+  "pipeline_blocked": 0,
   "incomplete_proof": 0,
   "incomplete_proof_nodes": [],
   "review_flagged": [],
@@ -583,7 +583,7 @@
     },
     {
       "source_id": "introtheorem_hr",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "bd957014262c7ba0"
@@ -597,18 +597,18 @@
     },
     {
       "source_id": "introcorollary_characterization",
-      "status": "unsettled_context",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798397053.2923372,
+  "store_read_at": 1798417514.441207,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7025 declaration(s) replayed through the kernel in 99s",
+  "final_assembly_kernel": "7050 declaration(s) replayed through the kernel in 96s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6670,
+    "declarations": 6695,
     "count": 351,
     "beyond_standard": [
       {
@@ -684,32 +684,33 @@
         "name": "IsAlgebraicMap.isProper_of_analytification",
         "module": "ChallengeDeps",
         "used_by": [
+          "hrRigChosen",
           "hrPluriharmonicDescent_exists_biholomorphism",
           "IsAlgebraicMap.isProper_of_analytification",
-          "hrPluriharmonicDescent_isAlgebraicIso",
-          "hrPluriharmonicDescent_finite_surjective"
+          "hrRigAnti",
+          "hrPluriharmonicDescent_isAlgebraicIso"
         ]
       },
       {
         "name": "IsBorelHyperbolic.of_quasiFiniteMap",
         "module": "ChallengeDeps",
         "used_by": [
+          "hrRigChosen",
           "borelAux_levelThree",
           "hrPluriharmonicDescent_exists_biholomorphism",
-          "hrPluriharmonicDescent_isAlgebraicIso",
-          "IsBorelHyperbolic.of_quasiFiniteMap",
-          "moduliCover_isBorelHyperbolic"
+          "hrRigAnti",
+          "hrPluriharmonicDescent_isAlgebraicIso"
         ]
       },
       {
         "name": "IsBorelHyperbolic.of_surjective_finite_etale",
         "module": "ChallengeDeps",
         "used_by": [
+          "hrRigChosen",
           "hrPluriharmonicDescent_exists_biholomorphism",
+          "hrRigAnti",
           "hrPluriharmonicDescent_isAlgebraicIso",
-          "IsBorelHyperbolic.of_surjective_finite_etale",
-          "moduliCover_isBorelHyperbolic",
-          "hrPluriharmonicDescent_isAlgebraicMap"
+          "hrRigExtend"
         ]
       },
       {
@@ -718,9 +719,9 @@
         "used_by": [
           "HRPluriharmonicDescent.commutes",
           "hrDescentAux_lift_completion_equivariant",
+          "hrRigChosen",
           "HRPluriharmonicDescent.map_pluriharmonic",
-          "hrPluriharmonicDescent_commutes",
-          "hrPluriharmonicDescent_finite_fibers"
+          "hrPluriharmonicDescent_commutes"
         ]
       },
       {
@@ -772,9 +773,9 @@
         "used_by": [
           "HRPluriharmonicDescent.commutes",
           "hrDescentAux_lift_completion_equivariant",
-          "HRPluriharmonicDescent.map_pluriharmonic",
-          "hrPluriharmonicDescent_commutes",
-          "hrPluriharmonicDescent_finite_fibers"
+          "hrRigChosen",
+          "hrRigUnique",
+          "HRPluriharmonicDescent.map_pluriharmonic"
         ]
       },
       {
@@ -783,9 +784,9 @@
         "used_by": [
           "HRPluriharmonicDescent.commutes",
           "hrDescentAux_lift_completion_equivariant",
+          "hrRigChosen",
           "HRPluriharmonicDescent.map_pluriharmonic",
-          "hrPluriharmonicDescent_commutes",
-          "hrPluriharmonicDescent_finite_fibers"
+          "hrPluriharmonicDescent_commutes"
         ]
       },
       {
