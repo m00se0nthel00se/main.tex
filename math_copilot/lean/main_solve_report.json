@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 62,
+  "closed": 63,
   "goal_denominator": 83,
-  "percent_closed": 74.7,
+  "percent_closed": 75.9,
   "gradable": 83,
-  "percent_of_gradable": 74.7,
+  "percent_of_gradable": 75.9,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -394,7 +394,7 @@
     },
     {
       "source_id": "lemma_all_disks",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "dcb03b9663254048"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798538533.850498,
+  "store_read_at": 1798547162.1452658,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7135 declaration(s) replayed through the kernel in 98s",
+  "final_assembly_kernel": "7313 declaration(s) replayed through the kernel in 104s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6780,
+    "declarations": 6958,
     "count": 351,
     "beyond_standard": [
       {
