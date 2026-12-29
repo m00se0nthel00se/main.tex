@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 60,
+  "closed": 61,
   "goal_denominator": 83,
-  "percent_closed": 72.3,
+  "percent_closed": 73.5,
   "gradable": 83,
-  "percent_of_gradable": 72.3,
+  "percent_of_gradable": 73.5,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -562,7 +562,7 @@
     },
     {
       "source_id": "lemma_moduli_maximal",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "6f14266d7aaee5f0"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798473954.9757273,
+  "store_read_at": 1798533502.3498647,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7058 declaration(s) replayed through the kernel in 99s",
+  "final_assembly_kernel": "7091 declaration(s) replayed through the kernel in 95s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6703,
+    "declarations": 6736,
     "count": 351,
     "beyond_standard": [
       {
