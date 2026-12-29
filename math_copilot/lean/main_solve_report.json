@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 61,
+  "closed": 62,
   "goal_denominator": 83,
-  "percent_closed": 73.5,
+  "percent_closed": 74.7,
   "gradable": 83,
-  "percent_of_gradable": 73.5,
+  "percent_of_gradable": 74.7,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -303,7 +303,7 @@
     },
     {
       "source_id": "theorem_surface",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "fff5ecadbbcd08d8"
@@ -603,12 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798533502.3498647,
+  "store_read_at": 1798538533.850498,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7091 declaration(s) replayed through the kernel in 95s",
+  "final_assembly_kernel": "7135 declaration(s) replayed through the kernel in 98s",
   "final_assembly_axioms": {
     "status": "axioms",
-    "declarations": 6736,
+    "declarations": 6780,
     "count": 351,
     "beyond_standard": [
       {
