@@ -1,7 +1,7 @@
 {
  "archive": {
   "file": "modules.olean.tar.gz",
-  "sha256": "9c42e3218e9b1117575b6fa5bc14bc31b174b6222f8a12d14909e11a218241e2",
+  "sha256": "181cc702b602cea0ff84d6013e7d3853d921c82886f1909ea81d28e5c879fa7f",
   "where": "the project's report page on the MathCopilot dashboard"
  },
  "imports": [

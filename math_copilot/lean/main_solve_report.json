@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 65,
+  "closed": 66,
   "goal_denominator": 83,
-  "percent_closed": 78.3,
+  "percent_closed": 79.5,
   "gradable": 83,
-  "percent_of_gradable": 78.3,
+  "percent_of_gradable": 79.5,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -135,7 +135,7 @@
     },
     {
       "source_id": "lemma_shell_crossing",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "aadb588b36ed3603"
@@ -603,7 +603,7 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798705777.4599094,
+  "store_read_at": 1798741249.781489,
   "final_assembly": "pass",
   "final_assembly_kernel": "249 node module(s) loaded together by one root module; each was replayed through the kernel when it was built",
   "final_assembly_modules": 249,

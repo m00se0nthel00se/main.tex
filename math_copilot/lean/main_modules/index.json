@@ -611,12 +611,12 @@
   },
   {
    "node": "lemma_shell_crossing",
-   "kind": "draft",
+   "kind": "close",
    "file": "lemma_shell_crossing.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_shell_crossing_2ee1ebef",
-   "stamp": "d716e3fd722a4196b7e910c43f40e7fe",
+   "stamp": "f6f9c6c81d5146fb945e0748484d9679",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_shell_crossing_2ee1ebef.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "lemma_shell_annulus",
@@ -830,9 +830,9 @@
    "kind": "close",
    "file": "lemma_prose_442f69e0ad.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_442f69e0ad_c08cf641",
-   "stamp": "78db63d545654124b13ac8630e6eb8dc",
+   "stamp": "56c5f5fd3079476899acc13bb5d06ef9",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_442f69e0ad_c08cf641.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "theorem_modified_bochner",
@@ -938,9 +938,9 @@
    "kind": "close",
    "file": "theorem_crossings.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_crossings_9cd68959",
-   "stamp": "e480fb1832a2489988f74102980284d9",
+   "stamp": "31a65073538f485fb9ae93f068019ae1",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_crossings_9cd68959.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "fact_ks_variable_interpolation",
