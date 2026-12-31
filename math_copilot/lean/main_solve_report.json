@@ -603,9 +603,9 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798601785.389353,
+  "store_read_at": 1798678679.6067672,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7320 declaration(s) replayed through the kernel in 104s",
+  "final_assembly_kernel": "7320 declaration(s) replayed through the kernel in 109s",
   "final_assembly_axioms": {
     "status": "axioms",
     "declarations": 6965,

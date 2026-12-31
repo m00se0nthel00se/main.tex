@@ -3089,7 +3089,7 @@ end
 -/
 noncomputable section
 open Bundle Manifold MeasureTheory Set TauCeti
-open scoped Manifold ENNReal
+open scoped Manifold ENNReal ContDiff
 
 axiom ks_dirichlet {E M Z : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -3097,6 +3097,8 @@ axiom ks_dirichlet {E M Z : Type*}
     [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
     [RiemannianBundle (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ E) ∞ E
+      (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
     [IsRiemannianManifold (modelWithCornersSelf ℝ E) M]
     [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
     {Ω : Set M} (hΩ : IsKSLipschitzDomain (modelWithCornersSelf ℝ E) Ω)
@@ -3136,6 +3138,8 @@ axiom ks_dirichlet_interior_regular {E M Z : Type*}
     [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
     [RiemannianBundle (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ E) ∞ E
+      (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
     [IsRiemannianManifold (modelWithCornersSelf ℝ E) M]
     [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
     {Ω : Set M} (hΩ : IsKSLipschitzDomain (modelWithCornersSelf ℝ E) Ω)
@@ -3157,6 +3161,8 @@ axiom ks_dirichlet_boundary_continuous {E M Z : Type*}
     [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
     [RiemannianBundle (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ E) ∞ E
+      (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
     [IsRiemannianManifold (modelWithCornersSelf ℝ E) M]
     [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
     {Ω : Set M} (hΩ : IsKSLipschitzDomain (modelWithCornersSelf ℝ E) Ω)
