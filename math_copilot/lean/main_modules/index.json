@@ -1,0 +1,2251 @@
+{
+ "document": "main",
+ "prelude": {
+  "module": "AwmPrelude.M11f37a989c600ab7f1c1a6b32a71bd1c",
+  "file": "prelude.lean",
+  "olean": "AwmPrelude/M11f37a989c600ab7f1c1a6b32a71bd1c.olean"
+ },
+ "modules": [
+  {
+   "node": "def_ks_sobolev",
+   "kind": "draft",
+   "file": "def_ks_sobolev.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_ks_sobolev_54e3a2bd",
+   "stamp": "5b136f6c74804d29870a263e728b7ec8",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_ks_sobolev_54e3a2bd.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_ks_pullback",
+   "kind": "draft",
+   "file": "def_ks_pullback.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_ks_pullback_d283db9d",
+   "stamp": "f280a6868887444ca9a744f6c6bebd72",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_ks_pullback_d283db9d.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_pullback_props",
+   "kind": "draft",
+   "file": "fact_ks_pullback_props.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_pullback_props_67714040",
+   "stamp": "568f2aaf8b024e098139e37664afdfbe",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_pullback_props_67714040.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_ks_energy",
+   "kind": "draft",
+   "file": "def_ks_energy.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_ks_energy_64371795",
+   "stamp": "ced8bf31325a4318888c582bb6ccf020",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_ks_energy_64371795.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_ks_trace",
+   "kind": "draft",
+   "file": "def_ks_trace.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_ks_trace_5d1fa937",
+   "stamp": "ef8222cc0e2f418c98824577eb999a67",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_ks_trace_5d1fa937.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_qp_structure",
+   "kind": "draft",
+   "file": "def_qp_structure.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_qp_structure_0807c6ba",
+   "stamp": "59dbfbf8719743bca546a8bad70f5379",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_qp_structure_0807c6ba.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_trace_distance",
+   "kind": "draft",
+   "file": "fact_ks_trace_distance.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_trace_distance_786c0e86",
+   "stamp": "9c323c4bc9ed4426996688880cceaa25",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_trace_distance_786c0e86.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_qp_compactification",
+   "kind": "draft",
+   "file": "def_qp_compactification.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_qp_compactification_3d7e9949",
+   "stamp": "32d220c30676434d895f59125688b14b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_qp_compactification_3d7e9949.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_lipschitz_postcomposition",
+   "kind": "draft",
+   "file": "fact_ks_lipschitz_postcomposition.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_lipschitz_postcomposition_c2ba9cc2",
+   "stamp": "efba6eaf689a44aebffcb5af85e0cf19",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_lipschitz_postcomposition_c2ba9cc2.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_sobolev_local",
+   "kind": "draft",
+   "file": "fact_ks_sobolev_local.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_sobolev_local_6c08f16d",
+   "stamp": "03ccdf65ada24c6781986838987308cc",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_sobolev_local_6c08f16d.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_7443efc657",
+   "kind": "draft",
+   "file": "definition_prose_7443efc657.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_7443efc657_d10edff4",
+   "stamp": "01713b98572d449a8971aed3e4c9e825",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_7443efc657_d10edff4.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_smooth_projective_submanifold",
+   "kind": "draft",
+   "file": "fact_smooth_projective_submanifold.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_smooth_projective_submanifold_3bca3176",
+   "stamp": "d8fa4c506620468f92794fd0a510094f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_smooth_projective_submanifold_3bca3176.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_harmonic_npc",
+   "kind": "draft",
+   "file": "def_harmonic_npc.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_harmonic_npc_dba07206",
+   "stamp": "02587c44ba144570a0621944275bcf17",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_harmonic_npc_dba07206.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_trace_gluing",
+   "kind": "draft",
+   "file": "fact_ks_trace_gluing.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_trace_gluing_30dbb61a",
+   "stamp": "12eea3f9f04b498e9af72b1a73f39036",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_trace_gluing_30dbb61a.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_naturality",
+   "kind": "draft",
+   "file": "fact_ks_naturality.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_naturality_eaed255e",
+   "stamp": "cfe1d2ca6a4b42098922b349aa7e8ce1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_naturality_eaed255e.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_snc_boundary",
+   "kind": "draft",
+   "file": "def_snc_boundary.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_snc_boundary_b784db3b",
+   "stamp": "b79861845bba4d1d833665bdb11d4c4b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_snc_boundary_b784db3b.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_lines",
+   "kind": "draft",
+   "file": "fact_ks_lines.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_lines_b749bfcb",
+   "stamp": "278d575d24344004b7522dc54af3a7d2",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_lines_b749bfcb.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_disk_section_model",
+   "kind": "close",
+   "file": "def_disk_section_model.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_disk_section_model_43198584",
+   "stamp": "e85c8e8d7b274ebf814bf5e45a67ccff",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_disk_section_model_43198584.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_section_energy",
+   "kind": "close",
+   "file": "def_section_energy.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_section_energy_5f5076e0",
+   "stamp": "2044178ba19a47bbbd4f2eea75461e9c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_section_energy_5f5076e0.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_lipschitz_finite_energy",
+   "kind": "draft",
+   "file": "fact_ks_lipschitz_finite_energy.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_lipschitz_finite_energy_db1df66b",
+   "stamp": "140cd30c795243d7a3c1652b57406bde",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_lipschitz_finite_energy_db1df66b.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_normal_tubes",
+   "kind": "draft",
+   "file": "def_normal_tubes.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_normal_tubes_afd98934",
+   "stamp": "319f859291d54398ac3905218c4ea9d0",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_normal_tubes_afd98934.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_685e20bc70",
+   "kind": "draft",
+   "file": "definition_prose_685e20bc70.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_685e20bc70_56933aba",
+   "stamp": "1836b51c99f74d6f84404f229d41c2cd",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_685e20bc70_56933aba.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_e81e27b157",
+   "kind": "close",
+   "file": "lemma_prose_e81e27b157.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_e81e27b157_20b3c592",
+   "stamp": "da5424fdc4a443c0a50d45d64e6160eb",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_e81e27b157_20b3c592.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_sh_puncture",
+   "kind": "draft",
+   "file": "lemma_sh_puncture.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_sh_puncture_7dd56d23",
+   "stamp": "2bfa8abdfb764cdba5d5cb1ad180bda2",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_sh_puncture_7dd56d23.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_conformal",
+   "kind": "draft",
+   "file": "fact_ks_conformal.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_conformal_b076a6b3",
+   "stamp": "5a46252bd77a40dfa9e9a3f416da05b6",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_conformal_b076a6b3.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_b95425835d",
+   "kind": "close",
+   "file": "lemma_prose_b95425835d.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_b95425835d_21236958",
+   "stamp": "c8bad04bd31241d78a3e037520e4db4f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_b95425835d_21236958.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_section_energy_open",
+   "kind": "close",
+   "file": "def_section_energy_open.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_section_energy_open_1dadeeed",
+   "stamp": "55ef698356ee45c2a6cdc248a56c1f47",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_section_energy_open_1dadeeed.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_cylinder_dirichlet_fourier",
+   "kind": "draft",
+   "file": "fact_cylinder_dirichlet_fourier.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_cylinder_dirichlet_fourier_041d8b11",
+   "stamp": "7476792105724976b9a54230d4313c53",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_cylinder_dirichlet_fourier_041d8b11.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_divisor_line_bundle",
+   "kind": "draft",
+   "file": "fact_divisor_line_bundle.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_divisor_line_bundle_00477cd7",
+   "stamp": "9ad49d40bc4444028e07ad1178282d32",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_divisor_line_bundle_00477cd7.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_lsc",
+   "kind": "draft",
+   "file": "fact_ks_lsc.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_lsc_8a0ff43e",
+   "stamp": "86d189ef2e784fe0aecdde0bbead5bce",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_lsc_8a0ff43e.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_lipschitz",
+   "kind": "draft",
+   "file": "fact_ks_lipschitz.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_lipschitz_0c7308b8",
+   "stamp": "93155cc2313049279a7ff6579a14901f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_lipschitz_0c7308b8.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_normal_tube_charts",
+   "kind": "draft",
+   "file": "fact_normal_tube_charts.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_normal_tube_charts_cf04afe6",
+   "stamp": "12acddffd7004890a0b5f016dc5c0e31",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_normal_tube_charts_cf04afe6.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_slice_energy",
+   "kind": "draft",
+   "file": "fact_ks_slice_energy.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_slice_energy_6f173a18",
+   "stamp": "b504cf98c0ad468ea28ee7ca8a231ce4",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_slice_energy_6f173a18.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_disk_growth",
+   "kind": "close",
+   "file": "definition_disk_growth.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_disk_growth_c005e032",
+   "stamp": "765ba1674e6a408580ef5572fdba0b07",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_disk_growth_c005e032.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_disk_prototype",
+   "kind": "close",
+   "file": "lemma_disk_prototype.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_disk_prototype_b8ff21a0",
+   "stamp": "6ba7c2f2dab34b6b9d02a02e094caef0",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_disk_prototype_b8ff21a0.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_subharmonic_distance",
+   "kind": "draft",
+   "file": "fact_ks_subharmonic_distance.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_subharmonic_distance_ff1adfa7",
+   "stamp": "96e8f7745936476fb0d247c50fceb61a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_subharmonic_distance_ff1adfa7.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_dirichlet",
+   "kind": "draft",
+   "file": "fact_ks_dirichlet.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_dirichlet_6fa7188d",
+   "stamp": "edce579b1e244e158f99432c3da489b1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_dirichlet_6fa7188d.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_proper_npc",
+   "kind": "draft",
+   "file": "definition_proper_npc.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_proper_npc_939156fa",
+   "stamp": "e64e2e62a3b64a079873d9aa75b874c0",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_proper_npc_939156fa.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_poincare_kahler",
+   "kind": "close",
+   "file": "definition_poincare_kahler.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_poincare_kahler_b93ef452",
+   "stamp": "a146406c6b5a4c93b5331e6b7c5ff3e5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_poincare_kahler_b93ef452.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_normal_tube_complex_structure",
+   "kind": "draft",
+   "file": "fact_normal_tube_complex_structure.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_normal_tube_complex_structure_31d5b592",
+   "stamp": "293bbc44d75f44d0a2b20544a18f2a1a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_normal_tube_complex_structure_31d5b592.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_965a96a31d",
+   "kind": "draft",
+   "file": "definition_prose_965a96a31d.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_965a96a31d_5c97dd12",
+   "stamp": "6db8d28536ab4277a0127a8d19d6d80c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_965a96a31d_5c97dd12.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_annulus_dirichlet_equivariant",
+   "kind": "draft",
+   "file": "fact_annulus_dirichlet_equivariant.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_annulus_dirichlet_equivariant_16942bfc",
+   "stamp": "e00097633f124d1c934a7c6aac782f9a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_annulus_dirichlet_equivariant_16942bfc.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_dm_radial_estimate",
+   "kind": "draft",
+   "file": "fact_dm_radial_estimate.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_dm_radial_estimate_907166de",
+   "stamp": "643bff655c974ad3b7ecab93e11a917c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_dm_radial_estimate_907166de.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_72f392f8cd",
+   "kind": "draft",
+   "file": "definition_prose_72f392f8cd.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_72f392f8cd_9e21b279",
+   "stamp": "ff5f7c25c809417cac0db4afad3b951e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_72f392f8cd_9e21b279.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_exhaustion",
+   "kind": "close",
+   "file": "lemma_exhaustion.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_exhaustion_ec71be9f",
+   "stamp": "c5b554fe8dc948b281ac29df58c6d32f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_exhaustion_ec71be9f.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_a7b464b829",
+   "kind": "draft",
+   "file": "definition_prose_a7b464b829.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_a7b464b829_8b145f33",
+   "stamp": "1f115fce66b544169ed8727cb0913aaa",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_a7b464b829_8b145f33.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_flat_torus",
+   "kind": "close",
+   "file": "lemma_flat_torus.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_flat_torus_da62c50f",
+   "stamp": "2c91ccd3bddd43b59615fe2dc2360b9d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_flat_torus_da62c50f.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_96d5db74ae",
+   "kind": "draft",
+   "file": "definition_prose_96d5db74ae.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_96d5db74ae_d78fae4e",
+   "stamp": "8f6116817b1843359e66979ba70d19c5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_96d5db74ae_d78fae4e.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_09129439dc",
+   "kind": "close",
+   "file": "definition_prose_09129439dc.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_09129439dc_4874bd20",
+   "stamp": "0ff722eeebb74612af67978c839cb94b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_09129439dc_4874bd20.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_disk_dirichlet",
+   "kind": "close",
+   "file": "theorem_disk_dirichlet.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_disk_dirichlet_fb0b4e7f",
+   "stamp": "d38a6d58149d4fea8fa4fc04828a3bf6",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_disk_dirichlet_fb0b4e7f.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_convexity",
+   "kind": "draft",
+   "file": "fact_ks_convexity.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_convexity_a9737987",
+   "stamp": "9e13d968c82a494cb4ac78c17437eb60",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_convexity_a9737987.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_curve_growth",
+   "kind": "draft",
+   "file": "definition_curve_growth.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_curve_growth_ef28d1a5",
+   "stamp": "a871fa352c07467182a678464eeef586",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_curve_growth_ef28d1a5.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_smooth_density",
+   "kind": "close",
+   "file": "lemma_smooth_density.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_smooth_density_22bacfa8",
+   "stamp": "6de9dcfaed5f448fa5f6daeb41a1930a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_smooth_density_22bacfa8.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_d66fe329bb",
+   "kind": "close",
+   "file": "definition_prose_d66fe329bb.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_d66fe329bb_15dc22d3",
+   "stamp": "4c2cc93051244d5da163694a213c8272",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_d66fe329bb_15dc22d3.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_renormalized_energy",
+   "kind": "draft",
+   "file": "def_renormalized_energy.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_renormalized_energy_acae2b92",
+   "stamp": "e5b967d54adf45d582b83c8679a248ad",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_renormalized_energy_acae2b92.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_e8722169ae",
+   "kind": "draft",
+   "file": "definition_prose_e8722169ae.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_e8722169ae_4c1a0ebd",
+   "stamp": "58711541fb45429bbaeac7b15189693d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_e8722169ae_4c1a0ebd.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_c775244cea",
+   "kind": "close",
+   "file": "lemma_prose_c775244cea.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_c775244cea_1949ca86",
+   "stamp": "78b8d1bf9aec4b83af431e8d77cf0f79",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_c775244cea_1949ca86.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_teich_complex",
+   "kind": "draft",
+   "file": "def_teich_complex.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_teich_complex_e79706e3",
+   "stamp": "21dc5db3be6d44a98d0210d73fd8e07c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_teich_complex_e79706e3.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_teich_contractible",
+   "kind": "draft",
+   "file": "fact_teich_contractible.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_teich_contractible_2fa7b5f4",
+   "stamp": "969cf95244994ed6859362e63ffb89b8",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_teich_contractible_2fa7b5f4.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_curves",
+   "kind": "draft",
+   "file": "def_curves.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_curves_975504dd",
+   "stamp": "3b3dc7d29e704e598a84b3828c05e9b0",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_curves_975504dd.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_weighted_l2",
+   "kind": "draft",
+   "file": "fact_ks_weighted_l2.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_weighted_l2_fd16e4dc",
+   "stamp": "cbddbc152748447299fe5175bef0c1e4",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_weighted_l2_fd16e4dc.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_lipschitz_section",
+   "kind": "draft",
+   "file": "fact_ks_lipschitz_section.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_lipschitz_section_b23ded7b",
+   "stamp": "3a1e5296c48e4ba992fe49578efafe41",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_lipschitz_section_b23ded7b.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_projective_subvariety",
+   "kind": "draft",
+   "file": "def_projective_subvariety.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_projective_subvariety_9c306d4f",
+   "stamp": "bae1be07850f4e228749fcf2ba07c6b2",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_projective_subvariety_9c306d4f.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_poincare_zero_trace",
+   "kind": "draft",
+   "file": "fact_poincare_zero_trace.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_poincare_zero_trace_f4accc82",
+   "stamp": "900ca7d4f4b84eb3ae864a8578bdf1c2",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_poincare_zero_trace_f4accc82.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_chern_weil_normal_degree",
+   "kind": "draft",
+   "file": "fact_chern_weil_normal_degree.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_chern_weil_normal_degree_33c92e1b",
+   "stamp": "383465c40565425295c34c42d5dd09cd",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_chern_weil_normal_degree_33c92e1b.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_compact_existence",
+   "kind": "draft",
+   "file": "fact_ks_compact_existence.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_compact_existence_4501cec7",
+   "stamp": "4fc5027eb68f4aefb847b35420b8bb72",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_compact_existence_4501cec7.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_curve_growth_core",
+   "kind": "draft",
+   "file": "lemma_curve_growth_core.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_curve_growth_core_07a4c351",
+   "stamp": "ac0a80a8b8ed453889f11550e1423468",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_curve_growth_core_07a4c351.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_shell_crossing",
+   "kind": "draft",
+   "file": "lemma_shell_crossing.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_shell_crossing_2ee1ebef",
+   "stamp": "d716e3fd722a4196b7e910c43f40e7fe",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_shell_crossing_2ee1ebef.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_shell_annulus",
+   "kind": "close",
+   "file": "lemma_shell_annulus.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_shell_annulus_85516126",
+   "stamp": "a0860e2806544477961a6f13c75c8370",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_shell_annulus_85516126.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_wp_metric",
+   "kind": "draft",
+   "file": "def_wp_metric.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_wp_metric_007a3e64",
+   "stamp": "99290bad24ec469899d11e46bf2c5ef5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_wp_metric_007a3e64.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_multicurve",
+   "kind": "draft",
+   "file": "def_multicurve.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_multicurve_4fc7c857",
+   "stamp": "cd2ce9d84ca641c79fc2d24734e625e4",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_multicurve_4fc7c857.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_qp_pi1_fg",
+   "kind": "draft",
+   "file": "fact_qp_pi1_fg.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_qp_pi1_fg_39d143b8",
+   "stamp": "708f807e493f4f9c96447ec752a4632d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_qp_pi1_fg_39d143b8.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_curve_existence",
+   "kind": "draft",
+   "file": "theorem_curve_existence.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_curve_existence_95aa8092",
+   "stamp": "9371975d26e249b9925495c4e6c56d1f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_curve_existence_95aa8092.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_shell",
+   "kind": "draft",
+   "file": "proposition_shell.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_shell_cee2f5a1",
+   "stamp": "8833741800f942da94041fe8c8ca803c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_shell_cee2f5a1.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_mcg_wp_isometry",
+   "kind": "draft",
+   "file": "fact_mcg_wp_isometry.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_mcg_wp_isometry_69852887",
+   "stamp": "a880909758734cc3aed7741eed723208",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_mcg_wp_isometry_69852887.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_prose_790a85cf85",
+   "kind": "draft",
+   "file": "theorem_prose_790a85cf85.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_prose_790a85cf85_e1ab85b5",
+   "stamp": "cc80aa0d7a8544379f60f649135e4554",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_prose_790a85cf85_e1ab85b5.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_stratum",
+   "kind": "draft",
+   "file": "def_stratum.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_stratum_cb8913e4",
+   "stamp": "f7054d0e1f3046cd914e9597e1e615b4",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_stratum_cb8913e4.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_surface_existence",
+   "kind": "draft",
+   "file": "theorem_surface_existence.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_surface_existence_d5a242c7",
+   "stamp": "81b35dba2f75410ea6c207cd13299d2b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_surface_existence_d5a242c7.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_siu",
+   "kind": "draft",
+   "file": "definition_siu.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_siu_43bab61d",
+   "stamp": "b9827f4abc9b44ee89cfef277ed09f85",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_siu_43bab61d.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_c6c96a0b6e",
+   "kind": "draft",
+   "file": "definition_prose_c6c96a0b6e.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_c6c96a0b6e_0fefa04b",
+   "stamp": "3630b9930ae442ce8516547078711ec2",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_c6c96a0b6e_0fefa04b.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_mcg_completion_action",
+   "kind": "draft",
+   "file": "def_mcg_completion_action.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_mcg_completion_action_d17bc919",
+   "stamp": "1689456a94ae4c1a9d2f7d9f755a9c55",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_mcg_completion_action_d17bc919.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_stratum_kahler",
+   "kind": "draft",
+   "file": "def_stratum_kahler.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_stratum_kahler_1608427c",
+   "stamp": "ac1e21cba44b41f9b6788056cae9c369",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_stratum_kahler_1608427c.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_ysun",
+   "kind": "draft",
+   "file": "theorem_ysun.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_ysun_a5483242",
+   "stamp": "f1283428d3224bff830ed1ef8d4a57ef",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_ysun_a5483242.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_uv_shell",
+   "kind": "close",
+   "file": "lemma_uv_shell.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_uv_shell_79f08c42",
+   "stamp": "ba02571b0e694e06b91d9584cb524f31",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_uv_shell_79f08c42.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_siu_q",
+   "kind": "draft",
+   "file": "lemma_siu_q.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_siu_q_0f8a84ee",
+   "stamp": "092cabdd12c34c668188e45d7fe284ea",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_siu_q_0f8a84ee.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_siu_bochner_identity",
+   "kind": "draft",
+   "file": "fact_siu_bochner_identity.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_siu_bochner_identity_edac3dd3",
+   "stamp": "0e04de561ca84f328bd34851a12f2bbb",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_siu_bochner_identity_edac3dd3.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_kahler_pluriharmonic_calculus",
+   "kind": "draft",
+   "file": "fact_kahler_pluriharmonic_calculus.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_kahler_pluriharmonic_calculus_4f04a73a",
+   "stamp": "67b33971cf4f4d4d9916278fe4b156d1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_kahler_pluriharmonic_calculus_4f04a73a.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_strata_partition",
+   "kind": "draft",
+   "file": "fact_strata_partition.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_strata_partition_b568ba9c",
+   "stamp": "052b3a050d8b4287a9ead4ad88f8a1b5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_strata_partition_b568ba9c.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_stratum_equivariant",
+   "kind": "draft",
+   "file": "fact_stratum_equivariant.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_stratum_equivariant_f34c613b",
+   "stamp": "a761613760294e3e959c5835d35dbad9",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_stratum_equivariant_f34c613b.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_prose_839f8fe7b9",
+   "kind": "draft",
+   "file": "theorem_prose_839f8fe7b9.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_prose_839f8fe7b9_76ea3c7e",
+   "stamp": "cc6d5c4c85b845639b670fa1a5a6e858",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_prose_839f8fe7b9_76ea3c7e.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_6cf8ac478a",
+   "kind": "draft",
+   "file": "definition_prose_6cf8ac478a.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_6cf8ac478a_6758ff88",
+   "stamp": "53fa5e9856254a55ba417fd56d917ccc",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_6cf8ac478a_6758ff88.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_442f69e0ad",
+   "kind": "close",
+   "file": "lemma_prose_442f69e0ad.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_442f69e0ad_c08cf641",
+   "stamp": "78db63d545654124b13ac8630e6eb8dc",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_442f69e0ad_c08cf641.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_modified_bochner",
+   "kind": "close",
+   "file": "theorem_modified_bochner.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_modified_bochner_ed3a780f",
+   "stamp": "93a9a71302de43f4af5e35ffdc738344",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_modified_bochner_ed3a780f.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_stratum_convex",
+   "kind": "draft",
+   "file": "fact_stratum_convex.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_stratum_convex_44c36620",
+   "stamp": "8f1cdb9e661e4b2c9389c14ec26de110",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_stratum_convex_44c36620.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_stratum_distance",
+   "kind": "draft",
+   "file": "fact_stratum_distance.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_stratum_distance_a719257e",
+   "stamp": "8e94e867ee404eb295f383e38357639c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_stratum_distance_a719257e.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_stratum_mcg_isometry",
+   "kind": "draft",
+   "file": "fact_stratum_mcg_isometry.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_stratum_mcg_isometry_aeb2cada",
+   "stamp": "8ee161dd480d4ca7b90d600365690edb",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_stratum_mcg_isometry_aeb2cada.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_smooth_bridge",
+   "kind": "draft",
+   "file": "fact_ks_smooth_bridge.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_smooth_bridge_6c4d220c",
+   "stamp": "7459c8db5ad444cfb388aeb21707ca24",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_smooth_bridge_6c4d220c.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_stratum_nonpositive",
+   "kind": "draft",
+   "file": "fact_stratum_nonpositive.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_stratum_nonpositive_2622b5f4",
+   "stamp": "ea81696054f64764b869989666a27456",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_stratum_nonpositive_2622b5f4.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_smooth_harmonic_minimizing",
+   "kind": "draft",
+   "file": "fact_smooth_harmonic_minimizing.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_smooth_harmonic_minimizing_75a954a5",
+   "stamp": "3e404651d5f742e0bba718fc1587d0e1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_smooth_harmonic_minimizing_75a954a5.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_bd959cfd21",
+   "kind": "close",
+   "file": "lemma_prose_bd959cfd21.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_bd959cfd21_c3c60df9",
+   "stamp": "9e9f5d5df7dd439b8770dc7a7b8039ba",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_bd959cfd21_c3c60df9.olean",
+   "source": "text"
+  },
+  {
+   "node": "corollary_disk_converse",
+   "kind": "draft",
+   "file": "corollary_disk_converse.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ncorollary_disk_converse_91d958d6",
+   "stamp": "b9075e9dd372419f955d8fd2a7e50fb7",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ncorollary_disk_converse_91d958d6.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_surface_stratum",
+   "kind": "close",
+   "file": "lemma_surface_stratum.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_surface_stratum_9ac02faa",
+   "stamp": "5aa61099e44f4c96b416d33fe505590c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_surface_stratum_9ac02faa.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_smooth_points",
+   "kind": "draft",
+   "file": "theorem_smooth_points.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_smooth_points_a54f6425",
+   "stamp": "caedd4913c2b40218e9617f68af37d5c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_smooth_points_a54f6425.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_crossings",
+   "kind": "close",
+   "file": "theorem_crossings.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_crossings_9cd68959",
+   "stamp": "e480fb1832a2489988f74102980284d9",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_crossings_9cd68959.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_variable_interpolation",
+   "kind": "draft",
+   "file": "fact_ks_variable_interpolation.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_variable_interpolation_912d2750",
+   "stamp": "46a0881eb47f430a8571b518fe0aebe5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_variable_interpolation_912d2750.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_algebraic_morphism",
+   "kind": "draft",
+   "file": "def_algebraic_morphism.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_algebraic_morphism_7905f9fc",
+   "stamp": "6a817aa2c42e4426957769db33c5516d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_algebraic_morphism_7905f9fc.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_cylinder_angular_convex",
+   "kind": "draft",
+   "file": "fact_cylinder_angular_convex.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_cylinder_angular_convex_d61ab2ee",
+   "stamp": "dde60fc29d3249d7aefd0a5fcba14fbd",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_cylinder_angular_convex_d61ab2ee.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_609c1e573e",
+   "kind": "close",
+   "file": "lemma_prose_609c1e573e.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_609c1e573e_05f1df4f",
+   "stamp": "54230ab7c9894214bfb34c5bd499814a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_609c1e573e_05f1df4f.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_9ae0464f73",
+   "kind": "close",
+   "file": "lemma_prose_9ae0464f73.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_9ae0464f73_4c9a3542",
+   "stamp": "684b81f99bf64dab88408272f6d9374c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_9ae0464f73_4c9a3542.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_006eb180b3",
+   "kind": "draft",
+   "file": "lemma_prose_006eb180b3.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_006eb180b3_2638f652",
+   "stamp": "da2022a531e24f14952649ae160e74ea",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_006eb180b3_2638f652.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_cutoff",
+   "kind": "draft",
+   "file": "lemma_cutoff.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_cutoff_a5f1b948",
+   "stamp": "e2572e4432f34953a8569133fd899e1b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_cutoff_a5f1b948.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_local_monodromy",
+   "kind": "close",
+   "file": "def_local_monodromy.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_local_monodromy_89e68250",
+   "stamp": "5bee7f72686547b4b6d871ca8e2785d7",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_local_monodromy_89e68250.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_morphism_finite",
+   "kind": "draft",
+   "file": "def_morphism_finite.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_morphism_finite_40e5ef24",
+   "stamp": "9a6689a8897c40bf95734a5394016570",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_morphism_finite_40e5ef24.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_wolpert_semisimple",
+   "kind": "draft",
+   "file": "fact_wolpert_semisimple.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_wolpert_semisimple_c9428ea0",
+   "stamp": "2dd422c6b8d946e8b09fa8ce99e3dcd8",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_wolpert_semisimple_c9428ea0.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_df33b6c81d",
+   "kind": "draft",
+   "file": "definition_prose_df33b6c81d.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_df33b6c81d_cf27caf4",
+   "stamp": "2c01ee6649a945d9ba3f0567d8ba8c39",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_df33b6c81d_cf27caf4.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_comparison",
+   "kind": "draft",
+   "file": "theorem_comparison.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_comparison_3c3b581e",
+   "stamp": "fe79df3a9a1e43f486360b9eb879bc7b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_comparison_3c3b581e.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_surface_pluri",
+   "kind": "draft",
+   "file": "proposition_surface_pluri.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_surface_pluri_658358e1",
+   "stamp": "98b73963de304a7c94d40aca0ece2116",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_surface_pluri_658358e1.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_ff15d3a2db",
+   "kind": "draft",
+   "file": "definition_prose_ff15d3a2db.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_ff15d3a2db_114a4281",
+   "stamp": "66724c1e0d0b467cb6dc62c90e1df05e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_ff15d3a2db_114a4281.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_serre_global_generation",
+   "kind": "draft",
+   "file": "fact_serre_global_generation.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_serre_global_generation_40efaaee",
+   "stamp": "ede37f71662c4b29b8a75062ac837a6e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_serre_global_generation_40efaaee.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_bertini_base_locus",
+   "kind": "draft",
+   "file": "fact_bertini_base_locus.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_bertini_base_locus_dff2b1d8",
+   "stamp": "4adc5431399948a683381fe1583b383a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_bertini_base_locus_dff2b1d8.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_curve_normalization",
+   "kind": "draft",
+   "file": "fact_curve_normalization.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_curve_normalization_49e9b8e4",
+   "stamp": "bf1e9b23e641423fbafa2eaa0db5827f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_curve_normalization_49e9b8e4.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_1bbe43ac30",
+   "kind": "close",
+   "file": "lemma_prose_1bbe43ac30.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_1bbe43ac30_69fee7b1",
+   "stamp": "f8964d6e65504746ae910ab57fb53c78",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_1bbe43ac30_69fee7b1.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_bertini",
+   "kind": "draft",
+   "file": "fact_bertini.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_bertini_eee61ee2",
+   "stamp": "ba334a1ef9f04207bb03ad9c2b8aa73e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_bertini_eee61ee2.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_evaluation",
+   "kind": "close",
+   "file": "lemma_evaluation.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_evaluation_23e4464b",
+   "stamp": "f33dcbf57e294399852c81ef4f5d1a6f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_evaluation_23e4464b.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_transverse_disk",
+   "kind": "draft",
+   "file": "lemma_transverse_disk.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_transverse_disk_e8dadd70",
+   "stamp": "1a6aff1bffed4095a36365367f8631f6",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_transverse_disk_e8dadd70.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_zariski_connectedness",
+   "kind": "draft",
+   "file": "fact_zariski_connectedness.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_zariski_connectedness_8814e791",
+   "stamp": "b2ae4692d79f4c7694b9443843f80b9e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_zariski_connectedness_8814e791.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_resolution_surfaces",
+   "kind": "draft",
+   "file": "fact_resolution_surfaces.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_resolution_surfaces_aceb20b9",
+   "stamp": "65ff01dd47df46e4944b269c7a8fd904",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_resolution_surfaces_aceb20b9.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_surface_through_curves",
+   "kind": "draft",
+   "file": "lemma_surface_through_curves.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_surface_through_curves_deab9da7",
+   "stamp": "6bf9d1b4c41b46d0ac3c104b865528b1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_surface_through_curves_deab9da7.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_8ff3f412e2",
+   "kind": "close",
+   "file": "definition_prose_8ff3f412e2.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_8ff3f412e2_b14cb0b2",
+   "stamp": "9b232d6d69a64e3d8aad971aa32f84c6",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_8ff3f412e2_b14cb0b2.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_surface",
+   "kind": "close",
+   "file": "theorem_surface.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_surface_8bd59d37",
+   "stamp": "c1d1e936e5e44e06a28495497844b19d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_surface_8bd59d37.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_lefschetz",
+   "kind": "draft",
+   "file": "lemma_lefschetz.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_lefschetz_d5ed0486",
+   "stamp": "8bd3e5863a70405bb31f5182351649a7",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_lefschetz_d5ed0486.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_083b0547b6",
+   "kind": "close",
+   "file": "lemma_prose_083b0547b6.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_083b0547b6_0c101c72",
+   "stamp": "d207ec5d9b0a4cce8c2cb282c50d58bd",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_083b0547b6_0c101c72.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_finite_compat",
+   "kind": "draft",
+   "file": "lemma_finite_compat.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_finite_compat_e1b35970",
+   "stamp": "42a6b918491e47b6b62b8600908ee4cf",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_finite_compat_e1b35970.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_bddm_ci_curve_lefschetz",
+   "kind": "draft",
+   "file": "fact_bddm_ci_curve_lefschetz.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_bddm_ci_curve_lefschetz_39774a46",
+   "stamp": "bed190014d9047e5b2355a47969f449d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_bddm_ci_curve_lefschetz_39774a46.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_bddm_bertini_family",
+   "kind": "draft",
+   "file": "fact_bddm_bertini_family.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_bddm_bertini_family_d3caf991",
+   "stamp": "be813021e7964018908aa102183642cc",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_bddm_bertini_family_d3caf991.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_8e73408c32",
+   "kind": "close",
+   "file": "definition_prose_8e73408c32.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_8e73408c32_5896b896",
+   "stamp": "e6b896d0ad204da4a1188cf7bd57a9d4",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_8e73408c32_5896b896.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_boundary_blowup",
+   "kind": "close",
+   "file": "def_boundary_blowup.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_boundary_blowup_e5b66564",
+   "stamp": "be32bfe078a7499daed0fe25ab8e6e70",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_boundary_blowup_e5b66564.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_a1d7756e32",
+   "kind": "close",
+   "file": "lemma_prose_a1d7756e32.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_a1d7756e32_1e88c5f6",
+   "stamp": "5ac8e4cd9d954fb1b1dbd8b9744dc408",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_a1d7756e32_1e88c5f6.olean",
+   "source": "compiled"
+  },
+  {
+   "node": "lemma_compatible_family",
+   "kind": "close",
+   "file": "lemma_compatible_family.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_compatible_family_2e8dd8ff",
+   "stamp": "305bb8ecda7f4d1481c32ba830757b2e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_compatible_family_2e8dd8ff.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_pmf",
+   "kind": "draft",
+   "file": "def_pmf.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_pmf_6e88a05f",
+   "stamp": "e3748a97e5c84c0f9f59011db3952b1b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_pmf_6e88a05f.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_pseudo_anosov",
+   "kind": "draft",
+   "file": "def_pseudo_anosov.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_pseudo_anosov_53783a12",
+   "stamp": "01e56ea6b7cf446b9687aa4dcbd611e1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_pseudo_anosov_53783a12.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_blowup_local_model",
+   "kind": "draft",
+   "file": "fact_blowup_local_model.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_blowup_local_model_2da8e655",
+   "stamp": "9842dd5c509843669dfa013ff159845c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_blowup_local_model_2da8e655.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_local_isometric_first_variation",
+   "kind": "draft",
+   "file": "fact_local_isometric_first_variation.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_local_isometric_first_variation_7001081b",
+   "stamp": "3c572ca4a4e14a9cb3e0b73d8a13d6df",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_local_isometric_first_variation_7001081b.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_hironaka",
+   "kind": "draft",
+   "file": "fact_hironaka.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_hironaka_0c9bf31f",
+   "stamp": "d81f35b0082441c3b22804c47737bf10",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_hironaka_0c9bf31f.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_disk_germ_comparison",
+   "kind": "draft",
+   "file": "fact_disk_germ_comparison.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_disk_germ_comparison_9bb95994",
+   "stamp": "029f2b1774fd42929bd2e8c6079f36a9",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_disk_germ_comparison_9bb95994.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_bddm_adapted_coordinates",
+   "kind": "draft",
+   "file": "fact_bddm_adapted_coordinates.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_bddm_adapted_coordinates_c83be9b9",
+   "stamp": "57dec63755b84f0c9f5b261e2bf30d76",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_bddm_adapted_coordinates_c83be9b9.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_growth_general",
+   "kind": "close",
+   "file": "definition_growth_general.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_growth_general_b882db50",
+   "stamp": "d8b10a86a1c34dc2a07be5da6aece332",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_growth_general_b882db50.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_removable_singularity",
+   "kind": "draft",
+   "file": "fact_removable_singularity.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_removable_singularity_75b0af33",
+   "stamp": "938be149416244efa99eaf3abf12367e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_removable_singularity_75b0af33.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_246ccb3a97",
+   "kind": "close",
+   "file": "definition_prose_246ccb3a97.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_246ccb3a97_fac8b219",
+   "stamp": "2e72685c7f6f4844af5ac2022110d1b8",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_246ccb3a97_fac8b219.olean",
+   "source": "compiled"
+  },
+  {
+   "node": "definition_large",
+   "kind": "draft",
+   "file": "definition_large.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_large_1132924c",
+   "stamp": "4377aaf065fb46289c280d7c009fc1e3",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_large_1132924c.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_branch_smooth_criterion",
+   "kind": "draft",
+   "file": "fact_branch_smooth_criterion.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_branch_smooth_criterion_e3f3f410",
+   "stamp": "255fee5ceca040379714a4016ee3608b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_branch_smooth_criterion_e3f3f410.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_disk_lifting",
+   "kind": "close",
+   "file": "lemma_disk_lifting.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_disk_lifting_65e297ed",
+   "stamp": "16de57d7a96d4134a86fea37e77629f7",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_disk_lifting_65e297ed.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_snc_blowup",
+   "kind": "draft",
+   "file": "fact_snc_blowup.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_snc_blowup_950b98ed",
+   "stamp": "5628c8e6b102487ebc746588d08160a1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_snc_blowup_950b98ed.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_3bf9acde7c",
+   "kind": "close",
+   "file": "lemma_prose_3bf9acde7c.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_3bf9acde7c_ddfd55ef",
+   "stamp": "590bcc6e774d44a3a428a3d27b6bae23",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_3bf9acde7c_ddfd55ef.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_global_regularity",
+   "kind": "draft",
+   "file": "proposition_global_regularity.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_global_regularity_831af964",
+   "stamp": "f95f3244dc854b3e81e04233c7396f5c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_global_regularity_831af964.olean",
+   "source": "compiled"
+  },
+  {
+   "node": "fact_mcg_proper_discontinuous",
+   "kind": "draft",
+   "file": "fact_mcg_proper_discontinuous.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_mcg_proper_discontinuous_10fb6c2d",
+   "stamp": "b27631d2a223415b84510a3aa04ad3af",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_mcg_proper_discontinuous_10fb6c2d.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_level3_subgroup",
+   "kind": "close",
+   "file": "def_level3_subgroup.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_level3_subgroup_ab0ba66a",
+   "stamp": "c94e73d25cc341d096fdd6eb018a286b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_level3_subgroup_ab0ba66a.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_unique_continuation_harmonic",
+   "kind": "draft",
+   "file": "fact_unique_continuation_harmonic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_unique_continuation_harmonic_192e23ea",
+   "stamp": "c7ce2aa805254ce692c536c0bfd9fd8b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_unique_continuation_harmonic_192e23ea.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_mese_local_geodesic",
+   "kind": "draft",
+   "file": "fact_mese_local_geodesic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_mese_local_geodesic_0d0466e0",
+   "stamp": "2c43eb31c89f49d4b9c96935c8a6cf91",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_mese_local_geodesic_0d0466e0.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_cat_kappa_globalization",
+   "kind": "draft",
+   "file": "fact_cat_kappa_globalization.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_cat_kappa_globalization_69379542",
+   "stamp": "f312f09da84d4d02adf54890452dbb79",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_cat_kappa_globalization_69379542.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_riemannian_local_cat_kappa",
+   "kind": "draft",
+   "file": "fact_riemannian_local_cat_kappa.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_riemannian_local_cat_kappa_cc58f084",
+   "stamp": "6e87ade678854af0b27b427f513fb89e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_riemannian_local_cat_kappa_cc58f084.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_riemannian_negative_local_cat",
+   "kind": "draft",
+   "file": "fact_riemannian_negative_local_cat.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_riemannian_negative_local_cat_8aa8d1fa",
+   "stamp": "53ecdc5eb7ec40bc919b73400ae156d5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_riemannian_negative_local_cat_8aa8d1fa.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_pa_two_fixed",
+   "kind": "draft",
+   "file": "fact_pa_two_fixed.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_pa_two_fixed_34001684",
+   "stamp": "32dbe0f2a72f4aa6a3061026ea224ac7",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_pa_two_fixed_34001684.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_pa_power",
+   "kind": "draft",
+   "file": "fact_pa_power.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_pa_power_ad337027",
+   "stamp": "fbfd1ec276e0409bb8065cba1038002c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_pa_power_ad337027.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_wp_kahler_negative",
+   "kind": "draft",
+   "file": "fact_wp_kahler_negative.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_wp_kahler_negative_f66606e1",
+   "stamp": "d3e77a690f33488cbd571b23d0f52455",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_wp_kahler_negative_f66606e1.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_pa_no_fixed_point",
+   "kind": "draft",
+   "file": "fact_pa_no_fixed_point.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_pa_no_fixed_point_e9d3fec5",
+   "stamp": "60aa692f24f8429d9624d795fa5a1b58",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_pa_no_fixed_point_e9d3fec5.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_dw_proper",
+   "kind": "draft",
+   "file": "fact_dw_proper.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_dw_proper_b6298758",
+   "stamp": "cacc4fe2720e4c62a1359ac5a15ba473",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_dw_proper_b6298758.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_ks_sobolev_criterion",
+   "kind": "draft",
+   "file": "fact_ks_sobolev_criterion.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_ks_sobolev_criterion_393f5bff",
+   "stamp": "9538866a7a824f98bdeecf9e43bc5987",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_ks_sobolev_criterion_393f5bff.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_all_disks",
+   "kind": "close",
+   "file": "lemma_all_disks.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_all_disks_ccc79ab5",
+   "stamp": "1f90387ad2e04e8f9fdb58c1168726dc",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_all_disks_ccc79ab5.olean",
+   "source": "compiled"
+  },
+  {
+   "node": "fact_pa_no_multicurve",
+   "kind": "draft",
+   "file": "fact_pa_no_multicurve.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_pa_no_multicurve_e620e93f",
+   "stamp": "93ff45666df84b57a1f5431852e02e5c",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_pa_no_multicurve_e620e93f.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_unique_curve",
+   "kind": "draft",
+   "file": "proposition_unique_curve.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_unique_curve_0d654333",
+   "stamp": "bdaf020d2d6b4abbb5f78abdee64f26b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_unique_curve_0d654333.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_existence_wp",
+   "kind": "draft",
+   "file": "theorem_existence_wp.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_existence_wp_9a097759",
+   "stamp": "3f19e47b16604a38a26e791787e7f118",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_existence_wp_9a097759.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_dehn_twist",
+   "kind": "draft",
+   "file": "def_dehn_twist.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_dehn_twist_b3b13739",
+   "stamp": "d16b5a3bb4944133ad622ee44946b08e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_dehn_twist_b3b13739.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_qp_kahler",
+   "kind": "draft",
+   "file": "fact_qp_kahler.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_qp_kahler_504bdbb1",
+   "stamp": "04f52874924242bf8d9a6e5e0eb080ea",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_qp_kahler_504bdbb1.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_mcg_large",
+   "kind": "draft",
+   "file": "fact_mcg_large.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_mcg_large_c7e7946f",
+   "stamp": "8dd2d08ef3954b88a231211b35a61139",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_mcg_large_c7e7946f.olean",
+   "source": "text"
+  },
+  {
+   "node": "theorem_unique",
+   "kind": "draft",
+   "file": "theorem_unique.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ntheorem_unique_830d201b",
+   "stamp": "07be35abfd4d4d1fa00ba4028e6b8af1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ntheorem_unique_830d201b.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_existence",
+   "kind": "close",
+   "file": "proposition_existence.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_existence_ea4f3428",
+   "stamp": "b5179ed71acb4511abc9404fdf138da2",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_existence_ea4f3428.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_mcg_biholomorphic",
+   "kind": "draft",
+   "file": "fact_mcg_biholomorphic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_mcg_biholomorphic_047197dd",
+   "stamp": "4e91868a0bdb43ae9c1a0bcfc4aa0578",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_mcg_biholomorphic_047197dd.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_dehn_free_abelian",
+   "kind": "draft",
+   "file": "fact_dehn_free_abelian.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_dehn_free_abelian_a0e43dfb",
+   "stamp": "e9935ae022e64216bf110c6aa3d56ae0",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_dehn_free_abelian_a0e43dfb.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_6c116ae380",
+   "kind": "close",
+   "file": "lemma_prose_6c116ae380.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_6c116ae380_dc61e84c",
+   "stamp": "6efbfdd798e94c559253b37e626cc2f1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_6c116ae380_dc61e84c.olean",
+   "source": "text"
+  },
+  {
+   "node": "introtheorem_pluriharmonic",
+   "kind": "close",
+   "file": "introtheorem_pluriharmonic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrotheorem_pluriharmonic_4549b660",
+   "stamp": "4f22492b95c74794ac4931b201087806",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nintrotheorem_pluriharmonic_4549b660.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_local_homotopy_invariance",
+   "kind": "draft",
+   "file": "fact_local_homotopy_invariance.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_local_homotopy_invariance_2e610141",
+   "stamp": "0198a1204ff141a7a25f976ab2ac0bb9",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_local_homotopy_invariance_2e610141.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_de_rham_local",
+   "kind": "draft",
+   "file": "fact_de_rham_local.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_de_rham_local_801a77cc",
+   "stamp": "6fbd9b6188484b5f89a32ebca55224f5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_de_rham_local_801a77cc.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_harer_ivanov",
+   "kind": "draft",
+   "file": "fact_harer_ivanov.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_harer_ivanov_5bbc66f4",
+   "stamp": "1ad8d8be2f9a4b8da4531bc0de2396b6",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_harer_ivanov_5bbc66f4.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_fp_flat_base_change",
+   "kind": "draft",
+   "file": "fact_fp_flat_base_change.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_fp_flat_base_change_53614da1",
+   "stamp": "a23bf07404cb4b578e08f2bf50b587e3",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_fp_flat_base_change_53614da1.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_manifold_cw_type",
+   "kind": "draft",
+   "file": "fact_manifold_cw_type.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_manifold_cw_type_1294a060",
+   "stamp": "4f641549ced943acbbb56b307fbddefd",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_manifold_cw_type_1294a060.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_broaddus",
+   "kind": "draft",
+   "file": "fact_broaddus.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_broaddus_9b5b6333",
+   "stamp": "e960ecc31f3a4f399a2b77ea95a2a834",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_broaddus_9b5b6333.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_855e7ba4a5",
+   "kind": "close",
+   "file": "definition_prose_855e7ba4a5.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_855e7ba4a5_f1a713a4",
+   "stamp": "cad9f9e1574f4218bc06f1aabe472e56",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_855e7ba4a5_f1a713a4.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_prose_e6be7f1618",
+   "kind": "close",
+   "file": "definition_prose_e6be7f1618.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_prose_e6be7f1618_16d2f3eb",
+   "stamp": "27cdf4876dea42718abb2d1c3dd576c8",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_prose_e6be7f1618_16d2f3eb.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_conjugate_structure",
+   "kind": "draft",
+   "file": "def_conjugate_structure.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_conjugate_structure_d1588015",
+   "stamp": "67fb77a44fb340d8b2a759920f06e08e",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_conjugate_structure_d1588015.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_highrank",
+   "kind": "close",
+   "file": "lemma_highrank.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_highrank_d29104c6",
+   "stamp": "05faf93b2d1240dc910a1d00facf4f7d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_highrank_d29104c6.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_siu_q_formula",
+   "kind": "draft",
+   "file": "fact_siu_q_formula.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_siu_q_formula_b713e19f",
+   "stamp": "0b066ffb80f5469f82fb3a16a8ddab90",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_siu_q_formula_b713e19f.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_hol_local_cohomology",
+   "kind": "close",
+   "file": "lemma_hol_local_cohomology.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_hol_local_cohomology_cbe64373",
+   "stamp": "0fb8daa1a35e4032937c5db8b07f99f8",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_hol_local_cohomology_cbe64373.olean",
+   "source": "text"
+  },
+  {
+   "node": "definition_maximality",
+   "kind": "close",
+   "file": "definition_maximality.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_maximality_3936f146",
+   "stamp": "6cacdc0542c0462ab77b2f6f20519422",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndefinition_maximality_3936f146.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_prose_3d8145da4a",
+   "kind": "close",
+   "file": "lemma_prose_3d8145da4a.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_prose_3d8145da4a_ec4b9f4f",
+   "stamp": "52b99aad72f1445085a8e5422dd8a713",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_prose_3d8145da4a_ec4b9f4f.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_kobayashi_topology",
+   "kind": "draft",
+   "file": "fact_kobayashi_topology.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_kobayashi_topology_e5021ed4",
+   "stamp": "0aecacb3e64f4f69bb130c7a22464204",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_kobayashi_topology_e5021ed4.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_analytic_dimension",
+   "kind": "draft",
+   "file": "def_analytic_dimension.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_analytic_dimension_442c03fd",
+   "stamp": "645ff6d6ad5d4120bc24e5e90d1d5b14",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_analytic_dimension_442c03fd.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_conjugate_qp",
+   "kind": "draft",
+   "file": "fact_conjugate_qp.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_conjugate_qp_acb84f2b",
+   "stamp": "7ca51f1ff1cc4258adefd15c0a5bd900",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_conjugate_qp_acb84f2b.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_pluriharmonic_curvature_vanishing",
+   "kind": "draft",
+   "file": "fact_pluriharmonic_curvature_vanishing.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_pluriharmonic_curvature_vanishing_48f692ee",
+   "stamp": "e7f3204d841f429699b3b023de664381",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_pluriharmonic_curvature_vanishing_48f692ee.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_unique_continuation_pluriharmonic",
+   "kind": "draft",
+   "file": "fact_unique_continuation_pluriharmonic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_unique_continuation_pluriharmonic_dd8550b2",
+   "stamp": "6cafc9618a864fbe8f134a04a63dd4f3",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_unique_continuation_pluriharmonic_dd8550b2.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_rank_three",
+   "kind": "close",
+   "file": "lemma_rank_three.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_rank_three_be970b40",
+   "stamp": "96d9997165cf45ca9b0fde45a1d1cc5d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_rank_three_be970b40.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_morphism_etale",
+   "kind": "draft",
+   "file": "def_morphism_etale.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_morphism_etale_edb8ccae",
+   "stamp": "c7db8b9c8897418da28c4d1e6f3640a5",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_morphism_etale_edb8ccae.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_kobayashi_punctured_disk",
+   "kind": "draft",
+   "file": "fact_kobayashi_punctured_disk.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_kobayashi_punctured_disk_4baf16e9",
+   "stamp": "05417b297861441ea8cd8f5563d29167",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_kobayashi_punctured_disk_4baf16e9.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_brunebarbe_independence",
+   "kind": "draft",
+   "file": "fact_brunebarbe_independence.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_brunebarbe_independence_a9fb98f3",
+   "stamp": "500a68cd5a814ae99ffa2aa54f4ab155",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_brunebarbe_independence_a9fb98f3.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_u_is_high_rank",
+   "kind": "close",
+   "file": "lemma_u_is_high_rank.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_u_is_high_rank_55ad5a0e",
+   "stamp": "95eb61d0576b4b4a9e795eb8d0f0af7b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_u_is_high_rank_55ad5a0e.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_kobayashi_royden",
+   "kind": "draft",
+   "file": "fact_kobayashi_royden.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_kobayashi_royden_00acfe3a",
+   "stamp": "b741546f3eb54be28a2c00817aea00dc",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_kobayashi_royden_00acfe3a.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_kobayashi_royden_infinitesimal",
+   "kind": "draft",
+   "file": "fact_kobayashi_royden_infinitesimal.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_kobayashi_royden_infinitesimal_5f41457e",
+   "stamp": "728783b84874446184ce5e7e3dc21cdb",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_kobayashi_royden_infinitesimal_5f41457e.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_siegel_level3",
+   "kind": "draft",
+   "file": "def_siegel_level3.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_siegel_level3_737d4a00",
+   "stamp": "880790c1f4f24e8085506c7b1f4ec774",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_siegel_level3_737d4a00.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_analytic_dimension_basic",
+   "kind": "draft",
+   "file": "fact_analytic_dimension_basic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_analytic_dimension_basic_6fd595dc",
+   "stamp": "b6593df7dc964199871449580621dd37",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_analytic_dimension_basic_6fd595dc.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_moduli_cover_qp",
+   "kind": "draft",
+   "file": "fact_moduli_cover_qp.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_moduli_cover_qp_54ef8eb4",
+   "stamp": "9b8e70dcaf7d49a7864670bc40c88a36",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_moduli_cover_qp_54ef8eb4.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_maxproper",
+   "kind": "close",
+   "file": "lemma_maxproper.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_maxproper_ac089da5",
+   "stamp": "a7a3c7cf164f4d97a84200457dbd3893",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_maxproper_ac089da5.olean",
+   "source": "text"
+  },
+  {
+   "node": "remark_d6dc6eb3c7",
+   "kind": "draft",
+   "file": "remark_d6dc6eb3c7.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nremark_d6dc6eb3c7_884883a3",
+   "stamp": "bedf92bb0b9d4733b51be1aeb2656898",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nremark_d6dc6eb3c7_884883a3.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_hol",
+   "kind": "close",
+   "file": "proposition_hol.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_hol_2d24244e",
+   "stamp": "4198f1b9777740cfbbd157049363129d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_hol_2d24244e.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_subvariety_class",
+   "kind": "draft",
+   "file": "fact_subvariety_class.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_subvariety_class_97a4fe13",
+   "stamp": "0f5104ff6cf2496786960a5918320687",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_subvariety_class_97a4fe13.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_proper_fiber_subvariety",
+   "kind": "draft",
+   "file": "fact_proper_fiber_subvariety.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_proper_fiber_subvariety_db0e9e87",
+   "stamp": "53b78a233f124050bb17d6e657c3d0e4",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_proper_fiber_subvariety_db0e9e87.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_borel_hyperbolic",
+   "kind": "draft",
+   "file": "def_borel_hyperbolic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_borel_hyperbolic_f010b084",
+   "stamp": "a9c91ca7e5954f6b9acb234da9885081",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_borel_hyperbolic_f010b084.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_morphism_quasi_finite",
+   "kind": "close",
+   "file": "def_morphism_quasi_finite.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_morphism_quasi_finite_0222e883",
+   "stamp": "128c7834ee414bdeb71bacab00291289",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_morphism_quasi_finite_0222e883.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_torelli_level3",
+   "kind": "draft",
+   "file": "def_torelli_level3.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_torelli_level3_52013fbe",
+   "stamp": "8f4d326b7faa49beab0aa4d530cbb474",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_torelli_level3_52013fbe.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_proper",
+   "kind": "close",
+   "file": "proposition_proper.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_proper_6c69a10f",
+   "stamp": "ff3969db1272406187399425f8195d62",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_proper_6c69a10f.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_remmert",
+   "kind": "draft",
+   "file": "fact_remmert.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_remmert_0456f802",
+   "stamp": "fe7d4bde5c4b4096a1e04eab6f986f59",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_remmert_0456f802.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_borel_extension",
+   "kind": "draft",
+   "file": "fact_borel_extension.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_borel_extension_27c5158a",
+   "stamp": "2b0b7ba932a647118323401dceac9e5b",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_borel_extension_27c5158a.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_jk_quasi_finite",
+   "kind": "draft",
+   "file": "fact_jk_quasi_finite.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_jk_quasi_finite_a43b2799",
+   "stamp": "0239604761074408b3b1efb7c9420548",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_jk_quasi_finite_a43b2799.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_jk_finite_etale",
+   "kind": "draft",
+   "file": "fact_jk_finite_etale.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_jk_finite_etale_bb31f052",
+   "stamp": "bfa407e875b94bfc97b54aa1a562eaab",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_jk_finite_etale_bb31f052.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_riemann_existence",
+   "kind": "draft",
+   "file": "fact_riemann_existence.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_riemann_existence_439a6369",
+   "stamp": "49f1d3a636384e14971d8c1b60c3a054",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_riemann_existence_439a6369.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_torelli_quasi_finite",
+   "kind": "draft",
+   "file": "fact_torelli_quasi_finite.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_torelli_quasi_finite_7df57b30",
+   "stamp": "2c46cdadd070495ab3c04e51662006aa",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_torelli_quasi_finite_7df57b30.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_fiber",
+   "kind": "close",
+   "file": "lemma_fiber.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_fiber_e19b51ee",
+   "stamp": "c899911f46a841b7b2b582604c423fe1",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_fiber_e19b51ee.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_stable_family",
+   "kind": "draft",
+   "file": "def_stable_family.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_stable_family_b9189c90",
+   "stamp": "300715f4c92440ea993cd9ea5ef6b157",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_stable_family_b9189c90.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_proper_finite_fibers_finite",
+   "kind": "draft",
+   "file": "fact_proper_finite_fibers_finite.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_proper_finite_fibers_finite_c33feb2e",
+   "stamp": "c7b29b4c36b6476c86549580fafef52d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_proper_finite_fibers_finite_c33feb2e.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_dm_normalized_compactification",
+   "kind": "draft",
+   "file": "fact_dm_normalized_compactification.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_dm_normalized_compactification_237359d2",
+   "stamp": "9b79085b8b964872a16bb9e1c6c86093",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_dm_normalized_compactification_237359d2.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_borel",
+   "kind": "close",
+   "file": "lemma_borel.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_borel_d5bdcf9c",
+   "stamp": "7821fec1a2244dcf898bebd6b3bc365a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_borel_d5bdcf9c.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_fullrank",
+   "kind": "close",
+   "file": "lemma_fullrank.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_fullrank_f698e8f7",
+   "stamp": "4be8c9b4875f42d98a13d17981d1de5a",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_fullrank_f698e8f7.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_picard_lefschetz",
+   "kind": "draft",
+   "file": "fact_picard_lefschetz.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_picard_lefschetz_a760e026",
+   "stamp": "8aa0ee1fdc1e4c0f9bbeb8d9a3a1dac3",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_picard_lefschetz_a760e026.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_moduli_cover_family",
+   "kind": "draft",
+   "file": "fact_moduli_cover_family.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_moduli_cover_family_189f8b64",
+   "stamp": "65eaf81221824280b3b1d1d27910346f",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_moduli_cover_family_189f8b64.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_stable_reduction",
+   "kind": "draft",
+   "file": "fact_stable_reduction.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_stable_reduction_81c2ee48",
+   "stamp": "ee8d299f4ef84a77b0dcc181ec16bccb",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_stable_reduction_81c2ee48.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_amp",
+   "kind": "draft",
+   "file": "fact_amp.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_amp_236d3b4c",
+   "stamp": "0d6105b9559941bbb4af03ebf60535e9",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_amp_236d3b4c.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_fsa",
+   "kind": "close",
+   "file": "proposition_fsa.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_fsa_abf08ebe",
+   "stamp": "415e2e5ebe39440fa5d95582bb366789",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_fsa_abf08ebe.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_actdim",
+   "kind": "draft",
+   "file": "def_actdim.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_actdim_58dec032",
+   "stamp": "95a8eee6b7af4a24b23581d5020e0873",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_actdim_58dec032.olean",
+   "source": "text"
+  },
+  {
+   "node": "def_obdim",
+   "kind": "draft",
+   "file": "def_obdim.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndef_obdim_b1546357",
+   "stamp": "386cea7541854321964bc5f56ede7fd6",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Ndef_obdim_b1546357.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_mcg_fg",
+   "kind": "draft",
+   "file": "fact_mcg_fg.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_mcg_fg_3a4a30a5",
+   "stamp": "3f44a86ba2d54864b57260a213dd0461",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_mcg_fg_3a4a30a5.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_moduli_maximal",
+   "kind": "close",
+   "file": "lemma_moduli_maximal.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_moduli_maximal_02b7fa5c",
+   "stamp": "8a33ee88b12e46c9998de2b9532626df",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_moduli_maximal_02b7fa5c.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_algebraicmorphism",
+   "kind": "close",
+   "file": "proposition_algebraicmorphism.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_algebraicmorphism_951ee9b0",
+   "stamp": "1c97d1465c824887a569fe4f6685a339",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_algebraicmorphism_951ee9b0.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_actdim_le",
+   "kind": "draft",
+   "file": "fact_actdim_le.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_actdim_le_9c963f9e",
+   "stamp": "4735a36058784a3aa8f491500d15d253",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_actdim_le_9c963f9e.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_obdim_le_actdim",
+   "kind": "draft",
+   "file": "fact_obdim_le_actdim.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_obdim_le_actdim_5e1dbe40",
+   "stamp": "43ab35f51b484304b1bf60119c3565db",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_obdim_le_actdim_5e1dbe40.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_obdim_finite_index",
+   "kind": "draft",
+   "file": "fact_obdim_finite_index.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_obdim_finite_index_7dfdbff0",
+   "stamp": "d1c7a09ac73540c0b71de003a3326faa",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_obdim_finite_index_7dfdbff0.olean",
+   "source": "text"
+  },
+  {
+   "node": "fact_despotovic",
+   "kind": "draft",
+   "file": "fact_despotovic.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nfact_despotovic_9fb13fc8",
+   "stamp": "d0f28db9c977428490bb5cd69e8b9842",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nfact_despotovic_9fb13fc8.olean",
+   "source": "text"
+  },
+  {
+   "node": "proposition_necessary",
+   "kind": "close",
+   "file": "proposition_necessary.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_necessary_4dfe7115",
+   "stamp": "4a39a66f74bc4435aa27675a921b9f3d",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_necessary_4dfe7115.olean",
+   "source": "text"
+  },
+  {
+   "node": "introtheorem_hr",
+   "kind": "close",
+   "file": "introtheorem_hr.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrotheorem_hr_0369ab77",
+   "stamp": "bac847e3ce98485292ae3129a3f35205",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nintrotheorem_hr_0369ab77.olean",
+   "source": "text"
+  },
+  {
+   "node": "lemma_dimensions",
+   "kind": "close",
+   "file": "lemma_dimensions.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_dimensions_6ca0b833",
+   "stamp": "df65e6142253451ca3d46c0185f697c7",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_dimensions_6ca0b833.olean",
+   "source": "text"
+  },
+  {
+   "node": "introcorollary_characterization",
+   "kind": "close",
+   "file": "introcorollary_characterization.lean",
+   "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrocorollary_characterization_f95aa594",
+   "stamp": "88527a0d269d4eef90b3701e28e92402",
+   "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nintrocorollary_characterization_f95aa594.olean",
+   "source": "text"
+  }
+ ]
+}

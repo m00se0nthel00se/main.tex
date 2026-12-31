@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 64,
+  "closed": 65,
   "goal_denominator": 83,
-  "percent_closed": 77.1,
+  "percent_closed": 78.3,
   "gradable": 83,
-  "percent_of_gradable": 77.1,
+  "percent_of_gradable": 78.3,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -338,7 +338,7 @@
     },
     {
       "source_id": "lemma_prose_a1d7756e32",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "040fe00432f7f9ee"
@@ -603,210 +603,12 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798678679.6067672,
+  "store_read_at": 1798705777.4599094,
   "final_assembly": "pass",
-  "final_assembly_kernel": "7320 declaration(s) replayed through the kernel in 109s",
+  "final_assembly_kernel": "249 node module(s) loaded together by one root module; each was replayed through the kernel when it was built",
+  "final_assembly_modules": 249,
   "final_assembly_axioms": {
-    "status": "axioms",
-    "declarations": 6965,
-    "count": 351,
-    "beyond_standard": [
-      {
-        "name": "Curve.disjoint_symm",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "Curve.disjoint_symm"
-        ]
-      },
-      {
-        "name": "DiskSection.circleEnergy_mul_log_le_energy",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "PrototypeSectionData.collar_compact",
-          "protoAdm",
-          "diskDirichlet_exhaustionData",
-          "buildPrototypeSection._proof_20",
-          "PrototypeSectionData.sectionMap"
-        ]
-      },
-      {
-        "name": "DiskSection.dirichlet_converse",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "DiskSection.dirichlet_converse"
-        ]
-      },
-      {
-        "name": "DiskSection.dirichlet_converse_smaller",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "curveGluedFiberValue",
-          "curveHarmonicEvaluation_isometry_closed_convex",
-          "curveGluedSection_equivariant",
-          "evInterpolation_mem",
-          "curveUltrafilterObjective"
-        ]
-      },
-      {
-        "name": "DiskSection.radial_energy_estimate",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "PrototypeSectionData.collar_compact",
-          "protoAdm",
-          "buildPrototypeSection._proof_20",
-          "PrototypeSectionData.sectionMap",
-          "buildPrototypeSection.congr_simp"
-        ]
-      },
-      {
-        "name": "DiskSection.radial_energy_vanishes",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "PrototypeSectionData.collar_compact",
-          "protoAdm",
-          "buildPrototypeSection._proof_20",
-          "PrototypeSectionData.sectionMap",
-          "buildPrototypeSection.congr_simp"
-        ]
-      },
-      {
-        "name": "HasLocallyFiniteKSEnergy.restrict",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "PrototypeSectionData.collar_compact",
-          "protoAdm",
-          "LgConformalOn.push",
-          "diskDirichlet_exhaustionData",
-          "buildPrototypeSection._proof_20"
-        ]
-      },
-      {
-        "name": "IsAlgebraicMap.isProper_of_analytification",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "hrRigChosen",
-          "hrPluriharmonicDescent_exists_biholomorphism",
-          "IsAlgebraicMap.isProper_of_analytification",
-          "hrRigAnti",
-          "hrPluriharmonicDescent_isAlgebraicIso"
-        ]
-      },
-      {
-        "name": "IsBorelHyperbolic.of_quasiFiniteMap",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "hrRigChosen",
-          "borelAux_levelThree",
-          "hrPluriharmonicDescent_exists_biholomorphism",
-          "hrRigAnti",
-          "hrPluriharmonicDescent_isAlgebraicIso"
-        ]
-      },
-      {
-        "name": "IsBorelHyperbolic.of_surjective_finite_etale",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "hrRigChosen",
-          "hrPluriharmonicDescent_exists_biholomorphism",
-          "hrRigAnti",
-          "hrPluriharmonicDescent_isAlgebraicIso",
-          "hrRigExtend"
-        ]
-      },
-      {
-        "name": "IsClosedSubvariety.fundamentalGroup_fg",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "HRPluriharmonicDescent.commutes",
-          "hrDescentAux_lift_completion_equivariant",
-          "hrRigChosen",
-          "HRPluriharmonicDescent.map_pluriharmonic",
-          "hrPluriharmonicDescent_commutes"
-        ]
-      },
-      {
-        "name": "IsClosedSubvariety.fundamentalGroup_finitelyPresented",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "IsClosedSubvariety.fundamentalGroup_finitelyPresented"
-        ]
-      },
-      {
-        "name": "IsHarmonicSection.subharmonic_dist",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "IsHarmonicSection.subharmonic_dist"
-        ]
-      },
-      {
-        "name": "IsKSHarmonicOn.distributionalSubharmonic_dist_euclidean",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "PrototypeSectionData.collar_compact",
-          "protoAdm",
-          "diskDirichlet_exhaustionData",
-          "buildPrototypeSection._proof_20",
-          "PrototypeSectionData.sectionMap"
-        ]
-      },
-      {
-        "name": "IsKSHarmonicOn.locallyLipschitzOn",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "PrototypeSectionData.collar_compact",
-          "protoAdm",
-          "cw_deck",
-          "diskDirichlet_exhaustionData",
-          "buildPrototypeSection._proof_20"
-        ]
-      },
-      {
-        "name": "IsKSHarmonicOn.subharmonic_dist",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "IsKSHarmonicOn.subharmonic_dist"
-        ]
-      },
-      {
-        "name": "IsPseudoAnosov.ncard_fixedBy",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "HRPluriharmonicDescent.commutes",
-          "hrDescentAux_lift_completion_equivariant",
-          "hrRigChosen",
-          "hrRigUnique",
-          "HRPluriharmonicDescent.map_pluriharmonic"
-        ]
-      },
-      {
-        "name": "IsPseudoAnosov.smul_multicurve_ne",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "HRPluriharmonicDescent.commutes",
-          "hrDescentAux_lift_completion_equivariant",
-          "hrRigChosen",
-          "HRPluriharmonicDescent.map_pluriharmonic",
-          "hrPluriharmonicDescent_commutes"
-        ]
-      },
-      {
-        "name": "QPCompactification.NormalTubes.crossingChart_radialDisks",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "protoNormal_data",
-          "buildPrototypeSection._proof_20",
-          "buildPrototypeSection.congr_simp",
-          "protoGeo_away",
-          "harmonicSection_surface_constant_or_smooth_stratum"
-        ]
-      },
-      {
-        "name": "QPCompactification.bertini",
-        "module": "ChallengeDeps",
-        "used_by": [
-          "QPCompactification.bertini"
-        ]
-      }
-    ]
+    "status": "unknown",
+    "error": "the axiom query gave no answer (exit 1): error: read-only file system (error code: 30)\n  file: /var/lib/mathcopilot/lean_targets/paperlib-e40841e/.lake/config/4/lakefile.olean.lock"
   }
 }

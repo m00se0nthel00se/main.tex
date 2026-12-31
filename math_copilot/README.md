@@ -11,7 +11,13 @@ overwritten. Files:
 - `lean/<doc>_blueprint.lean` — the formalized blueprint of your paper: every statement
   as a Lean declaration, assumed background stated as `axiom`, and every remaining
   `sorry` an open proof obligation.
-- `lean/<doc>_solved.lean` — the blueprint with the proofs found so far filled in.
+- `lean/<doc>_solved.lean` — the blueprint with the proofs found so far filled in, joined
+  into one file for reading. What the server verified is the collection of per-node Lean
+  modules, which one root file imports:
+- `lean/<doc>_modules/` — the source of each node's module as Lean compiled it,
+  `index.json` (which file is which node and module) and `manifest.json` (the Lean,
+  Mathlib and library pins, and the hash of the compiled modules' archive, which you can
+  download from the project's report page on your MathCopilot dashboard).
 - `lean/lakefile.toml` + `lean/lean-toolchain` + `lean/lake-manifest.json` — the Lean
   project files, pinned to the exact commits of the project's libraries (Tau Ceti, CSLib, PaperLib) and the Mathlib they use, so you can
   check everything yourself: install elan
