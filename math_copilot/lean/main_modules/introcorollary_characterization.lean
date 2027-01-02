@@ -15,7 +15,7 @@ import AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_growth_general_b882db50
 import AwmState.P58_6208ef0f.Dmain_0d6e4079.Ndefinition_maximality_3936f146
 import AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_necessary_4dfe7115
 import AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrotheorem_hr_0369ab77
-def AwmBuild.AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrocorollary_characterization_f95aa594 : String := "88f5f3d456254b478e411de4f13a17be"
+def AwmBuild.AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrocorollary_characterization_f95aa594 : String := "c7998c682cc64ef1a8b3b34fa5598702"
 set_option autoImplicit false
 set_option autoImplicit false
 open scoped Manifold Topology

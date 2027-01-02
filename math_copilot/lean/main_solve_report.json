@@ -415,7 +415,7 @@
     },
     {
       "source_id": "theorem_unique",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "5598fbd7887c2a5b"
@@ -583,7 +583,7 @@
     },
     {
       "source_id": "introtheorem_hr",
-      "status": "solved",
+      "status": "not_attempted",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "bd957014262c7ba0"
@@ -603,7 +603,7 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798864460.6427662,
+  "store_read_at": 1798893096.6927624,
   "final_assembly": "pass",
   "final_assembly_kernel": "249 node module(s) loaded together by one root module; each was replayed through the kernel when it was built",
   "final_assembly_modules": 249,

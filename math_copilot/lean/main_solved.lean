@@ -246,8 +246,18 @@ import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace
 import TauCeti.Geometry.Contact.Sphere
 import TauCeti.Topology.ComplexProjectiveSpace.Basic
 import TauCeti.Topology.ComplexProjectiveSpace.Charts
-import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic
+import TauCeti.AlgebraicTopology.UniversalCover.Basic
+import TauCeti.AlgebraicTopology.UniversalCover.Covering
+import TauCeti.Geometry.Manifold.Instances.Comap
 import TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry
+import TauCeti.Geometry.Manifold.Riemannian.Section
+import TauCeti.Geometry.Manifold.Topology
+import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
+import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
+import TauCeti.Geometry.Symplectic.Manifold.Flat
+import TauCeti.Topology.SeparatedMap
+import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
 import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Basic
 import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.EquivariantMap
@@ -70110,6 +70120,1011 @@ open scoped Manifold ContDiff
 
 attribute [local instance] IsometryEquiv.instMulAction
 
+open scoped TauCeti.ComplexManifold
+open AlgebraicGeometry CategoryTheory
+
+theorem uniqueLargeCompSurjective {g : ℕ} [Fact (2 ≤ g)] {Γ Δ : Type*}
+    [Group Γ] [Group Δ] (ρ : Γ →* MappingClassGroup g) (hρ : ρ.IsSufficientlyLarge)
+    (φ : Δ →* Γ) (hφ : Function.Surjective φ) : (ρ.comp φ).IsSufficientlyLarge := by
+  have hrange : (ρ.comp φ).range = ρ.range := by
+    ext γ
+    constructor
+    · rintro ⟨δ, rfl⟩
+      exact ⟨φ δ, rfl⟩
+    · rintro ⟨γ', rfl⟩
+      obtain ⟨δ, rfl⟩ := hφ γ'
+      exact ⟨δ, rfl⟩
+  change Subgroup.IsSufficientlyLarge (ρ.comp φ).range
+  rw [hrange]
+  exact hρ
+
+theorem uniqueDiskGrowthCongr {Z : Type*} [MetricSpace Z] [CompleteSpace Z]
+    [IsCATZeroSpace Z] {first second : Z ≃ᵢ Z} (h : first = second)
+    (left : DiskSection 1 first) (right : DiskSection 1 second)
+    (hfun : left.toFun = right.toFun) :
+    left.HasLogarithmicEnergyGrowth ↔ right.HasLogarithmicEnergyGrowth := by
+  subst second
+  cases left
+  cases right
+  cases hfun
+  rfl
+
+section UniqueGrowthRestriction
+
+variable {E F X Y : Type} {G H Z : Type*} [Group G] [Group H]
+    [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold (modelWithCornersSelf ℂ E) ⊤ X]
+    [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold (modelWithCornersSelf ℂ F) ⊤ Y]
+    [MulAction G X] [ProperlyDiscontinuousSMul G X] [ContinuousConstSMul G X]
+    [IsCancelSMul G X] [T2Space X] [LocallyCompactSpace X] [SimplyConnectedSpace X]
+    [ContMDiffConstSMul (modelWithCornersSelf ℂ E) ⊤ G X]
+    [MulAction H Y] [ProperlyDiscontinuousSMul H Y] [ContinuousConstSMul H Y]
+    [IsCancelSMul H Y] [T2Space Y] [LocallyCompactSpace Y] [SimplyConnectedSpace Y]
+    [ContMDiffConstSMul (modelWithCornersSelf ℂ F) ⊤ H Y]
+
+theorem uniqueGrowthRestrict
+    (hp : IsQuotientCoveringMap (growthProjection G X) G)
+    (hq : IsQuotientCoveringMap (growthProjection H Y) H)
+    {x₀ : GrowthQuotient G X} {y₀ : GrowthQuotient H Y}
+    (ex : {x : X // growthProjection G X x = x₀})
+    (ey : {y : Y // growthProjection H Y y = y₀})
+    (ρx : FundamentalGroup (GrowthQuotient G X) x₀ →* (Z ≃ᵢ Z))
+    (ρy : FundamentalGroup (GrowthQuotient H Y) y₀ →* (Z ≃ᵢ Z))
+    (Sx : SmoothQuasiProjectiveStructure E (GrowthQuotient G X))
+    (Sy : SmoothQuasiProjectiveStructure F (GrowthQuotient H Y))
+    (hsx : HasSemisimpleLocalMonodromies hp ex ρx Sx)
+    (hsy : HasSemisimpleLocalMonodromies hq ey ρy Sy)
+    (base : ContinuousMap (GrowthQuotient H Y) (GrowthQuotient G X))
+    (lift : ContinuousMap Y X)
+    (hlift : ∀ y, growthProjection G X (lift y) = base (growthProjection H Y y))
+    (φ : H →* G) (hφ : ∀ δ y, lift (δ • y) = φ δ • lift y)
+    (hrep : ∀ δ, growthDeckRepresentation hq ey ρy δ =
+      growthDeckRepresentation hp ex ρx (φ δ))
+    (hdisk : ∀ (d : ContinuousMap (LocalMonodromyDisc 1) (GrowthQuotient H Y)),
+      IsHolomorphicPuncturedGrowthDisc (E := F) d → HasNoEssentialSingularity Sy d →
+      IsHolomorphicPuncturedGrowthDisc (E := E) (base.comp d) ∧
+        HasNoEssentialSingularity Sx (base.comp d))
+    {u : X → Z} {hu : IsRhoEquivariant (growthDeckRepresentation hp ex ρx) u}
+    (hg : IsRhoEquivariant.HasLogarithmicEnergyGrowth hp ex ρx Sx hsx hu)
+    {hv : IsRhoEquivariant (growthDeckRepresentation hq ey ρy) (u ∘ lift)} :
+    IsRhoEquivariant.HasLogarithmicEnergyGrowth hq ey ρy Sy hsy hv := by
+  intro d hd he diskLift
+  obtain ⟨hd', he'⟩ := hdisk d hd he
+  let composite : PuncturedDiskLift (base.comp d) :=
+    ⟨lift.comp diskLift.toContinuousMap, funext fun w =>
+      (hlift _).trans (congrArg base (congrFun diskLift.projects w))⟩
+  have hloop : localMonodromy hp zero_lt_one (base.comp d) composite.baseLift =
+      φ (localMonodromy hq zero_lt_one d diskLift.baseLift) := by
+    apply (localMonodromy_eq_iff_shift hp zero_lt_one _ _ _ composite.projects rfl _).2
+    intro w
+    change lift (diskLift.toContinuousMap (localMonodromyShift w)) =
+      φ (localMonodromy hq zero_lt_one d diskLift.baseLift) • lift (diskLift.toContinuousMap w)
+    rw [(localMonodromy_eq_iff_shift hq zero_lt_one d diskLift.baseLift diskLift.toContinuousMap
+      diskLift.projects rfl _).1 rfl w]
+    exact hφ _ _
+  have hmono := (hrep (localMonodromy hq zero_lt_one d diskLift.baseLift)).trans
+    (congrArg (growthDeckRepresentation hp ex ρx) hloop.symm)
+  exact (uniqueDiskGrowthCongr hmono (diskLift.pullbackSection hq _ hv)
+    (composite.pullbackSection hp _ hu) rfl).2 (hg _ hd' he' composite)
+
+end UniqueGrowthRestriction
+
+open CategoryTheory in
+theorem uniqueGrowthSchemeMap {E F M N : Type}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold (modelWithCornersSelf ℂ F) ⊤ N]
+    [ConnectedSpace M] [ConnectedSpace N]
+    (source : SmoothQuasiProjectiveStructure E M) (target : SmoothQuasiProjectiveStructure F N)
+    (compactification : QPCompactification target) (hsmooth : compactification.IsSmooth)
+    (map : M → N) (hmap : MDifferentiable (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) map)
+    (lift : source.X_alg ⟶ target.X_alg)
+    [AlgebraicGeometry.Scheme.Hom.IsOver lift (AlgebraicGeometry.Spec (.of ℂ))]
+    (hlift : ∀ x, (source.iota x).map lift = target.iota (map x))
+    (disk : LocalMonodromyDisc 1 → M)
+    (hdisk : IsHolomorphicPuncturedGrowthDisc (E := E) disk)
+    (hext : HasNoEssentialSingularity source disk) :
+    IsHolomorphicPuncturedGrowthDisc (E := F) (map ∘ disk) ∧
+      HasNoEssentialSingularity target (map ∘ disk) := by
+  refine ⟨?_, ?_⟩
+  · letI : ChartedSpace ℂ (LocalMonodromyDisc 1) := growthPuncturedDiscCharts
+    exact hmap.comp hdisk
+  · obtain ⟨P, _, extension, hhol, hprojects⟩ := hext
+    have hhol' : P.IsHolomorphic (F := ℂ) (B := unitDiskOpen) extension := hhol
+    obtain ⟨newExtension, hnew, hnewProjects⟩ := diskLift_extend_open_morphism P compactification
+      P.j (lift ≫ compactification.j) extension hhol'
+      (source.iota ∘ disk) (fun z => by
+        apply P.kappa.injective
+        rw [Equiv.apply_symm_apply]
+        exact (hprojects z).symm)
+    refine ⟨compactification, hsmooth, newExtension, hnew, fun z => ?_⟩
+    have hp := hnewProjects z
+    change newExtension (growthDiscInclusion z) =
+      compactification.kappa ((source.iota (disk z)).map (lift ≫ compactification.j)) at hp
+    rw [show (source.iota (disk z)).map (lift ≫ compactification.j) =
+        ((source.iota (disk z)).map lift).map compactification.j from by
+          apply Subtype.ext
+          exact (Category.assoc _ _ _).symm, hlift] at hp
+    exact hp
+
+theorem uniquePluriharmonicComp {E F D X Y C : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
+    [TopologicalSpace X] [ChartedSpace E X] [IsManifold (modelWithCornersSelf ℂ E) ⊤ X]
+    [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold (modelWithCornersSelf ℂ F) ⊤ Y]
+    [TopologicalSpace C] [ChartedSpace D C] [IsManifold (modelWithCornersSelf ℂ D) ⊤ C]
+    [RiemannianBundle (fun y : Y => TangentSpace (modelWithCornersSelf ℝ F) y)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ F) 1 F
+      (fun y : Y => TangentSpace (modelWithCornersSelf ℝ F) y)]
+    {u : X → Y} (hu : IsKahlerPluriharmonicMap (E := E) (F := F) u)
+    {lift : C → X}
+    (hlift : MDifferentiable (modelWithCornersSelf ℂ D) (modelWithCornersSelf ℂ E) lift) :
+    IsKahlerPluriharmonicMap (E := D) (F := F) (u ∘ lift) := by
+  have hsmooth : ContMDiff (modelWithCornersSelf ℂ D) (modelWithCornersSelf ℂ E) ∞ lift :=
+    hlift.contMDiff
+  refine ⟨hu.1.comp (hsmooth.restrictScalars ℝ), ?_⟩
+  intro domain disk hdisk
+  exact hu.2 domain (lift ∘ disk) (hlift.comp hdisk)
+
+theorem uniqueLiftDeckHom {X Y B C G H : Type*}
+    [Group G] [Group H] [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace B] [TopologicalSpace C] [MulAction G X] [MulAction H Y]
+    [PreconnectedSpace Y] [Nonempty Y] [IsCancelSMul G X]
+    {p : X → B} {q : Y → C} (hp : IsQuotientCoveringMap p G)
+    (hq : IsQuotientCoveringMap q H)
+    (base : C(C, B)) (lift : C(Y, X)) (hlift : p ∘ lift = base ∘ q) :
+    ∃ φ : H →* G, ∀ δ y, lift (δ • y) = φ δ • lift y := by
+  classical
+  letI := hq.toContinuousConstSMul
+  have hcomparison (δ : H) : ∃ γ : G, ∀ y : Y, lift (δ • y) = γ • lift y := by
+    obtain ⟨γ, hγ⟩ := ladLift_agree isPreconnected_univ Set.univ_nonempty hp
+      (F₁ := fun y => lift (δ • y)) (F₂ := lift)
+      (lift.continuous.comp (continuous_const_smul δ)).continuousOn lift.continuous.continuousOn
+      (fun y _ => by
+        change p (lift (δ • y)) = p (lift y)
+        rw [show p (lift (δ • y)) = base (q (δ • y)) from congrFun hlift (δ • y),
+          show p (lift y) = base (q y) from congrFun hlift y]
+        exact congrArg base (hq.apply_eq_iff_mem_orbit.mpr ⟨δ, rfl⟩))
+    exact ⟨γ, fun y => hγ y (Set.mem_univ y)⟩
+  choose deck hdeck using hcomparison
+  let point : Y := Classical.choice inferInstance
+  have hone : deck 1 = 1 := by
+    apply IsCancelSMul.right_cancel _ _ (lift point)
+    rw [← hdeck 1 point, one_smul, one_smul]
+  have hmul (first second : H) : deck (first * second) = deck first * deck second := by
+    apply IsCancelSMul.right_cancel _ _ (lift point)
+    calc
+      _ = lift ((first * second) • point) := (hdeck _ _).symm
+      _ = lift (first • (second • point)) := congrArg lift (mul_smul _ _ _)
+      _ = _ := by rw [hdeck first (second • point), hdeck second point, mul_smul]
+  exact ⟨{ toFun := deck, map_one' := hone, map_mul' := hmul }, fun δ y => hdeck δ y⟩
+
+def uniqueKahlerMetric {E M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) ⊤ M]
+    (form : SmoothTwoForm (modelWithCornersSelf ℝ E) M)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M)) :
+    {metric : ContMDiffRiemannianMetric (modelWithCornersSelf ℝ E) ∞ E
+      (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x) //
+      ∀ x a b, metric.inner x a b = SmoothBundleForm.eval₂ form x a
+        ((SmoothAlmostComplexStructure.ofComplexManifold E M).toEndomorphism x b)} := by
+  letI : FiniteDimensional ℝ E := FiniteDimensional.trans ℝ ℂ E
+  let J := SmoothAlmostComplexStructure.ofComplexManifold E M
+  have hleft (x : M) (a b : TangentSpace (modelWithCornersSelf ℝ E) x) :
+      form.eval₂ x (-(J x a)) b = form.eval₂ x a (J x b) := by
+    have h := SmoothTwoForm.invariant_iff.mp hform.compatible.invariant x a (J x b)
+    rw [J.apply_apply, SmoothBundleForm.eval₂_neg_right] at h
+    rw [SmoothBundleForm.eval₂_neg_left, h]
+  let bilinear := SmoothTwoForm.flatComp form (-J).toEndomorphism
+  have hbilinear (x : M) (a b : TangentSpace (modelWithCornersSelf ℝ E) x) :
+      bilinear x a b = form.eval₂ x a (J x b) := by
+    simpa only [bilinear, SmoothTwoForm.flatComp_apply, ContinuousLinearMap.comp_apply,
+      SmoothTwoForm.flat_apply, SmoothAlmostComplexStructure.neg_toEndomorphism,
+      ContMDiffSection.coe_neg, Pi.neg_apply, ContinuousLinearMap.neg_apply] using hleft x a b
+  have hpositive := (TauCeti.Manifold.mem_positiveDefiniteBilinearSections bilinear).2
+    ⟨(TauCeti.Manifold.mem_symmetricBilinearSections bilinear).2 (fun x a b => by
+        rw [hbilinear, hbilinear, ← hleft x b a, SmoothBundleForm.eval₂_neg_left,
+          SmoothBundleForm.eval₂_swap form x (J x b) a, neg_neg]),
+      fun x a ha => (hbilinear x a a).symm ▸ hform.compatible.tames x a ha⟩
+  refine ⟨ContMDiffRiemannianMetric.ofPositiveDefiniteSection bilinear hpositive, ?_⟩
+  intro x a b
+  rw [ContMDiffRiemannianMetric.ofPositiveDefiniteSection_inner]
+  exact hbilinear x a b
+
+theorem uniquePullbackInducedMetric {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold (modelWithCornersSelf ℂ F) ⊤ N]
+    (form : SmoothTwoForm (modelWithCornersSelf ℝ F) N)
+    (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold F N))
+    {p : M → N} (hp : MDifferentiable (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) p)
+    (hinj : ∀ x, Function.Injective
+      (mfderiv (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) p x)) :
+    ∃ (form' : SmoothTwoForm (modelWithCornersSelf ℝ E) M)
+      (metric : ContMDiffRiemannianMetric (modelWithCornersSelf ℝ E) ∞ E
+        (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)),
+      letI : RiemannianBundle (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x) :=
+        ⟨metric.toRiemannianMetric⟩
+      KahlerFormInducesMetric form' := by
+  letI : FiniteDimensional ℝ E := FiniteDimensional.trans ℝ ℂ E
+  letI : FiniteDimensional ℝ F := FiniteDimensional.trans ℝ ℂ F
+  have hsmooth : ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) ∞ p :=
+    (hp.contMDiff (n := ∞)).restrictScalars ℝ
+  have hrealInj x := injective_mfderiv_restrictScalars (𝕜 := ℝ) (hinj x)
+  let metric := uniqueKahlerMetric form hform
+  refine ⟨SmoothForm.mpullback p hsmooth form,
+    metric.val.pullback p (by simpa using hsmooth) hrealInj, ?_⟩
+  intro x a b
+  change metric.val.inner (p x) _ _ = _
+  rw [metric.property]
+  let deriv := mfderiv (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) p x
+  have hcommutes : deriv ((SmoothAlmostComplexStructure.ofComplexManifold E M).toEndomorphism x b) =
+      (SmoothAlmostComplexStructure.ofComplexManifold F N).toEndomorphism (p x) (deriv b) := by
+    let derivReal : E →L[ℝ] F := deriv
+    let derivComplex : E →L[ℂ] F :=
+      mfderiv (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) p x
+    have hderiv (arg : E) : derivReal arg = derivComplex arg :=
+      DFunLike.congr_fun ((hp x).mfderiv_restrictScalars ℝ) arg
+    change derivReal (@SMul.smul ℂ E _ Complex.I b) =
+      @SMul.smul ℂ F _ Complex.I (derivReal b)
+    exact (hderiv _).trans ((derivComplex.map_smul Complex.I (b : E)).trans
+      (congrArg (fun vec : F => Complex.I • vec) (hderiv b).symm))
+  simp only [SmoothBundleForm.eval₂_apply, SmoothForm.mpullback_apply]
+  congr 1
+  funext i
+  fin_cases i
+  · rfl
+  · exact hcommutes.symm
+
+theorem uniqueHarmonicAtOfLocalIsometry {D E F C M N : Type*}
+    [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [TopologicalSpace C] [ChartedSpace D C] [IsManifold (modelWithCornersSelf ℝ D) 2 C]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℝ E) 2 M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold (modelWithCornersSelf ℝ F) 2 N]
+    [RiemannianBundle (fun x : C => TangentSpace (modelWithCornersSelf ℝ D) x)]
+    [RiemannianBundle (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
+    [RiemannianBundle (fun x : N => TangentSpace (modelWithCornersSelf ℝ F) x)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ D) 1 D
+      (fun x : C => TangentSpace (modelWithCornersSelf ℝ D) x)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ E) 1 E
+      (fun x : M => TangentSpace (modelWithCornersSelf ℝ E) x)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ F) 1 F
+      (fun x : N => TangentSpace (modelWithCornersSelf ℝ F) x)]
+    {param : C → M} {map : M → N} {point : C}
+    (hparam : IsLocalRiemannianIsometry (modelWithCornersSelf ℝ D) (modelWithCornersSelf ℝ E) param)
+    (hmap : ContMDiffAt (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) 2 map (param point))
+    (hh : TauCeti.Manifold.IsHarmonicMapAt (modelWithCornersSelf ℝ D)
+      (modelWithCornersSelf ℝ F) (map ∘ param) point) :
+    TauCeti.Manifold.IsHarmonicMapAt (modelWithCornersSelf ℝ E)
+      (modelWithCornersSelf ℝ F) map (param point) := by
+  obtain ⟨linear, hlinear⟩ := hparam.exists_linearIsometryEquiv_eq_mfderiv point
+  let basis := stdOrthonormalBasis ℝ (TangentSpace (modelWithCornersSelf ℝ D) point)
+  rw [TauCeti.Manifold.isHarmonicMapAt_iff] at hh ⊢
+  refine ⟨hmap, ?_⟩
+  symm
+  apply (TauCeti.Manifold.eq_tensionField_iff hmap (basis.map linear)).2
+  intro scalar hscalar
+  have hchain := TauCeti.Manifold.laplaceBeltrami_comp_manifold hh.1 hscalar basis
+  rw [hh.2, inner_zero_right, zero_add] at hchain
+  rw [← hparam.laplaceBeltrami_comp (hscalar.comp (param point) hmap)]
+  change TauCeti.Manifold.laplaceBeltrami _ (scalar ∘ (map ∘ param)) point = _
+  rw [hchain, inner_zero_right, zero_add]
+  apply Finset.sum_congr rfl
+  intro index _
+  simp only [OrthonormalBasis.map_apply, hlinear]
+  rw [mfderiv_comp_apply point (hmap.mdifferentiableAt (by simp)) (hparam.mdifferentiableAt point)]
+  rfl
+
+theorem uniqueComplexBilinearConformal (form : ℂ →L[ℝ] ℂ →L[ℝ] ℝ)
+    (hsymm : ∀ left right, form left right = form right left)
+    (hcomplex : ∀ left right, form (Complex.I * left) (Complex.I * right) = form left right) :
+    ∀ left right, form left right = form 1 1 * inner ℝ left right := by
+  have hdiag : form Complex.I Complex.I = form 1 1 := by simpa using hcomplex 1 1
+  have hoff : form 1 Complex.I = 0 := by
+    have heq := hcomplex 1 Complex.I
+    rw [mul_one, Complex.I_mul_I, (form Complex.I).map_neg] at heq
+    rw [hsymm Complex.I 1] at heq
+    linarith
+  have heq : form = form 1 1 • innerSL ℝ := by
+    apply ContinuousLinearMap.coe_injective
+    apply Complex.basisOneI.ext
+    have hbase : ∀ i : Fin 2, form (Complex.basisOneI i) =
+        (form 1 1 • innerSL ℝ) (Complex.basisOneI i) := by
+      intro i
+      apply ContinuousLinearMap.coe_injective
+      apply Complex.basisOneI.ext
+      intro j
+      change form (Complex.basisOneI i) (Complex.basisOneI j) =
+        form 1 1 * inner ℝ (Complex.basisOneI i) (Complex.basisOneI j)
+      fin_cases i <;> fin_cases j <;>
+        simp [Complex.coe_basisOneI, hdiag, hoff, hsymm Complex.I 1]
+    exact hbase
+  intro left right
+  conv_lhs => rw [heq]
+  rfl
+
+set_option maxHeartbeats 1200000 in
+theorem uniqueCurveHarmonic {E F M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) ⊤ M]
+    [TopologicalSpace N] [ChartedSpace F N] [IsManifold (modelWithCornersSelf ℂ F) ⊤ N]
+    [RiemannianBundle (fun point : M => TangentSpace (modelWithCornersSelf ℝ E) point)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ E) 1 E
+      (fun point : M => TangentSpace (modelWithCornersSelf ℝ E) point)]
+    [RiemannianBundle (fun point : N => TangentSpace (modelWithCornersSelf ℝ F) point)]
+    [IsContMDiffRiemannianBundle (modelWithCornersSelf ℝ F) 1 F
+      (fun point : N => TangentSpace (modelWithCornersSelf ℝ F) point)]
+    (hdim : Module.finrank ℂ E = 1) (form : SmoothTwoForm (modelWithCornersSelf ℝ E) M)
+    (hmetric : KahlerFormInducesMetric form) {map : M → N}
+    (hmap : IsKahlerPluriharmonicMap (E := E) (F := F) map) :
+    TauCeti.Manifold.IsHarmonicMap (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) map := by
+  letI : FiniteDimensional ℝ E := FiniteDimensional.trans ℝ ℂ E
+  letI : FiniteDimensional ℝ F := FiniteDimensional.trans ℝ ℂ F
+  rw [TauCeti.Manifold.isHarmonicMap_iff_forall_isHarmonicMapAt]
+  intro point
+  let equiv : E ≃L[ℂ] ℂ := ContinuousLinearEquiv.ofFinrankEq (hdim.trans (Module.finrank_self ℂ).symm)
+  let chart := (TauCeti.extChartPartialDiffeomorph (modelWithCornersSelf ℂ E) ⊤ point).trans
+    (equiv.toPartialDiffeomorph (n := ⊤))
+  have hpoint : point ∈ chart.source := by
+    simp [chart, TauCeti.extChartPartialDiffeomorph_source, (chartAt E point).open_target.interior_eq]
+  let domain : TopologicalSpace.Opens ℂ := ⟨chart.target, chart.open_target⟩
+  let param : domain → M := Subtype.val ∘ chart.toDiffeomorphSourceTarget.symm
+  let coord : domain := chart.toDiffeomorphSourceTarget ⟨point, hpoint⟩
+  have hcoord : param coord = point := congrArg Subtype.val
+    (chart.toDiffeomorphSourceTarget.symm_apply_apply ⟨point, hpoint⟩)
+  have hparam : IsLocalDiffeomorph (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E) ⊤ param := by
+    intro z
+    exact IsLocalDiffeomorphAt.comp (K := modelWithCornersSelf ℂ E) (P := M)
+      (chart.toDiffeomorphSourceTarget.symm.isLocalDiffeomorph z)
+      (TauCeti.isLocalDiffeomorph_subtype_val (chart.toDiffeomorphSourceTarget.symm z))
+  have hparamReal : IsLocalDiffeomorph (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) ⊤ param :=
+    hparam.restrictScalars ℝ
+  let baseMetric := ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle
+    (IB := modelWithCornersSelf ℝ E) (n := 1) (F := E)
+    (V := fun point : M => TangentSpace (modelWithCornersSelf ℝ E) point)
+  have hins (z : domain) := hparamReal.isInvertible_mfderiv (by simp) z
+  let pulled := baseMetric.pullback param (hparamReal.contMDiff.of_le le_top) (fun z => (hins z).injective)
+  let flat := TauCeti.Manifold.contMDiffRiemannianMetricOpen (I := modelWithCornersSelf ℝ ℂ)
+    (n := 1) domain
+  let scale : domain → ℝ := fun z => pulled.inner z (1 : ℂ) (1 : ℂ)
+  have hscale : ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℝ) 1 scale := by
+    have hchart : ContMDiffOn (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) ∞
+        chart.symm chart.target := (chart.symm.contMDiffOn.of_le le_top).restrictScalars ℝ
+    have hs := hchart.contDiffOn_inner_mfderiv (m := 1) (by simp) chart.open_target (1 : ℂ) 1
+    refine ((contMDiffOn_iff_contDiffOn.mpr hs).comp_contMDiff
+      (contMDiff_subtype_val (I := modelWithCornersSelf ℝ ℂ) (U := domain)) Subtype.property).congr ?_
+    intro z
+    change baseMetric.inner (param z)
+      (mfderiv (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) param z (1 : ℂ))
+      (mfderiv (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) param z (1 : ℂ)) = _
+    have hderiv := TauCeti.Manifold.mfderiv_comp_subtype_val_apply
+      (I := modelWithCornersSelf ℝ E) (J := modelWithCornersSelf ℝ ℂ)
+      (f := chart.symm) (x := z) (1 : ℂ)
+    have hparamDeriv :
+        mfderiv (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) param z (1 : ℂ) =
+        mfderiv (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) chart.symm (z : ℂ) (1 : ℂ) :=
+      hderiv
+    exact congrArg₂ (fun a b => baseMetric.inner (param z) a b) hparamDeriv hparamDeriv
+  have hpos (z : domain) : 0 < scale z := pulled.pos z (1 : ℂ) (one_ne_zero : (1 : ℂ) ≠ 0)
+  have hflat (z : domain) (a b : TangentSpace (modelWithCornersSelf ℝ ℂ) z) :
+      flat.inner z a b = inner ℝ (a : ℂ) (b : ℂ) := by
+    rw [TauCeti.Manifold.contMDiffRiemannianMetricOpen_inner]
+    rfl
+  have heq : flat.rescale scale hscale hpos = pulled := by
+    ext z a b
+    rw [ContMDiffRiemannianMetric.rescale_inner, hflat]
+    symm
+    apply uniqueComplexBilinearConformal (pulled.inner z) (pulled.symm z) _ a b
+    intro left right
+    let der : ℂ →L[ℝ] E := mfderiv (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) param z
+    let complexDer : ℂ →L[ℂ] E := mfderiv (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E) param z
+    let J := SmoothAlmostComplexStructure.ofComplexManifold E M
+    have hder (arg : ℂ) : der arg = complexDer arg := DFunLike.congr_fun
+      ((hparam.mdifferentiable (by simp) z).mfderiv_restrictScalars ℝ) arg
+    have hJ (arg : ℂ) : der (Complex.I * arg) = J (param z) (der arg) := by
+      rw [hder, hder]
+      exact complexDer.map_smul Complex.I arg
+    change baseMetric.inner (param z) (der (Complex.I * left)) (der (Complex.I * right)) =
+      baseMetric.inner (param z) (der left) (der right)
+    rw [hJ left, hJ right]
+    calc
+      _ = form.eval₂ (param z) (J (param z) (der left)) (J (param z) (J (param z) (der right))) :=
+        hmetric (param z) _ _
+      _ = form.eval₂ (param z) (der right) (J (param z) (der left)) := by
+        have hJsq : J (param z) (J (param z) (der right)) = -(der right) :=
+          J.apply_apply (param z) (der right)
+        let tangentLeft : TangentSpace (modelWithCornersSelf ℝ E) (param z) := J (param z) (der left)
+        let tangentRight : TangentSpace (modelWithCornersSelf ℝ E) (param z) := der right
+        refine (congrArg (fun vec => form.eval₂ (param z) (J (param z) (der left)) vec) hJsq).trans ?_
+        exact (SmoothBundleForm.eval₂_neg_right form (param z) tangentLeft tangentRight).trans
+          ((congrArg Neg.neg (SmoothBundleForm.eval₂_swap form (param z) tangentLeft tangentRight)).trans
+            (neg_neg _))
+      _ = baseMetric.inner (param z) (der right) (der left) := (hmetric (param z) _ _).symm
+      _ = _ := baseMetric.symm (param z) _ _
+  have hflatIso : IsLocalRiemannianIsometry (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ ℂ)
+      (WithMetric.toWithMetric flat) := by
+    refine ⟨WithMetric.contMDiff_toWithMetric, fun z => ?_, fun z a b => ?_⟩
+    · rw [WithMetric.mfderiv_toWithMetric]
+      exact ⟨ContinuousLinearEquiv.refl ℝ ℂ, rfl⟩
+    · rw [WithMetric.inner_def, WithMetric.mfderiv_ofWithMetric_mfderiv_toWithMetric,
+        WithMetric.mfderiv_ofWithMetric_mfderiv_toWithMetric]
+      rfl
+  have hf := (hmap.2 domain param (hparam.mdifferentiable (by simp))).isHarmonicMapAt coord
+  have hflatHarmonic := uniqueHarmonicAtOfLocalIsometry hflatIso
+    (map := (map ∘ param) ∘ WithMetric.ofWithMetric) (point := coord)
+    ((TauCeti.Manifold.isHarmonicMapAt_iff.mp hf).1.comp _ WithMetric.contMDiff_ofWithMetric.contMDiffAt)
+    hf
+  have hpullHarmonic := (WithMetric.isHarmonicMapAt_rescale_iff_of_finrank_eq_two
+    Complex.finrank_real_complex flat hscale hpos).mpr hflatHarmonic
+  rw [heq] at hpullHarmonic
+  have hpullIso : IsLocalRiemannianIsometry (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E)
+      (param ∘ WithMetric.ofWithMetric : WithMetric pulled → M) := by
+    have hsmooth : ContMDiff (modelWithCornersSelf ℝ ℂ) (modelWithCornersSelf ℝ E) ∞ param :=
+      hparamReal.contMDiff.of_le le_top
+    refine ⟨hsmooth.comp WithMetric.contMDiff_ofWithMetric, fun z => ?_, fun z a b => ?_⟩
+    · rw [WithMetric.mfderiv_comp_ofWithMetric, WithMetric.mfderiv_ofWithMetric]
+      exact hins z.ofWithMetric
+    · rw [WithMetric.inner_def, WithMetric.mfderiv_comp_ofWithMetric]
+      rfl
+  have hresult := uniqueHarmonicAtOfLocalIsometry hpullIso
+    (map := map) (point := WithMetric.toWithMetric pulled coord)
+    (hmap.1.of_le (by simp : (2 : WithTop ℕ∞) ≤ ∞)).contMDiffAt hpullHarmonic
+  simpa only [Function.comp_apply, WithMetric.ofWithMetric_toWithMetric, hcoord] using hresult
+
+def uniqueRestrictDiffeomorph {E M N : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [TopologicalSpace M] [TopologicalSpace N] [ChartedSpace E M] [ChartedSpace E N]
+    (equiv : Diffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) M N ⊤)
+    (V : TopologicalSpace.Opens N) :
+    Diffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E)
+      (TopologicalSpace.Opens.comap ⟨equiv, equiv.continuous⟩ V) V ⊤ := by
+  exact equiv.subtype (fun _ => Iff.rfl)
+
+set_option maxHeartbeats 800000 in
+def uniqueTransportStructure {E M N : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [TopologicalSpace N]
+    [ChartedSpace E M] [ChartedSpace E N] [ConnectedSpace M] [ConnectedSpace N]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [IsManifold (modelWithCornersSelf ℂ E) ⊤ N]
+    (equiv : Diffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) M N ⊤)
+    (structureOnN : SmoothQuasiProjectiveStructure E N) : SmoothQuasiProjectiveStructure E M where
+  X_alg := structureOnN.X_alg
+  overComplex := structureOnN.overComplex
+  integral := structureOnN.integral
+  smooth := structureOnN.smooth
+  quasiProjective := structureOnN.quasiProjective
+  iota := equiv.toEquiv.trans structureOnN.iota
+  isOpen_preimage U := (structureOnN.isOpen_preimage U).preimage equiv.continuous
+  holomorphic_eval U sectionValue := by
+    let V : TopologicalSpace.Opens N := ⟨_, structureOnN.isOpen_preimage U⟩
+    let restriction := uniqueRestrictDiffeomorph equiv V
+    have hdiff : MDifferentiable (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) restriction :=
+      restriction.contMDiff.mdifferentiable (by simp)
+    change MDifferentiable (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ ℂ)
+      ((fun y : V => (structureOnN.iota y.val).eval U y.property sectionValue) ∘ restriction)
+    exact (structureOnN.holomorphic_eval U sectionValue).comp hdiff
+  local_coordinates point := by
+    obtain ⟨U, hU, V, hpoint, hV, functions, W, coordinate, hcoordinate⟩ :=
+      structureOnN.local_coordinates (equiv point)
+    let restriction := uniqueRestrictDiffeomorph equiv V
+    exact ⟨U, hU, _, hpoint, fun y => hV (restriction y), functions, W,
+      restriction.trans coordinate, fun y j => hcoordinate (restriction y) j⟩
+
+theorem uniqueProperlyDiscontinuous {Y B H : Type*} [Group H] [TopologicalSpace Y]
+    [TopologicalSpace B] [T2Space B] [MulAction H Y] {p : Y → B}
+    (hp : IsQuotientCoveringMap p H) : ProperlyDiscontinuousSMul H Y := by
+  classical
+  letI := hp.toContinuousConstSMul
+  have near (pair : Y × Y) : ∃ O : Set (Y × Y), IsOpen O ∧ pair ∈ O ∧
+      Set.Finite {δ : H | ∃ y, (y, δ • y) ∈ O} := by
+    rcases pair with ⟨first, second⟩
+    by_cases heq : p second = p first
+    · obtain ⟨δ, rfl⟩ := hp.apply_eq_iff_mem_orbit.mp heq
+      obtain ⟨U, hU, hsmall⟩ := hp.disjoint first
+      obtain ⟨V, hVU, hV, hfirst⟩ := mem_nhds_iff.mp hU
+      refine ⟨V ×ˢ ((δ • ·) '' V), hV.prod (isOpenMap_smul δ V hV),
+        ⟨hfirst, ⟨first, hfirst, rfl⟩⟩, (Set.finite_singleton δ).subset ?_⟩
+      rintro γ ⟨y, hy, z, hz, hzy⟩
+      change δ • z = γ • y at hzy
+      have hshift : (δ⁻¹ * γ) • y = z := by
+        rw [mul_smul, ← hzy, inv_smul_smul]
+      exact inv_mul_eq_one.mp (hsmall (δ⁻¹ * γ) ⟨z, ⟨y, hVU hy, hshift⟩, hVU hz⟩) |>.symm
+    · obtain ⟨U, V, hU, hV, hsecond, hfirst, huv⟩ := t2_separation heq
+      have hc := hp.toIsQuotientMap.continuous
+      refine ⟨(p ⁻¹' V) ×ˢ (p ⁻¹' U), (hV.preimage hc).prod (hU.preimage hc),
+        ⟨hfirst, hsecond⟩, Set.finite_empty.subset ?_⟩
+      rintro γ ⟨y, hy, hgy⟩
+      have hgy' : p (γ • y) ∈ U := hgy
+      rw [hp.map_smul γ] at hgy'
+      exact False.elim (Set.disjoint_left.mp huv hgy' hy)
+  choose neighborhood hopen hmem hfinite using near
+  constructor
+  intro K L hK hL
+  obtain ⟨indices, hcover⟩ := (hK.prod hL).elim_finite_subcover neighborhood hopen
+    (fun pair _ => Set.mem_iUnion.mpr ⟨pair, hmem pair⟩)
+  refine (indices.finite_toSet.biUnion fun pair _ => hfinite pair).subset ?_
+  rintro γ ⟨_, ⟨y, hy, rfl⟩, hgy⟩
+  obtain ⟨pair, hpair⟩ := Set.mem_iUnion.mp (hcover (show (y, γ • y) ∈ K ×ˢ L from ⟨hy, hgy⟩))
+  obtain ⟨hi, hnear⟩ := Set.mem_iUnion.mp hpair
+  exact Set.mem_iUnion₂.mpr ⟨pair, hi, ⟨y, hnear⟩⟩
+
+def uniqueCurveCoverAction {B : Type*} [TopologicalSpace B] (point : B) :
+    MulAction (FundamentalGroup B point) (UniversalCover point) where
+  smul γ path := UniversalCover.mk path.proj (γ⁻¹.toPath.trans path.path)
+  one_smul := by
+    rintro ⟨endpoint, path⟩
+    change UniversalCover.mk endpoint ((1 : FundamentalGroup B point)⁻¹.toPath.trans path) = _
+    rw [inv_one, FundamentalGroup.one_def, Path.Homotopic.Quotient.refl_trans]
+  mul_smul first second := by
+    rintro ⟨endpoint, path⟩
+    change UniversalCover.mk endpoint ((first * second)⁻¹.toPath.trans path) =
+      UniversalCover.mk endpoint (first⁻¹.toPath.trans (second⁻¹.toPath.trans path))
+    rw [mul_inv_rev, FundamentalGroup.mul_def, Path.Homotopic.Quotient.trans_assoc]
+
+theorem uniqueCurveIsQuotientCovering {B : Type*} [TopologicalSpace B] [LocallyPathConnectedSpace B]
+    [PathConnectedSpace B] [SemilocallySimplyConnectedSpace B] (point : B) :
+    letI := uniqueCurveCoverAction point
+    IsQuotientCoveringMap (UniversalCover.proj (x₀ := point)) (FundamentalGroup B point) := by
+  letI := uniqueCurveCoverAction point
+  rw [isQuotientCoveringMap_iff_isCoveringMap_and]
+  refine ⟨UniversalCover.isCoveringMap point, ?_, ⟨?_⟩, ⟨?_⟩, ?_⟩
+  · intro endpoint
+    exact ⟨UniversalCover.mk endpoint (Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath point endpoint)), rfl⟩
+  · intro γ
+    obtain ⟨loop, hloop⟩ := Quotient.exists_rep (γ⁻¹.toPath : Path.Homotopic.Quotient point point)
+    have heq : (fun w : UniversalCover point => γ • w) =
+        fun w => UniversalCover.mk w.proj ((Path.Homotopic.Quotient.mk loop).trans w.path) := by
+      funext w
+      change UniversalCover.mk w.proj (γ⁻¹.toPath.trans w.path) = _
+      exact congrArg (fun initial : Path.Homotopic.Quotient point point =>
+        UniversalCover.mk w.proj (initial.trans w.path)) hloop.symm
+    rw [heq]
+    exact UniversalCover.continuous_prepend loop
+  · rintro first second ⟨endpoint, path⟩ h
+    change UniversalCover.mk endpoint (first⁻¹.toPath.trans path) =
+      UniversalCover.mk endpoint (second⁻¹.toPath.trans path) at h
+    have hpath := eq_of_heq ((UniversalCover.mk.injEq _ _ _ _).mp h).2
+    have hcancel := congrArg (fun initial => initial.trans path.symm) hpath
+    simp only [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.trans_symm,
+      Path.Homotopic.Quotient.trans_refl] at hcancel
+    exact inv_injective (CategoryTheory.End.ext hcancel)
+  · rintro ⟨first, pathFirst⟩ ⟨second, pathSecond⟩
+    refine ⟨fun h => ?_, ?_⟩
+    · change first = second at h
+      subst second
+      refine ⟨(FundamentalGroup.fromPath (pathFirst.trans pathSecond.symm))⁻¹, ?_⟩
+      change UniversalCover.mk first
+        (((FundamentalGroup.fromPath (pathFirst.trans pathSecond.symm))⁻¹)⁻¹.toPath.trans pathSecond) = _
+      simp only [inv_inv, FundamentalGroup.toPath, FundamentalGroup.toArrow,
+        FundamentalGroup.fromPath, FundamentalGroup.fromArrow, Path.Homotopic.Quotient.trans_assoc,
+        Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.trans_refl]
+    · rintro ⟨γ, hγ⟩
+      exact (congrArg UniversalCover.proj hγ).symm
+
+def uniqueBaseAnalytification {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} (K : QPCompactification S) :
+    M ≃ₜ S.X_alg.Analytification ℂ := by
+  let iota : M ≃ S.X_alg.Analytification ℂ := S.iota
+  let intoCompactification := (ociHomeo K).isEmbedding.comp
+    (K.j.isOpenEmbedding_analytificationMap (K := ℂ)).isEmbedding
+  have hemb : Topology.IsEmbedding (iota : M → S.X_alg.Analytification ℂ) :=
+    intoCompactification.of_comp_iff.mp (oci_isEmbedding_inclusion K)
+  exact iota.toHomeomorphOfIsInducing hemb.isInducing
+
+def uniqueClosedCurveAnalytification {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} (K : QPCompactification S)
+    (A : ClosedSubvariety S.X_alg) {C : Set M} (hC : S.iota ⁻¹' A.complexPoints = C) :
+    {equiv : C ≃ₜ A.Z.Analytification ℂ // ∀ x : C, QPComplexPoint.map A.ι (equiv x) = S.iota x} := by
+  let comparison := uniqueBaseAnalytification K
+  let inclusion := comparison.symm ∘ A.ι.analytificationMap (K := ℂ)
+  have hEmb : Topology.IsEmbedding inclusion := comparison.symm.isEmbedding.comp
+    (A.ι.isClosedEmbedding_analytificationMap (K := ℂ)).isEmbedding
+  have hRange : Set.range inclusion = C := by
+    rw [← hC]
+    ext x
+    constructor
+    · rintro ⟨p, rfl⟩
+      refine ⟨p, ?_⟩
+      change A.ι.analytificationMap p = comparison (inclusion p)
+      exact (comparison.apply_symm_apply (A.ι.analytificationMap p)).symm
+    · rintro ⟨p, hp⟩
+      refine ⟨p, comparison.symm_apply_eq.mpr ?_⟩
+      exact hp
+  let identify := hEmb.toHomeomorph.trans (Homeomorph.setCongr hRange)
+  refine ⟨identify.symm, fun x => ?_⟩
+  have hx : inclusion (identify.symm x) = (x : M) :=
+    congrArg Subtype.val (identify.apply_symm_apply x)
+  change A.ι.analytificationMap (identify.symm x) = comparison x.val
+  exact comparison.symm_apply_eq.mp hx
+
+theorem uniqueIntegralOfConnectedAnalytification (Z : Scheme.{0}) [Z.Over (Spec (.of ℂ))]
+    [Smooth (Z ↘ Spec (.of ℂ))] [ConnectedSpace (Z.Analytification ℂ)] : IsIntegral Z := by
+  letI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian (Z ↘ Spec (.of ℂ))
+  letI : JacobsonSpace Z := LocallyOfFiniteType.jacobsonSpace (Z ↘ Spec (.of ℂ))
+  have hdense : DenseRange (Scheme.Analytification.toScheme (X := Z) (K := ℂ)) := by
+    apply (dense_iff_closure_eq.mpr closure_closedPoints).mono
+    intro z hz
+    exact oci_exists_point z hz
+  letI : PreconnectedSpace Z := hdense.preconnectedSpace Scheme.Analytification.continuous_toScheme
+  letI : Nonempty Z := Nonempty.map Scheme.Analytification.toScheme (inferInstance : Nonempty (Z.Analytification ℂ))
+  letI : ConnectedSpace Z := ⟨inferInstance⟩
+  letI (z : Z) : IsRegularLocalRing (Z.presheaf.stalk z) :=
+    TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth (Z ↘ Spec (.of ℂ)) z
+  exact TauCeti.AlgebraicGeometry.isIntegral_of_connected_of_isRegularLocalRing_stalk Z
+
+structure UniqueCurveChartData {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} (K : QPCompactification S) (C : Set M) (x : C) where
+  chart : OpenPartialHomeomorph C ℂ
+  center_mem : x ∈ chart.source
+  inverse_holomorphic : MDifferentiableOn (modelWithCornersSelf ℂ ℂ)
+    (modelWithCornersSelf ℂ (Fin K.N → ℂ)) (K.ambientMap ∘ K.inclusion ∘ Subtype.val ∘ chart.symm)
+    chart.target
+  forward : Projectivization ℂ (Fin (K.N + 1) → ℂ) → ℂ
+  forward_eq : ∀ y ∈ chart.source, forward (K.ambientMap (K.inclusion y.val)) = chart y
+  forward_holomorphic : ∀ y ∈ chart.source, MDifferentiableAt
+    (modelWithCornersSelf ℂ (Fin K.N → ℂ)) (modelWithCornersSelf ℂ ℂ) forward
+    (K.ambientMap (K.inclusion y.val))
+  regular_parameter : ∃ (U : K.Xbar_alg.Opens) (f : Γ(K.Xbar_alg, U)),
+    ((ociEquiv K).symm (K.inclusion x.val)).toScheme ∈ U ∧
+      HasFDerivAt (fun z => ociEv U f ((ociEquiv K).symm (K.inclusion (chart.symm z).val)))
+        (1 : ℂ →L[ℂ] ℂ) (chart x)
+
+def uniqueAxisChart {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} (K : QPCompactification S) (boundary : K.SNCBoundary)
+    {k : ℕ} (I : Fin k → K.Xbar_alg.IdealSheafData) (hk : k + 1 = Module.finrank ℂ E)
+    (hpos : 0 < k) (hsnc : K.IsSNCWithHypersurfaces boundary I)
+    (x : K.openDivisor (⨆ i, I i)) : UniqueCurveChartData K (K.openDivisor (⨆ i, I i)) x := by
+  classical
+  let C := K.openDivisor (⨆ i, I i)
+  let cuts := Fin.append (fun i => K.divisorAnalyticPoints (I i)) boundary.component
+  let embed : C → K.analyticSpace := K.inclusion ∘ Subtype.val
+  have hC (p : M) : p ∈ C ↔ ∀ i, K.inclusion p ∈ K.divisorAnalyticPoints (I i) := by
+    change K.inclusion p ∈ K.divisorAnalyticPoints (⨆ i, I i) ↔ _
+    simp only [oci_mem_divisorAnalyticPoints, oci_mem_support_iSup]
+  let center := embed x
+  let incident (i : Fin k) : {j // center ∈ cuts j} :=
+    ⟨Fin.castAdd boundary.numComponents i, by simpa [cuts, center, embed] using (hC x).1 x.property i⟩
+  let chosen := oci_exists_chart K boundary I hsnc ⟨0, hpos⟩ ((hC x).1 x.property _)
+  let joint : K.SNCBoundaryChart cuts center := Classical.choice chosen
+  let index : Fin k ↪ Fin joint.reference.dim :=
+    ⟨fun i => joint.coordinate (incident i), fun i j eq =>
+      Fin.castAdd_injective _ _ (congrArg Subtype.val (joint.coordinate.injective eq))⟩
+  let unused : Set (Fin joint.reference.dim) := (Set.range index)ᶜ
+  have hunused : Fintype.card unused = 1 := by
+    have hc := Fintype.card_congr (Equiv.Set.sumCompl (Set.range index))
+    simp only [Fintype.card_sum, Fintype.card_range index, Fintype.card_fin] at hc
+    change k + Fintype.card unused = joint.reference.dim at hc
+    have hd := oci_chart_dim K boundary.smooth joint
+    omega
+  let free := (Fintype.card_eq_one_iff.mp hunused).choose
+  have hfree := (Fintype.card_eq_one_iff.mp hunused).choose_spec
+  let line := (LinearIsometry.single ℂ (fun _ : Fin joint.reference.dim => ℂ) free.val).toContinuousLinearMap
+  have hline (z : ℂ) : line z = Pi.single free.val z := rfl
+  have hsection (z : ℂ) : line z free.val = z := by simp [hline]
+  have hzero (z : ℂ) (i : Fin k) : line z (index i) = 0 := by
+    have hne : index i ≠ free.val := fun he => free.property ⟨i, he⟩
+    simp [hline, Pi.single_eq_of_ne hne]
+  have haxis (vec : Fin joint.reference.dim → ℂ) (hvec : ∀ i, vec (index i) = 0) :
+      line (vec free.val) = vec := by
+    ext j
+    by_cases hj : j ∈ Set.range index
+    · obtain ⟨i, rfl⟩ := hj
+      rw [hzero, hvec]
+    · have hj' : j = free.val := congrArg Subtype.val (hfree ⟨j, hj⟩)
+      rw [hj', hsection]
+  let source : Set C := embed ⁻¹' joint.chart.source
+  let param := joint.chart.symm ∘ line
+  let domain := line ⁻¹' joint.chart.target
+  let target := domain ∩ (param ⁻¹' Set.range K.inclusion)
+  have hdomain : IsOpen domain := joint.chart.open_target.preimage line.continuous
+  have hparam : ContinuousOn param domain := joint.chart.symm.continuousOn.comp
+    line.continuous.continuousOn (fun _ hz => hz)
+  have htarget : IsOpen target := hparam.isOpen_inter_preimage hdomain (oci_isOpen_range_inclusion K)
+  have hEmbed : Topology.IsEmbedding embed := (oci_isEmbedding_inclusion K).comp Topology.IsEmbedding.subtypeVal
+  let fwd : C → ℂ := fun p => joint.chart (embed p) free.val
+  have hleft (p : C) (hp : p ∈ source) : line (fwd p) = joint.chart (embed p) := by
+    apply haxis
+    intro i
+    apply (oci_component_iff K joint (incident i) hp).mp
+    simpa [cuts, embed, incident] using (hC p).1 p.property i
+  have hmem (z : ℂ) (hz : z ∈ target) : Function.invFun K.inclusion (param z) ∈ C := by
+    apply (hC _).2
+    intro i
+    rw [Function.invFun_eq hz.2]
+    have hcut := (oci_component_iff K joint (incident i) (joint.chart.map_target hz.1)).mpr
+      (show joint.chart (param z) (index i) = 0 from by
+        rw [show joint.chart (param z) = line z from joint.chart.right_inv hz.1, hzero])
+    simpa [cuts, incident, param] using hcut
+  let inv : ℂ → C := fun z => if hz : z ∈ target then ⟨_, hmem z hz⟩ else x
+  have hinv (z : ℂ) (hz : z ∈ target) : embed (inv z) = param z := by
+    simp only [inv, dif_pos hz, embed, Function.comp_apply]
+    exact Function.invFun_eq hz.2
+  let chart : OpenPartialHomeomorph C ℂ :=
+    { toFun := fwd
+      invFun := inv
+      source := source
+      target := target
+      map_source' := fun p hp => by
+        refine ⟨?_, ?_⟩
+        · change line (fwd p) ∈ joint.chart.target
+          rw [hleft p hp]
+          exact joint.chart.map_source hp
+        · change joint.chart.symm (line (fwd p)) ∈ Set.range K.inclusion
+          rw [hleft p hp, joint.chart.left_inv hp]
+          exact ⟨p.val, rfl⟩
+      map_target' := fun z hz => by
+        change embed (inv z) ∈ joint.chart.source
+        rw [hinv z hz]
+        exact joint.chart.map_target hz.1
+      left_inv' := fun p hp => by
+        apply hEmbed.injective
+        have h : fwd p ∈ target := ⟨by simpa [domain, hleft p hp] using joint.chart.map_source hp,
+          by simpa [param, hleft p hp, joint.chart.left_inv hp] using
+            (show embed p ∈ Set.range K.inclusion from ⟨p.val, rfl⟩)⟩
+        rw [hinv _ h]
+        exact (congrArg joint.chart.symm (hleft p hp)).trans (joint.chart.left_inv hp)
+      right_inv' := fun z hz => by
+        change joint.chart (embed (inv z)) free.val = z
+        rw [hinv z hz, show joint.chart (param z) = line z from joint.chart.right_inv hz.1, hsection]
+      open_source := joint.chart.open_source.preimage hEmbed.continuous
+      open_target := htarget
+      continuousOn_toFun := (continuous_apply free.val).comp_continuousOn
+        (joint.chart.continuousOn.comp hEmbed.continuous.continuousOn (fun _ hp => hp))
+      continuousOn_invFun := hEmbed.continuousOn_iff.mpr
+        ((hparam.mono Set.inter_subset_left).congr hinv) }
+  refine ⟨chart, joint.center_mem, ?_, fun p => ociRetr K joint p free.val, ?_, ?_, ?_⟩
+  · intro z hz
+    have hderiv := (oci_chart_symm_mdifferentiableAt K joint hz.1).comp z
+      line.differentiableAt.mdifferentiableAt
+    refine hderiv.mdifferentiableWithinAt.congr (fun w hw => ?_) ?_
+    · exact congrArg K.ambientMap (hinv w hw)
+    · exact congrArg K.ambientMap (hinv z hz)
+  · intro y hy
+    exact congrFun (ociRetr_apply K joint hy) free.val
+  · intro y hy
+    let project : (Fin joint.reference.dim → ℂ) →L[ℂ] ℂ := ContinuousLinearMap.proj free.val
+    exact project.differentiableAt.mdifferentiableAt.comp _ (ociRetr_mdifferentiableAt K joint hy)
+  · have hx := chart.map_source joint.center_mem
+    have hcenter : param (chart x) = embed x := by
+      rw [← hinv _ hx]
+      exact congrArg embed (chart.left_inv joint.center_mem)
+    have hparam := ociPar_param K joint hx.1
+    obtain ⟨germ, _, hderiv⟩ := ociPar_surj K joint hx.1 (ContinuousLinearMap.proj free.val)
+    obtain ⟨U, hU, f, hf⟩ := K.Xbar_alg.presheaf.exists_germ_eq germ
+    have hsectionDeriv := hparam.diff U f hU
+    rw [← hf, ociD_germ hparam hU f] at hderiv
+    have hcomp := (hsectionDeriv.hasFDerivAt.congr_fderiv hderiv).comp (chart x) line.hasFDerivAt
+    have hcompDeriv : (ContinuousLinearMap.proj free.val).comp line = (1 : ℂ →L[ℂ] ℂ) :=
+      ContinuousLinearMap.ext hsection
+    refine ⟨U, f, ?_, (hcomp.congr_fderiv hcompDeriv).congr_of_eventuallyEq ?_⟩
+    · change ((ociEquiv K).symm (embed x)).toScheme ∈ U
+      rw [← hcenter]
+      exact hU
+    · filter_upwards [chart.open_target.mem_nhds hx] with z hz
+      exact congrArg (ociEv U f ∘ (ociEquiv K).symm) (hinv z hz)
+
+def uniqueChartedCurve {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} {K : QPCompactification S} {C : Set M}
+    (data : ∀ x : C, UniqueCurveChartData K C x) : ChartedSpace ℂ C where
+  atlas := Set.range (fun x => (data x).chart)
+  chartAt x := (data x).chart
+  mem_chart_source x := (data x).center_mem
+  chart_mem_atlas x := Set.mem_range_self x
+
+theorem uniqueManifoldCurve {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} {K : QPCompactification S} {C : Set M}
+    (data : ∀ x : C, UniqueCurveChartData K C x) :
+    letI := uniqueChartedCurve data
+    IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ C := by
+  letI := uniqueChartedCurve data
+  apply isManifold_of_contDiffOn
+  rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩
+  let transition := (data x).chart.symm.trans (data y).chart
+  have hdiff : DifferentiableOn ℂ transition transition.source := by
+    intro z hz
+    have hz' : z ∈ (data x).chart.target ∧ (data x).chart.symm z ∈ (data y).chart.source :=
+      hz
+    have hsubset : transition.source ⊆ (data x).chart.target := fun _ hw => hw.1
+    have hderiv := ((data y).forward_holomorphic _ hz'.2).comp_mdifferentiableWithinAt z
+      (((data x).inverse_holomorphic z hz'.1).mono hsubset)
+    refine hderiv.differentiableWithinAt.congr (fun w hw => ?_) ?_
+    · exact ((data y).forward_eq _ hw.2).symm
+    · exact ((data y).forward_eq _ hz'.2).symm
+  change ContDiffOn ℂ ⊤ transition (transition.source ∩ Set.range (modelWithCornersSelf ℂ ℂ))
+  exact (hdiff.contDiffOn transition.open_source).mono Set.inter_subset_left
+
+theorem uniqueHolomorphicCurveInclusion {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} {K : QPCompactification S} {C : Set M}
+    (data : ∀ x : C, UniqueCurveChartData K C x) :
+    letI := uniqueChartedCurve data
+    MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E)
+      (algebraicCurveInclusion C) := by
+  letI := uniqueChartedCurve data
+  letI := uniqueManifoldCurve data
+  apply (K.interior_test_holomorphic (algebraicCurveInclusion C)).mpr
+  intro x
+  change MDifferentiableAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ (Fin K.N → ℂ))
+    (K.ambientMap ∘ K.inclusion ∘ (Subtype.val : C → M)) x
+  let chart := (data x).chart
+  have hx := (data x).center_mem
+  have hchart := chart.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
+    (IsManifold.subset_maximalAtlas (I := modelWithCornersSelf ℂ ℂ) (n := ⊤) (chart_mem_atlas ℂ x))
+    (chart.map_source hx)
+  have hdiff := (data x).inverse_holomorphic (chart x) (chart.map_source hx)
+  have hh := (hchart.mdifferentiableAt_comp_iff
+      (g := K.ambientMap ∘ K.inclusion ∘ (Subtype.val : C → M)) (by simp)).1
+    (hdiff.mdifferentiableAt (chart.open_target.mem_nhds (chart.map_source hx)))
+  simpa only [chart.left_inv hx] using hh
+
+theorem uniqueEvalEq {Z : Scheme.{0}} [Z.Over (Spec (.of ℂ))]
+    (p : Z.Analytification ℂ) (U : Z.Opens) (f : Γ(Z, U)) (hp : p.toScheme ∈ U) :
+    ociEv U f p = QPComplexPoint.eval p U hp f := by
+  rw [ociEv_of_mem f hp, Scheme.Analytification.evalSection_apply]
+  let center : (Spec (.of ℂ)) := IsLocalRing.closedPoint ℂ
+  let b := Scheme.Analytification.top_le_preimage_iff_toScheme_mem.mpr hp
+  have he : (Spec (.of ℂ)).Γevaluation center ≫ (Scheme.Spec.residueFieldIsoOfField center).hom =
+      (Scheme.ΓSpecIso (.of ℂ)).hom := by
+    simp [Scheme.Spec.residueFieldIsoOfField]
+  symm
+  change ((Z.evaluation U (p.hom center) hp ≫ p.hom.residueFieldMap center) ≫
+    (Scheme.Spec.residueFieldIsoOfField center).hom) f = _
+  rw [Scheme.evaluation_naturality p.hom center (show p.hom center ∈ U from hp), Category.assoc]
+  have hmem : center ∈ p.hom ⁻¹ᵁ U := hp
+  have htop : center ∈ (⊤ : (Spec (.of ℂ)).Opens) := trivial
+  have hr : (Spec (.of ℂ)).evaluation (p.hom ⁻¹ᵁ U) center hmem =
+      (Spec (.of ℂ)).presheaf.map (homOfLE b).op ≫ (Spec (.of ℂ)).Γevaluation center := by
+    change (_ ≫ (Spec (.of ℂ)).residue center) =
+      _ ≫ ((Spec (.of ℂ)).presheaf.germ ⊤ center htop ≫ (Spec (.of ℂ)).residue center)
+    rw [← Category.assoc, (Spec (.of ℂ)).presheaf.germ_res (homOfLE b) center htop]
+  rw [hr, Category.assoc, he]
+  rfl
+
+theorem uniqueCurveEvaluation {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} {C : Set M} [ChartedSpace ℂ C]
+    (A : ClosedSubvariety S.X_alg) (p : C ≃ₜ A.Z.Analytification ℂ)
+    (hp : ∀ x : C, QPComplexPoint.map A.ι (p x) = S.iota x)
+    (hi : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E) (algebraicCurveInclusion C))
+    (U : A.Z.Opens) (f : Γ(A.Z, U)) (x : C) (hx : (p x).toScheme ∈ U) :
+    MDifferentiableAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ)
+      (fun y => ociEv U f (p y)) x := by
+  have hpoint (y : C) : A.ι (p y).toScheme = (S.iota y.val).point :=
+    congrArg QPComplexPoint.point (hp y)
+  obtain ⟨germ, hgerm⟩ := A.ι.stalkMap_surjective (p x).toScheme
+    (A.Z.presheaf.germ U _ hx f)
+  obtain ⟨O, hO, s, hs⟩ := S.X_alg.presheaf.exists_germ_eq germ
+  rw [← hs, A.ι.germ_stalkMap_apply] at hgerm
+  have hpre : (p x).toScheme ∈ A.ι ⁻¹ᵁ O := hO
+  obtain ⟨W, hW, hsub, _, heq⟩ := ociEv_congr_of_germ_eq hpre hx (A.ι.app O s) f hgerm
+  let V : TopologicalSpace.Opens M := ⟨_, S.isOpen_preimage O⟩
+  have hxV : x.val ∈ V := by
+    change (S.iota x.val).point ∈ O
+    rwa [← hpoint]
+  have hEval : MDifferentiableAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ ℂ)
+      (fun y => ociEv O s (S.iota y)) x.val := by
+    apply (TauCeti.Manifold.mdifferentiableAt_comp_subtype_val_iff
+      (x := (⟨x.val, hxV⟩ : V))).mp
+    have hfun : (fun y => ociEv O s (S.iota y)) ∘ (Subtype.val : V → M) =
+        (fun y : V => (S.iota y.val).eval O y.property s) := by
+      funext y
+      exact uniqueEvalEq _ O s y.property
+    rw [hfun]
+    exact S.holomorphic_eval O s ⟨x.val, hxV⟩
+  apply (hEval.comp x (hi x)).congr_of_eventuallyEq
+  have hWV : IsOpen {y : C | (p y).toScheme ∈ W} :=
+    W.isOpen.preimage (Scheme.Analytification.continuous_toScheme.comp p.continuous)
+  filter_upwards [hWV.mem_nhds hW] with y hy
+  have hO' : (A.ι.analytificationMap (p y)).toScheme ∈ O := hsub hy
+  exact (heq (p y) hy).symm.trans ((ociEv_analytificationMap A.ι O s (p y) hO').symm.trans
+    (congrArg (ociEv O s) (hp y)))
+
+theorem uniqueCurveCoordinates {E M : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℂ E) ⊤ M] [ConnectedSpace M]
+    {S : SmoothQuasiProjectiveStructure E M} (K : QPCompactification S) {C : Set M}
+    (data : ∀ x : C, UniqueCurveChartData K C x)
+    (A : ClosedSubvariety S.X_alg) (p : C ≃ₜ A.Z.Analytification ℂ)
+    (hp : ∀ x : C, QPComplexPoint.map A.ι (p x) = S.iota x) (x : C) :
+    letI := uniqueChartedCurve data
+    ∃ (U : A.Z.Opens) (_ : IsAffineOpen U) (V : TopologicalSpace.Opens C)
+      (_ : x ∈ V) (hV : ∀ y : V, (p y.val).toScheme ∈ U)
+      (f : Fin (Module.finrank ℂ ℂ) → Γ(A.Z, U))
+      (W : TopologicalSpace.Opens (Fin (Module.finrank ℂ ℂ) → ℂ))
+      (e : Diffeomorph (modelWithCornersSelf ℂ ℂ)
+        (modelWithCornersSelf ℂ (Fin (Module.finrank ℂ ℂ) → ℂ)) V W ⊤),
+        ∀ (y : V) (j : Fin (Module.finrank ℂ ℂ)),
+          (e y).val j = QPComplexPoint.eval (p y.val) U (hV y) (f j) := by
+  letI := uniqueChartedCurve data
+  letI := uniqueManifoldCurve data
+  let chart := (data x).chart
+  have hx := (data x).center_mem
+  have hzx := chart.map_source hx
+  let inc : A.Z ⟶ K.Xbar_alg := A.ι ≫ K.j
+  have hinc (y : C) : inc.analytificationMap (p y) = (ociEquiv K).symm (K.inclusion y.val) := by
+    change QPComplexPoint.map inc (p y) = (ociEquiv K).symm (K.inclusion y.val)
+    rw [show QPComplexPoint.map inc (p y) = QPComplexPoint.map K.j (QPComplexPoint.map A.ι (p y)) from
+      Subtype.ext (Category.assoc _ _ _).symm, hp]
+    exact (ociEquiv K).symm_apply_apply _ |>.symm
+  obtain ⟨O, s, hxO, hderiv⟩ := (data x).regular_parameter
+  have hxO' : (p x).toScheme ∈ inc ⁻¹ᵁ O := by
+    change (inc.analytificationMap (p x)).toScheme ∈ O
+    rwa [hinc]
+  obtain ⟨U, hU, hxU, hsub⟩ := exists_isAffineOpen_mem_and_subset hxO'
+  let f : Γ(A.Z, U) := A.Z.presheaf.map (homOfLE hsub).op (inc.app O s)
+  let V₀ : Set C := {y | (p y).toScheme ∈ U}
+  have hV₀ : IsOpen V₀ := U.isOpen.preimage (Scheme.Analytification.continuous_toScheme.comp p.continuous)
+  let domain := chart.target ∩ chart.symm ⁻¹' V₀
+  have hdomain : IsOpen domain := chart.symm.continuousOn.isOpen_inter_preimage chart.open_target hV₀
+  have hzx' : chart x ∈ domain := ⟨hzx, by
+    change (p (chart.symm (chart x))).toScheme ∈ U
+    rwa [chart.left_inv hx]⟩
+  let eval : C → ℂ := fun y => ociEv U f (p y)
+  have heq (y : C) (hy : y ∈ V₀) : eval y = ociEv O s ((ociEquiv K).symm (K.inclusion y.val)) := by
+    rw [← hinc y]
+    exact (ociEv_res hsub (inc.app O s) hy).trans
+      (ociEv_analytificationMap inc O s (p y) (hsub hy)).symm
+  have hderiv' : HasFDerivAt (eval ∘ chart.symm) (1 : ℂ →L[ℂ] ℂ) (chart x) := by
+    apply hderiv.congr_of_eventuallyEq
+    filter_upwards [hdomain.mem_nhds hzx'] with z hz
+    exact heq _ hz.2
+  have hhol : DifferentiableOn ℂ (eval ∘ chart.symm) domain := by
+    intro z hz
+    have hd := uniqueCurveEvaluation A p hp (uniqueHolomorphicCurveInclusion data) U f _ hz.2
+    have hchart := chart.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
+      (IsManifold.subset_maximalAtlas (I := modelWithCornersSelf ℂ ℂ) (n := ⊤) (chart_mem_atlas ℂ x)) hz.1
+    exact ((hd.comp z (hchart.mdifferentiableAt (by simp))).differentiableAt).differentiableWithinAt
+  have hlocal₀ := TauCeti.isLocalDiffeomorphAt_of_fderiv_eq
+    (n := ⊤) (hhol.contDiffOn hdomain) hdomain hzx' (by simp)
+    (e := ContinuousLinearEquiv.refl ℂ ℂ) hderiv'.fderiv.symm
+  have hchart := chart.isLocalDiffeomorphAt_symm_of_mem_maximalAtlas
+    (IsManifold.subset_maximalAtlas (I := modelWithCornersSelf ℂ ℂ) (n := ⊤) (chart_mem_atlas ℂ x)) hzx
+  have hlocal : IsLocalDiffeomorphAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ⊤ eval x := by
+    simpa only [chart.left_inv hx] using hchart.comp_iff_right.mp hlocal₀
+  letI : Unique (Fin (Module.finrank ℂ ℂ)) :=
+    Classical.choice (Fintype.card_eq_one_iff_nonempty_unique.mp (by simp))
+  let line := (ContinuousLinearEquiv.piUnique ℂ (fun _ : Fin (Module.finrank ℂ ℂ) => ℂ)).symm
+  let lineDiffeo : Diffeomorph (modelWithCornersSelf ℂ ℂ)
+      (modelWithCornersSelf ℂ (Fin (Module.finrank ℂ ℂ) → ℂ)) ℂ
+      (Fin (Module.finrank ℂ ℂ) → ℂ) ⊤ :=
+    { line.toEquiv with
+      contMDiff_toFun := line.contDiff.contMDiff
+      contMDiff_invFun := line.symm.contDiff.contMDiff }
+  have hl' : IsLocalDiffeomorphAt (modelWithCornersSelf ℂ ℂ)
+      (modelWithCornersSelf ℂ (Fin (Module.finrank ℂ ℂ) → ℂ)) ⊤ lineDiffeo (eval x) :=
+    ⟨lineDiffeo.toPartialDiffeomorph, Set.mem_univ _, fun _ _ => rfl⟩
+  have hl := IsLocalDiffeomorphAt.comp _ _ hlocal hl'
+  obtain ⟨localChart, hmem, hlocalEq⟩ := hl
+  let Φ := localChart.restrOpen V₀ hV₀
+  let V : TopologicalSpace.Opens C := ⟨Φ.source, Φ.open_source⟩
+  let W : TopologicalSpace.Opens (Fin (Module.finrank ℂ ℂ) → ℂ) := ⟨Φ.target, Φ.open_target⟩
+  refine ⟨U, hU, V, ⟨hmem, hxU⟩, fun y => y.property.2, fun _ => f, W,
+    Φ.toDiffeomorphSourceTarget, fun y j => ?_⟩
+  change Φ y.val j = _
+  rw [show Φ y.val = localChart y.val from rfl, ← hlocalEq y.property.1]
+  exact uniqueEvalEq _ U f y.property.2
+
+set_option maxHeartbeats 1200000 in
 /-- A sufficiently large mapping-class representation admits at most one equivariant
 pluriharmonic map to Teichmüller space of logarithmic energy growth. The base variety
 is presented as the orbit quotient of its simply connected holomorphic cover. -/
@@ -70146,7 +71161,235 @@ theorem wp_pluriharmonic_eq_of_logarithmic_growth
               (growthDeckRepresentation hp e ρbar) γ (Completion.coe' (w x))
             rw [show w (γ • x) = r γ (w x) from w.map_smul' γ x]
             exact (mcgCompletionAction_coe _ _).symm)) →
-      u = v := by sorry
+      u = v := by
+  intro deck completionRep semisimple u v hu hv hgrowth
+  letI := wpCompletion_isCATZeroSpace g
+  letI : IsManifold (modelWithCornersSelf ℂ (TeichmullerComplexModel g)) ⊤
+      (TeichmullerSpace g) := teichmullerIsManifold g hg.out
+  letI := (instWPIsContMDiffRiemannianBundle g).of_le
+    (show (1 : WithTop ℕ∞) ≤ ∞ by simp)
+  by_cases hzero : Module.finrank ℂ E = 0
+  · letI : Subsingleton E := Module.finrank_zero_iff.mp hzero
+    letI : DiscreteTopology X := ChartedSpace.discreteTopology E X
+    letI : Subsingleton X := subsingleton_of_preconnected_totallyDisconnected
+    letI : Subsingleton G := ⟨fun γ δ =>
+      IsCancelSMul.right_cancel γ δ e.val (Subsingleton.elim _ _)⟩
+    letI : Subsingleton (FundamentalGroup (GrowthQuotient G X) x₀) :=
+      (hp.fundamentalGroupEquiv e).injective.subsingleton
+    obtain ⟨first, hfirst, second, hsecond, hin⟩ := hρ
+    have hrange : ∀ member ∈ ρ.range, member = 1 := by
+      rintro _ ⟨γ, rfl⟩
+      rw [Subsingleton.elim γ 1, map_one]
+    exact (hin.2.2.2.2 (congrArg mcgPMFFixedPoints
+      ((hrange first hfirst).trans (hrange second hsecond).symm))).elim
+  · by_cases hone : Module.finrank ℂ E = 1
+    · obtain ⟨_, _, _, _, _, _, _, form, _, _, hform⟩ := S.exists_kahler_form
+      have hproj : IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) ⊤
+          (growthProjection G X) := TauCeti.isLocalDiffeomorph_quotientMk
+      obtain ⟨pulled, metric, hmetric⟩ := uniquePullbackInducedMetric form hform
+        (hproj.mdifferentiable (by simp)) (fun point => (hproj.isInvertible_mfderiv (by simp) point).injective)
+      letI : RiemannianBundle (fun point : X => TangentSpace (modelWithCornersSelf ℝ E) point) :=
+        ⟨metric.toRiemannianMetric⟩
+      letI := (Bundle.instIsContMDiffRiemannianBundle metric).of_le
+        (show (1 : WithTop ℕ∞) ≤ ∞ by simp)
+      exact wp_harmonic_eq_of_logarithmic_growth_curve hone hp S x₀ e ρ hρ pulled hmetric u v
+        (uniqueCurveHarmonic hone pulled hmetric hu) (uniqueCurveHarmonic hone pulled hmetric hv) hgrowth
+    · have hdim : 2 ≤ Module.finrank ℂ E := by omega
+      obtain ⟨K, hK, ⟨boundary⟩⟩ := S.exists_smooth_snc_compactification
+      apply MulActionHom.ext
+      intro point
+      obtain ⟨k, tuple, _, _, _, htransverse, hpoint, hfamily⟩ :=
+        K.exists_open_completeIntersection_through boundary hdim (growthProjection G X point)
+      have hsnc := htransverse.2.1
+      let C := K.openDivisor (K.completeIntersectionIdeal (fun i => (tuple i).rep))
+      have hC : C ∈ piOneSurjectiveCurves S := hfamily
+      let c : C := ⟨growthProjection G X point, hpoint⟩
+      letI : ConnectedSpace C := isConnected_iff_connectedSpace.mp hC.2.1
+      have hmodel : ∃ (_ : ChartedSpace ℂ C) (_ : IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ C),
+          ∃ (T : SmoothQuasiProjectiveStructure ℂ C) (j : T.X_alg ⟶ S.X_alg)
+            (_ : Scheme.Hom.IsOver j (Spec (.of ℂ))),
+            MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E)
+              (algebraicCurveInclusion C) ∧
+            ∀ x : C, (T.iota x).map j = S.iota (algebraicCurveInclusion C x) := by
+        have halg := hC.2.2.1
+        change ∃ A : ClosedSubvariety S.X_alg,
+          S.iota ⁻¹' A.complexPoints = C ∧ A.IsSmooth ∧ A.HasDimension 1 at halg
+        obtain ⟨A, hpoints, smooth, _⟩ := halg
+        let comparison := uniqueClosedCurveAnalytification K A hpoints
+        letI : IsQuasiProjective (S.X_alg ↘ Spec (.of ℂ)) := S.quasiProjective
+        letI : Smooth (A.Z ↘ Spec (.of ℂ)) := smooth
+        letI : IsQuasiProjective (A.Z ↘ Spec (.of ℂ)) :=
+          IsQuasiProjective.comp_immersion A.ι (S.X_alg ↘ Spec (.of ℂ))
+        letI : ConnectedSpace (A.Z.Analytification ℂ) := comparison.val.connectedSpace_iff.mp inferInstance
+        letI : IsIntegral A.Z := uniqueIntegralOfConnectedAnalytification A.Z
+        have hopen (U : A.Z.Opens) : IsOpen {y : C | (comparison.val y).toScheme ∈ U} :=
+          U.isOpen.preimage (Scheme.Analytification.continuous_toScheme.comp comparison.val.continuous)
+        let data : ∀ x : C, UniqueCurveChartData K C x :=
+          fun x => uniqueAxisChart K boundary _ (by omega) (by omega) hsnc x
+        letI : ChartedSpace ℂ C := uniqueChartedCurve data
+        letI : IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ C := uniqueManifoldCurve data
+        have hregular : (∀ (U : A.Z.Opens) (f : Γ(A.Z, U)),
+              let V : TopologicalSpace.Opens C := ⟨_, hopen U⟩
+              MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ)
+                (fun x : V => QPComplexPoint.eval (comparison.val x.val) U x.property f)) ∧
+            (∀ x : C,
+              ∃ (U : A.Z.Opens) (_ : IsAffineOpen U) (V : TopologicalSpace.Opens C)
+                (_ : x ∈ V) (hV : ∀ y : V, (comparison.val y.val).toScheme ∈ U)
+                (f : Fin (Module.finrank ℂ ℂ) → Γ(A.Z, U))
+                (W : TopologicalSpace.Opens (Fin (Module.finrank ℂ ℂ) → ℂ))
+                (e : Diffeomorph (modelWithCornersSelf ℂ ℂ)
+                  (modelWithCornersSelf ℂ (Fin (Module.finrank ℂ ℂ) → ℂ)) V W ⊤),
+                ∀ (y : V) (j : Fin (Module.finrank ℂ ℂ)),
+                  (e y).val j = QPComplexPoint.eval (comparison.val y.val) U (hV y) (f j)) := by
+          refine ⟨?_, uniqueCurveCoordinates K data A comparison.val comparison.property⟩
+          intro U f
+          dsimp only
+          intro x
+          have hd := uniqueCurveEvaluation A comparison.val comparison.property
+            (uniqueHolomorphicCurveInclusion data) U f x.val x.property
+          have hd' := (TauCeti.Manifold.mdifferentiableAt_comp_subtype_val_iff (x := x)).2 hd
+          have heq : (fun y : (⟨_, hopen U⟩ : TopologicalSpace.Opens C) =>
+              QPComplexPoint.eval (comparison.val y.val) U y.property f) =
+              (fun y => ociEv U f (comparison.val y)) ∘ Subtype.val := by
+            ext y
+            exact (uniqueEvalEq _ U f y.property).symm
+          rw [heq]
+          exact hd'
+        obtain ⟨heval, hcoord⟩ := hregular
+        let T : SmoothQuasiProjectiveStructure ℂ C :=
+          { X_alg := A.Z
+            overComplex := ClosedSubvariety.overComplex A
+            smooth := smooth
+            iota := comparison.val.toEquiv
+            isOpen_preimage := hopen
+            holomorphic_eval := heval
+            local_coordinates := hcoord }
+        exact ⟨uniqueChartedCurve data, uniqueManifoldCurve data, T, A.ι, ClosedSubvariety.ιOver A,
+          uniqueHolomorphicCurveInclusion data, comparison.property⟩
+      obtain ⟨charts, hmanifold, T, j, hj, hinclusion, hjpoints⟩ := hmodel
+      letI : ChartedSpace ℂ C := charts
+      letI : IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ C := hmanifold
+      letI : Scheme.Hom.IsOver j (Spec (.of ℂ)) := hj
+      letI : LocallyPathConnectedSpace C := ChartedSpace.locallyPathConnectedSpace ℂ C
+      letI : PathConnectedSpace C := PathConnectedSpace.of_locallyPathConnectedSpace
+      letI : SemilocallySimplyConnectedSpace C := (modelWithCornersSelf ℂ ℂ).semilocallySimplyConnectedSpace C
+      let W := UniversalCover c
+      let H := FundamentalGroup C c
+      let proj : W → C := UniversalCover.proj
+      letI : MulAction H W := uniqueCurveCoverAction c
+      have hcover : IsQuotientCoveringMap proj H := uniqueCurveIsQuotientCovering c
+      letI : ContinuousConstSMul H W := hcover.toContinuousConstSMul
+      letI : IsCancelSMul H W := hcover.isCancelSMul
+      let localHomeo := hcover.isLocalHomeomorph
+      letI : ChartedSpace ℂ W := localHomeo.chartedSpaceComap
+      letI : IsManifold (modelWithCornersSelf ℂ ℂ) ⊤ W := localHomeo.isManifold_chartedSpaceComap
+      letI : T2Space W := hcover.isCoveringMap.t2Space
+      letI : LocallyCompactSpace W := ChartedSpace.locallyCompactSpace ℂ W
+      letI : ProperlyDiscontinuousSMul H W := uniqueProperlyDiscontinuous hcover
+      have hproj : IsLocalDiffeomorph (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ⊤ proj :=
+        localHomeo.isLocalDiffeomorph_chartedSpaceComap
+      letI : ContMDiffConstSMul (modelWithCornersSelf ℂ ℂ) ⊤ H W := ⟨fun δ => by
+        apply ContMDiff.of_comp_isLocalDiffeomorph hproj (continuous_const_smul δ)
+        exact hproj.contMDiff.congr (fun _ => (hcover.map_smul δ).symm)⟩
+      let Q := GrowthQuotient H W
+      letI : ConnectedSpace Q := curveGrowthQuotient_connected
+      have hquot : IsQuotientCoveringMap (growthProjection H W) H := curveOrbitQuotientCover hcover
+      have hquotHol : IsLocalDiffeomorph (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ⊤
+          (growthProjection H W) := TauCeti.isLocalDiffeomorph_quotientMk
+      let descent : Q ≃ₜ C := (curveOrbitDescend_isHomeomorph hcover).homeomorph _
+      have hdesc (w : W) : descent (growthProjection H W w) = proj w := rfl
+      let identify : Diffeomorph (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) Q C ⊤ := by
+        refine { descent.toEquiv with contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
+        · exact (hquotHol.contMDiff_comp_iff hquot.surjective le_rfl).1 hproj.contMDiff
+        · exact (hproj.contMDiff_comp_iff hcover.surjective le_rfl).1
+            (hquotHol.contMDiff.congr (fun w => descent.symm_apply_eq.mpr (hdesc w).symm))
+      let Sy := uniqueTransportStructure identify T
+      let base : C(Q, GrowthQuotient G X) := (algebraicCurveInclusion C).comp ⟨descent, descent.continuous⟩
+      have hbase : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E) base :=
+        hinclusion.comp (identify.contMDiff.mdifferentiable (by simp))
+      obtain ⟨lift, hlift⟩ := ladLift_exists hp (base.comp
+        ⟨growthProjection H W, hquot.toIsQuotientMap.continuous⟩)
+      have hcomm : growthProjection G X ∘ lift = base ∘ growthProjection H W := funext hlift
+      obtain ⟨φ, hφ⟩ := uniqueLiftDeckHom hp hquot base lift hcomm
+      let w₀ : W := (UniversalCover.basepointLift c).val
+      have hφonto : Function.Surjective φ :=
+        subvariety_surjective_of_fundamentalGroup hcover hp lift hcomm φ hφ w₀ (hC.2.2.2 (proj w₀))
+      have hprojX : IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) ⊤
+          (growthProjection G X) := TauCeti.isLocalDiffeomorph_quotientMk
+      have hliftHol : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ E) lift := by
+        apply ContMDiff.mdifferentiable (n := ⊤) _ (by simp)
+        apply ContMDiff.of_comp_isLocalDiffeomorph hprojX lift.continuous
+        rw [hcomm]
+        exact hbase.contMDiff.comp hquotHol.contMDiff
+      let y₀ := growthProjection H W w₀
+      let ey : {w : W // growthProjection H W w = y₀} := ⟨w₀, rfl⟩
+      let exEquiv := (MulEquiv.inv' G).trans (hp.fundamentalGroupEquiv e).symm
+      let eyEquiv := (MulEquiv.inv' H).trans (hquot.fundamentalGroupEquiv ey).symm
+      let ρy := (((ρ.comp exEquiv.toMonoidHom).comp φ).comp eyEquiv.symm.toMonoidHom)
+      have hρy : ρy.IsSufficientlyLarge :=
+        uniqueLargeCompSurjective _
+          (uniqueLargeCompSurjective _ (uniqueLargeCompSurjective _ hρ _ exEquiv.surjective) _ hφonto)
+          _ eyEquiv.symm.surjective
+      have hrep (δ : H) : ρy (eyEquiv δ) = ρ (exEquiv (φ δ)) := by
+        simp [ρy]
+      let deckY := growthDeckRepresentation hquot ey ((mcgWPIsometryHom g).comp ρy)
+      let restrictMap (w : MulActionHom (⇑deck) X (TeichmullerSpace g)) :
+          MulActionHom (⇑deckY) W (TeichmullerSpace g) :=
+        { toFun := w ∘ lift
+          map_smul' := fun δ y => by
+            change w (lift (δ • y)) = deckY δ (w (lift y))
+            rw [hφ]
+            exact (w.map_smul' (φ δ) (lift y)).trans
+              (congrArg (fun γ => mcgWPIsometryHom g γ (w (lift y))) (hrep δ).symm) }
+      let completionY := (mcgCompletionAction g).comp ρy
+      have semisimpleY : HasSemisimpleLocalMonodromies hquot ey completionY Sy := by
+        intro d hd he a
+        exact mcgCompletionAction_isSemisimple _
+      have hdisk (d : C(LocalMonodromyDisc 1, Q))
+          (hd : IsHolomorphicPuncturedGrowthDisc (E := ℂ) d) (he : HasNoEssentialSingularity Sy d) :
+          IsHolomorphicPuncturedGrowthDisc (E := E) (base.comp d) ∧
+            HasNoEssentialSingularity S (base.comp d) := by
+        let j' : Sy.X_alg ⟶ S.X_alg := j
+        letI : @Scheme.Hom.IsOver Sy.X_alg S.X_alg j' (Spec (.of ℂ)) Sy.overComplex S.overComplex := hj
+        exact uniqueGrowthSchemeMap Sy S K hK base hbase j' (fun x => hjpoints (identify x)) d hd he
+      obtain ⟨_, _, _, _, _, _, _, form, _, _, hform⟩ := Sy.exists_kahler_form
+      obtain ⟨pulled, metric, hmetric⟩ := uniquePullbackInducedMetric form hform
+        (hquotHol.mdifferentiable (by simp))
+        (fun w => (hquotHol.isInvertible_mfderiv (by simp) w).injective)
+      letI : RiemannianBundle (fun w : W => TangentSpace (modelWithCornersSelf ℝ ℂ) w) :=
+        ⟨metric.toRiemannianMetric⟩
+      letI := (Bundle.instIsContMDiffRiemannianBundle metric).of_le
+        (show (1 : WithTop ℕ∞) ≤ ∞ by simp)
+      have hequal : restrictMap u = restrictMap v := by
+        apply wp_harmonic_eq_of_logarithmic_growth_curve (Module.finrank_self ℂ) hquot Sy y₀ ey ρy hρy
+          pulled hmetric
+        · exact uniqueCurveHarmonic (Module.finrank_self ℂ) pulled hmetric (uniquePluriharmonicComp hu hliftHol)
+        · exact uniqueCurveHarmonic (Module.finrank_self ℂ) pulled hmetric (uniquePluriharmonicComp hv hliftHol)
+        · intro w hw
+          have restrictGrowth (map : MulActionHom (⇑deck) X (TeichmullerSpace g))
+              (hmem : map ∈ ({u, v} : Set _)) := hgrowth map hmem
+          have transfer (map : MulActionHom (⇑deck) X (TeichmullerSpace g))
+              (hmem : map ∈ ({u, v} : Set _))
+              {hequiv : IsRhoEquivariant (growthDeckRepresentation hquot ey completionY)
+                (fun w : W => Completion.coe' (restrictMap map w))} :
+              IsRhoEquivariant.HasLogarithmicEnergyGrowth hquot ey completionY Sy semisimpleY hequiv := by
+            exact uniqueGrowthRestrict hp hquot e ey completionRep completionY S Sy semisimple semisimpleY
+              base lift hlift φ hφ (fun δ => congrArg (mcgCompletionAction g) (hrep δ)) hdisk
+              (restrictGrowth map hmem)
+          rcases Set.mem_insert_iff.mp hw with rfl | hw
+          · exact transfer u (Set.mem_insert _ _)
+          · obtain rfl := Set.mem_singleton_iff.mp hw
+            exact transfer v (Set.mem_insert_of_mem _ (Set.mem_singleton _))
+      have hagree : u (lift w₀) = v (lift w₀) := congrArg (fun w => w w₀) hequal
+      have hsame : growthProjection G X point = growthProjection G X (lift w₀) := by
+        rw [hlift]
+        exact (congrArg (algebraicCurveInclusion C) (UniversalCover.proj_basepointLift c)).symm
+      obtain ⟨δ, hδ⟩ := hp.apply_eq_iff_mem_orbit.mp hsame
+      rw [← hδ]
+      calc
+        u (δ • lift w₀) = deck δ (u (lift w₀)) := u.map_smul' δ _
+        _ = deck δ (v (lift w₀)) := congrArg (deck δ) hagree
+        _ = v (δ • lift w₀) := (v.map_smul' δ _).symm
 end
 
 /-! NODE
@@ -81676,508 +82919,13 @@ end
 -/
 noncomputable section
 open Manifold TauCeti WeilPetersson
-
 open scoped Manifold ContDiff
 
 /-- The restricted action supplies the freeness instance for the orbit manifold. -/
 theorem hrSourceRestrictedFree {g : ℕ} {X : Type} [TopologicalSpace X]
     [MulAction (MappingClassGroup g) X] [ProperlyDiscontinuousSMul (MappingClassGroup g) X]
     (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] : IsCancelSMul H X := by
-  refine isCancelSMul_iff_eq_one_of_smul_eq.mpr fun a x ha => ?_
-  let b : MulAction.stabilizer H x := ⟨a, ha⟩
-  letI : Finite (MulAction.stabilizer H x) := (ProperlyDiscontinuousSMul.finite_stabilizer x).to_subtype
-  obtain ⟨n, hn, hb⟩ := isOfFinOrder_iff_pow_eq_one.mp (isOfFinOrder_of_finite b)
-  have hp : a ^ n = 1 := congrArg Subtype.val hb
-  exact IsMulTorsionFree.eq_of_pow_eq_pow_of_commute hn.ne' (Commute.one_right a) (by simpa using hp)
-
-theorem hrRigGrowIsoBefore {Z : Type} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {A B : Z ≃ᵢ Z} (s : DiskSection 1 A) (t : DiskSection 1 B) (i : Z ≃ᵢ Z)
-    (h : A = i * B * i⁻¹) (he : ∀ w, s.toFun w = i (t.toFun w))
-    (ht : t.HasLogarithmicEnergyGrowth) : s.HasLogarithmicEnergyGrowth := by
-  have eq : s.ambient = i ∘ t.ambient := by
-    funext w
-    unfold DiskSection.ambient
-    simp only [Function.comp_apply]
-    split <;> exact he _
-  obtain ⟨h₁, C, hc⟩ := (DiskSection.hasLogarithmicEnergyGrowth_iff t).mp ht
-  obtain ⟨h₂, heq⟩ := pbn_energy_transform h₁ i 0 (U' := diskHalfCylinder 1) (by simp)
-  simp only [add_zero] at h₂ heq
-  have ce := circleEnergy_eq_of_translationLength_eq A B (h ▸ Metric.translationLength_conj i B)
-  apply (DiskSection.hasLogarithmicEnergyGrowth_iff s).mpr
-  rw [ce, eq]
-  refine ⟨h₂, C, fun r R hr hrr hR => ?_⟩
-  have he₂ : ksEnergy 𝓘(ℝ, ℂ) h₂ (diskAnnulusRect r R) = ksEnergy 𝓘(ℝ, ℂ) h₁ (diskAnnulusRect r R) :=
-    heq (diskAnnulusRect r R) (diskAnnulusRect r R) rfl (pbn_rect_half (shellAux_f_log_pos (hr.trans hrr) hR).le)
-  rw [he₂]
-  exact hc r R hr hrr hR
-
-section HrRig
-open UniformSpace Bundle
-open scoped TauCeti.ComplexManifold
-attribute [local instance] hrTeichComplex hrTeichMetricOne hrTeichCompletionCAT hrTeichSimplyConnected
-  hrTeichProper hrTeichContinuous hrTeichFree hrTeichLocallyCompact hrTeichComplexAction
-  hrTeichQuotientComplex IsometryEquiv.instMulAction
-set_option maxHeartbeats 1800000
-
-variable {g : ℕ} [hg : Fact (2 ≤ g)] (H : Subgroup (MappingClassGroup g)) [IsMulTorsionFree H] [H.FiniteIndex]
-    {E X : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-    [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℂ, E) ⊤ X]
-    [MulAction H X] [ProperlyDiscontinuousSMul H X] [ContinuousConstSMul H X]
-    [IsCancelSMul H X] [T2Space X] [LocallyCompactSpace X] [ContractibleSpace X]
-    [ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X]
-    (S : SmoothQuasiProjectiveStructure E (GrowthQuotient H X)) (x : X)
-
-abbrev hrRigGrowth (f : X → TeichmullerSpace g) : Prop :=
-  ∃ h : IsRhoEquivariant
-      (growthDeckRepresentation (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x))
-      (fun y => Completion.coe' (f y)),
-    IsRhoEquivariant.HasLogarithmicEnergyGrowth
-      (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x) S (hrSemisimpleMonodromy H x S) h
-
-theorem hrRigDeck (a : H) :
-    growthDeckRepresentation (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x) a =
-    mcgCompletionAction g a.val := by
-  exact congrArg (mcgCompletionAction g) (hrDescentAux_based_deck H x a)
-
-theorem hrRigUnique {u v : X → TeichmullerSpace g}
-    (hu : ∀ (a : H) y, u (a • y) = a • u y)
-    (hv : ∀ (a : H) y, v (a • y) = a • v y)
-    (pu : IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) u)
-    (pv : IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) v)
-    (gu : hrRigGrowth H S x u) (gv : hrRigGrowth H S x v) : u = v := by
-  let r := growthDeckRepresentation (hrSourceCovering H) ⟨x, rfl⟩
-    ((mcgWPIsometryHom g).comp (hrBasedRepresentation H x))
-  have hr (a : H) : r a = mcgWPIsometryHom g a.val :=
-    congrArg (mcgWPIsometryHom g) (hrDescentAux_based_deck H x a)
-  let U : MulActionHom (⇑r) X (TeichmullerSpace g) := ⟨u, fun a y => by rw [hr]; exact hu a y⟩
-  let V : MulActionHom (⇑r) X (TeichmullerSpace g) := ⟨v, fun a y => by rw [hr]; exact hv a y⟩
-  have eq : U = V := by
-    refine wp_pluriharmonic_eq_of_logarithmic_growth (hrSourceCovering H) S _ ⟨x, rfl⟩
-      (hrBasedRepresentation H x) (hrBasedRepresentation_isSufficientlyLarge H x) U V pu pv ?_
-    intro w hw
-    rcases (Set.mem_insert_iff.mp hw) with h|h
-    · subst w; exact gu.choose_spec
-    · have h' := Set.mem_singleton_iff.mp h
-      subst w; exact gv.choose_spec
-  exact congrArg (fun f : MulActionHom (⇑r) X (TeichmullerSpace g) => (f : X → TeichmullerSpace g)) eq
-
-theorem hrRigMax (C : QPCompactification S)
-    (h : C.IsMaximal (MonoidHom.id (FundamentalGroup (GrowthQuotient H X) (growthProjection H X x)))) :
-    C.IsMaximal (hrBasedRepresentation H x) := by
-  intro b δ he
-  let e := ((hrSourceCovering H).fundamentalGroupEquiv ⟨x, rfl⟩).trans (MulEquiv.inv' H).symm
-  apply h b δ
-  apply e.injective
-  rw [map_one]
-  exact Subtype.ext he
-
-theorem hrRigDescentHol {A B D F : Type} [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalSpace D] [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [ChartedSpace E A] [ChartedSpace E B] [ChartedSpace F D]
-    {p : A → B} (hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ p)
-    (hs : Function.Surjective p) {f : B → D}
-    (hf : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) (f ∘ p)) : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, F) f := by
-  intro y
-  obtain ⟨s, ds, eq⟩ := maxproper_local_section hp hs y
-  apply ((hf (s y)).comp y ds).congr_of_eventuallyEq
-  filter_upwards [eq] with t ht using congrArg f ht.symm
-
-theorem hrRigLiftBihol (u : X → TeichmullerSpace g)
-    (hu : ∀ (a : H) y, u (a • y) = a • u y)
-    (hd : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) u)
-    (e : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) (GrowthQuotient H X) (hrTeichQuotient H) ⊤)
-    (he : ∀ y, e (growthProjection H X y) = hrTeichProjection H (u y)) :
-    ∃ d : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) X (TeichmullerSpace g) ⊤, ⇑d = u := by
-  have hi : Function.Injective u := by
-    intro y z h
-    have eq : growthProjection H X y = growthProjection H X z := e.injective ((he y).trans ((congrArg (hrTeichProjection H) h).trans (he z).symm))
-    obtain ⟨a, ha⟩ := (hrSourceCovering H).apply_eq_iff_mem_orbit.mp eq
-    have h1 : a = 1 := protoAux_smul_cancel (hrTeichCovering H)
-      ((hu a z).symm.trans ((congrArg u ha).trans (h.trans (one_smul H (u z)).symm)))
-    subst a
-    exact ha.symm.trans (one_smul H z)
-  have hs : Function.Surjective u := by
-    intro t
-    obtain ⟨y, hy⟩ := e.surjective (hrTeichProjection H t)
-    obtain ⟨z, rfl⟩ := (hrSourceCovering H).toIsQuotientMap.surjective y
-    obtain ⟨a, ha⟩ := (hrTeichCovering H).apply_eq_iff_mem_orbit.mp (hy.symm.trans (he z))
-    exact ⟨a • z, (hu a z).trans ha⟩
-  let d := Equiv.ofBijective u ⟨hi, hs⟩
-  refine ⟨⟨d, hd.contMDiff, ?_⟩, rfl⟩
-  apply MDifferentiable.contMDiff
-  intro t
-  obtain ⟨y, rfl⟩ := d.surjective t
-  have hp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ (growthProjection H X) := TauCeti.isLocalDiffeomorph_quotientMk
-  let q := hrTeichProjection H
-  let v := e.symm ∘ q
-  have dv : MDifferentiable 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, E) v :=
-    (e.symm.contMDiff.mdifferentiable (by simp)).comp ((hrTeichProjection_localBiholomorphism H).mdifferentiable (by simp))
-  obtain ⟨s, ds, heq⟩ := maxproper_local_section hp (hrSourceCovering H).toIsQuotientMap.surjective (v (d y))
-  have hq : ∀ᶠ t in 𝓝 (d y), q (u (s (v t))) = q t := by
-    filter_upwards [(dv (d y)).continuousAt.eventually heq] with t ht
-    exact (he _).symm.trans ((congrArg e ht).trans (e.apply_symm_apply (q t)))
-  obtain ⟨a, ha⟩ := (hrTeichCovering H).apply_eq_iff_mem_orbit.mp hq.self_of_nhds.symm
-  let f := fun t => a • s (v t)
-  have df : MDifferentiableAt 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, E) f (d y) :=
-    ((contMDiff_const_smul (I := 𝓘(ℂ, E)) (n := ⊤) a).mdifferentiable (by simp) _).comp _
-      (ds.comp _ (dv _))
-  have he0 : u (f (d y)) = d y := (hu _ _).trans ha
-  obtain ⟨p, hy, hpe⟩ := hrTeichProjection_localBiholomorphism H (d y)
-  apply df.congr_of_eventuallyEq
-  have hn := p.open_source.mem_nhds hy
-  filter_upwards [hn, ((hd _).comp _ df).continuousAt (he0.symm ▸ hn : p.source ∈ 𝓝 (u (f (d y)))), hq] with t ht ht' htq
-  apply d.symm_apply_eq.mpr
-  apply p.toPartialEquiv.injOn ht ht'
-  exact (hpe ht).symm.trans ((htq.symm.trans (((hrTeichCovering H).map_smul a).symm.trans
-    (congrArg q (hu _ _).symm))).trans (hpe ht'))
-
-open AlgebraicGeometry CategoryTheory in
-theorem hrRigDisk {F Y D W : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-    [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℂ, F) ⊤ Y] [ConnectedSpace Y]
-    [NormedAddCommGroup D] [NormedSpace ℂ D] [FiniteDimensional ℂ D]
-    [TopologicalSpace W] [ChartedSpace D W] [IsManifold 𝓘(ℂ, D) ⊤ W] [ConnectedSpace W]
-    (P : SmoothQuasiProjectiveStructure F Y) (T : SmoothQuasiProjectiveStructure D W)
-    (ht : IsBorelHyperbolic T) (m : GrowthQuotient H X → W)
-    (ha : IsAlgebraicMap (.ofQuasiProjective S) (.ofQuasiProjective T) m)
-    (hi : IsIso ha.schemeLift.hom)
-    (k : Y → GrowthQuotient H X) (hk : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, D) (m ∘ k))
-    (f : LocalMonodromyDisc 1 → Y) (hf : HasNoEssentialSingularity P f) :
-    HasNoEssentialSingularity S (k ∘ f) := by
-  obtain ⟨A, -, a, h₁, h₂⟩ := hf
-  obtain ⟨B, hB, -⟩ := S.exists_smooth_snc_compactification
-  obtain ⟨l, hl, he⟩ := ht.isAlgebraicMap P hk
-  let j : S.X_alg ⟶ T.X_alg := ha.schemeLift.hom
-  letI : IsIso j := hi
-  letI : j.IsOver (Spec (.of ℂ)) := ha.schemeLift.isOver
-  letI : (inv j).IsOver (Spec (.of ℂ)) := diskLift_over_of_fac (inv j) j (𝟙 _) (IsIso.inv_hom_id _)
-  let b : puncturedUnitDiskOpen → QPComplexPoint P.X_alg := P.iota ∘ f
-  have hb : ∀ t : puncturedUnitDiskOpen, (b t).map A.j = A.kappa.symm (a (puncturedUnitDiskPoint t)) := by
-    intro t
-    rw [show a (puncturedUnitDiskPoint t) = A.inclusion (f t) from h₂ t]
-    exact (A.kappa.symm_apply_apply _).symm
-  obtain ⟨c, hc, hc'⟩ := diskLift_extend_open_morphism A B A.j (l ≫ inv j ≫ B.j) a h₁ b hb
-  refine ⟨B, hB, c, hc, fun t => (hc' t).trans ?_⟩
-  apply congrArg B.kappa
-  apply Subtype.ext
-  have hpt : (S.iota (k (f t))).val ≫ j = (T.iota (m (k (f t)))).val :=
-    congrArg Subtype.val (ha.schemeLift_spec _)
-  change (P.iota (f t)).val ≫ l ≫ inv j ≫ B.j = (S.iota (k (f t))).val ≫ B.j
-  rw [← Category.assoc, he, Function.comp_apply, ← hpt, Category.assoc, IsIso.hom_inv_id_assoc]
-
-theorem hrRigLocalIsom (a : MappingClassGroup g) :
-    IsLocalRiemannianIsometry (teichmullerRealModel g) (teichmullerRealModel g)
-      (fun t : TeichmullerSpace g => a • t) := by
-  constructor
-  · exact (wp_smul_contMDiff a).of_le le_top
-  · let d : Diffeomorph (teichmullerRealModel g) (teichmullerRealModel g)
-        (TeichmullerSpace g) (TeichmullerSpace g) ⊤ :=
-      ⟨MulAction.toPerm a, wp_smul_contMDiff a, wp_smul_contMDiff a⁻¹⟩
-    intro y
-    exact d.isInvertible_mfderiv (by simp)
-  · exact wp_smul_preserves_metric a
-
-theorem hrRigNorm {Γ : Type} [Group Γ] (A : Subgroup Γ) [IsMulTorsionFree A]
-    (K : Subgroup Γ) (hle : K ≤ A) : IsMulTorsionFree K := by
-  constructor
-  intro n hn a b hab he
-  let i := Subgroup.inclusion hle
-  apply Subgroup.inclusion_injective hle
-  exact IsMulTorsionFree.eq_of_pow_eq_pow_of_commute hn (hab.map i)
-    (by rw [← map_pow, ← map_pow, he])
-
-theorem hrRigChosen (C : QPCompactification S)
-    (h : C.IsMaximal (MonoidHom.id (FundamentalGroup (GrowthQuotient H X) (growthProjection H X x))))
-    (dim : 3 * g - 3 ≤ Module.finrank ℂ E)
-    (u : X → TeichmullerSpace g)
-    (hu : ∀ (a : H) y, u (a • y) = a • u y)
-    (hd : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) u)
-    (pu : IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) u)
-    (gu : hrRigGrowth H S x u) :
-    ∃ d : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) X (TeichmullerSpace g) ⊤, ⇑d = u := by
-  let w := hrPluriharmonicDescent H S x
-  have hw : w.lift = u := hrRigUnique H S x w.equivariant hu w.lift_pluriharmonic pu
-    ⟨w.completion_equivariant, w.logarithmic_growth⟩ gu
-  have comm : ⇑w.map ∘ growthProjection H X = hrTeichProjection H ∘ u := hw ▸ w.commutes
-  have hm : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) (⇑w.map) := by
-    refine hrRigDescentHol (p := growthProjection H X) TauCeti.isLocalDiffeomorph_quotientMk
-      Quotient.mk_surjective ?_
-    rw [comm]
-    exact ((hrTeichProjection_localBiholomorphism H).mdifferentiable (by simp)).comp hd
-  obtain ⟨e, he⟩ := hrPluriharmonicDescent_exists_biholomorphism H S x C (hrRigMax H S x C h) dim hm
-  exact hrRigLiftBihol H u hu hd e (fun y => (congrFun he _).trans (congrFun comm y))
-
-theorem hrRigPluriComp {F Y : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
-    [FiniteDimensional ℂ F] [TopologicalSpace Y] [ChartedSpace F Y] [IsManifold 𝓘(ℂ, F) ⊤ Y]
-    {u : X → TeichmullerSpace g}
-    (pu : IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) u)
-    {f : Y → X} (hf : MDifferentiable 𝓘(ℂ, F) 𝓘(ℂ, E) f) :
-    IsKahlerPluriharmonicMap (E := F) (F := TeichmullerComplexModel g) (u ∘ f) := by
-  refine ⟨pu.1.comp (hf.contMDiff.restrictScalars ℝ), ?_⟩
-  exact fun V φ hφ => pu.2 V (f ∘ φ) (hf.comp hφ)
-
-theorem hrRigCompletionEquiv {u : X → TeichmullerSpace g}
-    (hu : ∀ (a : H) y, u (a • y) = a • u y) :
-    IsRhoEquivariant (growthDeckRepresentation (hrSourceCovering H) ⟨x, rfl⟩ (hrCompletionRepresentation H x))
-      (fun y => Completion.coe' (u y)) := by
-  intro a y
-  simp only [hu, hrRigDeck, mcgCompletionAction_coe, Subgroup.smul_def]
-
-local instance hrRigContract : ContractibleSpace (TeichmullerSpace g) :=
-  (teichmuller_contractible g hg.out).some.contractibleSpace
-
-theorem hrRigTranslate (K : Subgroup (MappingClassGroup g)) [IsMulTorsionFree K] [K.FiniteIndex]
-    (P : SmoothQuasiProjectiveStructure (TeichmullerComplexModel g) (GrowthQuotient K (TeichmullerSpace g)))
-    (z : TeichmullerSpace g) (a : MappingClassGroup g)
-    (l : TeichmullerSpace g → X) (dl : MDifferentiable 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, E) l)
-    (ha : ∀ b : K, a * b.val * a⁻¹ ∈ H)
-    (hl : ∀ (b : K) t, l (b • t) = (⟨a * b.val * a⁻¹, ha b⟩ : H) • l t)
-    {u : X → TeichmullerSpace g} (hu : ∀ (b : H) y, u (b • y) = b • u y)
-    (gu : hrRigGrowth H S x u)
-    (hdisk : ∀ (k : GrowthQuotient K (TeichmullerSpace g) → GrowthQuotient H X),
-      MDifferentiable 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, E) k →
-      ∀ f : LocalMonodromyDisc 1 → GrowthQuotient K (TeichmullerSpace g),
-        HasNoEssentialSingularity P f → HasNoEssentialSingularity S (k ∘ f)) :
-    let v := fun t => a⁻¹ • u (l t)
-    (∀ (b : K) y, v (b • y) = b • v y) ∧ hrRigGrowth K P z v := by
-  let v := fun t => a⁻¹ • u (l t)
-  let i (b : K) : H := ⟨a * b.val * a⁻¹, ha b⟩
-  have hv (b : K) (t : TeichmullerSpace g) : v (b • t) = b • v t := by
-    dsimp [v]
-    rw [hl, hu]
-    simp [Subgroup.smul_def, mul_smul]
-  refine ⟨hv, hrRigCompletionEquiv K z hv, ?_⟩
-  intro f hf hf' F
-  let k : GrowthQuotient K (TeichmullerSpace g) → GrowthQuotient H X :=
-    Quotient.map l (by
-      rintro _ t ⟨b, rfl⟩
-      exact ⟨i b, (hl b t).symm⟩)
-  have dk : MDifferentiable 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, E) k := by
-    refine hrRigDescentHol (hrTeichProjection_localBiholomorphism K) Quotient.mk_surjective ?_
-    have dp : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) ⊤ (growthProjection H X) := TauCeti.isLocalDiffeomorph_quotientMk
-    exact (dp.mdifferentiable (by simp)).comp dl
-  let f' : C(LocalMonodromyDisc 1, GrowthQuotient H X) := ⟨k ∘ f, dk.continuous.comp f.continuous⟩
-  let L : PuncturedDiskLift f' :=
-    ⟨⟨l ∘ F.toContinuousMap, dl.continuous.comp F.toContinuousMap.continuous⟩,
-     funext fun w => congrArg k (congrFun F.projects w)⟩
-  letI := growthPuncturedDiscCharts
-  have df : IsHolomorphicPuncturedGrowthDisc (E := E) f' := dk.comp hf
-  have hlift := gu.choose_spec f' df (hdisk k dk f hf') L
-  let b := localMonodromy (hrTeichCovering K) zero_lt_one f F.baseLift
-  have hmon : localMonodromy (hrSourceCovering H) zero_lt_one f' L.baseLift = i b := by
-    apply (localMonodromy_eq_iff_shift _ _ f' L.baseLift L.toContinuousMap L.projects rfl _).mpr
-    intro w
-    change l (F.toContinuousMap (localMonodromyShift w)) = i b • l (F.toContinuousMap w)
-    have hshift := (localMonodromy_eq_iff_shift (hrTeichCovering K) zero_lt_one f F.baseLift
-      F.toContinuousMap F.projects rfl b).mp rfl
-    rw [hshift]
-    exact hl b _
-  refine hrRigGrowIsoBefore _ _ (mcgCompletionAction g a⁻¹) ?_ ?_ hlift
-  · rw [hrRigDeck, hrRigDeck, hmon]
-    change mcgCompletionAction g b.val = mcgCompletionAction g a⁻¹ *
-      mcgCompletionAction g (a * b.val * a⁻¹) * (mcgCompletionAction g a⁻¹)⁻¹
-    simp [map_mul, mul_assoc]
-  · intro w
-    exact (mcgCompletionAction_coe _ _).symm
-
-theorem hrRigExtend (C : QPCompactification S)
-    (h : C.IsMaximal (MonoidHom.id (FundamentalGroup (GrowthQuotient H X) (growthProjection H X x))))
-    (dim : 3 * g - 3 ≤ Module.finrank ℂ E)
-    (hd : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) (hrPluriharmonicDescent H S x).lift)
-    (a : MappingClassGroup g) (A : X → X) (dA : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, E) A)
-    (K : Subgroup (MappingClassGroup g)) [IsMulTorsionFree K] [K.FiniteIndex]
-    (hle : K ≤ H) (ha : ∀ b : K, a * b.val * a⁻¹ ∈ H)
-    (hA : ∀ (b : K) y, A ((Subgroup.inclusion hle b) • y) = (⟨a * b.val * a⁻¹, ha b⟩ : H) • A y) :
-    let u := (hrPluriharmonicDescent H S x).lift
-    ∀ y, u (A y) = a • u y := by
-  let w := hrPluriharmonicDescent H S x
-  have gu : hrRigGrowth H S x w.lift := ⟨w.completion_equivariant, w.logarithmic_growth⟩
-  obtain ⟨d, he⟩ := hrRigChosen H S x C h dim w.lift w.equivariant hd w.lift_pluriharmonic gu
-  have hm : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) (⇑w.map) := by
-    refine hrRigDescentHol (p := growthProjection H X) TauCeti.isLocalDiffeomorph_quotientMk
-      Quotient.mk_surjective ?_
-    rw [w.commutes]
-    exact ((hrTeichProjection_localBiholomorphism H).mdifferentiable (by simp)).comp hd
-  obtain ⟨halg, hiso⟩ := hrPluriharmonicDescent_isAlgebraicIso H S x C (hrRigMax H S x C h) dim hm
-  let P := moduliQuasiProjectiveStructure K
-  have hdisk (k : GrowthQuotient K (TeichmullerSpace g) → GrowthQuotient H X)
-      (hk : MDifferentiable 𝓘(ℂ, TeichmullerComplexModel g) 𝓘(ℂ, E) k)
-      (f : LocalMonodromyDisc 1 → GrowthQuotient K (TeichmullerSpace g))
-      (hf : HasNoEssentialSingularity P f) : HasNoEssentialSingularity S (k ∘ f) :=
-    hrRigDisk H S P (moduliQuasiProjectiveStructure H) (moduliCover_isBorelHyperbolic H)
-      w.map halg hiso k (hm.comp hk) f hf
-  have hs (b : K) (t : TeichmullerSpace g) : d.symm (b • t) = Subgroup.inclusion hle b • d.symm t := by
-    apply d.injective
-    change d (d.symm (b • t)) = d _
-    rw [d.apply_symm_apply]
-    exact (congrArg (fun r : TeichmullerSpace g => b • r) (d.apply_symm_apply t).symm).trans (by
-      change (Subgroup.inclusion hle b) • d (d.symm t) = d _
-      simpa only [← he] using (w.equivariant (Subgroup.inclusion hle b) (d.symm t)).symm)
-  have ds := d.symm.contMDiff.mdifferentiable (by simp)
-  obtain ⟨h₁, g₁⟩ := hrRigTranslate H S x K P (d x) 1 d.symm ds
-    (fun b => by simp [hle b.property]) (by intro b t; simp only [one_mul, inv_one, mul_one]; exact hs b t) w.equivariant gu hdisk
-  obtain ⟨h₂, g₂⟩ := hrRigTranslate H S x K P (d x) a (A ∘ d.symm) (dA.comp ds) ha
-    (by intro b t; simp only [Function.comp_apply, hs, hA]) w.equivariant gu hdisk
-  have p₁ := wpExist_isKahlerPluriharmonicMap_isometry_comp (E := TeichmullerComplexModel g)
-    (F := TeichmullerComplexModel g) (F' := TeichmullerComplexModel g) (hrRigLocalIsom (1 : MappingClassGroup g)⁻¹)
-    (hrRigPluriComp w.lift_pluriharmonic ds)
-  have p₂ := wpExist_isKahlerPluriharmonicMap_isometry_comp (E := TeichmullerComplexModel g)
-    (F := TeichmullerComplexModel g) (F' := TeichmullerComplexModel g) (hrRigLocalIsom a⁻¹)
-    (hrRigPluriComp w.lift_pluriharmonic (dA.comp ds))
-  have eq := hrRigUnique K P (d x) h₁ h₂ p₁ p₂ g₁ g₂
-  intro u y
-  have h' := congrFun eq (d y)
-  change (1 : MappingClassGroup g)⁻¹ • w.lift (d.symm (d y)) = a⁻¹ • w.lift (A (d.symm (d y))) at h'
-  simp only [d.symm_apply_apply, inv_one, one_smul] at h'
-  exact (smul_inv_smul a _).symm.trans (congrArg (a • ·) h'.symm)
-
-theorem hrRigHol (C : QPCompactification S)
-    (h : C.IsMaximal (MonoidHom.id (FundamentalGroup (GrowthQuotient H X) (growthProjection H X x))))
-    (dim : 3 * g - 3 ≤ Module.finrank ℂ E)
-    (u : X → TeichmullerSpace g)
-    (hu : ∀ (a : H) y, u (a • y) = a • u y)
-    (hd : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) u)
-    (pu : IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) u)
-    (gu : hrRigGrowth H S x u)
-    [MulAction (MappingClassGroup g) X]
-    (act : ∀ (a : H) (y : X), a • y = a.val • y)
-    (hHol : ∀ a : MappingClassGroup g, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, E) (fun y : X => a • y)) :
-    ∃ e : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) X (TeichmullerSpace g) ⊤,
-      ∀ (a : MappingClassGroup g) (y : X), e (a • y) = a • e y := by
-  let w := hrPluriharmonicDescent H S x
-  have he : u = w.lift := hrRigUnique H S x hu w.equivariant pu w.lift_pluriharmonic gu
-    ⟨w.completion_equivariant, w.logarithmic_growth⟩
-  subst u
-  obtain ⟨e, he⟩ := hrRigChosen H S x C h dim w.lift hu hd pu gu
-  refine ⟨e, fun a y => ?_⟩
-  rw [he]
-  let K := H.normalCore
-  have hle : K ≤ H := H.normalCore_le
-  letI : IsMulTorsionFree K := hrRigNorm H K hle
-  letI : K.FiniteIndex := H.finiteIndex_normalCore
-  have ha (b : K) : a * b.val * a⁻¹ ∈ H := hle (Subgroup.Normal.conj_mem _ b.property a)
-  refine hrRigExtend H S x C h dim hd a _ (hHol a) K hle ha ?_ y
-  intro b t
-  rw [act, act]
-  simp [mul_smul]
-
-theorem hrRigReflect {U V : TopologicalSpace.Opens ℂ} (f : U → V)
-    (hf : ∀ z, (f z).val = star z.val) : IsLocalRiemannianIsometry 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f := by
-  let c := Complex.conjCLE
-  have he : (Subtype.val : V → ℂ) ∘ f = c ∘ (Subtype.val : U → ℂ) := funext hf
-  have hd : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f := by
-    intro z
-    apply (ContMDiffAt.subtypeVal_comp_iff _ _ _).mp
-    rw [he]
-    exact (c.contDiff.contMDiff.comp contMDiff_subtype_val) z
-  have de (z : U) : (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z : ℂ →L[ℝ] ℂ) = c.toContinuousLinearMap := by
-    have eq := congrArg (β := ℂ →L[ℝ] ℂ) (fun r : U → ℂ => (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) r z : ℂ →L[ℝ] ℂ)) he
-    have dv := (contMDiff_subtype_val (I := 𝓘(ℝ, ℂ)) (n := 1) (U := V)).mdifferentiable one_ne_zero
-    have du := (contMDiff_subtype_val (I := 𝓘(ℝ, ℂ)) (n := 1) (U := U)).mdifferentiable one_ne_zero
-    rw [mfderiv_comp z (dv _) (hd.mdifferentiable (by simp) _),
-        mfderiv_comp z (c.differentiable.mdifferentiable _) (du _)] at eq
-    simp [mfderiv_eq_fderiv, c.hasFDerivAt.fderiv] at eq
-    exact eq
-  refine ⟨hd, ?_, ?_⟩
-  · intro z
-    exact ⟨c, (de z).symm⟩
-  · intro z v w
-    change inner ℝ ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z : ℂ →L[ℝ] ℂ) v)
-      ((mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) f z : ℂ →L[ℝ] ℂ) w) = inner ℝ (v : ℂ) (w : ℂ)
-    rw [de]
-    exact Complex.conjLIE.inner_map_map _ _
-
-theorem hrRigReflectMap {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y]
-    (u : Y → X) (hu : Complex.IsAntiholomorphic E Y E X u)
-    {U V : TopologicalSpace.Opens ℂ} (f : V → U) (hf : ∀ z, (f z).val = star z.val)
-    (φ : U → Y) (hφ : MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, E) φ) :
-    MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, E) (u ∘ φ ∘ f) := by
-  intro z
-  classical
-  let p : ℂ → Y := fun t => if h : t ∈ U then φ ⟨t, h⟩ else φ (f z)
-  have ep (t : U) : p t.val = φ t := by simp [p]
-  have dp : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, E) p (star z.val) := by
-    rw [← hf]
-    let r : ℂ → U := fun t => if h : t ∈ U then ⟨t,h⟩ else f z
-    have dr : MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) r (f z).val := by
-      suffices hh : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) ∞ r (f z).val from hh.mdifferentiableAt (by simp)
-      apply (ContMDiffAt.subtypeVal_comp_iff _ _ _).mp
-      apply contMDiffAt_id.congr_of_eventuallyEq
-      filter_upwards [U.isOpen.mem_nhds (f z).property] with t ht
-      change t ∈ U at ht
-      simp [r, ht]
-    have eq : p = φ ∘ r := by funext t; simp [p,r]; split <;> rfl
-    rw [eq]
-    exact (hφ _).comp _ dr
-  have hh := maxproper_antiholo_comp (z := z.val) (φ := p) (hu _) dp
-  have e : u ∘ φ ∘ f = (fun t : ℂ => u (p (star t))) ∘ (Subtype.val : V → ℂ) := by
-    funext t
-    simp only [Function.comp_apply, ← hf t, ep]
-  rw [e]
-  exact hh.comp z ((contMDiff_subtype_val (I := 𝓘(ℂ, ℂ)) (n := 1)).mdifferentiableAt one_ne_zero)
-
-theorem hrRigPluriAnti {Y : Type} [TopologicalSpace Y] [ChartedSpace E Y] [IsManifold 𝓘(ℂ, E) ⊤ Y]
-    {v : X → TeichmullerSpace g}
-    (pv : IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) v)
-    (u : Y → X) (hu : Complex.IsAntiholomorphic E Y E X u)
-    (hd : MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, TeichmullerComplexModel g) (v ∘ u)) :
-    IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) (v ∘ u) := by
-  refine ⟨hd.contMDiff.restrictScalars ℝ, ?_⟩
-  intro U φ hφ
-  let V : TopologicalSpace.Opens ℂ := ⟨star ⁻¹' (U : Set ℂ), U.isOpen.preimage continuous_star⟩
-  let f : V → U := fun z => ⟨star z.val, z.property⟩
-  let r : U → V := fun z => ⟨star z.val, show star (star z.val) ∈ U by rw [star_star]; exact z.property⟩
-  have hrf : f ∘ r = id := funext fun z => Subtype.ext (star_star z.val)
-  have hdf := hrRigReflectMap u hu f (fun _ => rfl) φ hφ
-  have hh := pv.2 V (u ∘ φ ∘ f) hdf
-  have hr := hrRigReflect r (fun _ => rfl)
-  have he : ((v ∘ u) ∘ φ) = (v ∘ (u ∘ φ ∘ f)) ∘ r := by simp only [Function.comp_assoc, hrf, Function.comp_id]
-  rw [he]
-  constructor
-  · exact hh.1.comp (hr.contMDiff.of_le cw_two_le)
-  · intro t
-    exact (hrDescentAux_tensionField_precomp hr (hh.1 (r t))).trans (hh.2 (r t))
-
-theorem hrRigAnti (C : QPCompactification S)
-    (h : C.IsMaximal (MonoidHom.id (FundamentalGroup (GrowthQuotient H X) (growthProjection H X x))))
-    (dim : 3 * g - 3 ≤ Module.finrank ℂ E)
-    (u : X → TeichmullerSpace g)
-    (hu : ∀ (a : H) y, u (a • y) = a • u y)
-    (hd : Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g) u)
-    (pu : IsKahlerPluriharmonicMap (E := E) (F := TeichmullerComplexModel g) u)
-    (gu : hrRigGrowth H S x u)
-    [MulAction (MappingClassGroup g) X]
-    (act : ∀ (a : H) (y : X), a • y = a.val • y)
-    (hHol : ∀ a : MappingClassGroup g, MDifferentiable 𝓘(ℂ, E) 𝓘(ℂ, E) (fun y : X => a • y)) :
-    ∃ e : X ≃ₜ TeichmullerSpace g,
-        Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g) (⇑e) ∧
-        Complex.IsAntiholomorphic (TeichmullerComplexModel g) (TeichmullerSpace g) E X (⇑e.symm) ∧
-        ∀ (a : MappingClassGroup g) (y : X), e (a • y) = a • e y := by
-  let c := conjugateComplexStructure E X
-  have hd' := (mdifferentiable_conjugate_source_iff (E := E) (F := TeichmullerComplexModel g) u).mpr hd
-  have hb := conjugate_source_biholomorph_is_anti (E := E) (M := X)
-    (F := TeichmullerComplexModel g) (N := TeichmullerSpace g)
-  have hc := conjugate_deck_action (G := H) (E := E) (X := X)
-  letI : ContMDiffConstSMul 𝓘(ℂ, E) ⊤ (MappingClassGroup g) X := ⟨fun a => (hHol a).contMDiff⟩
-  have hc' := conjugate_deck_action (G := MappingClassGroup g) (E := E) (X := X)
-  have hdata := conjugate_source_maximality_and_growth S C x (hrCompletionRepresentation H x) (hrSemisimpleMonodromy H x S)
-  let old := (inferInstance : ChartedSpace E X)
-  have hm' := c.isManifold
-  have hr : @Complex.IsAntiholomorphic E X E X _ _ _ c.chartedSpace _ _ _ old id := by
-    have hi := @conjugate_source_biholomorph_is_anti E E X X _ _ _ _ _ _ _ old inferInstance _ c.chartedSpace hm'
-    letI := c.chartedSpace
-    exact (hi (Diffeomorph.refl 𝓘(ℂ, E) X ⊤)).2
-  have pu' := @hrRigPluriAnti g hg E X _ _ _ _ old inferInstance _ _ _ X _ c.chartedSpace hm' u pu id hr hd'
-  letI : ChartedSpace E X := c.chartedSpace
-  letI : IsManifold 𝓘(ℂ, E) ⊤ X := hm'
-  letI : ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X := hc
-  letI : ContMDiffConstSMul 𝓘(ℂ, E) ⊤ (MappingClassGroup g) X := hc'
-  obtain ⟨Sb, Cb, _, _, _, hm, hs, hh⟩ := hdata.2
-  obtain ⟨e, he⟩ := hrRigHol H Sb x Cb (hm.mpr h) dim u hu hd' pu'
-    ⟨gu.choose, (hh _ gu.choose).mpr gu.choose_spec⟩ act (fun a =>
-      (contMDiff_const_smul (I := 𝓘(ℂ, E)) (n := ⊤) a).mdifferentiable (by simp))
-  exact ⟨e.toHomeomorph, (hb e).1, (hb e).2, he⟩
-
-end HrRig
+  sorry
 
 /-- A maximal smooth quasiprojective quotient of the contractible Kähler source, in
 complex dimension at least that of Teichmüller space, gives equivariant rigidity. -/
@@ -82209,77 +82957,7 @@ theorem hauptRigidity {g : ℕ} (hg : 2 ≤ g)
         Complex.IsAntiholomorphic E X (TeichmullerComplexModel g) (TeichmullerSpace g) (⇑e) ∧
         Complex.IsAntiholomorphic (TeichmullerComplexModel g) (TeichmullerSpace g) E X (⇑e.symm) ∧
         ∀ (a : MappingClassGroup g) (y : X), e (a • y) = a • e y) := by
-  letI : Fact (2 ≤ g) := ⟨hg⟩
-  letI : ContMDiffConstSMul 𝓘(ℂ, E) ⊤ H X := ⟨fun a => (hHol a.val).contMDiff⟩
-  letI : ContinuousConstSMul H X := ⟨fun a => (hHol a.val).continuous⟩
-  letI : IsCancelSMul H X := hrSourceRestrictedFree H
-  letI : LocallyCompactSpace X := ChartedSpace.locallyCompactSpace E X
-  letI := teichmullerIsManifold g hg
-  letI := hrTeichMetricOne (g := g)
-  letI := wpCompletion_isCATZeroSpace g
-  intro S C x hmax
-  let w := hrPluriharmonicDescent H S x
-  have hw : hrRigGrowth H S x w.lift := ⟨w.completion_equivariant, w.logarithmic_growth⟩
-  rcases (hrPluriharmonicDescent_holomorphic_or_antiholomorphic H S x).2 with ⟨_, h⟩ | ⟨_, h⟩
-  · exact Or.inl (hrRigHol H S x C hmax hDim w.lift w.equivariant h w.lift_pluriharmonic hw
-      (fun _ _ => rfl) hHol)
-  · exact Or.inr (hrRigAnti H S x C hmax hDim w.lift w.equivariant h w.lift_pluriharmonic hw
-      (fun _ _ => rfl) hHol)
-
-/-
-
-
-#check IsLocalDiffeomorph.toDiffeomorph
-#check IsLocalDiffeomorph.toDiffeomorphOfBijective
-#check IsLocalDiffeomorph.of_comp
-#check IsLocalDiffeomorph.comp
-#check IsLocalDiffeomorph.mdifferentiable_iff
-#check IsLocalDiffeomorph.contMDiff_iff
-#check IsLocalDiffeomorph.contMDiff_iff_of_comp
-#check IsLocalDiffeomorph.mdifferentiable_iff_of_comp
-#check IsLocalDiffeomorphAt
-#check Diffeomorph.isLocalDiffeomorph
-#print IsLocalRiemannianIsometry
-#check hrDescentAux_tensionField_precomp
-#check hrDescentAux_based_deck
-#check Subgroup.normalCore
-#check Subgroup.normalCore_le
-#check Subgroup.finiteIndex_normalCore
-#check Subgroup.isMulTorsionFree_of_le
-#check IsMulTorsionFree.of_injective
-#check Metric.translationLength_conj
-#check Metric.translationLength_conjugate
-#check hrTeichComplex
-#check hrTeichMetricOne
-#check hrTeichSimplyConnected
-#check hrTeichProper
-#check hrTeichFree
-#check hrTeichComplexAction
-#check hrSourceCovering
-#check hrTeichProjection_localBiholomorphism
-
-theorem hrRigGrowIso {Z : Type} [MetricSpace Z] [CompleteSpace Z] [IsCATZeroSpace Z]
-    {A B : Z ≃ᵢ Z} (s : DiskSection 1 A) (t : DiskSection 1 B) (i : Z ≃ᵢ Z)
-    (h : A = i * B * i⁻¹) (he : ∀ w, s.toFun w = i (t.toFun w))
-    (ht : t.HasLogarithmicEnergyGrowth) : s.HasLogarithmicEnergyGrowth := by
-  have eq : s.ambient = i ∘ t.ambient := by
-    funext w
-    unfold DiskSection.ambient
-    simp only [Function.comp_apply]
-    split <;> exact he _
-  obtain ⟨h₁, C, hc⟩ := (DiskSection.hasLogarithmicEnergyGrowth_iff t).mp ht
-  obtain ⟨h₂, heq⟩ := pbn_energy_transform h₁ i 0 (U' := diskHalfCylinder 1) (by simp)
-  simp only [add_zero] at h₂ heq
-  have ce := circleEnergy_eq_of_translationLength_eq A B (h ▸ Metric.translationLength_conj i B)
-  apply (DiskSection.hasLogarithmicEnergyGrowth_iff s).mpr
-  rw [ce, eq]
-  refine ⟨h₂, C, fun r R hr hrr hR => ?_⟩
-  have he₂ : ksEnergy I(ℝ, ℂ) h₂ (diskAnnulusRect r R) = ksEnergy I(ℝ, ℂ) h₁ (diskAnnulusRect r R) :=
-    heq (diskAnnulusRect r R) (diskAnnulusRect r R) rfl (pbn_rect_half (shellAux_f_log_pos (hr.trans hrr) hR).le)
-  rw [he₂]
-  exact hc r R hr hrr hR
-
--/
+  sorry
 end
 
 /-! NODE
