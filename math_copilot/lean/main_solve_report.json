@@ -6,11 +6,11 @@
   "summary": {
     "goal_nodes": 83
   },
-  "closed": 66,
+  "closed": 67,
   "goal_denominator": 83,
-  "percent_closed": 79.5,
+  "percent_closed": 80.7,
   "gradable": 83,
-  "percent_of_gradable": 79.5,
+  "percent_of_gradable": 80.7,
   "blocked": 0,
   "ungradeable": {},
   "author_blocked": 0,
@@ -506,7 +506,7 @@
     },
     {
       "source_id": "remark_d6dc6eb3c7",
-      "status": "not_attempted",
+      "status": "solved",
       "attempts": 0,
       "diagnostics": "",
       "statement_sha": "4a236b35ed687e10"
@@ -603,7 +603,7 @@
       "statement_sha": "7ba525f18cc6b9d3"
     }
   ],
-  "store_read_at": 1798741249.781489,
+  "store_read_at": 1798864460.6427662,
   "final_assembly": "pass",
   "final_assembly_kernel": "249 node module(s) loaded together by one root module; each was replayed through the kernel when it was built",
   "final_assembly_modules": 249,

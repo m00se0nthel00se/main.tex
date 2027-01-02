@@ -1907,12 +1907,12 @@
   },
   {
    "node": "remark_d6dc6eb3c7",
-   "kind": "draft",
+   "kind": "close",
    "file": "remark_d6dc6eb3c7.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nremark_d6dc6eb3c7_884883a3",
-   "stamp": "bedf92bb0b9d4733b51be1aeb2656898",
+   "stamp": "a57d0e00e51b467b96446502b4107ebf",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nremark_d6dc6eb3c7_884883a3.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "proposition_hol",
@@ -2036,9 +2036,9 @@
    "kind": "close",
    "file": "lemma_fiber.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_fiber_e19b51ee",
-   "stamp": "c899911f46a841b7b2b582604c423fe1",
+   "stamp": "4c5b5a4c26d244cea6a719f7e4278888",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_fiber_e19b51ee.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "def_stable_family",
@@ -2081,9 +2081,9 @@
    "kind": "close",
    "file": "lemma_fullrank.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nlemma_fullrank_f698e8f7",
-   "stamp": "4be8c9b4875f42d98a13d17981d1de5a",
+   "stamp": "1a5d3ee72377455bb1e31bd994846a23",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nlemma_fullrank_f698e8f7.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "fact_picard_lefschetz",
@@ -2126,9 +2126,9 @@
    "kind": "close",
    "file": "proposition_fsa.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_fsa_abf08ebe",
-   "stamp": "415e2e5ebe39440fa5d95582bb366789",
+   "stamp": "d49d364259234528bda5f09895dea01d",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_fsa_abf08ebe.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "def_actdim",
@@ -2171,9 +2171,9 @@
    "kind": "close",
    "file": "proposition_algebraicmorphism.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nproposition_algebraicmorphism_951ee9b0",
-   "stamp": "1c97d1465c824887a569fe4f6685a339",
+   "stamp": "195e53b9b3654e9ab3b913a862284908",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nproposition_algebraicmorphism_951ee9b0.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "fact_actdim_le",
@@ -2225,9 +2225,9 @@
    "kind": "close",
    "file": "introtheorem_hr.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrotheorem_hr_0369ab77",
-   "stamp": "bac847e3ce98485292ae3129a3f35205",
+   "stamp": "21450214703f4dddb6982774fec2dd90",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nintrotheorem_hr_0369ab77.olean",
-   "source": "text"
+   "source": "compiled"
   },
   {
    "node": "lemma_dimensions",
@@ -2243,9 +2243,9 @@
    "kind": "close",
    "file": "introcorollary_characterization.lean",
    "module": "AwmState.P58_6208ef0f.Dmain_0d6e4079.Nintrocorollary_characterization_f95aa594",
-   "stamp": "88527a0d269d4eef90b3701e28e92402",
+   "stamp": "88f5f3d456254b478e411de4f13a17be",
    "olean": "AwmState/P58_6208ef0f/Dmain_0d6e4079/Nintrocorollary_characterization_f95aa594.olean",
-   "source": "text"
+   "source": "compiled"
   }
  ]
 }
